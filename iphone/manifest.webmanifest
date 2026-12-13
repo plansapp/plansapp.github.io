@@ -1,0 +1,15 @@
+{
+  "name": "S Plans",
+  "short_name": "S Plans",
+  "start_url": ".",
+  "scope": ".",
+  "display": "standalone",
+  "orientation": "portrait",
+  "background_color": "#0A0C0D",
+  "theme_color": "#0A0C0D",
+  "lang": "ar",
+  "dir": "rtl",
+  "icons": [
+    { "src": "icon-180.png", "sizes": "180x180", "type": "image/png", "purpose": "any" }
+  ]
+}
