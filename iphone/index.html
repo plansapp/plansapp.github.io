@@ -3162,6 +3162,7 @@ window.__MYDAYS = [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps"
   }
 
   function renderPlan() {
+    try { if (window.__DAYRESET) window.__DAYRESET(); } catch (e) {}   /* drop the old program's open day */
     try { paintHero(); } catch (e) {}
     var id = activeId(), mine = byId('mine-days'), box = byId('prog-days'), bar = byId('planbar');
     if (!mine || !box) return;
@@ -3173,6 +3174,8 @@ window.__MYDAYS = [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps"
       box.innerHTML = '';
       if (bar) bar.hidden = true;
       if (meta) meta.textContent = T('week.meta', { n: (window.__MYDAYS || []).length || 5 });
+      if (window.__DAYVIEW) { try { window.__DAYVIEW(); } catch (e) {} }
+      if (window.__SETSUM) { try { window.__SETSUM(); } catch (e) {} }
       return;
     }
     box.innerHTML = progDaysHtml(prog);
@@ -3183,6 +3186,8 @@ window.__MYDAYS = [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps"
     if (nm) nm.textContent = prog.name;
     if (meta) meta.textContent = T('week.meta', { n: prog.days.length });
     try { paintTicks(); } catch (e) {}
+    if (window.__DAYVIEW) { try { window.__DAYVIEW(); } catch (e) {} }   /* paint the new days */
+    if (window.__SETSUM) { try { window.__SETSUM(); } catch (e) {} }
     if (window.__GYM_BOOT__) { try { window.__GYM_BOOT__(); } catch (e) {} }
   }
 
@@ -4915,8 +4920,8 @@ window.__MYDAYS = [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps"
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 60;
-window.__VNAME = '1.26.0';
+window.__VCODE = 61;
+window.__VNAME = '1.27.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -7473,10 +7478,11 @@ window.__VNAME = '1.26.0';
       if (gs) { gs.classList.remove('dv-ready'); openDay(gs); }
       return;
     }
-    var head = t.closest('.day.dv-card .day-head');
+    var head = t.closest('.day .day-head');
     if (!head) return;
     var sec = head.closest('.day');
     if (!sec) return;
+    if (!sec.classList.contains('dv-card')) { paint(); }   /* freshly rendered program days */
     if (sec.classList.contains('dv-open')) { closeDay(sec); return; }
     /* the day page is only reached through «بداية التمرين» */
     document.querySelectorAll('.day.dv-ready').forEach(function (d) { if (d !== sec) d.classList.remove('dv-ready'); });
@@ -7491,6 +7497,21 @@ window.__VNAME = '1.26.0';
       visibleDays().forEach(function (d) { if (dayOf(d) === live.day) openDay(d, true); });
     }
   }
+
+  /* switching program must not carry the previous program's day page, timer or
+     open-card state into the new one */
+  function resetDays() {
+    document.querySelectorAll('.day.dv-open').forEach(function (d) {
+      d.classList.remove('dv-open');
+      var t = d.querySelector('.dp-top'); if (t) t.parentNode.removeChild(t);
+      var f = d.querySelector('.dp-fin'); if (f) f.parentNode.removeChild(f);
+    });
+    document.querySelectorAll('.day.dv-ready').forEach(function (d) { d.classList.remove('dv-ready'); });
+    document.body.classList.remove('dv-page');
+    try { store(LIVE, null); } catch (e) {}
+    stopTimer();
+  }
+  window.__DAYRESET = resetDays;
 
   window.__DAYVIEW = paint;
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 60); }, false);
