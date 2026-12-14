@@ -1014,7 +1014,7 @@ html[dir="rtl"] .ex-top .e,html[dir="rtl"] .sn2{text-align:right}
 
 /* ---------- a day is its own page ---------- */
 body.dv-page .sechead,body.dv-page .foot,body.dv-page .pcred,body.dv-page .planbar,
-body.dv-page .updbar,body.dv-page #prog-days:not(.dv-open){display:none!important}
+body.dv-page .updbar,body.dv-page #prog-days:not(.dv-holding){display:none!important}
 body.dv-page #mine-days .day:not(.dv-open),body.dv-page #prog-days .day:not(.dv-open){display:none}
 body.dv-page #mine-days,body.dv-page #prog-days{margin-top:0}
 body.dv-page .day.dv-open{margin:0;border-radius:0;border-left:none;border-right:none;padding-top:0;min-height:60vh}
@@ -3162,6 +3162,19 @@ window.__MYDAYS = [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps"
   }
 
   function renderPlan() {
+    try { return renderPlanIn(); }
+    catch (e) {                                    /* never leave the plan screen empty */
+      try {
+        var m = byId('mine-days'), b = byId('prog-days');
+        if (b) b.hidden = true;
+        if (m) m.hidden = false;
+        document.body.classList.remove('dv-page');
+        if (window.__DAYVIEW) window.__DAYVIEW();
+      } catch (e2) {}
+    }
+  }
+
+  function renderPlanIn() {
     try { if (window.__DAYRESET) window.__DAYRESET(); } catch (e) {}   /* drop the old program's open day */
     try { paintHero(); } catch (e) {}
     var id = activeId(), mine = byId('mine-days'), box = byId('prog-days'), bar = byId('planbar');
@@ -4920,8 +4933,8 @@ window.__MYDAYS = [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps"
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 61;
-window.__VNAME = '1.27.0';
+window.__VCODE = 62;
+window.__VNAME = '1.28.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -7258,6 +7271,7 @@ window.__VNAME = '1.27.0';
     var days = visibleDays(), key = planKey(), n = dayOf(sec);
     days.forEach(function (d) { if (d !== sec) d.classList.remove('dv-open'); });
     sec.classList.add('dv-open');
+    if (sec.parentNode && sec.parentNode.id) sec.parentNode.classList.add('dv-holding');
     sec.classList.remove('dv-next');
     document.body.classList.add('dv-page');
     chrome(sec);
@@ -7275,6 +7289,7 @@ window.__VNAME = '1.27.0';
 
   function closeDay(sec) {
     sec.classList.remove('dv-open');
+    if (sec.parentNode && sec.parentNode.id) sec.parentNode.classList.remove('dv-holding');
     var live = read(LIVE);
     if (live && live.key === planKey() && live.day === dayOf(sec)) store(LIVE, null);
     stopTimer();
@@ -7485,7 +7500,8 @@ window.__VNAME = '1.27.0';
     if (!sec.classList.contains('dv-card')) { paint(); }   /* freshly rendered program days */
     if (sec.classList.contains('dv-open')) { closeDay(sec); return; }
     /* the day page is only reached through «بداية التمرين» */
-    document.querySelectorAll('.day.dv-ready').forEach(function (d) { if (d !== sec) d.classList.remove('dv-ready'); });
+    var others = document.querySelectorAll('.day.dv-ready');
+    for (var oi = 0; oi < others.length; oi++) { if (others[oi] !== sec) others[oi].classList.remove('dv-ready'); }
     sec.classList.add('dv-ready');
   }, false);
 
@@ -7501,19 +7517,58 @@ window.__VNAME = '1.27.0';
   /* switching program must not carry the previous program's day page, timer or
      open-card state into the new one */
   function resetDays() {
-    document.querySelectorAll('.day.dv-open').forEach(function (d) {
-      d.classList.remove('dv-open');
-      var t = d.querySelector('.dp-top'); if (t) t.parentNode.removeChild(t);
-      var f = d.querySelector('.dp-fin'); if (f) f.parentNode.removeChild(f);
-    });
-    document.querySelectorAll('.day.dv-ready').forEach(function (d) { d.classList.remove('dv-ready'); });
+    var i, list = document.querySelectorAll('.day.dv-open'), t, f;
+    for (i = 0; i < list.length; i++) {
+      list[i].classList.remove('dv-open');
+      t = list[i].querySelector('.dp-top'); if (t && t.parentNode) t.parentNode.removeChild(t);
+      f = list[i].querySelector('.dp-fin'); if (f && f.parentNode) f.parentNode.removeChild(f);
+    }
+    list = document.querySelectorAll('.day.dv-ready');
+    for (i = 0; i < list.length; i++) list[i].classList.remove('dv-ready');
+    var c1 = document.getElementById('mine-days'), c2 = document.getElementById('prog-days');
+    if (c1) c1.classList.remove('dv-holding');
+    if (c2) c2.classList.remove('dv-holding');
     document.body.classList.remove('dv-page');
     try { store(LIVE, null); } catch (e) {}
     stopTimer();
   }
   window.__DAYRESET = resetDays;
 
+  function syncMode() {
+    var anyOpen = !!document.querySelector('.day.dv-open');
+    if (anyOpen !== document.body.classList.contains('dv-page')) {
+      document.body.classList.toggle('dv-page', anyOpen);
+    }
+  }
+  var _paint = paint;
+  paint = function () {
+    try { _paint(); } catch (e) {}
+    try { syncMode(); } catch (e) {}
+  };
   window.__DAYVIEW = paint;
+
+  /* safety net: the plan screen must never stay empty */
+  function rescue() {
+    try {
+      if (document.querySelector('.day.dv-open')) return;   /* a day page is open: never interfere */
+      var vis = 0, i, list = document.querySelectorAll('#mine-days .day, #prog-days .day');
+      for (i = 0; i < list.length; i++) if (list[i].getBoundingClientRect().height > 0) vis++;
+      if (vis) return;
+      if (window.__PROGPAINT) { try { window.__PROGPAINT(); } catch (e) {} }
+      try { _paint(); } catch (e) {}
+      var mine = document.getElementById('mine-days'), box = document.getElementById('prog-days');
+      var vis2 = 0, j, list2 = document.querySelectorAll('#mine-days .day, #prog-days .day');
+      for (j = 0; j < list2.length; j++) if (list2[j].getBoundingClientRect().height > 0) vis2++;
+      if (!vis2 && mine) {                       /* last resort: his own week list */
+        if (box) box.hidden = true;
+        mine.hidden = false;
+        document.body.classList.remove('dv-page');
+        try { _paint(); } catch (e) {}
+      }
+    } catch (e) {}
+  }
+  window.__DAYRESCUE = rescue;
+  setTimeout(rescue, 2500);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 60); }, false);
   else setTimeout(boot, 60);
   setTimeout(boot, 700);
@@ -7721,30 +7776,31 @@ window.__VNAME = '1.27.0';
 
   /* every set row gets a heading so it is obvious which number is the weight
      and which is the reps, and the units are written out on the inputs */
+  function headHtml() {
+    return '<span class="sh-sn">' + T('hset') + '</span>' +
+      '<span class="sh-w">' + T('hweight') + '</span>' +
+      '<span class="sh-r">' + T('hreps') + '</span>' +
+      '<span class="sh-x"></span>';
+  }
+
   function labelSets() {
     var boxes = document.querySelectorAll('.sets'), i, j;
     for (i = 0; i < boxes.length; i++) {
       if (!boxes[i].querySelector('.sets-head')) {
         var hd = document.createElement('div');
         hd.className = 'sets-head';
-        hd.innerHTML = '<span class="sh-sn">' + T('hset') + '</span>' +
-          '<span class="sh-w">' + T('hweight') + '</span>' +
-          '<span class="sh-r">' + T('hreps') + '</span>' +
-          '<span class="sh-x"></span>';
+        hd.innerHTML = headHtml();
         boxes[i].insertBefore(hd, boxes[i].firstChild);
       } else {
         var ex = boxes[i].querySelector('.sets-head');
-        ex.innerHTML = '<span class="sh-sn">' + T('hset') + '</span>' +
-          '<span class="sh-w">' + T('hweight') + '</span>' +
-          '<span class="sh-r">' + T('hreps') + '</span>' +
-          '<span class="sh-x"></span>';
+        if (ex.innerHTML !== headHtml()) ex.innerHTML = headHtml();
       }
       var rows = boxes[i].querySelectorAll('.set');
       for (j = 0; j < rows.length; j++) {
         var w = rows[j].querySelector('input[id^="w-"]');
         var r = rows[j].querySelector('input[id^="r-"]');
-        if (w && w.nextElementSibling) w.nextElementSibling.textContent = T('kg');
-        if (r && r.nextElementSibling) r.nextElementSibling.textContent = T('reps');
+        if (w && w.nextElementSibling && w.nextElementSibling.textContent !== T('kg')) w.nextElementSibling.textContent = T('kg');
+        if (r && r.nextElementSibling && r.nextElementSibling.textContent !== T('reps')) r.nextElementSibling.textContent = T('reps');
       }
     }
   }
@@ -7758,18 +7814,24 @@ window.__VNAME = '1.27.0';
       els[i].setAttribute('data-raw', raw);
       var m = raw.match(/^(\d+)\s*\u00d7\s*(.+)$/);
       if (!m) continue;
-      els[i].innerHTML = '<b>' + m[1] + '</b> ' + (m[1] === '1' ? T('set') : T('sets')) +
+      var worded = '<b>' + m[1] + '</b> ' + (m[1] === '1' ? T('set') : T('sets')) +
         '<i>\u00b7</i><b>' + m[2] + '</b> ' + T('reps');
+      if (els[i].innerHTML !== worded) els[i].innerHTML = worded;
     }
   }
 
+  var painting = false;
   function paintAll() {
-    try { labelSets(); } catch (e) {}
+    if (painting) return;
+    painting = true;
+    try {
+      try { labelSets(); } catch (e) {}
     try { labelRx(); } catch (e) {}
-    var rows = document.querySelectorAll('.ex'), i;
-    for (i = 0; i < rows.length; i++) {
-      try { paintRow(rows[i]); } catch (e) {}
-    }
+      var rows = document.querySelectorAll('.ex'), i;
+      for (i = 0; i < rows.length; i++) {
+        try { paintRow(rows[i]); } catch (e) {}
+      }
+    } finally { painting = false; }
   }
 
   document.addEventListener('input', function (e) {
@@ -7800,11 +7862,6 @@ window.__VNAME = '1.27.0';
     setTimeout(paintAll, 300);
     setTimeout(paintAll, 1200);
     setTimeout(paintAll, 2500);
-    var obs = window.MutationObserver && (document.getElementById('mine-days') || document.getElementById('prog-days'));
-    if (obs) {
-      var mo = new MutationObserver(function () { setTimeout(paintAll, 40); });
-      mo.observe(document.body, { childList: true, subtree: true });
-    }
     if (window.__DAYVIEW) { try { window.__DAYVIEW(); } catch (e) {} }
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
