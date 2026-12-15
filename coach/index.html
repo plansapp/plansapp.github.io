@@ -103,6 +103,24 @@
   .nsrow .ns-m span{font-family:'Cairo',sans-serif;font-size:10.5px;font-weight:400;color:var(--dim);margin-inline-start:3px}
   .nsrow.tot{border-top:1px solid rgba(215,255,63,.22);margin-top:5px;padding-top:6px;color:#fff}
   .nsrow.tot .ns-m{color:var(--lime);font-size:15px}
+  .pgroup{border-top:1px solid rgba(255,255,255,.05)}
+  .pgroup:first-child{border-top:0}
+  .prowbtn{display:flex;align-items:center;gap:9px;width:100%;background:none;border:0;padding:9px 0;
+           font-family:inherit;color:inherit;text-align:start;cursor:pointer}
+  .prowbtn .name{flex:1 1 auto;min-width:0;font-size:13px;color:#E8EFEC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .prowbtn .num{flex:0 0 auto;font-size:11px;color:var(--mut);white-space:nowrap}
+  .prowbtn .num b{font-family:'Barlow Condensed',sans-serif;font-size:14px;color:#fff;font-weight:800}
+  .prowbtn .num.lime b{color:var(--lime)}
+  .prowbtn .car{flex:0 0 auto;font-size:10px;color:var(--dim);transition:transform .15s}
+  .prowbtn .car.up{transform:rotate(180deg)}
+  .pdet{padding:0 0 9px}
+  .brow{display:flex;align-items:baseline;gap:8px;padding:4px 0;font-size:11.5px}
+  .brow .bname{flex:1 1 auto;min-width:0;color:#C9D2CE;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .brow .bcode{flex:0 0 auto;font-family:'Barlow Condensed',sans-serif;font-size:12px;font-weight:700;color:var(--lime);
+               background:rgba(215,255,63,.08);border:1px solid rgba(215,255,63,.2);border-radius:7px;padding:1px 7px}
+  .brow .bcode.nocode{font-family:'Cairo',sans-serif;font-weight:400;font-size:10.5px;color:var(--dim);
+                      background:rgba(255,255,255,.05);border-color:rgba(255,255,255,.1)}
+  .brow .bdate{flex:0 0 auto;font-size:10px;color:var(--dim)}
   .hide{display:none !important}
   a{color:var(--lime)}
 </style>
@@ -226,6 +244,7 @@
       <div class="card">
         <p class="sec-h">كل جدول جاب كام</p>
         <div id="prog-money"></div>
+        <p class="hint">اضغط على أي جدول يفتحلك مين اشتراه وبأي كود.</p>
       </div>
       <div class="card">
         <p class="sec-h" id="unpaid-h">سجّلوا وما دفعوش</p>
@@ -577,14 +596,29 @@
       sh.innerHTML = shh;
     }
     if (pm) {
-      var bp = L.by_program || [], ph = '', i3;
+      var bp = L.by_program || [], ph = '', i3, i5, r5, pid, buyers, rws = L.rows || [];
       if (!bp.length) ph = '<p class="hint">مفيش دفعات لسه.</p>';
       for (i3 = 0; i3 < bp.length; i3++) {
-        ph += '<div class="row">' +
-          '<span class="name">' + esc(NAMES[bp[i3].program_id] || bp[i3].program_id || 'بدون جدول') + '</span>' +
+        pid = bp[i3].program_id || '';
+        buyers = '';
+        for (i5 = 0; i5 < rws.length; i5++) {
+          r5 = rws[i5];
+          if (String(r5.program_id || '') !== String(pid)) continue;
+          buyers += '<div class="brow">' +
+            '<span class="bname">' + esc(r5.name || r5.phone || 'بدون اسم') + '</span>' +
+            (String(r5.code || '') ? '<span class="bcode" dir="ltr">' + esc(r5.code) + '</span>'
+                                   : '<span class="bcode nocode">من غير كود</span>') +
+            '<span class="bdate" dir="ltr">' + esc(String(r5.paid_at || '')) + '</span>' +
+            '</div>';
+        }
+        if (!buyers) buyers = '<div class="brow"><span class="bname">مفيش</span></div>';
+        ph += '<div class="pgroup">' +
+          '<button type="button" class="prowbtn" data-ptog="1">' +
+          '<span class="name">' + esc(NAMES[pid] || pid || 'بدون جدول') + '</span>' +
           '<span class="num"><b dir="ltr">' + esc(n2s(bp[i3].n)) + '</b> دفعة</span>' +
           '<span class="num lime"><b dir="ltr">' + esc(n2s(bp[i3].total)) + '</b> جنيه</span>' +
-          '</div>';
+          '<span class="car">\u25BE</span></button>' +
+          '<div class="pdet hide">' + buyers + '</div></div>';
       }
       pm.innerHTML = ph;
     }
@@ -813,6 +847,15 @@
         byId('cc-code').value = ''; byId('cc-name').value = ''; byId('cc-pct').value = ''; byId('cc-share').value = '';
         toast(M.saved); return loadAll();
       }).catch(function () { errAt('cc-err', M.net); });
+      return;
+    }
+    if ((el = t.closest('[data-ptog]'))) {
+      var grp = el.parentNode, det = grp ? grp.querySelector('.pdet') : null, car = grp ? grp.querySelector('.car') : null;
+      if (det) {
+        var opening = det.className.indexOf('hide') >= 0;
+        det.className = opening ? 'pdet' : 'pdet hide';
+        if (car) car.className = opening ? 'car up' : 'car';
+      }
       return;
     }
     if ((el = t.closest('[data-cedit]'))) {
