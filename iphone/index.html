@@ -1197,6 +1197,27 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 .pp-body .pay{margin-bottom:10px}
 .pp-body .cblock{margin-bottom:10px}
 
+/* ---------- update notice: centred dialog ---------- */
+.updsheet{position:fixed;inset:0;z-index:200;display:flex;align-items:center;justify-content:center;
+  background:rgba(4,6,7,.78);-webkit-backdrop-filter:blur(4px);backdrop-filter:blur(4px);padding:0 18px}
+.updsheet[hidden]{display:none}
+.upd-card{width:100%;max-width:330px;background:#11171A;border:1px solid rgba(215,255,63,.34);border-radius:22px;
+  padding:24px 18px 16px;box-shadow:0 22px 60px rgba(0,0,0,.65);text-align:center;
+  animation:updin .18s ease-out}
+@keyframes updin{from{transform:scale(.94);opacity:.3}to{transform:none;opacity:1}}
+.upd-ic{width:54px;height:54px;margin:0 auto 14px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+  background:rgba(215,255,63,.14);border:1px solid rgba(215,255,63,.45);color:#D7FF3F}
+.upd-msg{margin:0 0 18px;font-family:'Cairo',sans-serif;font-size:16.5px;font-weight:800;line-height:1.55;
+  color:#fff;letter-spacing:0}
+.upd-now{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;
+  font-family:'Cairo',sans-serif;font-size:16px;font-weight:800;color:#0A0C0D;background:#D7FF3F;
+  border:0;border-radius:14px;padding:15px 12px;letter-spacing:0;text-decoration:none}
+.upd-now:active{opacity:.86}
+.upd-later{display:flex;align-items:center;justify-content:center;width:100%;margin-top:9px;
+  background:transparent;border:1px solid rgba(255,255,255,.18);border-radius:14px;color:#E8EFEA;
+  font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;padding:13px 12px;letter-spacing:0}
+.upd-later:active{background:rgba(255,255,255,.05)}
+
 </style>
 <meta name="description" content="افتح S Plans من المتصفح: خطط تدريب جاهزة، تسجيل التمارين والأوزان، السعرات والبروتين والمية، ومتابعة الوزن وصور قبل وبعد. تقدر تضيفه على الشاشة الرئيسية ويشتغل زي التطبيق.">
 <link rel="canonical" href="https://plansapp.github.io/iphone/">
@@ -1237,10 +1258,6 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 <svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"></path></svg>
 </button>
 
-<div class="updbar" id="upd" hidden>
-<span class="updtxt" data-i18n="upd.new">فيه تحديث جديد</span>
-<a class="updgo" id="upd-go" href="https://plansapp.github.io/plan-s.apk" target="_blank" rel="noopener" data-i18n="upd.go">تحديث</a>
-</div>
 
 <div class="planbar" id="planbar" hidden>
 <div class="pb-l"><span class="pb-tag" data-i18n="planbar.tag">ACTIVE PLAN</span><b id="pb-name">—</b></div>
@@ -1499,6 +1516,15 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 <div class="pp-in">
 <div class="pp-price" id="pp-price"><span class="ptag" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></div>
 <div class="pp-body" id="pp-body"></div>
+</div>
+</div>
+
+<div class="updsheet" id="upd" hidden>
+<div class="upd-card" role="dialog" aria-modal="true" aria-labelledby="upd-msg">
+<div class="upd-ic"><svg viewBox="0 0 24 24" width="26" height="26" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 4v12"/><path d="M7 11l5 5 5-5"/><path d="M5 20h14"/></svg></div>
+<p class="upd-msg" id="upd-msg" data-i18n="upd.msg">نزل تحديث جديد بيحسّن التطبيق</p>
+<a class="upd-now" id="upd-go" href="https://plansapp.github.io/plan-s.apk" target="_blank" rel="noopener" data-i18n="upd.now">حدّث دلوقتي</a>
+<button class="upd-later" id="upd-later" type="button" data-i18n="upd.later">بعدين</button>
 </div>
 </div>
 
@@ -2892,6 +2918,13 @@ installEnhancer();
       'upd.uptodate': 'You are on the latest version',
       'upd.offline': 'No connection right now',
       'upd.go': 'Update',
+      'upd.msg': 'A new version is here and it improves the app',
+      'upd.now': 'Update now',
+      'upd.body': 'A newer version of the app is ready. Download it to get the latest changes.',
+      'upd.dl': 'Download the update',
+      'upd.later': 'Later',
+      'upd.pill': 'Update available',
+      'upd.verlbl': 'Version',
       'cal.mine': 'Calories for the day',
       'cal.of': 'of {n}',
       'cal.needNumber': 'Type your own number and the countdown starts.',
@@ -2947,6 +2980,13 @@ installEnhancer();
       'upd.uptodate': '\u0627\u0646\u062a \u0639\u0644\u0649 \u0622\u062e\u0631 \u0625\u0635\u062f\u0627\u0631',
       'upd.offline': '\u0645\u0641\u064a\u0634 \u0646\u062a \u062f\u0644\u0648\u0642\u062a\u064a',
       'upd.go': '\u062a\u062d\u062f\u064a\u062b',
+      'upd.msg': '\u0646\u0632\u0644 \u062a\u062d\u062f\u064a\u062b \u062c\u062f\u064a\u062f \u0628\u064a\u062d\u0633\u0651\u0646 \u0627\u0644\u062a\u0637\u0628\u064a\u0642',
+      'upd.now': '\u062d\u062f\u0651\u062b \u062f\u0644\u0648\u0642\u062a\u064a',
+      'upd.body': '\u0646\u0633\u062e\u0629 \u0623\u062d\u062f\u062b \u0645\u0646 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u062c\u0627\u0647\u0632\u0629. \u0646\u0632\u0651\u0644\u0647\u0627 \u0639\u0634\u0627\u0646 \u062a\u0644\u0627\u0642\u064a \u0622\u062e\u0631 \u0627\u0644\u062a\u0639\u062f\u064a\u0644\u0627\u062a.',
+      'upd.dl': '\u0646\u0632\u0651\u0644 \u0627\u0644\u062a\u062d\u062f\u064a\u062b \u0627\u0644\u0622\u0646',
+      'upd.later': '\u0628\u0639\u062f\u064a\u0646',
+      'upd.pill': '\u062a\u062d\u062f\u064a\u062b \u062c\u062f\u064a\u062f',
+      'upd.verlbl': '\u0627\u0644\u0625\u0635\u062f\u0627\u0631',
       'cal.mine': '\u0627\u0644\u0633\u0639\u0631\u0627\u062a \u0628\u062a\u0627\u0639\u062a\u0643 \u0641\u064a \u0627\u0644\u064a\u0648\u0645',
       'cal.of': '\u0645\u0646 {n}',
       'cal.needNumber': '\u0627\u0643\u062a\u0628 \u0631\u0642\u0645\u0643 \u0627\u0646\u062a \u0648\u0627\u0644\u0639\u062f \u064a\u0628\u062f\u0623.',
@@ -4164,6 +4204,8 @@ window.__WARMCFG = {"note": "One movement per entry, in the order it is shown. n
   }
 
   window.__PAYPAINT = paint;
+  window.__PROGTABS = progsTabs;
+  window.__PROGNAMES = NAMES;
   window.__ISOPEN = isUnlocked;
   window.__TOAST = toast;
   /* a program the trainer stopped disappears from the account: lock it again */
@@ -4277,6 +4319,144 @@ window.__WARMCFG = {"note": "One movement per entry, in the order it is shown. n
 
   window.__PCPAINT = paintCards;
   window.__PPCLOSE = close;
+})();
+
+</script>
+<script>
+window.__PROGSV = 1;
+/* ---------- programs served from the site, with the bundled list as fallback ----------
+   The APK ships the full list inside the page. This asks the site for a newer
+   list; if it gets one it redraws the cards, keeps a copy on the phone, and the
+   bundled list stays the fallback whenever there is no network or a bad answer. */
+(function () {
+  var URL = window.__PROGS_URL || 'https://plansapp.github.io/programs.json';
+  var CACHE = 'yasin-progs-remote-v1';
+  var TIMEOUT = 7000;
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
+      .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
+  }
+  function readCache() {
+    try {
+      var v = JSON.parse(localStorage.getItem(CACHE) || 'null');
+      if (v && typeof v === 'object' && v.programs instanceof Array) return v;
+    } catch (e) {}
+    return null;
+  }
+  function writeCache(v) {
+    try { localStorage.setItem(CACHE, JSON.stringify(v)); } catch (e) {}
+  }
+
+  function waLink(name, price) {
+    var msg = 'أنا عايز أشتري جدول ' + name + ' بسعر ' + price + ' جنيه، وعايز رقم فودافون كاش';
+    return 'https://wa.me/201223597815?text=' + encodeURIComponent(msg);
+  }
+
+  function payBlock(id, name, price) {
+    var icon = '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg>';
+    return '<div class="prog-act" hidden>'
+      + '<div class="lockbox" id="lock-' + id + '">'
+      + '<a class="pay" href="' + esc(waLink(name, price)) + '" target="_blank" rel="noopener" data-payprog="' + id + '">'
+      + icon + '<span dir="rtl" class="paylbl">ادفع ' + price + ' جنيه</span></a>'
+      + '<div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow">'
+      + '<input class="cin" id="cci-' + id + '" data-coachin="' + id + '" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم">'
+      + '<button type="button" class="cgo" data-coachgo="' + id + '" data-i18n="btn.apply">تطبيق</button>'
+      + '</div><p class="cerr" id="ccerr-' + id + '" hidden>الكود مش صح</p></div>'
+      + '<div class="cblock" id="code-' + id + '"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow">'
+      + '<input class="cin" id="codein-' + id + '" data-codein="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج">'
+      + '<button type="button" class="cgo" data-codego="' + id + '" data-i18n="btn.confirm">تأكيد</button>'
+      + '</div><p class="codeerr" id="codeerr-' + id + '" hidden>الكود غلط، جرب تاني</p></div>'
+      + '</div>'
+      + '<p class="unote" id="unote-' + id + '" hidden data-i18n="card.onAccount">البرنامج على حسابك</p>'
+      + '<button type="button" class="get open" data-get="' + id + '" id="getbtn-' + id + '" hidden>افتح الخطة</button>'
+      + '</div>';
+  }
+
+  function card(p) {
+    var nd = (p.days && p.days.length) || 0;
+    var price = parseInt(p.price, 10) || 100;
+    var sub = p.sub ? ' data-sub="' + esc(p.sub) + '"' : '';
+    return '<section class="prog" data-prog="' + esc(p.id) + '" data-days="' + nd + '"' + sub + '>'
+      + '<button type="button" class="pcard" data-openprog="' + esc(p.id) + '">'
+      + '<span class="pc-l"><span class="pc-name" dir="auto">' + esc(p.name) + '</span>'
+      + '<span class="pc-days"><bdi dir="ltr">' + nd + '</bdi><span class="d-en">' + (nd === 1 ? 'DAY' : 'DAYS') + '</span>'
+      + '<span class="d-ar">' + (nd === 1 ? 'يوم' : 'أيام') + '</span></span></span>'
+      + '<span class="pc-r"><span class="ptag" id="price-' + esc(p.id) + '" dir="rtl"><b class="pv">' + price + '</b>'
+      + '<span class="pdash">بدل</span><s>250</s></span>'
+      + '<span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span>'
+      + '<span class="utag" id="utag-' + esc(p.id) + '" hidden data-i18n="card.unlocked">OPEN</span>'
+      + '<svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg>'
+      + '</button>' + payBlock(esc(p.id), p.name, price) + '</section>';
+  }
+
+  function mineCard() {
+    var sec = document.querySelector('.prog[data-prog="mine"]');
+    return sec ? sec.outerHTML : '';
+  }
+
+  function apply(data) {
+    var list = data.programs, i, p, html = '';
+    if (!list || !list.length) return false;
+    var mine = mineCard();
+    if (!mine) return false;
+    html = mine;
+    for (i = 0; i < list.length; i++) {
+      p = list[i];
+      if (!p || !p.id || !p.name || p.id === 'mine') continue;
+      if (!(p.days instanceof Array) || !p.days.length) continue;
+      html += card(p);
+    }
+    var host = byId('progs-list');
+    if (!host) return false;
+
+    /* names for the pay link and the plan header */
+    var names = window.__PROGNAMES;
+    if (names) { for (i = 0; i < list.length; i++) { if (list[i] && list[i].id) names[list[i].id] = list[i].name; } }
+    window.__PROGRAMS = list.map(function (x) {
+      return { id: x.id, name: x.name, days: x.days, warm: (x.warm === 0 ? 0 : 1) };
+    });
+
+    host.innerHTML = html;
+    var cnt = byId('progs-count');
+    if (cnt) cnt.textContent = (list.length + 1) + ' Programs';
+    if (window.__PROGTABS) { try { window.__PROGTABS(); } catch (e) {} }
+    if (window.__PAYPAINT) { try { window.__PAYPAINT(); } catch (e) {} }
+    return true;
+  }
+
+  function usable(v) {
+    var base = parseInt(window.__PROGSV, 10) || 0;
+    var rv = parseInt(v && v.v, 10) || 0;
+    return !!(v && v.programs instanceof Array && v.programs.length && rv >= base);
+  }
+
+  function fetchIt() {
+    if (!window.fetch) return;
+    var done = false;
+    var t = window.setTimeout(function () { done = true; }, TIMEOUT);
+    fetch(URL + '?t=' + Date.now(), { cache: 'no-store' })
+      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
+      .then(function (v) {
+        if (done) return;
+        window.clearTimeout(t);
+        if (!usable(v)) return;
+        writeCache(v);
+        apply(v);
+      })
+      .catch(function () { window.clearTimeout(t); });
+  }
+
+  function boot() {
+    var cached = readCache();
+    if (cached && usable(cached)) apply(cached);   /* newest known list, even offline */
+    fetchIt();
+  }
+
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', boot, false);
+  } else { boot(); }
 })();
 
 </script>
@@ -5217,22 +5397,46 @@ window.__WARMCFG = {"note": "One movement per entry, in the order it is shown. n
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 76;
-window.__VNAME = '1.39.1';
+window.__VCODE = 77;
+window.__VNAME = '1.39.2';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
   var URL = 'https://plansapp.github.io/version.json';
+  var SEEN = 'yasin-upd-seen';
+  var pending = null;
 
   function byId(id) { return document.getElementById(id); }
-  function T(k, v) { return window.__T ? window.__T(k, v) : k; }
 
   function show(v) {
-    var el = byId('upd');
-    if (!el) return;
+    pending = v;
     var a = byId('upd-go');
     if (a && v && v.url) a.href = v.url;
+    var el = byId('upd');
+    if (!el) return;
+    var seen = '';
+    try { seen = window.sessionStorage.getItem(SEEN) || ''; } catch (e) {}
+    if (seen === '1') return;            /* said «بعدين» already this session */
     el.hidden = false;
+  }
+
+  function dismiss() {
+    var el = byId('upd');
+    if (el) el.hidden = true;
+    try { window.sessionStorage.setItem(SEEN, '1'); } catch (e) {}
+  }
+
+  function wire() {
+    var later = byId('upd-later');
+    if (later) later.addEventListener('click', dismiss, false);
+    var sheet = byId('upd');
+    if (sheet) sheet.addEventListener('click', function (e) {
+      if (e.target === sheet) dismiss();
+    }, false);
+    var go = byId('upd-go');
+    if (go) go.addEventListener('click', function () {
+      try { window.sessionStorage.setItem(SEEN, '1'); } catch (e) {}
+    }, false);
   }
 
   function check() {
@@ -5262,7 +5466,10 @@ window.__VNAME = '1.39.1';
       .catch(function () { done({ available: false, offline: true }); });
   };
 
-  function boot() { window.setTimeout(check, 1200); }
+  /* exposed so the notice can be shown on demand (dashboard, tests) */
+  window.__UPD_SHOW = show;
+
+  function boot() { wire(); window.setTimeout(check, 1200); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, false);
   } else { boot(); }
