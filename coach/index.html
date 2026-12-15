@@ -94,6 +94,15 @@
   .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);
         border:1px solid rgba(255,255,255,.10);border-radius:9px;padding:5px 9px;font-size:10.5px;color:#C9D2CE}
   .chip b{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--lime);font-weight:800}
+  .netbox{margin-top:9px;border:1px solid rgba(215,255,63,.22);background:rgba(215,255,63,.055);
+          border-radius:12px;padding:9px 11px}
+  .netbox .ns-h{font-size:11px;font-weight:700;color:var(--lime);margin:0 0 5px}
+  .nsrow{display:flex;align-items:baseline;gap:8px;font-size:11.5px;color:var(--mut);padding:2.5px 0}
+  .nsrow .ns-l{flex:1 1 auto;min-width:0}
+  .nsrow .ns-m{font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:#E8EFEC;white-space:nowrap}
+  .nsrow .ns-m span{font-family:'Cairo',sans-serif;font-size:10.5px;font-weight:400;color:var(--dim);margin-inline-start:3px}
+  .nsrow.tot{border-top:1px solid rgba(215,255,63,.22);margin-top:5px;padding-top:6px;color:#fff}
+  .nsrow.tot .ns-m{color:var(--lime);font-size:15px}
   .hide{display:none !important}
   a{color:var(--lime)}
 </style>
@@ -182,8 +191,10 @@
       <div class="card">
         <p class="sec-h">كشف الحساب · الإجمالي الحقيقي</p>
         <div class="kpis" id="ledger-total"></div>
+        <div class="chips" id="ledger-split"></div>
         <div class="chips" id="ledger-codes"></div>
-        <p class="hint">الفلوس اللي اتقبضت فعلاً، مكتوبة بإيدك. مش محسوبة من التطبيق.</p>
+        <div class="netbox" id="net-split"></div>
+        <p class="hint">الفلوس اللي اتقبضت فعلاً، مكتوبة بإيدك. مش محسوبة من التطبيق. القاعدة: البيع بكود = الكوتش ٣٠ جنيه (محمود ٣٥) والباقي ليك، والبيع من غير كود = ١٠٠ كلها ليك.</p>
       </div>
       <div class="card">
         <p class="sec-h" id="pay-form-h">دفعة جديدة</p>
@@ -208,6 +219,18 @@
         <p class="sec-h" id="pay-list-h">الدفعات</p>
         <div id="pay-list"></div>
       </div>
+      <div class="card">
+        <p class="sec-h">حصص المدربين</p>
+        <div id="coach-shares"></div>
+      </div>
+      <div class="card">
+        <p class="sec-h">كل جدول جاب كام</p>
+        <div id="prog-money"></div>
+      </div>
+      <div class="card">
+        <p class="sec-h" id="unpaid-h">سجّلوا وما دفعوش</p>
+        <div id="unpaid"></div>
+      </div>
     </div>
 
     <div id="tab-coaches" class="hide">
@@ -216,7 +239,8 @@
         <div class="set">
           <input class="in" id="cc-code" placeholder="الكود" dir="ltr" maxlength="20" autocomplete="off">
           <input class="in" id="cc-name" placeholder="اسم المدرب" maxlength="30" autocomplete="off">
-          <input class="in" id="cc-pct" placeholder="الخصم %" dir="ltr" inputmode="numeric" maxlength="2" style="max-width:78px">
+          <input class="in" id="cc-pct" placeholder="الخصم %" dir="ltr" inputmode="numeric" maxlength="2" style="max-width:70px">
+          <input class="in" id="cc-share" placeholder="حصته" dir="ltr" inputmode="numeric" maxlength="3" style="max-width:78px">
         </div>
         <div class="set"><button type="button" class="btn lime" id="cc-add" style="width:100%">أضف الكود</button></div>
         <p class="err" id="cc-err" hidden></p>
@@ -291,7 +315,7 @@
     });
   }
 
-  var S = { tok: null, claim: null, metrics: null, accounts: [], codes: [], activity: [], payments: null,
+  var S = { tok: null, claim: null, metrics: null, accounts: [], codes: [], activity: [], payments: null, unpaid: [],
             armed: {}, timers: {}, payEdit: null };
 
   function post(path, body) {
@@ -436,6 +460,7 @@
       S.accounts = d.accounts || [];
       S.codes = d.codes || [];
       S.activity = d.activity || [];
+      S.unpaid = d.unpaid || [];
       paint();
     });
   }
@@ -487,10 +512,95 @@
     byId('reset').textContent = S.armed['reset'] ? M.confirm : M.reset;
   }
 
+  function netSplitHtml(L) {
+    var rw = L.rows || [], cs = S.codes || [], cmap = {}, i, k, r, e, b, j, c2, mine;
+    for (i = 0; i < cs.length; i++) cmap[String(cs[i].code || '').toUpperCase()] = cs[i];
+    var bN = { n: 0, sum: 0, per: null }, bM = { n: 0, sum: 0, per: null }, bF = { n: 0, sum: 0, per: null };
+    for (i = 0; i < rw.length; i++) {
+      r = rw[i]; k = String(r.code || '').toUpperCase();
+      mine = (r.owner_share != null ? r.owner_share : (r.amount || 0));
+      if (!k) b = bF;
+      else { e = cmap[k] || null; b = (e && String(e.coach || '').indexOf('محمود') >= 0) ? bM : bN; }
+      b.n += 1; b.sum += mine;
+      if (b.per === null) b.per = mine; else if (b.per !== mine) b.per = -1;
+    }
+    var defN = 40, defM = 35;
+    for (j = 0; j < cs.length; j++) {
+      c2 = cs[j];
+      if (String(c2.coach || '').indexOf('محمود') >= 0) defM = 70 - (parseInt(c2.share, 10) || 35);
+      else defN = 70 - (parseInt(c2.share, 10) || 30);
+    }
+    function line(lbl, b2, defPer) {
+      var per = (b2.per != null && b2.per > 0) ? b2.per : defPer;
+      return '<div class="nsrow"><span class="ns-l">' + lbl + '</span>' +
+        '<span class="ns-m" dir="ltr">' + esc(n2s(per) + ' × ' + n2s(b2.n) + ' = ' + n2s(b2.sum)) +
+        '<span>جنيه</span></span></div>';
+    }
+    return '<p class="ns-h">صافي ربحك بيتكوّن من إيه</p>' +
+      line('من الأكواد العادية', bN, defN) +
+      line('من كود محمود', bM, defM) +
+      line('من غير كود', bF, 100) +
+      '<div class="nsrow tot"><span class="ns-l">المجموع</span>' +
+      '<span class="ns-m" dir="ltr">' + esc(n2s(L.net)) + '<span>جنيه</span></span></div>';
+  }
+
   function paintLedger() {
     var tot = byId('ledger-total'), list = byId('pay-list'), sel = byId('pay-prog');
-    var L = S.payments || { total: 0, count: 0, rows: [] };
-    tot.innerHTML = kpi('الإجمالي', n2s(L.total), 'جنيه') + kpi('عدد الدفعات', n2s(L.count), 'دفعة');
+    var L = S.payments || { total: 0, count: 0, rows: [], today: 0, week: 0, month: 0, with_code: 0, no_code: 0, coach_total: 0, net: 0 };
+    tot.innerHTML = kpi('اليوم', n2s(L.today), 'جنيه') + kpi('الأسبوع', n2s(L.week), 'جنيه') +
+                    kpi('الشهر', n2s(L.month), 'جنيه') + kpi('الإجمالي', n2s(L.total), 'جنيه') +
+                    kpi('صافي ربحك', n2s(L.net), 'جنيه', true, true);
+    var sp = byId('ledger-split');
+    if (sp) {
+      sp.innerHTML = '<span class="chip">بكود <b dir="ltr">' + esc(n2s(L.with_code)) + '</b> جنيه</span>' +
+                     '<span class="chip">من غير كود <b dir="ltr">' + esc(n2s(L.no_code)) + '</b> جنيه</span>' +
+                     '<span class="chip">حصص المدربين <b dir="ltr">' + esc(n2s(L.coach_total)) + '</b> جنيه</span>';
+    }
+    var nsb = byId('net-split');
+    if (nsb) nsb.innerHTML = netSplitHtml(L);
+    var sh = byId('coach-shares'), pm = byId('prog-money'), up = byId('unpaid');
+    if (sh) {
+      var bc = L.by_coach || [], shh = '', i2, cc2;
+      if (!bc.length) shh = '<p class="hint">مفيش دفعات لسه.</p>';
+      for (i2 = 0; i2 < bc.length; i2++) {
+        cc2 = bc[i2];
+        shh += '<div class="row">' +
+          '<span class="name">' + (cc2.coach ? esc(cc2.coach) : 'بدون كود') +
+            (cc2.codes ? '<br><span style="font-size:10.5px;color:var(--dim)" dir="ltr">' + esc(cc2.codes) + '</span>' : '') +
+          '</span>' +
+          '<span class="num"><b dir="ltr">' + esc(n2s(cc2.n)) + '</b> دفعة</span>' +
+          '<span class="num">جاب <b dir="ltr">' + esc(n2s(cc2.total)) + '</b></span>' +
+          '<span class="num">كسب <b dir="ltr">' + esc(n2s(cc2.coach_share)) + '</b></span>' +
+          '<span class="num lime">ليك <b dir="ltr">' + esc(n2s(cc2.owner_share)) + '</b></span>' +
+          '</div>';
+      }
+      sh.innerHTML = shh;
+    }
+    if (pm) {
+      var bp = L.by_program || [], ph = '', i3;
+      if (!bp.length) ph = '<p class="hint">مفيش دفعات لسه.</p>';
+      for (i3 = 0; i3 < bp.length; i3++) {
+        ph += '<div class="row">' +
+          '<span class="name">' + esc(NAMES[bp[i3].program_id] || bp[i3].program_id || 'بدون جدول') + '</span>' +
+          '<span class="num"><b dir="ltr">' + esc(n2s(bp[i3].n)) + '</b> دفعة</span>' +
+          '<span class="num lime"><b dir="ltr">' + esc(n2s(bp[i3].total)) + '</b> جنيه</span>' +
+          '</div>';
+      }
+      pm.innerHTML = ph;
+    }
+    if (up) {
+      var un = S.unpaid || [], uh = '', i4;
+      byId('unpaid-h').textContent = 'سجّلوا وما دفعوش: ' + n2s(un.length);
+      if (!un.length) uh = '<p class="hint">كل اللي سجّلوا دفعوا.</p>';
+      for (i4 = 0; i4 < un.length; i4++) {
+        uh += '<div class="row">' +
+          '<span class="name" dir="ltr">' + esc(un[i4].phone || '') + '</span>' +
+          (un[i4].used_code ? '<span class="num"><span dir="ltr">' + esc(un[i4].used_code) + '</span></span>' : '') +
+          '<span class="num">' + esc(fmtDay(un[i4].created_at)) + '</span>' +
+          '</div>';
+      }
+      up.innerHTML = uh;
+    }
     byId('pay-list-h').textContent = 'الدفعات: ' + n2s(L.count);
     var rows = L.rows || [], h = '', i, r0;
     if (!rows.length) h = '<p class="hint">مفيش دفعات مسجلة لسه.</p>';
@@ -502,7 +612,8 @@
           (r0.phone ? '<div class="pmeta" dir="ltr">' + esc(r0.phone) + '</div>' : '') +
           '<div class="pmeta">' + esc(NAMES[r0.program_id] || r0.program_id || 'بدون جدول') +
             (r0.note ? ' · ' + esc(r0.note) : '') + '</div>' +
-          '<div class="pmeta">' + (r0.code ? ('دخل بكود <span dir="ltr">' + esc(r0.code) + '</span>') : 'دخل من غير كود') + '</div>' +
+          '<div class="pmeta">' + (r0.code ? ('دخل بكود <span dir="ltr">' + esc(r0.code) + '</span>') : 'دخل من غير كود') +
+            (r0.coach_share != null ? (' · حصة الكوتش ' + esc(n2s(r0.coach_share)) + ' · ليك ' + esc(n2s(r0.owner_share))) : '') + '</div>' +
         '</div>' +
         '<div class="pamt"><b dir="ltr">' + esc(n2s(r0.amount)) + '</b><span dir="ltr">' + esc(String(r0.paid_at || '')) + '</span></div>' +
         '<div class="pact">' +
@@ -582,7 +693,7 @@
         '<div class="crow1">' +
           '<span class="code" dir="ltr">' + esc(c.code) + '</span>' +
           '<span class="cname">' + esc(c.coach || '') + '</span>' +
-          '<span class="cpct" dir="ltr">' + esc(n2s(c.pct)) + '%</span>' +
+          '<span class="cpct" dir="ltr">' + esc(n2s(c.pct)) + '% · ' + esc(n2s(c.share)) + ' ج</span>' +
         '</div>' +
         '<div class="crow2">' +
           '<span class="cstat">استخدم <b dir="ltr">' + esc(n2s(c.uses)) + '</b></span>' +
@@ -593,7 +704,8 @@
         '</div></div>';
       if (S.armed['coach:' + c.code]) {
         h += '<div class="set"><input class="in" id="cn-' + esc(c.code) + '" value="' + esc(c.coach || '') + '" maxlength="30" placeholder="اسم المدرب">' +
-             '<input class="in" id="cp-' + esc(c.code) + '" value="' + esc(n2s(c.pct)) + '" dir="ltr" inputmode="numeric" maxlength="2" style="max-width:78px" placeholder="%">' +
+             '<input class="in" id="cp-' + esc(c.code) + '" value="' + esc(n2s(c.pct)) + '" dir="ltr" inputmode="numeric" maxlength="2" style="max-width:70px" placeholder="%">' +
+             '<input class="in" id="cs-' + esc(c.code) + '" value="' + esc(n2s(c.share)) + '" dir="ltr" inputmode="numeric" maxlength="3" style="max-width:78px" placeholder="حصة">' +
              '<button type="button" class="small lime" data-csave="' + esc(c.code) + '">حفظ</button></div>';
       }
     }
@@ -696,8 +808,9 @@
       var code = (byId('cc-code').value || '').trim(), nm = (byId('cc-name').value || '').trim(), pc = parseInt(byId('cc-pct').value, 10);
       hideErr('cc-err');
       if (!/^[A-Za-z0-9]{3,20}$/.test(code) || !nm || !(pc >= 1 && pc <= 90)) { errAt('cc-err', M.badpct); return; }
-      call('coach_add', { code: code, coach: nm, pct: pc }).then(function () {
-        byId('cc-code').value = ''; byId('cc-name').value = ''; byId('cc-pct').value = '';
+      var sc = parseInt(byId('cc-share').value, 10);
+      call('coach_add', { code: code, coach: nm, pct: pc, share: (sc >= 0 ? sc : 30) }).then(function () {
+        byId('cc-code').value = ''; byId('cc-name').value = ''; byId('cc-pct').value = ''; byId('cc-share').value = '';
         toast(M.saved); return loadAll();
       }).catch(function () { errAt('cc-err', M.net); });
       return;
@@ -710,8 +823,9 @@
     if ((el = t.closest('[data-csave]'))) {
       var cc = el.getAttribute('data-csave');
       var nm2 = (byId('cn-' + cc).value || '').trim(), pct2 = parseInt(byId('cp-' + cc).value, 10);
+      var sh2 = parseInt((byId('cs-' + cc) || {}).value, 10);
       if (!nm2 || !(pct2 >= 1 && pct2 <= 90)) { toast(M.badpct); return; }
-      call('coach_update', { code: cc, coach: nm2, pct: pct2 }).then(function () {
+      call('coach_update', { code: cc, coach: nm2, pct: pct2, share: (sh2 >= 0 ? sh2 : null) }).then(function () {
         disarm('coach:' + cc); toast(M.saved); return loadAll();
       }).catch(function () { toast(M.net); });
       return;
@@ -784,9 +898,9 @@
   byId('np2').addEventListener('keydown', function (e) { if (e.key === 'Enter') doClaim(); }, false);
 
   /* preview hook: paints the dashboard from data handed in (offline preview only) */
-  window.__COACH_RENDER = function (metrics, accounts, coaches, activity, ledger) {
+  window.__COACH_RENDER = function (metrics, accounts, coaches, activity, ledger, unpaid) {
     S.metrics = metrics; S.accounts = accounts || []; S.codes = coaches || [];
-    S.activity = activity || []; S.payments = ledger || null;
+    S.activity = activity || []; S.payments = ledger || null; S.unpaid = unpaid || [];
     show('app');
     paint();
   };
