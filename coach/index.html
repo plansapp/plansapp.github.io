@@ -1,0 +1,795 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0C0D">
+<meta name="robots" content="noindex, nofollow">
+<title>لوحة المدرب · S Plans</title>
+<style>
+  :root{--lime:#D7FF3F;--bg:#0A0C0D;--card:#0E1315;--line:rgba(255,255,255,.07);
+        --mut:#9FB0A8;--dim:#6E7975}
+  *{box-sizing:border-box;-webkit-tap-highlight-color:transparent}
+  html,body{margin:0;background:var(--bg);color:#fff;min-height:100%}
+  body{font-family:'Cairo','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',sans-serif;
+       padding:calc(10px + env(safe-area-inset-top,0px)) 12px calc(24px + env(safe-area-inset-bottom,0px))}
+  .wrap{max-width:560px;margin:0 auto}
+  h1{font-size:19px;font-weight:800;margin:0 0 2px}
+  .sub{font-size:12px;color:var(--dim);margin:0 0 14px}
+  .card{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px;margin:0 0 10px}
+  .btn{font-family:inherit;font-size:13px;font-weight:700;border-radius:11px;padding:11px 14px;
+       border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#C9D2CE;cursor:pointer}
+  .btn.lime{background:var(--lime);border-color:var(--lime);color:#0A0C0D}
+  .btn[disabled]{opacity:.6}
+  .in{width:100%;background:#0C1113;border:1px solid rgba(255,255,255,.14);border-radius:11px;
+      padding:11px 12px;color:#fff;font-family:inherit;font-size:14px}
+  .in:focus{outline:none;border-color:var(--lime)}
+  label{display:block;font-size:11.5px;color:var(--mut);margin:0 0 5px}
+  .field{margin:0 0 10px}
+  .hint{font-size:11.5px;color:var(--dim);line-height:1.7;margin:6px 0 0}
+  .err{font-size:12px;color:#FF8A4C;margin:8px 0 0}
+  .kpis{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:0 0 10px}
+  .kpi{background:var(--card);border:1px solid var(--line);border-radius:14px;padding:11px 12px;
+       display:flex;flex-direction:column;gap:1px;min-width:0}
+  .kpi-l{font-size:11px;color:var(--mut);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi-v{font-family:'Barlow Condensed','Cairo',sans-serif;font-size:27px;font-weight:800;line-height:1.1}
+  .kpi-v.txt{font-size:15px;font-weight:800;color:var(--lime);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .kpi-s{font-size:10.5px;color:var(--dim)}
+  .row{display:flex;align-items:center;gap:9px;padding:9px 0;border-top:1px solid rgba(255,255,255,.05)}
+  .row:first-of-type{border-top:0}
+  .name{flex:1 1 auto;min-width:0;font-size:13px;color:#E8EFEC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .num{flex:0 0 auto;font-size:10px;color:#8A9691;white-space:nowrap}
+  .num b{font-size:13px;color:#fff;font-weight:800}
+  .num.lime b{color:var(--lime)}
+  .code{flex:0 0 auto;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;
+        letter-spacing:.06em;color:var(--lime);opacity:.95}
+  .tiny{flex:0 0 auto;font-family:'Barlow Condensed',sans-serif;font-size:13px;font-weight:800;color:var(--mut)}
+  .small{font-family:inherit;font-size:11px;font-weight:700;border-radius:9px;padding:6px 10px;
+         border:1px solid rgba(255,255,255,.14);background:rgba(255,255,255,.05);color:#C9D2CE;cursor:pointer}
+  .small.lime{background:rgba(215,255,63,.1);border-color:rgba(215,255,63,.4);color:var(--lime)}
+  .small[disabled]{opacity:.55}
+  .tabs{display:flex;gap:8px;margin:0 0 12px}
+  .tab{flex:1 1 0;font-family:inherit;font-size:12px;font-weight:700;padding:10px 4px;border-radius:11px;
+       background:rgba(255,255,255,.04);border:1px solid rgba(255,255,255,.10);color:#C9D2CE;cursor:pointer}
+  .tab.on{background:rgba(215,255,63,.12);border-color:rgba(215,255,63,.42);color:var(--lime)}
+  .head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 12px}
+  .who{font-size:12px;color:var(--mut);letter-spacing:.04em}
+  .bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:10px 0 4px;
+       padding:10px 12px;background:rgba(255,255,255,.03);border:1px solid var(--line);border-radius:12px}
+  .bar-t{font-size:11px;color:var(--mut);min-width:0}
+  .set{display:flex;gap:8px;align-items:center;margin-top:9px}
+  .set .in{flex:1 1 auto;min-width:0}
+  .sec-h{font-size:11.5px;font-weight:700;color:var(--mut);margin:0 0 8px}
+  .feed{font-size:11.5px;color:#B9C4BF}
+  .feed .fr{display:flex;gap:8px;padding:5px 0;border-top:1px solid rgba(255,255,255,.05)}
+  .feed .fr:first-child{border-top:0}
+  .feed .fw{flex:0 0 auto;color:#fff;letter-spacing:.04em}
+  .feed .fp{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .feed .fk{flex:0 0 auto;font-size:10px;color:var(--lime)}
+  .feed .ft{flex:0 0 auto;font-size:10px;color:var(--dim)}
+  .off{opacity:.55}
+
+  .kpi.wide{grid-column:1/-1;align-items:flex-start}
+  .kpi.wide .kpi-v.txt{text-align:start;max-width:100%}
+  .prow{display:flex;gap:10px;align-items:flex-start;padding:10px 0;border-top:1px solid rgba(255,255,255,.05)}
+  .prow:first-child{border-top:0}
+  .pinfo{flex:1 1 auto;min-width:0}
+  .pname{font-size:13px;font-weight:700;color:#E8EFEC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pmeta{font-size:10.5px;color:var(--dim);white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .pamt{flex:0 0 auto;text-align:center;min-width:64px}
+  .pamt b{font-family:'Barlow Condensed',sans-serif;font-size:19px;font-weight:800;color:var(--lime)}
+  .pamt span{display:block;font-size:9.5px;color:var(--dim)}
+  .pact{flex:0 0 auto;display:flex;flex-direction:column;gap:6px}
+  .crow{padding:10px 0;border-top:1px solid rgba(255,255,255,.05)}
+  .crow:first-child{border-top:0}
+  .crow1{display:flex;align-items:baseline;gap:8px}
+  .crow1 .code{font-size:15px}
+  .crow1 .cname{flex:0 1 auto;min-width:0;font-size:13px;color:#E8EFEC;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+  .crow1 .cpct{flex:0 0 auto;font-size:11px;color:var(--mut)}
+  .crow2{display:flex;align-items:center;gap:8px;margin-top:6px}
+  .crow2 .cstat{flex:1 1 auto;font-size:10.5px;color:var(--dim);white-space:nowrap}
+  .crow2 .cstat b{font-family:'Barlow Condensed',sans-serif;font-size:14px;color:#fff;font-weight:800}
+  .crow2 .cstat.lime b{color:var(--lime)}
+  .chips{display:flex;flex-wrap:wrap;gap:6px;margin-top:8px}
+  .chip{display:inline-flex;align-items:center;gap:6px;background:rgba(255,255,255,.05);
+        border:1px solid rgba(255,255,255,.10);border-radius:9px;padding:5px 9px;font-size:10.5px;color:#C9D2CE}
+  .chip b{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:var(--lime);font-weight:800}
+  .hide{display:none !important}
+  a{color:var(--lime)}
+</style>
+</head>
+<body>
+<div class="wrap">
+
+  <!-- ---------- first run: he sets the password ---------- -->
+  <section id="setpw" class="hide">
+    <h1>أول مرة</h1>
+    <p class="sub">اختار باسورد لوحة المدرب</p>
+    <div class="card">
+      <div class="field"><label for="np1">الباسورد الجديد</label>
+        <input class="in" id="np1" type="password" dir="ltr" autocomplete="new-password"></div>
+      <div class="field"><label for="np2">تأكيد الباسورد</label>
+        <input class="in" id="np2" type="password" dir="ltr" autocomplete="new-password"></div>
+      <button type="button" class="btn lime" id="np-go" style="width:100%">احفظ الباسورد</button>
+      <p class="err" id="np-err" hidden></p>
+      <p class="hint">٦ حروف أو أرقام على الأقل. بيتحفظ مشفّر، ومحدش يقدر يشوفه بعد كده ولا أنا.</p>
+    </div>
+  </section>
+
+  <!-- ---------- normal open: password only ---------- -->
+  <section id="login" class="hide">
+    <h1>لوحة المدرب</h1>
+    <p class="sub">S Plans</p>
+    <div class="card">
+      <div class="field"><label for="pw">الباسورد</label>
+        <input class="in" id="pw" type="password" dir="ltr" autocomplete="current-password"></div>
+      <button type="button" class="btn lime" id="go" style="width:100%">دخول</button>
+      <p class="err" id="err" hidden></p>
+      <p class="hint">هيفضل فاتح على الجهاز ده لحد ما تدوس خروج.</p>
+    </div>
+  </section>
+
+  <!-- ---------- not set up yet, and opened without the app ---------- -->
+  <section id="blocked" class="hide">
+    <h1>لوحة المدرب</h1>
+    <p class="sub">S Plans</p>
+    <div class="card">
+      <p class="hint">الصفحة لسه مش متظبطة. افتحها أول مرة من زرار «الأرقام والفلوس» جوه التطبيق، وهناك تختار الباسورد.</p>
+    </div>
+  </section>
+
+  <!-- ---------- dashboard ---------- -->
+  <section id="app" class="hide">
+    <div class="head">
+      <div><h1>لوحة المدرب</h1><p class="sub" style="margin:0">S Plans</p></div>
+      <div style="text-align:left">
+        <button type="button" class="small" id="cpw-open">تغيير الباسورد</button>
+        <button type="button" class="small" id="out" style="margin-top:6px">خروج</button>
+      </div>
+    </div>
+
+    <div class="card hide" id="cpw">
+      <p class="sec-h">تغيير الباسورد</p>
+      <div class="set"><input class="in" id="cp-old" type="password" dir="ltr" placeholder="الباسورد الحالي" autocomplete="current-password"></div>
+      <div class="set"><input class="in" id="cp-new" type="password" dir="ltr" placeholder="الباسورد الجديد" autocomplete="new-password"></div>
+      <div class="set"><input class="in" id="cp-new2" type="password" dir="ltr" placeholder="تأكيد الجديد" autocomplete="new-password"></div>
+      <div class="set">
+        <button type="button" class="btn lime" id="cp-save" style="flex:1 1 auto">حفظ</button>
+        <button type="button" class="small" id="cp-cancel">إلغاء</button>
+      </div>
+      <p class="err" id="cp-err" hidden></p>
+    </div>
+
+    <div class="tabs">
+      <button type="button" class="tab on" data-tab="metrics">الأرقام</button>
+      <button type="button" class="tab" data-tab="ledger">كشف الحساب</button>
+      <button type="button" class="tab" data-tab="coaches">الأكواد</button>
+      <button type="button" class="tab" data-tab="accounts">الحسابات</button>
+    </div>
+
+    <div id="tab-metrics">
+      <div class="kpis" id="kpis"></div>
+      <div class="card">
+        <p class="sec-h">الجداول · اشتروا / فعّلوا</p>
+        <div id="progs"></div>
+      </div>
+      <div class="bar"><span class="bar-t" id="since"></span>
+        <button type="button" class="small" id="reset">ابدأ العدّ من دلوقتي</button></div>
+      <p class="hint">«تقديري» بيتحسب من التطبيق: ١٠٠ جنيه للجدول، أو ٧٠ لو الحساب استخدم كود مدرب. «كشف الحساب» هو اللي بتكتبه بإيدك في تاب كشف الحساب، وده الرقم الحقيقي.</p>
+    </div>
+
+    <div id="tab-ledger" class="hide">
+      <div class="card">
+        <p class="sec-h">كشف الحساب · الإجمالي الحقيقي</p>
+        <div class="kpis" id="ledger-total"></div>
+        <div class="chips" id="ledger-codes"></div>
+        <p class="hint">الفلوس اللي اتقبضت فعلاً، مكتوبة بإيدك. مش محسوبة من التطبيق.</p>
+      </div>
+      <div class="card">
+        <p class="sec-h" id="pay-form-h">دفعة جديدة</p>
+        <div class="set">
+          <input class="in" id="pay-name" placeholder="الاسم" maxlength="40" autocomplete="off">
+          <input class="in" id="pay-phone" placeholder="الموبايل (اختياري)" dir="ltr" inputmode="numeric" maxlength="15" autocomplete="off">
+        </div>
+        <div class="set">
+          <input class="in" id="pay-amount" placeholder="المبلغ" dir="ltr" inputmode="numeric" maxlength="6" autocomplete="off">
+          <input class="in" id="pay-date" type="date" dir="ltr">
+        </div>
+        <div class="set"><select class="in" id="pay-prog"></select></div>
+        <div class="set"><select class="in" id="pay-code"></select></div>
+        <div class="set"><input class="in" id="pay-note" placeholder="ملاحظة (اختياري)" maxlength="60" autocomplete="off"></div>
+        <div class="set">
+          <button type="button" class="btn lime" id="pay-save" style="flex:1 1 auto">أضف الدفعة</button>
+          <button type="button" class="small hide" id="pay-cancel">إلغاء</button>
+        </div>
+        <p class="err" id="pay-err" hidden></p>
+      </div>
+      <div class="card">
+        <p class="sec-h" id="pay-list-h">الدفعات</p>
+        <div id="pay-list"></div>
+      </div>
+    </div>
+
+    <div id="tab-coaches" class="hide">
+      <div class="card">
+        <p class="sec-h">كود جديد</p>
+        <div class="set">
+          <input class="in" id="cc-code" placeholder="الكود" dir="ltr" maxlength="20" autocomplete="off">
+          <input class="in" id="cc-name" placeholder="اسم المدرب" maxlength="30" autocomplete="off">
+          <input class="in" id="cc-pct" placeholder="الخصم %" dir="ltr" inputmode="numeric" maxlength="2" style="max-width:78px">
+        </div>
+        <div class="set"><button type="button" class="btn lime" id="cc-add" style="width:100%">أضف الكود</button></div>
+        <p class="err" id="cc-err" hidden></p>
+      </div>
+      <div class="card">
+        <p class="sec-h">الأكواد · استخدم / سجّلوا</p>
+        <div id="coaches"></div>
+      </div>
+    </div>
+
+    <div id="tab-accounts" class="hide">
+      <div class="card">
+        <p class="sec-h" id="acc-h">الحسابات</p>
+        <div id="accounts"></div>
+      </div>
+      <div class="card">
+        <p class="sec-h">آخر الحركة</p>
+        <div class="feed" id="feed"></div>
+      </div>
+    </div>
+
+    <p class="hint" id="foot"></p>
+  </section>
+</div>
+
+<script>
+(function () {
+  var SUPA = 'https://cutyfwtyeyyrzoawoofg.supabase.co';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1dHlmd3R5ZXl5cnpvYXdvb2ZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNTE0MjIsImV4cCI6MjExMjYyNzQyMn0.Zv9hxuQ3R59lrXSiMXf3F7UqvGFYPQCmZIShKQaPccM';
+  var TKEY = 'yasin-coach-tok-v1';
+  var NAMES = { mine: 'Push Pull Legs', ul4: 'Upper Lower', arnold5: 'Arnold Split', d3: 'Full Body',
+    fb1: 'Full Body 1 Day', fb2: 'Full Body 2 Day', home: 'Home Workout', ppl6: 'Push Pull Legs 6 Days',
+    ppl5tl: 'PPL Torso Limbs' };
+  var M = {
+    short: 'الباسورد لازم ٦ حروف أو أرقام على الأقل.',
+    nomatch: 'الباسوردين مش زي بعض.',
+    bad: 'الباسورد مش صح.',
+    slow: 'محاولات كتير. استنى ربع ساعة وجرب تاني.',
+    net: 'مش قادر أوصل للسيرفر.',
+    saved: 'تم الحفظ.',
+    done: 'العدّ بقى من دلوقتي.',
+    confirm: 'اضغط تاني للتأكيد',
+    reset: 'ابدأ العدّ من دلوقتي',
+    oldbad: 'الباسورد الحالي مش صح.',
+    badcode: 'الكود لازم 3 لـ12 حرف أو رقم إنجليزي.',
+    dupe: 'الكود ده مستخدم في جدول تاني.',
+    badpct: 'اكتب اسم المدرب وخصم من 1 لـ90.',
+    loading: 'بيحمّل…'
+  };
+
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"']/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c];
+    });
+  }
+  function n2s(n) { return String(n == null ? 0 : n); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function fmt(ts) {
+    var d = new Date(ts);
+    if (!ts || isNaN(d.getTime())) return '—';
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + ' ' + pad(d.getHours()) + ':' + pad(d.getMinutes());
+  }
+  function fmtDay(ts) {
+    var d = new Date(ts);
+    if (!ts || isNaN(d.getTime())) return '—';
+    return pad(d.getDate()) + '/' + pad(d.getMonth() + 1) + '/' + String(d.getFullYear()).slice(2);
+  }
+  function show(id) {
+    ['setpw', 'login', 'blocked', 'app'].forEach(function (k) {
+      var s = byId(k); if (s) s.className = (k === id) ? '' : 'hide';
+    });
+  }
+
+  var S = { tok: null, claim: null, metrics: null, accounts: [], codes: [], activity: [], payments: null,
+            armed: {}, timers: {}, payEdit: null };
+
+  function post(path, body) {
+    return fetch(SUPA + path, {
+      method: 'POST',
+      headers: { 'apikey': KEY, 'Content-Type': 'application/json' },
+      body: JSON.stringify(body || {})
+    }).then(function (r) {
+      return r.text().then(function (t) {
+        var j = null;
+        try { j = t ? JSON.parse(t) : null; } catch (e) {}
+        if (!r.ok) { var e2 = new Error('http ' + r.status); e2.status = r.status; throw e2; }
+        return j;
+      });
+    });
+  }
+
+  function rpc(fn, args) { return post('/rest/v1/rpc/' + fn, args || {}); }
+
+  function call(action, args) {
+    return rpc('coach_rpc', { p_token: S.tok, p_action: action, p_args: args || {} }).then(function (res) {
+      var out = res;
+      if (typeof out === 'string') { try { out = JSON.parse(out); } catch (e) { out = null; } }
+      if (!out || out.ok !== true) {
+        var err = (out && out.error) || 'bad';
+        if (err === 'nosession') { forget(); show('login'); }
+        throw new Error(err);
+      }
+      return out;
+    });
+  }
+
+  function saveTok(t) { S.tok = t; try { localStorage.setItem(TKEY, t); } catch (e) {} }
+  function forget() { S.tok = null; try { localStorage.removeItem(TKEY); } catch (e) {} }
+
+  function claimFromHash() {
+    var m = /[#&]c=([A-Za-z0-9]+)/.exec(location.hash || '');
+    return m ? m[1] : null;
+  }
+
+  function errAt(id, msg) {
+    var e = byId(id);
+    if (e) { e.textContent = msg; e.hidden = false; }
+  }
+  function hideErr(id) { var e = byId(id); if (e) e.hidden = true; }
+
+  /* ---------- boot ---------- */
+  function boot() {
+    S.claim = claimFromHash();
+    var saved = null;
+    try { saved = localStorage.getItem(TKEY); } catch (e) {}
+    rpc('coach_state', {}).then(function (st) {
+      var claimed = !!(st && st.claimed);
+      if (!claimed) {
+        if (S.claim) { show('setpw'); return; }
+        show('blocked');
+        return;
+      }
+      if (!saved) { show('login'); return; }
+      S.tok = saved;
+      loadAll().then(function () { show('app'); }, function () { forget(); show('login'); });
+    }).catch(function () {
+      if (saved) { S.tok = saved; loadAll().then(function () { show('app'); }, function () { forget(); show('login'); }); }
+      else show('login');
+    });
+  }
+
+  function doClaim() {
+    var a = byId('np1').value || '', b = byId('np2').value || '';
+    hideErr('np-err');
+    if (a.length < 6) { errAt('np-err', M.short); return; }
+    if (a !== b) { errAt('np-err', M.nomatch); return; }
+    var btn = byId('np-go');
+    if (btn) { btn.disabled = true; btn.textContent = M.loading; }
+    rpc('coach_claim', { p_claim: S.claim, p_password: a }).then(function (res) {
+      var out = res;
+      if (typeof out === 'string') { try { out = JSON.parse(out); } catch (e) { out = null; } }
+      if (!out || out.ok !== true) {
+        var err = (out && out.error) || 'bad';
+        errAt('np-err', err === 'short' ? M.short : err === 'already' ? 'الباسورد متظبط خلاص.' : 'اللينك ده مش صالح. افتح الصفحة من التطبيق تاني.');
+        return;
+      }
+      saveTok(out.token);
+      if (location.hash) { try { history.replaceState(null, '', location.pathname); } catch (e) {} }
+      return loadAll().then(function () { show('app'); });
+    }).catch(function () { errAt('np-err', M.net); })
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'احفظ الباسورد'; } });
+  }
+
+  function doLogin() {
+    var p = byId('pw').value || '';
+    hideErr('err');
+    if (!p) { errAt('err', M.bad); return; }
+    var btn = byId('go');
+    if (btn) { btn.disabled = true; btn.textContent = M.loading; }
+    rpc('coach_login', { p_password: p }).then(function (res) {
+      var out = res;
+      if (typeof out === 'string') { try { out = JSON.parse(out); } catch (e) { out = null; } }
+      if (!out || out.ok !== true) {
+        var err = (out && out.error) || 'bad';
+        errAt('err', err === 'slow' ? M.slow : err === 'unclaimed' ? 'الصفحة لسه مش متظبطة من التطبيق.' : M.bad);
+        return;
+      }
+      saveTok(out.token);
+      byId('pw').value = '';
+      return loadAll().then(function () { show('app'); });
+    }).catch(function () { errAt('err', M.net); })
+      .then(function () { if (btn) { btn.disabled = false; btn.textContent = 'دخول'; } });
+  }
+
+  function doLogout() {
+    var t = S.tok;
+    forget();
+    if (t) { rpc('coach_logout', { p_token: t }).catch(function () {}); }
+    show('login');
+  }
+
+  function doChangePw() {
+    var o = byId('cp-old').value || '', a = byId('cp-new').value || '', b = byId('cp-new2').value || '';
+    hideErr('cp-err');
+    if (a.length < 6) { errAt('cp-err', M.short); return; }
+    if (a !== b) { errAt('cp-err', M.nomatch); return; }
+    var btn = byId('cp-save');
+    if (btn) btn.disabled = true;
+    rpc('coach_set_password', { p_token: S.tok, p_old: o, p_new: a }).then(function (res) {
+      var out = (typeof res === 'string') ? res.replace(/^"|"$/g, '') : String(res);
+      if (out === 'ok') {
+        byId('cp-old').value = ''; byId('cp-new').value = ''; byId('cp-new2').value = '';
+        byId('cpw').className = 'card hide';
+        toast(M.saved);
+        return;
+      }
+      errAt('cp-err', out === 'bad' ? M.oldbad : out === 'short' ? M.short : M.net);
+    }).catch(function () { errAt('cp-err', M.net); })
+      .then(function () { if (btn) btn.disabled = false; });
+  }
+
+  function loadAll() {
+    return call('data', {}).then(function (d) {
+      S.metrics = d.metrics || null;
+      S.payments = d.payments || null;
+      S.accounts = d.accounts || [];
+      S.codes = d.codes || [];
+      S.activity = d.activity || [];
+      paint();
+    });
+  }
+
+  /* ---------- paint ---------- */
+  function paint() {
+    paintMetrics();
+    paintLedger();
+    paintCoaches();
+    paintAccounts();
+  }
+
+  function kpi(label, big, sub, txt, wide) {
+    return '<div class="kpi' + (wide ? ' wide' : '') + '"><span class="kpi-l">' + esc(label) + '</span>' +
+      '<span class="kpi-v' + (txt ? ' txt' : '') + '" dir="ltr">' + esc(big) + '</span>' +
+      (sub ? '<span class="kpi-s">' + esc(sub) + '</span>' : '') + '</div>';
+  }
+
+  function paintMetrics() {
+    var m = S.metrics, box = byId('kpis'), progs = byId('progs'), since = byId('since');
+    if (!m) { box.innerHTML = ''; progs.innerHTML = ''; since.textContent = ''; return; }
+    var best = m.best || null;
+    var ledgerTotal = (S.payments && typeof S.payments.total === 'number') ? S.payments.total : 0;
+    box.innerHTML =
+      kpi('المبيعات', n2s(m.sales_count), 'جدول') +
+      kpi('تقديري', n2s(m.sales_money), 'جنيه') +
+      kpi('كشف الحساب', n2s(ledgerTotal), 'جنيه') +
+      kpi('بيتمرنوا آخر ٧ أيام', n2s(m.training_now), 'واحد') +
+      kpi('أكتر جدول بيتباع', (best && best.bought) ? (NAMES[best.id] || best.name || best.id) : '—',
+          (best && best.bought) ? 'اشتروه ' + n2s(best.bought) : 'لسه مفيش', true, true);
+    var list = m.programs || [], h = '', i, p;
+    if (!list.length) h = '<p class="hint">مفيش برامج.</p>';
+    for (i = 0; i < list.length; i++) {
+      p = list[i];
+      h += '<div class="row">' +
+        '<span class="name">' + esc(NAMES[p.id] || p.name || p.id) + '</span>' +
+        '<span class="num"><b dir="ltr">' + esc(n2s(p.bought)) + '</b> اشتروا</span>' +
+        '<span class="num lime"><b dir="ltr">' + esc(n2s(p.active)) + '</b> فعّلوا</span>' +
+        '<span class="code" dir="ltr">' + esc(p.code || '') + '</span>' +
+        '<button type="button" class="small" data-editcode="' + esc(p.id) + '">تغيير</button>' +
+        '</div>';
+      if (S.armed['code:' + p.id]) {
+        h += '<div class="set"><input class="in" id="ci-' + esc(p.id) + '" placeholder="كود جديد" dir="ltr" maxlength="12" autocomplete="off">' +
+             '<button type="button" class="small lime" data-savecode="' + esc(p.id) + '">حفظ</button></div>';
+      }
+    }
+    progs.innerHTML = h;
+    since.textContent = 'العدّ بدأ من ' + fmt(m.baseline);
+    byId('reset').textContent = S.armed['reset'] ? M.confirm : M.reset;
+  }
+
+  function paintLedger() {
+    var tot = byId('ledger-total'), list = byId('pay-list'), sel = byId('pay-prog');
+    var L = S.payments || { total: 0, count: 0, rows: [] };
+    tot.innerHTML = kpi('الإجمالي', n2s(L.total), 'جنيه') + kpi('عدد الدفعات', n2s(L.count), 'دفعة');
+    byId('pay-list-h').textContent = 'الدفعات: ' + n2s(L.count);
+    var rows = L.rows || [], h = '', i, r0;
+    if (!rows.length) h = '<p class="hint">مفيش دفعات مسجلة لسه.</p>';
+    for (i = 0; i < rows.length; i++) {
+      r0 = rows[i];
+      h += '<div class="prow">' +
+        '<div class="pinfo">' +
+          '<div class="pname">' + esc(r0.name || '—') + '</div>' +
+          (r0.phone ? '<div class="pmeta" dir="ltr">' + esc(r0.phone) + '</div>' : '') +
+          '<div class="pmeta">' + esc(NAMES[r0.program_id] || r0.program_id || 'بدون جدول') +
+            (r0.note ? ' · ' + esc(r0.note) : '') + '</div>' +
+          '<div class="pmeta">' + (r0.code ? ('دخل بكود <span dir="ltr">' + esc(r0.code) + '</span>') : 'دخل من غير كود') + '</div>' +
+        '</div>' +
+        '<div class="pamt"><b dir="ltr">' + esc(n2s(r0.amount)) + '</b><span dir="ltr">' + esc(String(r0.paid_at || '')) + '</span></div>' +
+        '<div class="pact">' +
+          '<button type="button" class="small" data-pedit="' + esc(r0.id) + '">تعديل</button>' +
+          '<button type="button" class="small" data-pdel="' + esc(r0.id) + '">مسح</button>' +
+        '</div></div>';
+    }
+    list.innerHTML = h;
+
+    var progs = (S.metrics && S.metrics.programs) || [], opts = '<option value="">بدون جدول</option>', j, pr;
+    for (j = 0; j < progs.length; j++) {
+      pr = progs[j];
+      opts += '<option value="' + esc(pr.id) + '">' + esc(NAMES[pr.id] || pr.name || pr.id) + '</option>';
+    }
+    var keep = sel.value;
+    sel.innerHTML = opts;
+    if (keep) sel.value = keep;
+
+    var csel = byId('pay-code'), copts = '<option value="">من غير كود</option>', codes = S.codes || [], k, cc;
+    for (k = 0; k < codes.length; k++) {
+      cc = codes[k];
+      copts += '<option value="' + esc(cc.code) + '">' + esc(cc.code) + (cc.coach ? ' · ' + esc(cc.coach) : '') + '</option>';
+    }
+    var ckeep = csel.value;
+    csel.innerHTML = copts;
+    csel.value = ckeep || '';
+
+    var by = L.by_code || [], chips = '', z;
+    for (z = 0; z < by.length; z++) {
+      chips += '<span class="chip">' + (by[z].code ? ('<span dir="ltr">' + esc(by[z].code) + '</span>') : 'من غير كود') +
+        ' <b dir="ltr">' + esc(n2s(by[z].n)) + '</b> · ' + esc(n2s(by[z].total)) + ' جنيه</span>';
+    }
+    byId('ledger-codes').innerHTML = chips;
+    if (!byId('pay-date').value) {
+      var d = new Date();
+      byId('pay-date').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    }
+    byId('pay-form-h').textContent = S.payEdit ? 'تعديل دفعة' : 'دفعة جديدة';
+    byId('pay-save').textContent = S.payEdit ? 'حفظ التعديل' : 'أضف الدفعة';
+    byId('pay-cancel').className = S.payEdit ? 'small' : 'small hide';
+  }
+
+  function clearPayForm() {
+    S.payEdit = null;
+    byId('pay-name').value = ''; byId('pay-phone').value = ''; byId('pay-amount').value = '';
+    byId('pay-note').value = ''; byId('pay-prog').value = ''; byId('pay-code').value = '';
+    var d = new Date();
+    byId('pay-date').value = d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate());
+    paintLedger();
+  }
+
+  function savePay() {
+    hideErr('pay-err');
+    var amount = parseInt(byId('pay-amount').value, 10);
+    if (!amount || amount === 0) { errAt('pay-err', 'اكتب المبلغ.'); return; }
+    var args = {
+      name: byId('pay-name').value || '',
+      phone: byId('pay-phone').value || '',
+      program: byId('pay-prog').value || '',
+      amount: amount,
+      paid_at: byId('pay-date').value || null,
+      note: byId('pay-note').value || '',
+      code: byId('pay-code').value || ''
+    };
+    if (S.payEdit) args.id = S.payEdit;
+    call(S.payEdit ? 'pay_update' : 'pay_add', args).then(function () {
+      clearPayForm(); toast(M.saved); return loadAll();
+    }).catch(function () { errAt('pay-err', M.net); });
+  }
+
+  function paintCoaches() {
+    var box = byId('coaches'), list = S.codes || [], h = '', i, c;
+    if (!list.length) { box.innerHTML = '<p class="hint">مفيش أكواد.</p>'; return; }
+    for (i = 0; i < list.length; i++) {
+      c = list[i];
+      h += '<div class="crow' + (c.active ? '' : ' off') + '">' +
+        '<div class="crow1">' +
+          '<span class="code" dir="ltr">' + esc(c.code) + '</span>' +
+          '<span class="cname">' + esc(c.coach || '') + '</span>' +
+          '<span class="cpct" dir="ltr">' + esc(n2s(c.pct)) + '%</span>' +
+        '</div>' +
+        '<div class="crow2">' +
+          '<span class="cstat">استخدم <b dir="ltr">' + esc(n2s(c.uses)) + '</b></span>' +
+          '<span class="cstat lime">سجّلوا <b dir="ltr">' + esc(n2s(c.signups)) + '</b></span>' +
+          '<button type="button" class="small" data-cedit="' + esc(c.code) + '">تعديل</button>' +
+          '<button type="button" class="small" data-ctog="' + esc(c.code) + '" data-on="' + (c.active ? '0' : '1') + '">' +
+          (c.active ? 'وقف' : 'شغّل') + '</button>' +
+        '</div></div>';
+      if (S.armed['coach:' + c.code]) {
+        h += '<div class="set"><input class="in" id="cn-' + esc(c.code) + '" value="' + esc(c.coach || '') + '" maxlength="30" placeholder="اسم المدرب">' +
+             '<input class="in" id="cp-' + esc(c.code) + '" value="' + esc(n2s(c.pct)) + '" dir="ltr" inputmode="numeric" maxlength="2" style="max-width:78px" placeholder="%">' +
+             '<button type="button" class="small lime" data-csave="' + esc(c.code) + '">حفظ</button></div>';
+      }
+    }
+    box.innerHTML = h;
+  }
+
+  function phoneOf(uid) {
+    var i, list = S.accounts || [];
+    for (i = 0; i < list.length; i++) if (list[i].user_id === uid) return list[i].phone || String(uid).slice(0, 8);
+    return String(uid || '').slice(0, 8);
+  }
+
+  function paintAccounts() {
+    var box = byId('accounts'), list = S.accounts || [], h = '', i, j, a, it, off;
+    byId('acc-h').textContent = 'الحسابات: ' + list.length;
+    if (!list.length) box.innerHTML = '<p class="hint">مفيش حسابات لسه.</p>';
+    for (i = 0; i < list.length; i++) {
+      a = list[i];
+      h += '<div class="row"><span class="name" dir="ltr">' + esc(a.phone || String(a.user_id).slice(0, 8)) + '</span>' +
+           '<span class="num">' + esc(fmtDay(a.created_at)) + '</span></div>';
+      var progs = (a.programs instanceof Array) ? a.programs : [];
+      if (!progs.length) h += '<div class="row off"><span class="name">مفيش جدول مفتوح</span></div>';
+      for (j = 0; j < progs.length; j++) {
+        it = progs[j]; off = !!it.revoked_at;
+        h += '<div class="row' + (off ? ' off' : '') + '">' +
+          '<span class="name" style="padding-inline-start:10px">' + esc(NAMES[it.id] || it.id) + '</span>' +
+          '<span class="num">' + esc(fmt(it.at)) + '</span>' +
+          '<button type="button" class="small' + (off ? ' lime' : '') + '" data-acc="' + esc(a.user_id) + '"' +
+          ' data-prog="' + esc(it.id) + '" data-on="' + (off ? '1' : '0') + '">' + (off ? 'رجّعه' : 'وقفه') + '</button></div>';
+      }
+    }
+    box.innerHTML = h;
+
+    var f = byId('feed'), acts = S.activity || [], fh = '', k, r0;
+    if (!acts.length) fh = '<p class="hint">مفيش حركة لسه.</p>';
+    for (k = 0; k < acts.length && k < 20; k++) {
+      r0 = acts[k];
+      fh += '<div class="fr"><span class="fw" dir="ltr">' + esc(phoneOf(r0.user_id)) + '</span>' +
+            '<span class="fp">' + esc(NAMES[r0.program] || r0.program || '') + '</span>' +
+            '<span class="fk">' + esc(r0.kind === 'open' ? 'فتح' : 'فتح بكود') + '</span>' +
+            '<span class="ft" dir="ltr">' + esc(fmt(r0.at)) + '</span></div>';
+    }
+    f.innerHTML = fh;
+  }
+
+  /* ---------- interactions ---------- */
+  function arm(key, ms) {
+    S.armed[key] = true;
+    paint();
+    clearTimeout(S.timers[key]);
+    S.timers[key] = setTimeout(function () { S.armed[key] = false; paint(); }, ms || 5000);
+  }
+  function disarm(key) { S.armed[key] = false; clearTimeout(S.timers[key]); }
+
+  var toastTimer = null;
+  function toast(m) {
+    var el = byId('toastline');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'toastline';
+      el.style.cssText = 'position:fixed;left:12px;right:12px;bottom:calc(16px + env(safe-area-inset-bottom,0px));' +
+        'background:#D7FF3F;color:#0A0C0D;font-family:inherit;font-size:13px;font-weight:800;text-align:center;' +
+        'padding:11px 14px;border-radius:12px;z-index:50;box-shadow:0 6px 20px rgba(0,0,0,.4)';
+      document.body.appendChild(el);
+    }
+    el.textContent = m;
+    el.style.display = 'block';
+    clearTimeout(toastTimer);
+    toastTimer = setTimeout(function () { el.style.display = 'none'; }, 2200);
+  }
+
+  function onClick(e) {
+    var t = e.target, el;
+    if (!t || !t.closest) return;
+
+    if (t.closest('#np-go')) { doClaim(); return; }
+    if (t.closest('#go')) { doLogin(); return; }
+    if (t.closest('#out')) { doLogout(); return; }
+    if (t.closest('#cpw-open')) { byId('cpw').className = 'card'; hideErr('cp-err'); return; }
+    if (t.closest('#cp-cancel')) { byId('cpw').className = 'card hide'; return; }
+    if (t.closest('#cp-save')) { doChangePw(); return; }
+
+    if ((el = t.closest('[data-tab]'))) {
+      var which = el.getAttribute('data-tab'), tabs = document.querySelectorAll('[data-tab]'), i;
+      for (i = 0; i < tabs.length; i++) tabs[i].className = 'tab' + (tabs[i].getAttribute('data-tab') === which ? ' on' : '');
+      ['metrics', 'ledger', 'coaches', 'accounts'].forEach(function (k) {
+        var s = byId('tab-' + k); if (s) s.className = (k === which) ? '' : 'hide';
+      });
+      return;
+    }
+
+    if (t.closest('#reset')) {
+      if (!S.armed['reset']) { arm('reset'); return; }
+      disarm('reset');
+      call('set_baseline', {}).then(function () { toast(M.done); return loadAll(); })
+        .catch(function () { toast(M.net); });
+      return;
+    }
+    if (t.closest('#cc-add')) {
+      var code = (byId('cc-code').value || '').trim(), nm = (byId('cc-name').value || '').trim(), pc = parseInt(byId('cc-pct').value, 10);
+      hideErr('cc-err');
+      if (!/^[A-Za-z0-9]{3,20}$/.test(code) || !nm || !(pc >= 1 && pc <= 90)) { errAt('cc-err', M.badpct); return; }
+      call('coach_add', { code: code, coach: nm, pct: pc }).then(function () {
+        byId('cc-code').value = ''; byId('cc-name').value = ''; byId('cc-pct').value = '';
+        toast(M.saved); return loadAll();
+      }).catch(function () { errAt('cc-err', M.net); });
+      return;
+    }
+    if ((el = t.closest('[data-cedit]'))) {
+      var ck = 'coach:' + el.getAttribute('data-cedit');
+      if (S.armed[ck]) { disarm(ck); paint(); } else { arm(ck, 60000); }
+      return;
+    }
+    if ((el = t.closest('[data-csave]'))) {
+      var cc = el.getAttribute('data-csave');
+      var nm2 = (byId('cn-' + cc).value || '').trim(), pct2 = parseInt(byId('cp-' + cc).value, 10);
+      if (!nm2 || !(pct2 >= 1 && pct2 <= 90)) { toast(M.badpct); return; }
+      call('coach_update', { code: cc, coach: nm2, pct: pct2 }).then(function () {
+        disarm('coach:' + cc); toast(M.saved); return loadAll();
+      }).catch(function () { toast(M.net); });
+      return;
+    }
+    if ((el = t.closest('[data-ctog]'))) {
+      var tc = el.getAttribute('data-ctog'), on = el.getAttribute('data-on') === '1';
+      call('coach_toggle', { code: tc, on: on }).then(function () { toast(M.saved); return loadAll(); })
+        .catch(function () { toast(M.net); });
+      return;
+    }
+    if ((el = t.closest('[data-editcode]'))) {
+      var pk = 'code:' + el.getAttribute('data-editcode');
+      if (S.armed[pk]) { disarm(pk); paint(); } else { arm(pk, 60000); }
+      return;
+    }
+    if ((el = t.closest('[data-savecode]'))) {
+      var pid = el.getAttribute('data-savecode'), val = (byId('ci-' + pid).value || '').trim();
+      if (!/^[A-Za-z0-9]{3,12}$/.test(val)) { toast(M.badcode); return; }
+      call('set_code', { program: pid, code: val }).then(function () {
+        disarm('code:' + pid); toast(M.saved); return loadAll();
+      }).catch(function (e2) {
+        var msg = String(e2 && e2.message || '');
+        toast(msg === 'dupe' ? M.dupe : msg === 'badcode' ? M.badcode : M.net);
+      });
+      return;
+    }
+    if (t.closest('#pay-save')) { savePay(); return; }
+    if (t.closest('#pay-cancel')) { clearPayForm(); return; }
+    if ((el = t.closest('[data-pedit]'))) {
+      var id = el.getAttribute('data-pedit'), rows2 = (S.payments && S.payments.rows) || [], q;
+      for (q = 0; q < rows2.length; q++) {
+        if (String(rows2[q].id) !== String(id)) continue;
+        S.payEdit = rows2[q].id;
+        byId('pay-name').value = rows2[q].name || '';
+        byId('pay-phone').value = rows2[q].phone || '';
+        byId('pay-amount').value = rows2[q].amount || '';
+        byId('pay-note').value = rows2[q].note || '';
+        byId('pay-prog').value = rows2[q].program_id || '';
+        byId('pay-code').value = rows2[q].code || '';
+        byId('pay-date').value = rows2[q].paid_at || '';
+        paintLedger();
+      }
+      return;
+    }
+    if ((el = t.closest('[data-pdel]'))) {
+      var did = el.getAttribute('data-pdel'), dk = 'pay:' + did;
+      if (!S.armed[dk]) { arm(dk, 5000); el.textContent = M.confirm; el.className = 'small lime'; return; }
+      disarm(dk);
+      call('pay_del', { id: did }).then(function () { toast(M.saved); return loadAll(); })
+        .catch(function () { toast(M.net); });
+      return;
+    }
+    if ((el = t.closest('[data-acc]'))) {
+      var uid = el.getAttribute('data-acc'), prog = el.getAttribute('data-prog'), on2 = el.getAttribute('data-on') === '1';
+      var key2 = 'acc:' + uid + ':' + prog;
+      if (!on2 && !S.armed[key2]) { arm(key2, 5000); return; }
+      disarm(key2);
+      call('set_access', { user: uid, program: prog, on: on2 }).then(function () { toast(M.saved); return loadAll(); })
+        .catch(function () { toast(M.net); });
+      return;
+    }
+  }
+
+  document.addEventListener('click', onClick, false);
+  byId('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); }, false);
+  byId('np2').addEventListener('keydown', function (e) { if (e.key === 'Enter') doClaim(); }, false);
+
+  /* preview hook: paints the dashboard from data handed in (offline preview only) */
+  window.__COACH_RENDER = function (metrics, accounts, coaches, activity, ledger) {
+    S.metrics = metrics; S.accounts = accounts || []; S.codes = coaches || [];
+    S.activity = activity || []; S.payments = ledger || null;
+    show('app');
+    paint();
+  };
+  window.__COACH_SHOW = show;
+
+  boot();
+})();
+</script>
+</body>
+</html>
