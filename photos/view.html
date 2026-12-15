@@ -1,0 +1,51 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<meta name="theme-color" content="#0A0C0D">
+<meta name="robots" content="noindex">
+<title>صورة · S Plans</title>
+<style>
+  :root{--lime:#D7FF3F;--bg:#0A0C0D}
+  *{box-sizing:border-box}
+  html,body{margin:0;background:var(--bg);color:#fff;
+    font-family:'Cairo','Noto Kufi Arabic',system-ui,-apple-system,'Segoe UI',sans-serif}
+  .bar{position:sticky;top:0;z-index:5;display:flex;align-items:center;gap:10px;
+    padding:calc(8px + env(safe-area-inset-top,0px)) 12px 8px;background:rgba(10,12,13,.94);
+    -webkit-backdrop-filter:blur(6px);backdrop-filter:blur(6px);border-bottom:1px solid rgba(255,255,255,.08)}
+  .back{flex:0 0 auto;display:flex;align-items:center;gap:6px;color:#fff;text-decoration:none;
+    font-size:14px;font-weight:700;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);
+    border-radius:12px;padding:9px 13px}
+  .dl{flex:1 1 auto;display:flex;align-items:center;justify-content:center;gap:8px;
+    background:var(--lime);color:#0A0C0D;text-decoration:none;font-weight:800;font-size:15px;
+    border-radius:12px;padding:11px 12px}
+  .dl:active{opacity:.86}
+  .stage{padding:10px 0 40px}
+  .stage img{display:block;width:100%;height:auto;background:#000}
+  .hint{padding:10px 14px 0;font-size:12.5px;color:#8A9691;line-height:1.7}
+</style>
+</head>
+<body>
+<div class="bar">
+  <a class="back" href="./">رجوع</a>
+  <a class="dl" id="dl" href="01.png" download>نزّل الصورة</a>
+</div>
+<div class="stage"><img id="img" src="01.png" alt="صورة"></div>
+<p class="hint" id="hint">اضغط طويلاً على الصورة واختار «تنزيل الصورة» لو الزرار مشتغلش.</p>
+<script>
+(function () {
+  var raw = (location.hash || '').replace('#', '').replace(/[^0-9]/g, '');
+  var n = Math.min(Math.max(parseInt(raw || '1', 10), 1), 16);
+  var name = (n < 10 ? '0' + n : String(n)) + '.png';
+  var img = document.getElementById('img');
+  var dl = document.getElementById('dl');
+  img.src = name;
+  img.alt = 'صورة ' + n;
+  dl.href = name;
+  dl.setAttribute('download', name);
+  document.title = 'صورة ' + n + ' · S Plans';
+})();
+</script>
+</body>
+</html>
