@@ -544,6 +544,10 @@ html[dir="rtl"] .unote{text-align:right}
 .acct-card .acct-adm[hidden]{display:none}
 .acct-card .acct-adm:active{opacity:.85}
 
+.acct-card a.acct-coach{display:block;text-align:center;text-decoration:none;line-height:1.5;
+  font-family:'Cairo',sans-serif;margin-top:8px}
+.acct-card a.acct-coach[hidden]{display:none}
+
 /* ---------- before / after photos ---------- */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
 .ba-slot{min-width:0;display:flex;flex-direction:column}
@@ -2642,6 +2646,7 @@ installEnhancer();
       'adm.code.dupe': 'That code is already used by another program.',
       'adm.code.noprog': 'That program does not exist.',
       'adm.open': 'Trainer dashboard',
+      'adm.coachpage': 'Numbers & money',
       'adm.count': 'Accounts: {n} \u00b7 unlocked: {k}',
       'adm.empty': 'No accounts yet.',
       'adm.none': 'No programs unlocked',
@@ -2868,6 +2873,7 @@ installEnhancer();
       'adm.code.dupe': '\u0627\u0644\u0643\u0648\u062f \u062f\u0647 \u0645\u0633\u062a\u062e\u062f\u0645 \u0641\u064a \u0628\u0631\u0646\u0627\u0645\u062c \u062a\u0627\u0646\u064a.',
       'adm.code.noprog': '\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0645\u0634 \u0645\u0648\u062c\u0648\u062f.',
       'adm.open': '\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0628',
+      'adm.coachpage': '\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0627\u0644\u0641\u0644\u0648\u0633',
       'adm.count': '\u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a: {n} \u00b7 \u0641\u062a\u062d\u0648\u0627 \u0628\u0631\u0646\u0627\u0645\u062c: {k}',
       'adm.empty': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062d\u0633\u0627\u0628\u0627\u062a.',
       'adm.none': '\u0645\u0641\u064a\u0634 \u0628\u0631\u0627\u0645\u062c \u0645\u0641\u062a\u0648\u062d\u0629',
@@ -5081,11 +5087,29 @@ window.__PROGSV = 1;
     }
     if (outBox) outBox.hidden = true;
     if (inBox) inBox.hidden = false;
-    var adm = byId('acct-admin');
-    if (adm) {
+    var adm = byId('acct-admin'), cch = byId('acct-coach');
+    if (adm || cch) {
       var own = false;
       try { own = localStorage.getItem('yasin-owner-v1') === '1'; } catch (e) {}
-      adm.hidden = !own;
+      if (adm) adm.hidden = !own;
+      if (cch) {
+        cch.hidden = !own;
+        if (own && !cch._ready) {
+          cch._ready = true;
+          var base = cch.getAttribute('href') || '';
+          rpc('coach_state', {}).then(function (st) {
+            var claimed = false;
+            var v = st;
+            if (typeof v === 'string') { try { v = JSON.parse(v); } catch (e) { v = null; } }
+            claimed = !!(v && v.claimed);
+            if (claimed) return;
+            return rpc('admin_coach_claim', {}).then(function (t) {
+              var tok = (typeof t === 'string') ? t.replace(/^"|"$/g, '') : String(t || '');
+              if (tok && tok !== 'claimed') cch.href = base + '#c=' + tok;
+            });
+          }).catch(function () {});
+        }
+      }
     }
     var who = byId('acct-who'), st = byId('acct-state');
     if (who) who.textContent = '+' + (s.phone || '');
@@ -5151,6 +5175,7 @@ window.__PROGSV = 1;
         '<div class="acct-row"><span class="acct-who" id="acct-who" dir="ltr"></span>' +
         '<span class="acct-state" id="acct-state"></span></div>' +
         '<button type="button" class="acct-adm" id="acct-admin" hidden data-i18n="adm.open">\u0644\u0648\u062d\u0629 \u0627\u0644\u0645\u062f\u0631\u0628</button>' +
+        '<a class="acct-adm acct-coach" id="acct-coach" href="https://plansapp.github.io/coach/" target="_blank" rel="noopener" hidden data-i18n="adm.coachpage">\u0627\u0644\u0623\u0631\u0642\u0627\u0645 \u0648\u0627\u0644\u0641\u0644\u0648\u0633</a>' +
         '<button type="button" class="acct-out" id="acct-out" data-i18n="acc.out">Sign out</button>' +
       '</div>';
     view.insertBefore(wrap, view.children[1] || null);   /* right under the tab header */
@@ -5397,8 +5422,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 77;
-window.__VNAME = '1.39.2';
+window.__VCODE = 78;
+window.__VNAME = '1.40.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
