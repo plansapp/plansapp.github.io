@@ -776,6 +776,10 @@
   }
 
   document.addEventListener('click', onClick, false);
+  window.addEventListener('hashchange', function () {
+    var c = claimFromHash();
+    if (c && c !== S.claim) { S.claim = c; boot(); }
+  }, false);
   byId('pw').addEventListener('keydown', function (e) { if (e.key === 'Enter') doLogin(); }, false);
   byId('np2').addEventListener('keydown', function (e) { if (e.key === 'Enter') doClaim(); }, false);
 
