@@ -16,6 +16,9 @@
   h1{margin:0;font-size:22px;font-weight:800;letter-spacing:0}
   h1 b{color:var(--lime);font-weight:800}
   header p{margin:8px 0 14px;font-size:13.5px;line-height:1.7;color:#C2CCC8}
+  h2{margin:26px 16px 4px;font-size:16px;font-weight:800}
+  h2 span{color:var(--lime)}
+  .sub{margin:0 16px 12px;font-size:12.5px;line-height:1.7;color:var(--mut)}
   .dim{unicode-bidi:isolate;direction:ltr;display:inline-block}
   .card{display:block;margin:0 12px 12px;border-radius:14px;background:var(--card);
     border:1px solid var(--line);overflow:hidden}
@@ -38,11 +41,41 @@
 <body>
 <header>
   <h1>صور <b>S Plans</b></h1>
-  <p>نسختين من نفس الصورة. اضغط على الزرار الأخضر تحت الصورة عشان تنزّلها على موبايلك بالحجم الأصلي.</p>
+  <p>اضغط على الزرار الأخضر تحت الصورة عشان تنزّلها على موبايلك بالحجم الأصلي.</p>
 </header>
 
+<h2>النسخ الجديدة</h2>
+<p class="sub">النسخة النضيفة، ونسخة جاهزة للبوست بمقاس ٤:٥.</p>
+
 <div class="card">
-  <span class="ph"><img src="natural.jpg" alt="الصورة الطبيعية" loading="eager"></span>
+  <span class="ph"><img src="splans-photo-clean.jpg" alt="النسخة النضيفة" loading="eager"></span>
+  <span class="body">
+    <span class="n">نضيف</span>
+    <span class="m"><span class="dim">1290×2293</span> · JPG · حوالي ٤٦٥ كيلو. الصورة من غير تشويش المراية ولا الانعكاسات.</span>
+    <a class="dl" href="splans-photo-clean.jpg" download="splans-photo-clean.jpg" type="image/jpeg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+      نزّل «نضيف»
+    </a>
+  </span>
+</div>
+
+<div class="card">
+  <span class="ph"><img src="splans-photo-post.jpg" alt="نسخة جاهزة للبوست ٤:٥" loading="lazy"></span>
+  <span class="body">
+    <span class="n">جاهز للبوست <span style="font-weight:600;color:#9FA9A5">· ٤:٥</span></span>
+    <span class="m"><span class="dim">1080×1350</span> · JPG · حوالي ٢٧٠ كيلو. مقاس ٤:٥ اللي فيسبوك بيعرضه أكبر في الفيد.</span>
+    <a class="dl" href="splans-photo-post.jpg" download="splans-photo-post.jpg" type="image/jpeg">
+      <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M12 3v12"/><path d="M7 11l5 5 5-5"/><path d="M4 20h16"/></svg>
+      نزّل «جاهز للبوست»
+    </a>
+  </span>
+</div>
+
+<h2>النسخ الأولانية</h2>
+<p class="sub">نفس الصورة قبل التعديل وبعده.</p>
+
+<div class="card">
+  <span class="ph"><img src="natural.jpg" alt="الصورة الطبيعية" loading="lazy"></span>
   <span class="body">
     <span class="n">طبيعي</span>
     <span class="m"><span class="dim">1290×2293</span> · JPG · حوالي ٤٥٠ كيلو. من غير أي تعديل على الجسم.</span>
@@ -69,6 +102,6 @@
   <b>لو التحميل مش شغال من الزرار:</b> اضغط على الصورة نفسها طويلاً واختار «تنزيل الصورة»، أو من قائمة المتصفح اختار «تحميل». الصور بتتحفظ في مجلد التنزيلات بالحجم الأصلي.
 </div>
 
-<footer>الصور بحجمها الأصلي 1290×2293. الصفحة مش مفهرسة في جوجل، بس أي حد معاه اللينك يقدر يفتحها.</footer>
+<footer>الصفحة مش مفهرسة في جوجل، بس أي حد معاه اللينك يقدر يفتحها.</footer>
 </body>
 </html>
