@@ -1057,6 +1057,10 @@ a.infopay{text-decoration:none;display:flex;align-items:center;justify-content:c
 .d-block{display:flex;flex-direction:column;justify-content:center;min-height:52vh}
 .d-block .d-card{width:100%}
 .d-opt .d-gap{font-style:normal;color:#FFB48C;font-weight:800}
+/* a shorter, tighter dislike list */
+#view-diet .d-card .d-chipbtn{font-size:11px;padding:6px 10px;border-radius:999px}
+#view-diet .d-card .d-chipsrow{gap:5px}
+#view-diet .d-sub{margin:10px 0 6px}
 
 /* ---------- day by day: plan cards + session ---------- */
 .day.dv-card{padding-bottom:0}
@@ -5726,8 +5730,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 90;
-window.__VNAME = '1.47.4';
+window.__VCODE = 91;
+window.__VNAME = '1.47.5';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -8520,7 +8524,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         '<div class="d-sub">' + esc(L('disIng')) + '</div><div class="d-chipsrow">' +
         chipRow(mainIngs(), 'dis-i', d.disI, true, 'ing') + '</div>' +
         '<div class="d-sub">' + esc(L('disDish')) + '</div><div class="d-chipsrow">' +
-        chipRow(E.D.dishes.map(function (x) { return [x.id, lang() === 'ar' ? x.ar : x.en]; }), 'dis-d', d.disD, true) +
+        chipRow(disDishes().map(function (x) { return [x.id, lang() === 'ar' ? x.ar : x.en]; }), 'dis-d', d.disD, true) +
         '</div></div>';
     } else {
       var algs = [['milk', 'algMilk'], ['nuts', 'algNuts'], ['egg', 'algEgg'], ['fish', 'algFish'], ['gluten', 'algGluten'], ['sesame', 'algSesame'], ['none', 'algNone']], g2;
@@ -8542,13 +8546,28 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       '</div><p class="d-fine">' + esc(L('step', { n: step + 1 })) + ' · ' + esc(L('fine')) + '</p></div>';
   }
 
+  /* the dislike list he asked for: not everything, only the food people
+     actually tend to dislike. The allergy filter above still covers every
+     ingredient in the table, whatever is listed here. */
+  var DIS_ING = ['fava_cooked', 'egg_boiled', 'cottage_1pct', 'oats_cooked', 'milk_whole',
+                 'almonds', 'walnuts', 'peanut_butter', 'tilapia_cooked', 'tuna_canned_water',
+                 'shrimp_cooked', 'lentils_cooked', 'chickpeas_cooked', 'tahini',
+                 'yogurt_plain_lowfat', 'butter_salted', 'chicken_thigh_cooked', 'beef_ground90_cooked'];
+  function disDishes() {
+    return E.D.dishes.filter(function (d) {
+      for (var i = 0; i < d.items.length; i++) {
+        if (d.items[i][3] === 'p' && DIS_ING.indexOf(d.items[i][0]) >= 0) return true;
+      }
+      return false;
+    });
+  }
   function mainIngs() {
     var keys = [], seen = {}, i, j, d, k;
     for (i = 0; i < E.D.dishes.length; i++) {
       d = E.D.dishes[i];
       for (j = 0; j < d.items.length; j++) {
         k = d.items[j][0];
-        if (seen[k] || d.items[j][3] === 'v') continue;
+        if (seen[k] || DIS_ING.indexOf(k) < 0) continue;
         seen[k] = 1; keys.push([k, lang() === 'ar' ? E.ing(k).ar : (E.ing(k).en || E.ing(k).ar)]);
       }
     }
