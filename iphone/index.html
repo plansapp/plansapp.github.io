@@ -1052,6 +1052,10 @@ a.infopay{text-decoration:none;display:flex;align-items:center;justify-content:c
 .d-prog{width:100%;max-width:260px;height:5px;border-radius:999px;background:rgba(255,255,255,.08);overflow:hidden}
 .d-prog i{display:block;height:100%;background:#D7FF3F;border-radius:999px;transition:width .22s ease}
 .d-progt{margin-top:11px;font-size:11px;font-weight:800;color:#6E7975;min-height:15px}
+.d-dropn{font-size:12px;color:#C8D0CE;line-height:1.9;margin:6px 0 14px}
+.d-dropc .n.alg{color:#FFB48C}
+.d-block{display:flex;flex-direction:column;justify-content:center;min-height:52vh}
+.d-block .d-card{width:100%}
 
 /* ---------- day by day: plan cards + session ---------- */
 .day.dv-card{padding-bottom:0}
@@ -5721,8 +5725,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 88;
-window.__VNAME = '1.47.2';
+window.__VCODE = 89;
+window.__VNAME = '1.47.3';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -7908,7 +7912,13 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       disH: 'أكل مش بتحبه أو زهقت منه؟', disD: 'اختار اللي مش بتحبه وده مش هيظهر في خطتك ولا في البدائل.',
       disDish: 'أطباق', disIng: 'مكونات', disNone: 'ولا حاجة، كله تمام',
       algH: 'عندك حساسية من؟', algD: 'بنشيل المكون ده من كل طبق، مش الطبق بس.',
-      algMilk: 'لبن', algNuts: 'مكسرات', algEgg: 'بيض', algFish: 'سمك', algGluten: 'جلوتين', algNone: 'ولا حاجة',
+      algMilk: 'لبن', algNuts: 'مكسرات', algEgg: 'بيض', algFish: 'سمك', algGluten: 'جلوتين',
+      algSesame: 'سمسم', algNone: 'ولا حاجة',
+      badH: 'في حساسية محفوظة عندك النسخة دي مش عارفاها',
+      badP: 'مش هنعمل خطة وانا مش فاهم حساسيتك. اختارها من جديد.',
+      badFix: 'عدّل إجاباتك',
+      dropAlg: 'كل أطباق الوجبة دي فيها {a}، وانت عامل حساسية منها. مش هنحطلك حاجة في الوجبة دي.',
+      nothing: 'مفيش وجبة واحدة في المكتبة من غير الحاجات اللي انت شايلها، فمش هنطلعلك خطة ناقصة. عدّل الحساسية أو اللي مش بتحبه.',
       disIngD: 'بنشيل المكون ده من كل الأطباق اللي فيه، مش الطبق بس.',
       exH: 'مش في خطتك', exDis: 'مش بتحب', exAlg: 'حساسية',
       drop: 'مفيش طبق في الوجبة دي من غير {a}، فسايبينها فاضية بدل ما نحطلك حاجة مش بتحبها.',
@@ -7952,7 +7962,13 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       disH: 'Anything you do not like?', disD: 'Pick what you do not like and it will not show up in your plan or your swaps.',
       disDish: 'Dishes', disIng: 'Ingredients', disNone: 'Nothing, all good',
       algH: 'Any allergy?', algD: 'We remove the ingredient itself, not just the dish.',
-      algMilk: 'Milk', algNuts: 'Nuts', algEgg: 'Egg', algFish: 'Fish', algGluten: 'Gluten', algNone: 'Nothing',
+      algMilk: 'Milk', algNuts: 'Nuts', algEgg: 'Egg', algFish: 'Fish', algGluten: 'Gluten',
+      algSesame: 'Sesame', algNone: 'Nothing',
+      badH: 'A saved allergy this build does not know',
+      badP: 'We will not build a plan while we cannot read your allergy. Pick it again.',
+      badFix: 'Edit your answers',
+      dropAlg: 'Every dish in this meal contains {a}, which you have an allergy to, so we left the meal out.',
+      nothing: 'No meal in the library is free of what you have taken out, so we will not show you a half plan. Change the allergy or the dislikes.',
       disIngD: 'We remove this ingredient from every dish that has it, not just the dish.',
       exH: 'Kept out', exDis: 'You do not like', exAlg: 'Allergy',
       drop: 'No dish in this meal is free of {a}, so we left the meal out instead of putting something you do not want.',
@@ -8044,6 +8060,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var act = (p.act === 'desk' || p.act === 'errands' || p.act === 'physical') ? p.act : 'desk';
     var td = num(p.td); td = (td === null || td < 0 || td > 7) ? 0 : r0(td);
     var alg = (p.alg instanceof Array) ? p.alg.slice(0, 8) : [];
+    var bad = [], i2;
+    for (i2 = 0; i2 < alg.length; i2++) if (!ALG[alg[i2]]) bad.push(alg[i2]);
     var disD = (p.disD instanceof Array) ? p.disD.slice(0, 200) : null;
     var disI = (p.disI instanceof Array) ? p.disI.slice(0, 200) : null;
     if (!disD || !disI) {
@@ -8052,7 +8070,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       var old = (p.dis instanceof Array) ? p.dis.slice(0, 200) : [];
       for (var q = 0; q < old.length; q++) (D.ing[old[q]] ? disI : disD).push(old[q]);
     }
-    return { a: r0(a), g: g, act: act, td: td, disD: disD, disI: disI, alg: alg };
+    return { a: r0(a), g: g, act: act, td: td, disD: disD, disI: disI, alg: alg, bad: bad };
   }
 
   /* ---------- the numbers ---------- */
@@ -8117,7 +8135,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     nuts: ['almonds', 'walnuts', 'peanut_butter'],
     egg: ['egg_boiled', 'egg_white_raw'],
     fish: ['tilapia_cooked', 'seabass_cooked', 'salmon_cooked', 'tuna_canned_water', 'shrimp_cooked'],
-    gluten: ['bread_baladi', 'pasta_cooked', 'flour_white', 'flour_whole_wheat']
+    gluten: ['bread_baladi', 'pasta_cooked', 'flour_white', 'flour_whole_wheat'],
+    sesame: ['tahini']
   };
   /* A dislike is an exclusion at ingredient level, exactly like an allergy: every
      dish that contains the ingredient leaves the plan and the swaps, whatever the
@@ -8488,7 +8507,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         chipRow(E.D.dishes.map(function (x) { return [x.id, lang() === 'ar' ? x.ar : x.en]; }), 'dis-d', d.disD, true) +
         '</div></div>';
     } else {
-      var algs = [['milk', 'algMilk'], ['nuts', 'algNuts'], ['egg', 'algEgg'], ['fish', 'algFish'], ['gluten', 'algGluten'], ['none', 'algNone']], g2;
+      var algs = [['milk', 'algMilk'], ['nuts', 'algNuts'], ['egg', 'algEgg'], ['fish', 'algFish'], ['gluten', 'algGluten'], ['sesame', 'algSesame'], ['none', 'algNone']], g2;
       body = '<div class="d-card"><label>' + esc(L('algD')) + '</label><div class="d-chipsrow">';
       for (i = 0; i < algs.length; i++) {
         g2 = algs[i];
@@ -8633,7 +8652,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     return '<div class="vhead"><h2>' + esc(L('title')) + '</h2><div class="vh-r"><span>' + esc(L('days')) +
       '</span></div></div>';
   }
-  var ALGN = { milk: 'algMilk', nuts: 'algNuts', egg: 'algEgg', fish: 'algFish', gluten: 'algGluten' };
+  var ALGN = { milk: 'algMilk', nuts: 'algNuts', egg: 'algEgg', fish: 'algFish', gluten: 'algGluten', sesame: 'algSesame' };
   function nameIng(k) { var x = E.ing(k); return lang() === 'ar' ? x.ar : (x.en || x.ar); }
   function exHtml() {
     var pr = st.pr || { disD: [], disI: [], alg: [] }, i, j, out = '', d;
@@ -8648,7 +8667,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       }
     }
     for (i = 0; i < pr.alg.length; i++) {
-      out += '<span class="d-exc alg"><em>' + esc(L('exAlg')) + '</em> ' + esc(L(ALGN[pr.alg[i]] || 'algNone')) + '</span>';
+      out += '<span class="d-exc alg"><em>' + esc(L('exAlg')) + '</em> ' +
+        esc(ALGN[pr.alg[i]] ? L(ALGN[pr.alg[i]]) : pr.alg[i]) + '</span>';
     }
     if (!out) return '';
     return '<div class="d-exrow"><span class="d-exh">' + esc(L('exH')) + '</span>' + out + '</div>';
@@ -8692,30 +8712,46 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     return d;
   }
   function dropHtml(slot, idx) {
-    var pr = st.pr || { disI: [], alg: [] }, names = [], blocked = {}, i, j, k, d, l;
-    for (i = 0; i < pr.disI.length; i++) blocked[pr.disI[i]] = 1;
+    var pr = st.pr || { disI: [], alg: [] }, algSet = {}, i, j, k, d, l;
+    var algNames = [], disNames = [], sep = lang() === 'ar' ? '، ' : ', ';
     for (i = 0; i < pr.alg.length; i++) {
       l = E.ALG[pr.alg[i]] || [];
-      for (j = 0; j < l.length; j++) blocked[l[j]] = 1;
+      for (j = 0; j < l.length; j++) algSet[l[j]] = 1;
     }
     for (i = 0; i < E.D.dishes.length; i++) {
       d = E.D.dishes[i];
       if (d.slot !== slot) continue;
       for (j = 0; j < d.items.length; j++) {
         k = d.items[j][0];
-        if (blocked[k] && names.indexOf(k) < 0) names.push(k);
+        if (algSet[k] && algNames.indexOf(k) < 0) algNames.push(k);
+        if (!algSet[k] && pr.disI.indexOf(k) >= 0 && disNames.indexOf(k) < 0) disNames.push(k);
       }
     }
-    var lbl = '';
-    for (i = 0; i < names.length; i++) lbl += (i ? (lang() === 'ar' ? '، ' : ', ') : '') + nameIng(names[i]);
-    return '<div class="d-meal d-dropc"><div class="top"><div class="mt">' +
-      '<div class="k">' + esc(slotLabel(idx)) + '</div>' +
-      '<div class="n">' + esc(L('drop', { a: lbl })) + '</div></div>' +
+    function names(list) {
+      var out = '', q;
+      for (q = 0; q < list.length; q++) out += (q ? sep : '') + nameIng(list[q]);
+      return out;
+    }
+    var head = '<div class="d-meal d-dropc"><div class="top"><div class="mt">' +
+      '<div class="k">' + esc(slotLabel(idx)) + '</div>';
+    /* an allergy is never offered as a one-tap removal to fill a meal */
+    if (algNames.length) {
+      return head + '<div class="n alg">' + esc(L('dropAlg', { a: names(algNames) })) + '</div></div>' +
+        '<div class="ico">' + ICON[slot] + '</div></div></div>';
+    }
+    var lbl = names(disNames);
+    return head + '<div class="n">' + esc(L('drop', { a: lbl })) + '</div></div>' +
       '<div class="ico">' + ICON[slot] + '</div></div>' +
-      '<button type="button" class="d-swap" data-unblock="' + esc(names.join(',')) + '">' +
+      '<button type="button" class="d-swap" data-unblock="' + esc(disNames.join(',')) + '">' +
       esc(L('dropFix', { a: lbl })) + '</button></div>';
   }
   function planHtml(t) {
+    if (!E.slots().length) {
+      return headHtml() + whoHtml(t) +
+        '<div class="d-meal d-dropc"><div class="top"><div class="mt">' +
+        '<div class="n alg">' + esc(L('nothing')) + '</div></div></div>' +
+        '<button type="button" class="d-swap" id="d-edit2">' + esc(L('edit')) + '</button></div>';
+    }
     var days = daysFor(t), day = days[st.day - 1] || days[0], i, bySlot = {}, slot;
     var tot = { k: 0, p: 0, c: 0, f: 0 };
     for (i = 0; i < day.meals.length; i++) {
@@ -8764,6 +8800,15 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var pr = E.prof();
     var w = (E.latestWeight && E.latestWeight()) || st.draft.w || 75;
     var hgt = (E.storedHeight && E.storedHeight()) || st.draft.h || 175;
+    /* fail closed: an allergy answer this build cannot read blocks the plan
+       instead of quietly building one as if there were no allergy */
+    if (pr.bad && pr.bad.length) {
+      view.innerHTML = '<div class="d-ask d-block"><div class="d-card"><label>' + esc(L('badH')) + '</label>' +
+        '<p class="d-dropn">' + esc(L('badP')) + '</p>' +
+        '<div class="d-nav"><button type="button" class="pri" id="d-edit2">' + esc(L('badFix')) + '</button></div></div></div>';
+      wirePlan();
+      return;
+    }
     E.setFilter(pr.disD, pr.disI, pr.alg);
     var t = E.target(w, hgt, pr.a, pr.g, pr.td, pr.act);
     st.t = t;
@@ -8782,6 +8827,13 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         paint();
       }, false);
     }
+    var ed2 = byId('d-edit2');
+    if (ed2) ed2.addEventListener('click', function () {
+      st.draft = { w: null, h: null, a: null, g: 'cut', init: 0 };
+      try { localStorage.removeItem(PROF); } catch (e) {}
+      st.step = 0;
+      paint();
+    }, false);
     var ed = byId('d-edit');
     if (ed) ed.addEventListener('click', function () {
       st.draft = { w: null, h: null, a: null, g: 'cut', init: 0 };
@@ -8791,18 +8843,14 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     }, false);
     var ub = view.querySelectorAll('[data-unblock]');
     for (i = 0; i < ub.length; i++) ub[i].addEventListener('click', function () {
-      var ks = (this.getAttribute('data-unblock') || '').split(','), pr = E.prof(), q, at, j, l;
+      var ks = (this.getAttribute('data-unblock') || '').split(','), pr = E.prof(), q, at;
       if (!pr) return;
-      var disI = pr.disI.slice(), alg = pr.alg.slice();
+      var disI = pr.disI.slice();
       for (q = 0; q < ks.length; q++) {
         at = disI.indexOf(ks[q]);
         if (at >= 0) disI.splice(at, 1);
-        for (j = alg.length - 1; j >= 0; j--) {
-          l = E.ALG[alg[j]] || [];
-          if (l.indexOf(ks[q]) >= 0) alg.splice(j, 1);
-        }
       }
-      writeJSON(PROF, { a: pr.a, g: pr.g, act: pr.act, td: pr.td, disD: pr.disD, disI: disI, alg: alg,
+      writeJSON(PROF, { a: pr.a, g: pr.g, act: pr.act, td: pr.td, disD: pr.disD, disI: disI, alg: pr.alg,
                         s: new Date().toISOString().slice(0, 10) });
       st.days = null; st.daysKey = '';
       paint();
