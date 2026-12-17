@@ -1112,6 +1112,50 @@ a.infopay{text-decoration:none;display:flex;align-items:center;justify-content:c
 .ask-a .foot{margin-top:10px;padding-top:9px;border-top:1px solid rgba(255,255,255,.07);
   font-size:10.5px;line-height:1.8;color:#6E7975}
 
+/* ---------- eaten log, why-sheet, shopping list (1.48.0) ---------- */
+.d-acts{display:flex;gap:8px;margin-top:11px;align-items:stretch}
+.d-acts .d-swap{flex:1 1 auto;margin-top:0}
+.d-eat{flex:none;display:flex;align-items:center;justify-content:center;gap:7px;min-height:40px;padding:0 13px;
+  border-radius:12px;background:#0E1315;border:1px solid rgba(255,255,255,.14);color:#8A9691;
+  font-family:inherit;font-size:13px;font-weight:800}
+.d-eat svg{width:16px;height:16px;flex:none;opacity:.55}
+.d-eat.on{background:rgba(215,255,63,.14);border-color:#D7FF3F;color:#D7FF3F}
+.d-eat.on svg{opacity:1}
+.d-meal.eaten{border-color:rgba(215,255,63,.32)}
+.d-meal.eaten .n,.d-meal.eaten .d-items,.d-meal.eaten .d-chips{opacity:.55}
+.d-eatrow{display:flex;gap:8px;margin-top:10px}
+.d-eatrow div{flex:1 1 0;background:#0E1315;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:7px 8px;text-align:center}
+.d-eatrow span{display:block;font-size:10.5px;color:#6E7975;font-weight:700}
+.d-eatrow b{font-size:17px;font-weight:800}
+.d-eatrow b.lime{color:#D7FF3F}
+.d-eatrow b.red{color:#FF7A5A}
+.d-row2{display:flex;gap:8px;margin:0 12px 12px}
+.d-row2 button{flex:1 1 0;min-height:42px;border-radius:14px;background:#12171A;border:1px solid rgba(255,255,255,.1);
+  color:#E8EFEA;font-family:inherit;font-size:13px;font-weight:800}
+.d-row2 button:active{background:#161C1F}
+.d-ovr{display:inline-block;margin-inline-start:7px;font-size:10px;font-weight:800;color:#D7FF3F;
+  border:1px solid rgba(215,255,63,.45);border-radius:999px;padding:1px 7px;vertical-align:1px}
+.d-sheet.long{max-height:84vh;overflow:auto}
+.d-whyrow{display:flex;gap:10px;align-items:flex-start;background:#12171A;border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:11px 12px;margin-bottom:7px}
+.d-whyrow .l{flex:1 1 auto;min-width:0}
+.d-whyrow .l b{display:block;font-size:13.5px;font-weight:800}
+.d-whyrow .l span{display:block;font-size:11px;color:#8A9691;margin-top:2px;line-height:1.5}
+.d-whyrow .v{flex:none;font-size:15px;font-weight:800;color:#D7FF3F;white-space:nowrap}
+.d-editk{margin-top:11px;border-top:1px solid rgba(255,255,255,.07);padding-top:12px}
+.d-editk label{display:block;font-size:12.5px;color:#8A9691;font-weight:700;margin-bottom:8px}
+.d-kerr{margin:7px 0 0;font-size:11.5px;color:#FF7A5A;font-weight:700}
+.d-shopsec{margin-bottom:11px}
+.d-shopsec .h{font-size:11.5px;font-weight:800;color:#D7FF3F;margin:2px 0 5px}
+.d-shoprow{display:flex;align-items:baseline;gap:10px;padding:6px 0;border-bottom:1px solid rgba(255,255,255,.05);font-size:13.5px}
+.d-shoprow span{flex:1 1 auto;min-width:0;color:#E8EFEA}
+.d-shoprow b{flex:none;font-size:13.5px;font-weight:800;color:#F2F5F3}
+.d-shopnote{margin:4px 0 11px;font-size:11px;color:#5E686C;line-height:1.6}
+
+.d-navtop{margin:0 0 12px}
+.d-navtop button{min-height:40px;border-radius:13px;font-size:13px;font-weight:800;font-family:inherit;border:1px solid rgba(255,255,255,.12);background:#12171A;color:#E8EFEA}
+.d-navtop button.pri{background:#D7FF3F;border-color:#D7FF3F;color:#0A0C0D}
+
 /* ---------- day by day: plan cards + session ---------- */
 .day.dv-card{padding-bottom:0}
 .day.dv-card .exlist{display:none}
@@ -4917,7 +4961,7 @@ window.__PROGSV = 1;
     'yasin-cal-v1', 'yasin-food-v1', 'yasin-water-v1', 'yasin-water-goal-v1',
     'yasin-water-rem-v1', 'yasin-sessions-log-v1', 'yasin-hist-v1', 'yasin-done-v1',
     /* the diet profile: age and goal; weight and height come from the tracking keys */
-    'yasin-diet-prof-v1', 'yasin-diet-funnel-v1',
+    'yasin-diet-prof-v1', 'yasin-diet-funnel-v1', 'yasin-diet-eaten-v1',
     TS_KEY
   ];
 
@@ -5825,8 +5869,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 97;
-window.__VNAME = '1.47.11';
+window.__VCODE = 98;
+window.__VNAME = '1.48.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -8093,7 +8137,47 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       meal1: 'الوجبة الأولى', meal2: 'الوجبة التانية', meal3: 'الوجبة التالتة',
       meal4: 'الوجبة الرابعة', meal5: 'الوجبة الخامسة',
       more: 'بروتين اليوم {p} جم من {t} جم',
-      reset: 'احسب من الأول'
+      reset: 'احسب من الأول',
+      whyBtn: 'ليه الرقم ده؟',
+      whyH: 'من فين جت السعرات دي؟',
+      whyP: 'كل رقم تحت محسوب من وزنك وطولك وسنك ونشاطك.',
+      whyBmrL: 'جسمك وهو ساكن (BMR)',
+      whyBmrS: '10 × الوزن + 6.25 × الطول − 5 × السن + 5',
+      whyTdeeL: 'احتياجك اليومي بعد النشاط',
+      whyTdeeS: 'معامل النشاط {f} · {td} أيام تمرين',
+      whyGoalL: 'بعد هدف {g}',
+      whyGoalS: '{p}% من احتياجك اليومي',
+      whyMacL: 'البروتين / الدهون / الكارب',
+      whyMacS: '1.6 جم بروتين و0.9 جم دهون لكل كيلو من وزنك، والباقي كارب',
+      whyEdit: 'عايز رقم تاني؟ اكتبه هنا',
+      whySave: 'احفظ الرقم',
+      whyReset: 'رجّع الحساب',
+      whyBad: 'اكتب رقم بين 1200 و6000',
+      whySaved: 'تم، الخطة اتظبطت على رقمك',
+      whyBack: 'رجعنا لحساب التطبيق',
+      ovrTag: 'معدّل',
+      dayUp: '+{k} سعرة يوم تمرين',
+      dayDown: '{k} سعرة أقل يوم راحة',
+      whyDayL: 'النهاردة',
+      whyDayS: 'يوم {d} · {k} سعرة زيادة على الرقم الأساسي',
+      shopBtn: 'قايمة السوق',
+      shopH: 'قايمة السوق',
+      shopP: 'مكونات خطتك لـ 7 أيام بالجرامات، مقسّمة على أقسام السوق.',
+      shopCopy: 'انسخ',
+      shopShare: 'شارك',
+      shopCopied: 'اتنسخت',
+      shopNote: 'الأرقام لخطة الأسبوع كلها. لو غيّرت طبق، القايمة بتتغير معاه.',
+      sec_meat: 'لحوم ودواجن وسمك',
+      sec_veg: 'خضار وفاكهة',
+      sec_dairy: 'ألبان وبيض',
+      sec_groc: 'بقالة ونشويات',
+      sec_fat: 'زيوت ومكسرات',
+      eatBtn: 'أكلتها',
+      eatOn: 'اتاكلت',
+      eatenLbl: 'أكلت',
+      leftLbl: 'فاضل',
+      overLbl: 'زيادة',
+      kcalU: 'سعرة'
     },
     en: {
       tab: 'Diet', title: 'Diet', days: '7 days',
@@ -8148,7 +8232,47 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       day: 'Day {n}',
       meal1: 'Meal 1', meal2: 'Meal 2', meal3: 'Meal 3', meal4: 'Meal 4', meal5: 'Meal 5',
       more: 'Protein today {p} g of {t} g',
-      reset: 'Start over'
+      reset: 'Start over',
+      whyBtn: 'Why this number?',
+      whyH: 'Where these calories come from',
+      whyP: 'Every number below is worked out from your weight, height, age and activity.',
+      whyBmrL: 'Your body at rest (BMR)',
+      whyBmrS: '10 × weight + 6.25 × height − 5 × age + 5',
+      whyTdeeL: 'Your daily need with activity',
+      whyTdeeS: 'Activity factor {f} · {td} training days',
+      whyGoalL: 'After your goal: {g}',
+      whyGoalS: '{p}% of your daily need',
+      whyMacL: 'Protein / fat / carbs',
+      whyMacS: '1.6 g protein and 0.9 g fat per kg of your weight, the rest carbs',
+      whyEdit: 'Want a different number? Type it here',
+      whySave: 'Save this number',
+      whyReset: 'Reset',
+      whyBad: 'Type a number between 1200 and 6000',
+      whySaved: 'Saved, your plan follows this number',
+      whyBack: 'Back to the app’s number',
+      ovrTag: 'edited',
+      dayUp: '+{k} kcal training day',
+      dayDown: '{k} kcal less, rest day',
+      whyDayL: 'Today',
+      whyDayS: '{d} day · {k} kcal on top of the base',
+      shopBtn: 'Shopping list',
+      shopH: 'Shopping list',
+      shopP: 'Every ingredient in your 7-day plan, in grams, grouped by market section.',
+      shopCopy: 'Copy',
+      shopShare: 'Share',
+      shopCopied: 'Copied',
+      shopNote: 'These are the whole week. Swap a dish and the list follows it.',
+      sec_meat: 'Meat, chicken, fish',
+      sec_veg: 'Vegetables, fruit',
+      sec_dairy: 'Dairy, eggs',
+      sec_groc: 'Groceries, carbs',
+      sec_fat: 'Oils, nuts',
+      eatBtn: 'Eaten',
+      eatOn: 'Eaten',
+      eatenLbl: 'Eaten',
+      leftLbl: 'Left',
+      overLbl: 'Over',
+      kcalU: 'kcal'
     }
   };
 
@@ -8224,7 +8348,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       var old = (p.dis instanceof Array) ? p.dis.slice(0, 200) : [];
       for (var q = 0; q < old.length; q++) (D.ing[old[q]] ? disI : disD).push(old[q]);
     }
-    return { a: r0(a), g: g, act: act, td: td, sl: sl, tm: tm, disD: disD, disI: disI, alg: alg, bad: bad };
+    var kk = num(p.k); kk = (kk === null || kk < 1200 || kk > 6000) ? null : r0(kk);
+    return { a: r0(a), g: g, act: act, td: td, sl: sl, tm: tm, disD: disD, disI: disI, alg: alg, bad: bad, k: kk };
   }
 
   /* ---------- the numbers ---------- */
@@ -8946,19 +9071,23 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   }
   function mealHtml(m, t, idx) {
     var d = m.dish, items = m.items, i, li = '', ix;
+    var on = isEaten(st.day - 1, m.slot);
     for (i = 0; i < items.length; i++) {
       ix = E.ing(items[i].ing);
       li += '<li><i>•</i><span>' + esc(lang() === 'ar' ? ix.ar : (ix.en || ix.ar)) + ' — <bdi dir="ltr">' + r0(items[i].g) + '</bdi> ' +
         esc(L('g_')) + '</span></li>';
     }
-    return '<div class="d-meal"><div class="top"><div class="mt">' +
+    return '<div class="d-meal' + (on ? ' eaten' : '') + '"><div class="top"><div class="mt">' +
       '<div class="k">' + esc(slotLabel(idx)) + '</div>' +
       '<div class="n">' + esc(lang() === 'ar' ? d.ar : d.en) + '</div>' +
       '<div class="d-chips"><span class="d-chip"><bdi dir="ltr">' + r0(m.m.k) + '</bdi> <em>' + esc(L('kcal')) + '</em></span>' +
       '<span class="d-chip"><bdi dir="ltr">' + r1(m.m.p) + '</bdi> <em>' + esc(L('p')) + '</em></span></div>' +
       '</div><div class="ico">' + ICON[m.slot] + '</div></div>' +
       '<ul class="d-items">' + li + '</ul>' +
-      '<button type="button" class="d-swap" data-swap="' + esc(m.slot) + '">' + esc(L('swap')) + '</button></div>';
+      '<div class="d-acts">' +
+      '<button type="button" class="d-eat' + (on ? ' on' : '') + '" data-eat="' + esc(m.slot) + '">' + CHK +
+      esc(L(on ? 'eatOn' : 'eatBtn')) + '</button>' +
+      '<button type="button" class="d-swap" data-swap="' + esc(m.slot) + '">' + esc(L('swap')) + '</button></div></div>';
   }
 
   function daysFor(t) {
@@ -9018,16 +9147,40 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       tot.c += day.meals[i].m.c; tot.f += day.meals[i].m.f;
     }
     var dt = E.dayTarget ? E.dayTarget(t, st.day - 1) : t;
-    var pct = Math.min(100, Math.round(tot.k / dt.kcal * 100));
+    /* the card shows one number - the day's target - and everything else is
+       counted from what he has ticked as eaten */
+    var eaten = { k: 0, p: 0, c: 0, f: 0 }, ei, em;
+    for (ei = 0; ei < day.meals.length; ei++) {
+      em = day.meals[ei];
+      if (!isEaten(st.day - 1, em.slot)) continue;
+      eaten.k += em.m.k; eaten.p += em.m.p; eaten.c += em.m.c; eaten.f += em.m.f;
+    }
+    var leftK = r0(dt.kcal - eaten.k);
+    if (leftK < 0 && leftK > -25) leftK = 0;   /* the meals round a few kcal, not a real overshoot */
+    var pct = Math.min(100, Math.round(eaten.k / dt.kcal * 100));
+    var dK = r0(dt.kcal - t.kcal);
+    var sub = dK > 0 ? L('dayUp', { k: dK }) : dK < 0 ? L('dayDown', { k: -dK }) : '';
     var h = headHtml() + whoHtml(t) + daysHtml(t) +
-      '<div class="d-total"><div class="l">' + esc(L('target')) + '</div>' +
-      '<div class="k"><b>' + r0(tot.k) + '</b><i>' + esc(L('kcal')) + '</i><span class="of">' + esc(L('of', { k: dt.kcal })) + '</span></div>' +
+      '<div class="d-total"><div class="l">' + esc(L('target')) +
+      (t.ovr ? '<span class="d-ovr">' + esc(L('ovrTag')) + '</span>' : '') + '</div>' +
+      '<div class="k"><b>' + r0(dt.kcal) + '</b><i>' + esc(L('kcal')) + '</i>' +
+      (sub ? '<span class="of">' + esc(sub) + '</span>' : '') + '</div>' +
       '<div class="d-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="d-macs">' +
-      '<div class="d-mac"><span>' + esc(L('p')) + '</span><b><bdi dir="ltr">' + r0(tot.p) + '</bdi><small>/' + dt.p + '</small></b></div>' +
-      '<div class="d-mac"><span>' + esc(L('c')) + '</span><b><bdi dir="ltr">' + r0(tot.c) + '</bdi><small>/' + dt.c + '</small></b></div>' +
-      '<div class="d-mac"><span>' + esc(L('f')) + '</span><b><bdi dir="ltr">' + r0(tot.f) + '</bdi><small>/' + dt.f + '</small></b></div>' +
-      '</div></div>';
+      '<div class="d-mac"><span>' + esc(L('p')) + '</span><b><bdi dir="ltr">' + r0(eaten.p) +
+      '<small>/' + dt.p + '</small></bdi></b></div>' +
+      '<div class="d-mac"><span>' + esc(L('c')) + '</span><b><bdi dir="ltr">' + r0(eaten.c) +
+      '<small>/' + dt.c + '</small></bdi></b></div>' +
+      '<div class="d-mac"><span>' + esc(L('f')) + '</span><b><bdi dir="ltr">' + r0(eaten.f) +
+      '<small>/' + dt.f + '</small></bdi></b></div>' +
+      '</div>' +
+      '<div class="d-eatrow">' +
+      '<div><span>' + esc(L('eatenLbl')) + '</span><b><bdi dir="ltr">' + r0(eaten.k) + '</bdi></b></div>' +
+      '<div><span>' + esc(L(leftK >= 0 ? 'leftLbl' : 'overLbl')) + '</span><b class="' +
+      (leftK >= 0 ? 'lime' : 'red') + '"><bdi dir="ltr">' + r0(Math.abs(leftK)) + '</bdi></b></div>' +
+      '</div></div>' +
+      '<div class="d-row2"><button type="button" id="d-why">' + esc(L('whyBtn')) + '</button>' +
+      '<button type="button" id="d-shop">' + esc(L('shopBtn')) + '</button></div>';
     for (i = 0; i < day.meals.length; i++) bySlot[day.meals[i].slot] = day.meals[i];
     var SO = E.splitOrder ? E.splitOrder() : E.SPLIT;
     for (i = 0; i < SO.length; i++) {
@@ -9107,6 +9260,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var t = E.target(w, hgt, pr.a, pr.g, pr.td, pr.act);
     t.shift = shiftFor(pr.sl);
     t.days = E.trainFlags ? E.trainFlags() : null;
+    /* a number he typed himself wins over the computed one; carbs take the change */
+    if (pr.k) { t.ovr = pr.k; t.kcal = pr.k; t.c = Math.max(0, r0((pr.k - 4 * t.p - 9 * t.f) / 4)); }
     st.t = t;
     st.pr = pr;
     view.innerHTML = planHtml(t);
@@ -9153,6 +9308,18 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       st.days = null; st.daysKey = '';
       paint();
     }, false);
+    var eb = view.querySelectorAll('[data-eat]');
+    for (i = 0; i < eb.length; i++) {
+      eb[i].addEventListener('click', function () {
+        var sl = this.getAttribute('data-eat');
+        setEaten(st.day - 1, sl, !isEaten(st.day - 1, sl));
+        paint();
+      }, false);
+    }
+    var wb = byId('d-why');
+    if (wb) wb.addEventListener('click', openWhy, false);
+    var sb = byId('d-shop');
+    if (sb) sb.addEventListener('click', openShop, false);
     var sw = view.querySelectorAll('[data-swap]');
     for (i = 0; i < sw.length; i++) {
       sw[i].addEventListener('click', function () { openSwap(this.getAttribute('data-swap')); }, false);
@@ -9199,6 +9366,188 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function closeSwap() {
     byId('d-scrim').className = 'd-scrim';
     byId('d-sheet').className = 'd-sheet';
+  }
+
+
+  /* ---------- the eaten log ----------
+     One record per date: which meals of the plan he ticked as eaten. It stays on
+     the phone and travels with the account like the rest of the diet data. */
+  var EKEY = 'yasin-diet-eaten-v1';
+  var CHK = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" ' +
+    'stroke-width="2.6" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.6l4.4 4.4L19 7.4"/></svg>';
+  function p2(n) { return (n < 10 ? '0' : '') + n; }
+  function isoOf(i) {
+    var d = new Date(); d.setDate(d.getDate() + i);
+    return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate());
+  }
+  function eatenAll() { var o = readJSON(EKEY, null); return (o && typeof o === 'object') ? o : {}; }
+  function eatenDay(i) { var o = eatenAll()[isoOf(i)]; return (o && typeof o === 'object') ? o : {}; }
+  function isEaten(i, slot) { return !!eatenDay(i)[slot]; }
+  function setEaten(i, slot, on) {
+    var all = eatenAll(), k = isoOf(i), d = all[k] || {};
+    if (on) d[slot] = 1; else delete d[slot];
+    if (hasKeys(d)) all[k] = d; else delete all[k];
+    writeJSON(EKEY, all);
+  }
+  function hasKeys(o) { for (var k in o) if (o.hasOwnProperty(k)) return true; return false; }
+
+  function toast(m) { if (window.__TOAST) { try { window.__TOAST(m); } catch (e) {} } }
+  function copyText(txt) {
+    try { if (navigator.clipboard && navigator.clipboard.writeText) { navigator.clipboard.writeText(txt); return true; } } catch (e) {}
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = txt; ta.style.position = 'fixed'; ta.style.top = '-1000px'; ta.style.opacity = '0';
+      document.body.appendChild(ta); ta.focus(); ta.select();
+      var ok = document.execCommand('copy');
+      document.body.removeChild(ta);
+      return ok;
+    } catch (e) { return false; }
+  }
+  function shareText(txt) {
+    if (navigator.share) { try { navigator.share({ text: txt }).catch(function () {}); return; } catch (e) {} }
+    if (copyText(txt)) toast(L('shopCopied'));
+  }
+  function openSheet(h, long) {
+    var scrim = byId('d-scrim'), sheet = byId('d-sheet');
+    if (!scrim || !sheet) return false;
+    sheet.innerHTML = h;
+    sheet.className = 'd-sheet on' + (long ? ' long' : '');
+    scrim.className = 'd-scrim on';
+    scrim.addEventListener('click', closeSwap, false);
+    return true;
+  }
+
+  /* ---------- why this number ---------- */
+  function whyRow(label, value, sub) {
+    return '<div class="d-whyrow"><div class="l"><b>' + esc(label) + '</b><span>' + esc(sub) + '</span></div>' +
+      '<div class="v"><bdi dir="ltr">' + esc(value) + '</bdi></div></div>';
+  }
+  function openWhy() {
+    var t = st.t, pr = st.pr || {};
+    if (!t) return;
+    var gk = pr.g === 'bulk' ? 'bulk' : pr.g === 'maintain' ? 'maintain' : 'cut';
+    var pct = gk === 'cut' ? 80 : gk === 'bulk' ? 112 : 100;
+    var actL = L(pr.act === 'physical' ? 'actPhysical' : pr.act === 'errands' ? 'actErrands' : 'actDesk');
+    var h = '<div class="d-handle"></div><h3>' + esc(L('whyH')) + '</h3><p>' + esc(L('whyP')) + '</p>' +
+      whyRow(L('whyBmrL'), r0(t.bmr) + ' ' + L('kcalU'), L('whyBmrS')) +
+      whyRow(L('whyTdeeL'), r0(t.tdee) + ' ' + L('kcalU'),
+        L('whyTdeeS', { f: r1(t.act), td: pr.td || 0 }) + ' · ' + actL) +
+      whyRow(L('whyGoalL', { g: L(gk) }), r0(t.tdee * pct / 100) + ' ' + L('kcalU'), L('whyGoalS', { p: pct })) +
+      whyRow(L('whyMacL'), r0(t.p) + ' / ' + r0(t.f) + ' / ' + r0(t.c) + ' ' + L('g_'), L('whyMacS')) +
+      (function () {
+        var dt = E.dayTarget ? E.dayTarget(t, st.day - 1) : t;
+        if (!dt || r0(dt.kcal) === r0(t.kcal)) return '';
+        return whyRow(L('whyDayL'), r0(dt.kcal) + ' ' + L('kcalU'),
+          L('whyDayS', { d: L(dt.train ? 'trainDay' : 'restDay'), k: '+' + r0(dt.kcal - t.kcal) }));
+      })() +
+      '<div class="d-editk"><label>' + esc(L('whyEdit')) + '</label>' +
+      '<div class="d-field"><input id="d-kcal" type="number" inputmode="numeric" step="10" min="1200" max="6000" ' +
+      'value="' + r0(t.kcal) + '" aria-label="' + esc(L('whyEdit')) + '"><span>' + esc(L('kcalU')) + '</span></div>' +
+      '<p class="d-kerr" id="d-kerr" hidden>' + esc(L('whyBad')) + '</p>' +
+      '<div class="d-nav"><button type="button" id="d-kreset">' + esc(L('whyReset')) + '</button>' +
+      '<button type="button" class="pri" id="d-ksave">' + esc(L('whySave')) + '</button></div></div>' +
+      '<button type="button" class="d-cancel" id="d-cancel">' + esc(L('cancel')) + '</button>';
+    if (!openSheet(h)) return;
+    var inp = byId('d-kcal'), err = byId('d-kerr');
+    function saveK(v) {
+      var raw = readJSON(PROF, null);
+      if (!raw || typeof raw !== 'object') raw = {};
+      if (v === null) delete raw.k; else raw.k = v;
+      writeJSON(PROF, raw);
+      st.days = null; st.daysKey = '';
+      closeSwap(); paint();
+      toast(v === null ? L('whyBack') : L('whySaved'));
+    }
+    byId('d-ksave').addEventListener('click', function () {
+      var v = num(inp.value);
+      if (v === null || v < 1200 || v > 6000) { err.hidden = false; inp.focus(); return; }
+      saveK(r0(v));
+    }, false);
+    byId('d-kreset').addEventListener('click', function () { saveK(null); }, false);
+    byId('d-cancel').addEventListener('click', closeSwap, false);
+  }
+
+  /* ---------- the weekly shopping list ----------
+     Every gram the 7-day plan asks for, added up and put in market sections. */
+  var SECS = [
+    ['meat', ['beef_round_cooked', 'beef_ground90_cooked', 'turkey_breast_cooked', 'chicken_breast_cooked',
+              'chicken_thigh_cooked', 'tilapia_cooked', 'seabass_cooked', 'salmon_cooked', 'tuna_canned_water',
+              'shrimp_cooked']],
+    ['veg', ['tomato_raw', 'cucumber_raw', 'lettuce_romaine', 'onion_raw', 'pepper_green_raw', 'carrot_raw',
+             'zucchini_raw', 'greenbeans_cooked', 'spinach_raw', 'okra_cooked', 'peas_cooked', 'corn_cooked',
+             'mushroom_raw', 'parsley_raw', 'garlic_raw', 'banana_raw', 'apple_raw', 'dates', 'lemon_juice']],
+    ['dairy', ['egg_boiled', 'egg_white_raw', 'cottage_1pct', 'milk_skim', 'milk_whole', 'yogurt_greek_nonfat',
+               'yogurt_plain_lowfat', 'feta', 'mozzarella_partskim']],
+    ['groc', ['rice_white_cooked', 'rice_brown_cooked', 'pasta_cooked', 'potato_boiled', 'sweetpotato_baked',
+              'oats_cooked', 'flour_white', 'flour_whole_wheat', 'bread_baladi', 'lentils_cooked', 'fava_cooked',
+              'chickpeas_cooked', 'whitebeans_cooked', 'honey']],
+    ['fat', ['olive_oil', 'tahini', 'almonds', 'walnuts', 'peanut_butter', 'butter_salted', 'ghee']]
+  ];
+  var SECOF = (function () {
+    var m = {}, i, j;
+    for (i = 0; i < SECS.length; i++) for (j = 0; j < SECS[i][1].length; j++) m[SECS[i][1][j]] = SECS[i][0];
+    return m;
+  })();
+  function secOf(k) { return SECOF[k] || 'groc'; }
+  function ingName(k) { var x = E.ing(k); return lang() === 'ar' ? x.ar : (x.en || x.ar); }
+  function shopData(t) {
+    var days = daysFor(t), acc = {}, i, j, m, q;
+    for (i = 0; i < days.length; i++) {
+      for (j = 0; j < days[i].meals.length; j++) {
+        m = days[i].meals[j];
+        for (q = 0; q < m.items.length; q++) acc[m.items[q].ing] = (acc[m.items[q].ing] || 0) + m.items[q].g;
+      }
+    }
+    return acc;
+  }
+  function shopGroups(acc) {
+    var out = [], i, k, g, by = {};
+    for (i = 0; i < SECS.length; i++) by[SECS[i][0]] = [];
+    for (k in acc) {
+      if (!acc.hasOwnProperty(k)) continue;
+      g = Math.round(acc[k] / 5) * 5;
+      if (g < 5) g = 5;
+      by[secOf(k)].push([k, g]);
+    }
+    for (i = 0; i < SECS.length; i++) {
+      if (!by[SECS[i][0]].length) continue;
+      by[SECS[i][0]].sort(function (a, b) { return b[1] - a[1]; });
+      out.push([SECS[i][0], by[SECS[i][0]]]);
+    }
+    return out;
+  }
+  function gLabel(g) { return g >= 1000 ? r1(g / 1000) + ' ' + L('kg') : g + ' ' + L('g_'); }
+  function shopText(groups) {
+    var out = L('shopH'), i, j;
+    for (i = 0; i < groups.length; i++) {
+      out += '\n\n' + L('sec_' + groups[i][0]);
+      for (j = 0; j < groups[i][1].length; j++) {
+        out += '\n• ' + ingName(groups[i][1][j][0]) + ' — ' + gLabel(groups[i][1][j][1]);
+      }
+    }
+    return out;
+  }
+  function openShop() {
+    var t = st.t;
+    if (!t) return;
+    var groups = shopGroups(shopData(t)), txt = shopText(groups), i, j;
+    var h = '<div class="d-handle"></div><h3>' + esc(L('shopH')) + '</h3><p>' + esc(L('shopP')) + '</p>' +
+      '<div class="d-nav d-navtop"><button type="button" id="d-copy">' + esc(L('shopCopy')) + '</button>' +
+      '<button type="button" class="pri" id="d-share">' + esc(L('shopShare')) + '</button></div>';
+    for (i = 0; i < groups.length; i++) {
+      h += '<div class="d-shopsec"><div class="h">' + esc(L('sec_' + groups[i][0])) + '</div>';
+      for (j = 0; j < groups[i][1].length; j++) {
+        h += '<div class="d-shoprow"><span>' + esc(ingName(groups[i][1][j][0])) + '</span>' +
+          '<b><bdi dir="ltr">' + esc(gLabel(groups[i][1][j][1])) + '</bdi></b></div>';
+      }
+      h += '</div>';
+    }
+    h += '<p class="d-shopnote">' + esc(L('shopNote')) + '</p>' +
+      '<button type="button" class="d-cancel" id="d-cancel">' + esc(L('cancel')) + '</button>';
+    if (!openSheet(h, true)) return;
+    byId('d-copy').addEventListener('click', function () { if (copyText(txt)) toast(L('shopCopied')); }, false);
+    byId('d-share').addEventListener('click', function () { shareText(txt); }, false);
+    byId('d-cancel').addEventListener('click', closeSwap, false);
   }
 
   window.__dietRender = paint;
