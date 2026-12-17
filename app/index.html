@@ -928,6 +928,99 @@ a.infopay{text-decoration:none;display:flex;align-items:center;justify-content:c
 .trpane[hidden]{display:none}
 .cal-left #cal-of{font-size:12px;color:#7C8783;margin-inline-start:2px}
 
+/* ---------- diet plan (mockup) ---------- */
+#view-diet{padding-bottom:120px}
+.d-days{display:flex;gap:6px;padding:6px 14px 10px}
+.d-day{flex:1 1 0;text-align:center;border:1px solid rgba(255,255,255,.09);background:#0E1315;
+  color:#8A9691;border-radius:12px;padding:8px 0;font-family:inherit;font-size:12px;font-weight:700}
+.d-day b{display:block;font-size:10px;color:#6E7975;margin-top:1px;font-weight:700}
+.d-day.on{background:#D7FF3F;color:#0A0C0D;border-color:#D7FF3F}
+.d-day.on b{color:rgba(10,12,13,.6)}
+.d-total{margin:0 12px 12px;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px 15px;
+  background:radial-gradient(120% 140% at 100% 0%, rgba(215,255,63,.13), transparent 62%), #12171A}
+.d-total .l{font-size:11.5px;color:#8A9691;font-weight:700}
+.d-total .k{display:flex;align-items:baseline;gap:6px;margin-top:1px}
+.d-total .k b{font-size:34px;font-weight:800;line-height:1.15;letter-spacing:-.02em}
+.d-total .k i{font-style:normal;font-size:13px;color:#8A9691;font-weight:700}
+.d-total .k .of{font-size:12px;color:#6E7975;font-weight:700;margin-inline-start:auto}
+.d-bar{height:9px;border-radius:999px;background:#1B2226;overflow:hidden;margin:11px 0 9px}
+.d-bar i{display:block;height:100%;background:linear-gradient(90deg,#B7E02E,#D7FF3F);border-radius:999px}
+.d-macs{display:flex;gap:7px}
+.d-mac{flex:1 1 0;background:#0E1315;border:1px solid rgba(255,255,255,.07);border-radius:12px;padding:7px 6px;text-align:center}
+.d-mac span{display:block;font-size:10.5px;color:#6E7975;font-weight:700}
+.d-mac b{font-size:14px;font-weight:800}
+.d-mac b small{font-size:10.5px;color:#6E7975;font-weight:700}
+.d-meal{margin:0 12px 10px;background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:13px 14px}
+.d-meal .top{display:flex;gap:10px;align-items:flex-start}
+.d-meal .mt{flex:1 1 auto;min-width:0}
+.d-meal .k{font-size:10.5px;font-weight:800;color:#D7FF3F}
+.d-meal .n{font-size:16px;font-weight:800;margin-top:1px}
+.d-chips{display:flex;gap:6px;margin-top:6px;flex-wrap:wrap}
+.d-chip{font-size:11px;font-weight:700;background:#0E1315;border:1px solid rgba(255,255,255,.08);
+  border-radius:999px;padding:4px 9px}
+.d-chip em{font-style:normal;color:#6E7975}
+.d-meal .ico{flex:none;width:40px;height:40px;border-radius:13px;background:rgba(215,255,63,.1);
+  display:flex;align-items:center;justify-content:center;color:#D7FF3F}
+.d-items{list-style:none;margin:10px 0 0;padding:9px 0 0;border-top:1px solid rgba(255,255,255,.07)}
+.d-items li{display:flex;gap:8px;font-size:12.5px;color:#8A9691;padding:3px 0}
+.d-items li i{font-style:normal;color:#D7FF3F;font-size:10px;line-height:2}
+.d-swap{margin-top:11px;width:100%;min-height:40px;border-radius:12px;font-family:inherit;
+  background:transparent;border:1px solid rgba(215,255,63,.45);color:#D7FF3F;font-size:13.5px;font-weight:800;
+  display:flex;align-items:center;justify-content:center;gap:8px}
+.d-note{margin:12px 16px 0;font-size:11px;color:#5E686C;text-align:center;line-height:1.6}
+/* swap sheet */
+.d-scrim{position:fixed;inset:0;background:rgba(0,0,0,.66);z-index:60;display:none}
+.d-scrim.on{display:block}
+.d-sheet{position:fixed;left:0;right:0;bottom:0;z-index:61;background:#0E1315;border-top-left-radius:24px;
+  border-top-right-radius:24px;border-top:1px solid rgba(255,255,255,.09);padding:10px 15px calc(22px + env(safe-area-inset-bottom,0px));display:none;text-align:start}
+.d-sheet.on{display:block}
+.d-handle{width:44px;height:4px;border-radius:999px;background:#2A3237;margin:2px auto 11px}
+.d-sheet h3{font-size:15.5px;font-weight:800;margin:0 0 1px}
+.d-sheet p{margin:0 0 11px;font-size:12px;color:#8A9691}
+.d-opt{display:flex;align-items:center;gap:10px;width:100%;background:#12171A;border:1px solid rgba(255,255,255,.08);
+  border-radius:14px;padding:11px 12px;margin-bottom:7px;font-family:inherit;color:#F2F5F3;text-align:start}
+.d-opt .t{flex:1 1 auto;min-width:0}
+.d-opt .t b{display:block;font-size:14px;font-weight:700}
+.d-opt .t span{display:block;font-size:11px;color:#8A9691;margin-top:1px}
+.d-opt .v{font-size:12px;font-weight:800;color:#D7FF3F;white-space:nowrap}
+.d-opt .v em{font-style:normal;color:#6E7975;font-size:10.5px;font-weight:700}
+.d-cancel{width:100%;margin-top:3px;min-height:42px;border-radius:14px;background:#12171A;
+  border:1px solid rgba(255,255,255,.08);color:#8A9691;font-family:inherit;font-size:13.5px;font-weight:700}/* ---------- first visit: the four-step ask ---------- */
+.d-ask{padding:0 14px 20px}
+.d-ask .hd{padding:10px 2px 4px}
+.d-ask .hd h2{font-size:22px;font-weight:800;margin:0}
+.d-ask .hd p{margin:5px 0 0;font-size:12.5px;color:#8A9691;line-height:1.6}
+.d-steps{display:flex;gap:5px;padding:12px 2px 14px}
+.d-steps i{flex:1 1 0;height:4px;border-radius:999px;background:#1B2226}
+.d-steps i.on{background:#D7FF3F}
+.d-card{background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:16px 15px 15px}
+.d-card label{display:block;font-size:12.5px;color:#8A9691;font-weight:700;margin-bottom:9px}
+.d-field{display:flex;align-items:center;gap:10px;background:#0E1315;border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:0 13px;min-height:58px}
+.d-field input{flex:1 1 auto;min-width:0;background:transparent;border:0;outline:0;color:#F2F5F3;
+  font-family:inherit;font-size:24px;font-weight:800;width:100%}
+.d-field input::placeholder{color:#3E474B}
+.d-field span{font-size:13px;color:#6E7975;font-weight:700;flex:none}
+.d-goals{display:flex;flex-direction:column;gap:8px}
+.d-goal{display:flex;align-items:center;gap:11px;background:#0E1315;border:1px solid rgba(255,255,255,.1);
+  border-radius:14px;padding:13px 13px;font-family:inherit;color:#F2F5F3;text-align:start}
+.d-goal b{flex:1 1 auto;font-size:14.5px;font-weight:800}
+.d-goal em{font-style:normal;font-size:11px;color:#6E7975;font-weight:700}
+.d-goal .dot{flex:none;width:20px;height:20px;border-radius:999px;border:2px solid #2A3237}
+.d-goal.on{border-color:#D7FF3F;background:rgba(215,255,63,.08)}
+.d-goal.on .dot{border-color:#D7FF3F;background:#D7FF3F;box-shadow:inset 0 0 0 3px #0E1315}
+.d-nav{display:flex;gap:8px;margin-top:14px}
+.d-nav button{flex:1 1 0;min-height:48px;border-radius:14px;font-family:inherit;font-size:14.5px;font-weight:800;
+  border:1px solid rgba(255,255,255,.1);background:#12171A;color:#8A9691}
+.d-nav button.pri{background:#D7FF3F;border-color:#D7FF3F;color:#0A0C0D;flex:2 1 0}
+.d-nav button:disabled{opacity:.4}
+.d-fine{margin:12px 4px 0;font-size:11px;color:#5E686C;text-align:center;line-height:1.6}
+.d-who{display:flex;align-items:center;gap:10px;margin:0 0 12px;padding:0 15px;font-size:11.5px;
+  color:#6E7975;font-weight:700}
+.d-who span{flex:1 1 auto;min-width:0;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.d-who button{flex:none;background:transparent;border:0;color:#D7FF3F;font-family:inherit;
+  font-size:11.5px;font-weight:800;padding:4px 0}
+
 /* ---------- day by day: plan cards + session ---------- */
 .day.dv-card{padding-bottom:0}
 .day.dv-card .exlist{display:none}
@@ -1539,10 +1632,14 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 </div>
 </div>
 
+<section class="view" id="view-diet" hidden></section>
+<div class="d-scrim" id="d-scrim"></div>
+<div class="d-sheet" id="d-sheet"></div>
 <nav class="tabs">
 <button type="button" data-view="plan" class="on" data-i18n="tab.plan">Plan</button>
 <button type="button" data-view="progs" data-i18n="tab.progs">جداول جاهزة</button>
 <button type="button" data-view="track" data-i18n="tab.track">Tracking</button>
+<button type="button" data-view="diet" data-i18n="tab.diet">الدايت</button>
 </nav>
 </div>
 <script>
@@ -2398,7 +2495,7 @@ installEnhancer();
   }
 
   function switchView(name) {
-    var ids = { plan: 'view-plan', progs: 'view-progs', track: 'view-track' };
+    var ids = { plan: 'view-plan', progs: 'view-progs', track: 'view-track', diet: 'view-diet' };
     var tabs = document.querySelectorAll('.tabs button');
     var any = false, k, el;
     for (k in ids) {
@@ -2414,6 +2511,7 @@ installEnhancer();
     }
     try { window.scrollTo(0, 0); } catch (e) {}
     if (name === 'track') { renderWeight(); renderBody(); }
+    if (name === 'diet' && window.__dietRender) window.__dietRender();
   }
 
   function wire() {
@@ -2467,6 +2565,7 @@ installEnhancer();
       'tab.plan': 'Plan',
       'tab.progs': '\u062c\u062f\u0627\u0648\u0644 \u062c\u0627\u0647\u0632\u0629',
       'tab.track': 'Tracking',
+      'tab.diet': 'Diet',
       'hero.days': '5 DAYS',
       'hero.split': '\u00b7 PUSH PULL LEGS',
       'hero.pill': '5 Days \u00b7 PPL',
@@ -2696,6 +2795,7 @@ installEnhancer();
       'tab.plan': '\u0627\u0644\u062e\u0637\u0629',
       'tab.progs': '\u062c\u062f\u0627\u0648\u0644 \u062c\u0627\u0647\u0632\u0629',
       'tab.track': '\u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629',
+      'tab.diet': '\u0627\u0644\u062f\u0627\u064a\u062a',
       'hero.days': '5 \u0623\u064a\u0627\u0645',
       'hero.split': '\u00b7 PUSH PULL LEGS',
       'hero.pill': '5 \u0623\u064a\u0627\u0645 \u00b7 PPL',
@@ -4680,6 +4780,8 @@ window.__PROGSV = 1;
     /* daily numbers, the meal log, water, workout history, per-exercise bests, day marks */
     'yasin-cal-v1', 'yasin-food-v1', 'yasin-water-v1', 'yasin-water-goal-v1',
     'yasin-water-rem-v1', 'yasin-sessions-log-v1', 'yasin-hist-v1', 'yasin-done-v1',
+    /* the diet profile: age and goal; weight and height come from the tracking keys */
+    'yasin-diet-prof-v1',
     TS_KEY
   ];
 
@@ -4989,6 +5091,7 @@ window.__PROGSV = 1;
       case 'yasin-cal-v1':
       case 'yasin-water-goal-v1':
       case 'yasin-water-rem-v1':
+      case 'yasin-diet-prof-v1':
         /* one value each: whichever phone wrote it last wins */
         return localIsNewer(key, cloudAll) ? a : b;
       case 'yasin-unlocks-v1':
@@ -5586,8 +5689,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 85;
-window.__VNAME = '1.46.0';
+window.__VCODE = 86;
+window.__VNAME = '1.47.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -7738,6 +7841,636 @@ window.__VNAME = '1.46.0';
   } else {
     boot();
   }
+})();
+
+</script>
+<script>
+window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشوية","en":"Grilled chicken breast","fdc":171477,"d":"Chicken, broilers or fryers, breast, meat only, cooked, roasted","com":0,"k":165.0,"p":31.02,"c":0.0,"f":3.57,"fi":0.0},"chicken_thigh_cooked":{"ar":"وراك فراخ مشوية","en":"Roast chicken thigh","fdc":172388,"d":"Chicken, broilers or fryers, thigh, meat only, cooked, roasted","com":0,"k":179.0,"p":24.76,"c":0.0,"f":8.15,"fi":0.0},"turkey_breast_cooked":{"ar":"صدور تركي مشوية","en":"Roast turkey breast","fdc":171496,"d":"Turkey, whole, breast, meat only, cooked, roasted","com":0,"k":147.0,"p":30.13,"c":0.0,"f":2.08,"fi":0.0},"tilapia_cooked":{"ar":"سمك بلطي مشوي","en":"Grilled tilapia","fdc":175177,"d":"Fish, tilapia, cooked, dry heat","com":0,"k":128.0,"p":26.15,"c":0.0,"f":2.65,"fi":0.0},"seabass_cooked":{"ar":"سمك قاروص مشوي","en":"Grilled sea bass","fdc":173694,"d":"Fish, sea bass, mixed species, cooked, dry heat","com":0,"k":124.0,"p":23.63,"c":0.0,"f":2.56,"fi":0.0},"salmon_cooked":{"ar":"سلمون مشوي","en":"Grilled salmon","fdc":175168,"d":"Fish, salmon, Atlantic, farmed, cooked, dry heat","com":0,"k":206.0,"p":22.1,"c":0.0,"f":12.35,"fi":0.0},"tuna_canned_water":{"ar":"تونة في الماء (مصفاة)","en":"Tuna in water","fdc":173709,"d":"Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)","com":0,"k":86.0,"p":19.44,"c":0.0,"f":0.96,"fi":0.0},"shrimp_cooked":{"ar":"جمبري مسلوق","en":"Boiled shrimp","fdc":171971,"d":"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)","com":0,"k":119.0,"p":22.78,"c":1.52,"f":1.7,"fi":0.0},"egg_boiled":{"ar":"بيض مسلوق","en":"Boiled egg","fdc":173424,"d":"Egg, whole, cooked, hard-boiled","com":0,"k":155.0,"p":12.58,"c":1.12,"f":10.61,"fi":0.0},"egg_white_raw":{"ar":"بياض بيض","en":"Egg white","fdc":172183,"d":"Egg, white, raw, fresh","com":0,"k":52.0,"p":10.9,"c":0.73,"f":0.17,"fi":0.0},"cottage_1pct":{"ar":"جبنة قريش (1% دسم)","en":"Cottage cheese (1%)","fdc":173417,"d":"Cheese, cottage, lowfat, 1% milkfat","com":0,"k":72.0,"p":12.39,"c":2.72,"f":1.02,"fi":0.0},"milk_skim":{"ar":"لبن منزوع الدسم","en":"Skimmed milk","fdc":171269,"d":"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)","com":0,"k":34.0,"p":3.37,"c":4.96,"f":0.08,"fi":0.0},"milk_whole":{"ar":"لبن كامل الدسم","en":"Whole milk","fdc":171265,"d":"Milk, whole, 3.25% milkfat, with added vitamin D","com":0,"k":61.0,"p":3.15,"c":4.8,"f":3.25,"fi":0.0},"yogurt_greek_nonfat":{"ar":"زبادي يوناني سادة","en":"Greek yogurt","fdc":170894,"d":"Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)","com":0,"k":59.0,"p":10.19,"c":3.6,"f":0.39,"fi":0.0},"yogurt_plain_lowfat":{"ar":"زبادي سادة قليل الدسم","en":"Low-fat yogurt","fdc":170886,"d":"Yogurt, plain, low fat","com":0,"k":63.0,"p":5.25,"c":7.04,"f":1.55,"fi":0.0},"feta":{"ar":"جبنة فيتا","en":"Feta","fdc":173420,"d":"Cheese, feta","com":0,"k":265.0,"p":14.21,"c":3.88,"f":21.49,"fi":0.0},"mozzarella_partskim":{"ar":"موتزاريلا قليلة الدسم","en":"Mozzarella","fdc":170847,"d":"Cheese, mozzarella, part skim milk","com":0,"k":254.0,"p":24.26,"c":2.77,"f":15.92,"fi":0.0},"rice_white_cooked":{"ar":"رز أبيض مسلوق","en":"White rice","fdc":169753,"d":"Rice, white, long-grain, regular, cooked, enriched, with salt","com":0,"k":130.0,"p":2.69,"c":28.17,"f":0.28,"fi":0.4},"rice_brown_cooked":{"ar":"رز بني مسلوق","en":"Brown rice","fdc":169704,"d":"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)","com":0,"k":123.0,"p":2.74,"c":25.58,"f":0.97,"fi":1.6},"pasta_cooked":{"ar":"مكرونة مسلوقة","en":"Pasta","fdc":169737,"d":"Pasta, cooked, enriched, without added salt","com":0,"k":158.0,"p":5.8,"c":30.86,"f":0.93,"fi":1.8},"sweetpotato_baked":{"ar":"بطاطا مشوية","en":"Baked sweet potato","fdc":168483,"d":"Sweet potato, cooked, baked in skin, flesh, without salt","com":0,"k":90.0,"p":2.01,"c":20.71,"f":0.15,"fi":3.3},"flour_white":{"ar":"دقيق أبيض","en":"White flour","fdc":168894,"d":"Wheat flour, white, all-purpose, enriched, bleached","com":0,"k":364.0,"p":10.33,"c":76.31,"f":0.98,"fi":2.7},"flour_whole_wheat":{"ar":"دقيق قمح كامل","en":"Whole-grain flour","fdc":168944,"d":"Wheat flour, whole-grain, soft wheat","com":0,"k":332.0,"p":9.61,"c":74.48,"f":1.95,"fi":13.1},"lentils_cooked":{"ar":"عدس مسلوق","en":"Boiled lentils","fdc":172421,"d":"Lentils, mature seeds, cooked, boiled, without salt","com":0,"k":116.0,"p":9.02,"c":20.13,"f":0.38,"fi":7.9},"fava_cooked":{"ar":"فول مدمس","en":"Fava beans","fdc":173753,"d":"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt","com":0,"k":110.0,"p":7.6,"c":19.65,"f":0.4,"fi":5.4},"chickpeas_cooked":{"ar":"حمص مسلوق","en":"Chickpeas","fdc":173757,"d":"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt","com":0,"k":164.0,"p":8.86,"c":27.42,"f":2.59,"fi":7.6},"whitebeans_cooked":{"ar":"فاصوليا بيضاء مسلوقة","en":"White beans","fdc":175203,"d":"Beans, white, mature seeds, cooked, boiled, without salt","com":0,"k":139.0,"p":9.73,"c":25.09,"f":0.35,"fi":6.3},"olive_oil":{"ar":"زيت زيتون","en":"Olive oil","fdc":171413,"d":"Oil, olive, salad or cooking","com":0,"k":884.0,"p":0.0,"c":0.0,"f":100.0,"fi":0.0},"tahini":{"ar":"طحينة","en":"Tahini","fdc":170189,"d":"Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)","com":0,"k":595.0,"p":17.0,"c":21.19,"f":53.76,"fi":9.3},"almonds":{"ar":"لوز","en":"Almonds","fdc":170567,"d":"Nuts, almonds","com":0,"k":579.0,"p":21.15,"c":21.55,"f":49.93,"fi":12.5},"walnuts":{"ar":"عين جمل","en":"Walnuts","fdc":170187,"d":"Nuts, walnuts, english","com":0,"k":654.0,"p":15.23,"c":13.71,"f":65.21,"fi":6.7},"peanut_butter":{"ar":"زبدة فول سوداني","en":"Peanut butter","fdc":174266,"d":"Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)","com":0,"k":598.0,"p":22.21,"c":22.31,"f":51.36,"fi":5.0},"tomato_raw":{"ar":"طماطم","en":"Tomato","fdc":170457,"d":"Tomatoes, red, ripe, raw, year round average","com":0,"k":18.0,"p":0.88,"c":3.89,"f":0.2,"fi":1.2},"cucumber_raw":{"ar":"خيار","en":"Cucumber","fdc":168409,"d":"Cucumber, with peel, raw","com":0,"k":15.0,"p":0.65,"c":3.63,"f":0.11,"fi":0.5},"lettuce_romaine":{"ar":"خس","en":"Lettuce","fdc":169247,"d":"Lettuce, cos or romaine, raw","com":0,"k":17.0,"p":1.23,"c":3.29,"f":0.3,"fi":2.1},"onion_raw":{"ar":"بصل","en":"Onion","fdc":170000,"d":"Onions, raw","com":0,"k":40.0,"p":1.1,"c":9.34,"f":0.1,"fi":1.7},"pepper_green_raw":{"ar":"فلفل أخضر","en":"Green pepper","fdc":170427,"d":"Peppers, sweet, green, raw","com":0,"k":20.0,"p":0.86,"c":4.64,"f":0.17,"fi":1.7},"carrot_raw":{"ar":"جزر","en":"Carrot","fdc":170393,"d":"Carrots, raw","com":0,"k":41.0,"p":0.93,"c":9.58,"f":0.24,"fi":2.8},"zucchini_raw":{"ar":"كوسة","en":"Zucchini","fdc":169291,"d":"Squash, summer, zucchini, includes skin, raw","com":0,"k":17.0,"p":1.21,"c":3.11,"f":0.32,"fi":1.0},"greenbeans_cooked":{"ar":"فاصوليا خضراء مسلوقة","en":"Green beans","fdc":169141,"d":"Beans, snap, green, cooked, boiled, drained, without salt","com":0,"k":35.0,"p":1.89,"c":7.88,"f":0.28,"fi":3.2},"spinach_raw":{"ar":"سبانخ","en":"Spinach","fdc":168462,"d":"Spinach, raw","com":0,"k":23.0,"p":2.86,"c":3.63,"f":0.39,"fi":2.2},"okra_cooked":{"ar":"بامية مسلوقة","en":"Okra","fdc":169261,"d":"Okra, cooked, boiled, drained, without salt","com":0,"k":22.0,"p":1.87,"c":4.51,"f":0.21,"fi":2.5},"peas_cooked":{"ar":"بسلة مسلوقة","en":"Peas","fdc":170420,"d":"Peas, green, cooked, boiled, drained, without salt","com":0,"k":84.0,"p":5.36,"c":15.63,"f":0.22,"fi":5.5},"corn_cooked":{"ar":"ذرة مسلوقة","en":"Corn","fdc":169999,"d":"Corn, sweet, yellow, cooked, boiled, drained, without salt","com":0,"k":96.0,"p":3.41,"c":20.98,"f":1.5,"fi":2.4},"mushroom_raw":{"ar":"مشروم","en":"Mushroom","fdc":169251,"d":"Mushrooms, white, raw","com":0,"k":22.0,"p":3.09,"c":3.26,"f":0.34,"fi":1.0},"banana_raw":{"ar":"موز","en":"Banana","fdc":173944,"d":"Bananas, raw","com":0,"k":89.0,"p":1.09,"c":22.84,"f":0.33,"fi":2.6},"apple_raw":{"ar":"تفاح","en":"Apple","fdc":171688,"d":"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)","com":0,"k":52.0,"p":0.26,"c":13.81,"f":0.17,"fi":2.4},"dates":{"ar":"تمر","en":"Dates","fdc":171726,"d":"Dates, deglet noor","com":0,"k":282.0,"p":2.45,"c":75.03,"f":0.39,"fi":8.0},"honey":{"ar":"عسل نحل","en":"Honey","fdc":169640,"d":"Honey","com":0,"k":304.0,"p":0.3,"c":82.4,"f":0.0,"fi":0.2},"butter_salted":{"ar":"زبدة","en":"Butter","fdc":173410,"d":"Butter, salted","com":0,"k":717.0,"p":0.85,"c":0.06,"f":81.11,"fi":0.0},"lemon_juice":{"ar":"ليمون","en":"Lemon","fdc":167747,"d":"Lemon juice, raw","com":0,"k":22.0,"p":0.35,"c":6.9,"f":0.24,"fi":0.3},"parsley_raw":{"ar":"بقدونس","en":"Parsley","fdc":170416,"d":"Parsley, fresh","com":0,"k":36.0,"p":2.97,"c":6.33,"f":0.79,"fi":3.3},"garlic_raw":{"ar":"توم","en":"Garlic","fdc":169230,"d":"Garlic, raw","com":0,"k":149.0,"p":6.36,"c":33.06,"f":0.5,"fi":2.1},"beef_round_cooked":{"ar":"لحمة بتلو (روند) مسلوقة","en":"Braised beef round","fdc":170235,"d":"Beef, round, top round, separable lean only, trimmed to 0\" fat, choice, cooked, braised","com":0,"k":207.0,"p":36.12,"c":0.0,"f":5.8,"fi":0.0},"beef_ground90_cooked":{"ar":"لحمة مفرومة 10% دسم","en":"Lean ground beef","fdc":171793,"d":"Beef, ground, 90% lean meat / 10% fat, patty, cooked, pan-broiled","com":0,"k":204.0,"p":25.21,"c":0.0,"f":10.68,"fi":0.0},"potato_boiled":{"ar":"بطاطس مسلوقة","en":"Boiled potato","fdc":170438,"d":"Potatoes, boiled, cooked in skin, flesh, without salt","com":0,"k":87.0,"p":1.87,"c":20.13,"f":0.1,"fi":1.8},"oats_cooked":{"ar":"شوفان مسلوق في ماء","en":"Cooked oats","fdc":173905,"d":"Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt","com":0,"k":71.0,"p":2.54,"c":12.0,"f":1.52,"fi":1.7},"ghee":{"ar":"سمنة","en":"Ghee","fdc":171314,"d":"Butter, Clarified butter (ghee)","com":0,"k":900.0,"p":0.0,"c":0.0,"f":100.0,"fi":0.0},"bread_baladi":{"ar":"عيش بلدي","en":"Baladi bread","fdc":0,"d":"Computed baladi flatbread: wheat flour (70% FDC 168894 + 30% FDC 168944), water, yeast, salt; 143 g baked bread per 100 g flour blend","com":1,"k":247.83,"p":7.07,"c":52.98,"f":0.89,"fi":4.07}},"dishes":[{"id":"b1","slot":"breakfast","ar":"فول مدمس بزيت الزيتون","en":"Fava beans with olive oil","items":[["fava_cooked",200,1,"c"],["olive_oil",8,1,"f"],["bread_baladi",90,1,"c"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["lemon_juice",10,0,"v"],["garlic_raw",3,0,"v"]]},{"id":"b2","slot":"breakfast","ar":"بيض مسلوق وجبنة قريش","en":"Boiled eggs with cottage cheese","items":[["egg_boiled",100,1,"p"],["cottage_1pct",150,1,"p"],["bread_baladi",70,1,"c"],["tomato_raw",90,0,"v"],["cucumber_raw",80,0,"v"]]},{"id":"b3","slot":"breakfast","ar":"شوفان باللبن والموز","en":"Oats with milk and banana","items":[["oats_cooked",250,1,"c"],["milk_skim",200,1,"p"],["banana_raw",100,1,"c"],["almonds",12,1,"f"]]},{"id":"b4","slot":"breakfast","ar":"عجة بيض بالخضار","en":"Vegetable omelette","items":[["egg_boiled",100,1,"p"],["egg_white_raw",60,1,"p"],["onion_raw",40,0,"v"],["pepper_green_raw",50,0,"v"],["tomato_raw",60,0,"v"],["olive_oil",8,1,"f"],["bread_baladi",80,1,"c"]]},{"id":"b5","slot":"breakfast","ar":"زبادي يوناني بالموز والعسل","en":"Greek yogurt with banana and honey","items":[["yogurt_greek_nonfat",260,1,"p"],["banana_raw",90,1,"c"],["honey",10,1,"c"],["walnuts",6,1,"f"],["bread_baladi",70,1,"c"]]},{"id":"l1","slot":"lunch","ar":"فراخ مشوية ورز أبيض","en":"Grilled chicken with white rice","items":[["chicken_breast_cooked",180,1,"p"],["rice_white_cooked",220,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",60,0,"v"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"]]},{"id":"l2","slot":"lunch","ar":"لحمة روند وبطاطس مسلوقة","en":"Beef round with boiled potatoes","items":[["beef_round_cooked",170,1,"p"],["potato_boiled",300,1,"c"],["olive_oil",8,1,"f"],["greenbeans_cooked",120,0,"v"],["tomato_raw",70,0,"v"]]},{"id":"l3","slot":"lunch","ar":"سمك بلطي ورز بني","en":"Grilled tilapia with brown rice","items":[["tilapia_cooked",200,1,"p"],["rice_brown_cooked",200,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",60,0,"v"],["tomato_raw",80,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"l4","slot":"lunch","ar":"عدس بجبة مع عيش بلدي","en":"Lentil stew with baladi bread","items":[["lentils_cooked",280,1,"p"],["bread_baladi",100,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"l5","slot":"lunch","ar":"مكرونة بالفراخ والطماطم","en":"Pasta with chicken and tomato","items":[["pasta_cooked",230,1,"c"],["chicken_breast_cooked",150,1,"p"],["olive_oil",10,1,"f"],["tomato_raw",120,0,"v"],["onion_raw",40,0,"v"]]},{"id":"s1","slot":"snack","ar":"زبادي يوناني وعيش","en":"Greek yogurt with bread","items":[["yogurt_greek_nonfat",210,1,"p"],["almonds",8,1,"f"],["bread_baladi",30,1,"c"]]},{"id":"s2","slot":"snack","ar":"موز وزبادي يوناني","en":"Banana with greek yogurt","items":[["banana_raw",70,1,"c"],["yogurt_greek_nonfat",180,1,"p"],["bread_baladi",40,1,"c"],["almonds",3,1,"f"]]},{"id":"s3","slot":"snack","ar":"قريش وخيار وعيش","en":"Cottage cheese with cucumber","items":[["cottage_1pct",200,1,"p"],["bread_baladi",40,1,"c"],["cucumber_raw",100,0,"v"],["tomato_raw",60,0,"v"]]},{"id":"s4","slot":"snack","ar":"تفاح وجبنة قريش","en":"Apple with cottage cheese","items":[["apple_raw",120,1,"c"],["cottage_1pct",190,1,"p"],["bread_baladi",30,1,"c"]]},{"id":"s5","slot":"snack","ar":"تمر ولبن وقريش","en":"Dates, milk and cottage cheese","items":[["dates",20,1,"c"],["milk_skim",250,1,"p"],["cottage_1pct",130,1,"p"],["bread_baladi",25,1,"c"]]},{"id":"s6","slot":"snack","ar":"بيض مسلوق وطماطم","en":"Boiled eggs with tomato","items":[["egg_boiled",100,1,"p"],["tomato_raw",100,0,"v"],["bread_baladi",40,1,"c"]]},{"id":"s7","slot":"snack","ar":"شوفان باللبن والتفاح","en":"Oats with milk and apple","items":[["oats_cooked",150,1,"c"],["milk_skim",150,1,"p"],["apple_raw",100,1,"c"]]},{"id":"d1","slot":"dinner","ar":"جبنة قريش وعيش وسلطة","en":"Cottage cheese plate with bread","items":[["cottage_1pct",250,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",80,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"d2","slot":"dinner","ar":"تونة وعيش بلدي وسلطة","en":"Tuna with baladi bread and salad","items":[["tuna_canned_water",150,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",6,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"d3","slot":"dinner","ar":"بيض مسلوق وبطاطس","en":"Boiled eggs with potatoes","items":[["egg_boiled",150,1,"p"],["potato_boiled",250,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"d4","slot":"dinner","ar":"فراخ مشوية وخضار سوتيه","en":"Grilled chicken with sauteed vegetables","items":[["chicken_breast_cooked",200,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",10,1,"f"],["zucchini_raw",150,0,"v"],["carrot_raw",100,0,"v"],["greenbeans_cooked",100,0,"v"]]},{"id":"d5","slot":"dinner","ar":"جمبري ورز وخضار","en":"Shrimp with rice and vegetables","items":[["shrimp_cooked",200,1,"p"],["rice_white_cooked",100,1,"c"],["olive_oil",8,1,"f"],["pepper_green_raw",80,0,"v"],["tomato_raw",80,0,"v"]]}]};
+
+</script>
+<script>
+/* Diet plan for the training app. Plain ES5, no dependencies, works offline.
+   Every dish is computed from USDA FoodData Central rows (SR Legacy, per 100 g,
+   cooked-state weights); each ingredient keeps its fdcId. A dish only ships when
+   its kcal is within 5% of 4P+4C+9F. Nothing here leaves the phone. */
+
+(function () {
+  var D = window.DIET_DATA || { ing: {}, dishes: [] };
+  var PROF = 'yasin-diet-prof-v1';
+  var WKEY = 'yasin-weight-v1';
+  var BKEY = 'yasin-body-v1';
+  var DAY_KEY = 'yasin-diet-day-v1';
+  var SPLIT = [['breakfast', 25], ['lunch', 35], ['snack', 10], ['dinner', 30]];
+
+  var S = {
+    ar: {
+      tab: 'الدايت', title: 'الدايت', days: '7 أيام',
+      askH: 'خلينا نحسب احتياجك',
+      askP: 'أربع خطوات صغيرة، وبعدها الخطة بتتظبط على وزنك وطولك وسنك وهدفك.',
+      w: 'وزنك', h: 'طولك', a: 'سنك', g: 'هدفك',
+      kg: 'كجم', cm: 'سم', yr: 'سنة',
+      cut: 'تخسيس', cutS: 'دهون أقل، بروتين أعلى',
+      maintain: 'ثبات', maintainS: 'نفس الوزن، شكل أحسن',
+      bulk: 'تضخيم', bulkS: 'عضل أكتر، سعرات أعلى',
+      next: 'كمل', back: 'رجوع', done: 'اعمل الخطة',
+      step: 'خطوة {n} من 4',
+      fine: 'الأرقام بتتخزن على تليفونك وبتتبع حسابك لما تسجل دخول.',
+      target: 'هدف اليوم', of: 'من {k}',
+      p: 'بروتين', c: 'كارب', f: 'دهون',
+      g_: 'جم',
+      swap: 'بدّل',
+      swapT: 'بديل {n}',
+      swapS: 'نفس السعرات ±80 وبروتين مش أقل',
+      none: 'مفيش بديل في الجدول بيطابق الشرط ده',
+      cancel: 'إلغاء',
+      edit: 'عدّل بياناتك',
+      who: '{w} كجم · {h} سم · {a} سنة · {goal}',
+      kcal: 'سعرة',
+      atw: 'محسوبة من مكونات USDA',
+      day: 'يوم {n}',
+      mealB: 'فطار', mealL: 'غدا', mealS: 'سناك', mealD: 'عشا',
+      more: 'بروتين اليوم {p} جم من {t} جم',
+      reset: 'احسب من الأول'
+    },
+    en: {
+      tab: 'Diet', title: 'Diet', days: '7 days',
+      askH: "Let's work out your numbers",
+      askP: 'Four quick steps, then the plan is built on your weight, height, age and goal.',
+      w: 'Your weight', h: 'Your height', a: 'Your age', g: 'Your goal',
+      kg: 'kg', cm: 'cm', yr: 'years',
+      cut: 'Lose fat', cutS: 'Fewer calories, more protein',
+      maintain: 'Maintain', maintainS: 'Same weight, better shape',
+      bulk: 'Build muscle', bulkS: 'More muscle, more calories',
+      next: 'Next', back: 'Back', done: 'Build my plan',
+      step: 'Step {n} of 4',
+      fine: 'Saved on your phone and kept with your account when you sign in.',
+      target: 'Today’s target', of: 'of {k}',
+      p: 'Protein', c: 'Carbs', f: 'Fat',
+      g_: 'g',
+      swap: 'Swap',
+      swapT: 'Swap {n}',
+      swapS: 'Same calories ±80, at least the same protein',
+      none: 'No dish in the table meets that rule',
+      cancel: 'Cancel',
+      edit: 'Edit your numbers',
+      who: '{w} kg · {h} cm · {a} years · {goal}',
+      kcal: 'kcal',
+      atw: 'Built from USDA ingredient rows',
+      day: 'Day {n}',
+      mealB: 'Breakfast', mealL: 'Lunch', mealS: 'Snack', mealD: 'Dinner',
+      more: 'Protein today {p} g of {t} g',
+      reset: 'Start over'
+    }
+  };
+
+  function lang() { try { return window.__LANG ? window.__LANG() : 'ar'; } catch (e) { return 'ar'; } }
+  function T(k, v) {
+    var s = (S[lang()] || S.ar)[k] || k;
+    if (v) for (var p in v) { if (v.hasOwnProperty(p)) s = s.split('{' + p + '}').join(v[p]); }
+    return s;
+  }
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function readJSON(k, f) {
+    try { var r = localStorage.getItem(k); if (!r) return f; var v = JSON.parse(r); return v === null ? f : v; }
+    catch (e) { return f; }
+  }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function r0(x) { return Math.round(x); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+
+  /* ---------- what the app already knows ---------- */
+  function latestWeight() {
+    var list = readJSON(WKEY, []);
+    if (!(list instanceof Array)) return null;
+    var best = null;
+    for (var i = 0; i < list.length; i++) {
+      var e = list[i];
+      if (!e || typeof e.kg !== 'number' || isNaN(e.kg) || !e.d) continue;
+      if (!best || e.d > best.d) best = e;
+    }
+    return best ? best.kg : null;
+  }
+  function storedHeight() {
+    var b = readJSON(BKEY, null);
+    return (b && typeof b.height === 'number' && b.height > 0) ? b.height : null;
+  }
+  function trainDays() {
+    var act = readJSON('yasin-active-v1', null) || {};
+    var id = act && act.id, i, j, p;
+    if (id && id !== 'mine' && window.__PROGRAMS) {
+      for (i = 0; i < window.__PROGRAMS.length; i++) {
+        p = window.__PROGRAMS[i];
+        if (p && p.id === id && p.days) {
+          var n = 0;
+          for (j = 0; j < p.days.length; j++) {
+            if (!/rest/i.test(String((p.days[j] || {}).en || ''))) n++;
+          }
+          if (n) return n;
+        }
+      }
+    }
+    return window.__MYDAYS_TD || 5;
+  }
+  function prof() {
+    var p = readJSON(PROF, null);
+    if (!p || typeof p !== 'object') return null;
+    var a = num(p.a), g = p.g;
+    if (a === null || a < 12 || a > 90) return null;
+    if (g !== 'cut' && g !== 'maintain' && g !== 'bulk') return null;
+    return { a: r0(a), g: g };
+  }
+
+  /* ---------- the numbers ---------- */
+  function target(w, h, a, goal, td) {
+    var bmr = 10 * w + 6.25 * h - 5 * a + 5;                 /* Mifflin-St Jeor, male */
+    var act = td <= 2 ? 1.45 : td <= 4 ? 1.55 : td <= 5 ? 1.6 : 1.7;
+    var k = goal === 'cut' ? 0.8 : goal === 'bulk' ? 1.12 : 1.0;
+    var kcal = Math.round(bmr * act * k / 10) * 10;
+    var protein = r0(w * 1.6), fat = r0(w * 0.9);   /* his rule: 1.6 g protein per kg */
+    var carb = Math.max(0, r0((kcal - 4 * protein - 9 * fat) / 4));
+    return { bmr: r0(bmr), tdee: r0(bmr * act), act: act, kcal: kcal, p: protein, f: fat, c: carb,
+             w: w, h: h, a: a, goal: goal, td: td };
+  }
+
+  function ing(key) { return D.ing[key] || { k: 0, p: 0, c: 0, f: 0, fi: 0, ar: key, fdc: 0, d: '' }; }
+  function rowOf(key, g) {
+    var x = ing(key), f = g / 100;
+    return { k: x.k * f, p: x.p * f, c: x.c * f, f: x.f * f, fi: x.fi * f };
+  }
+  function sum(list) {
+    var o = { k: 0, p: 0, c: 0, f: 0, fi: 0 }, i, n;
+    for (i = 0; i < list.length; i++) for (n in o) if (o.hasOwnProperty(n)) o[n] += list[i][n];
+    return o;
+  }
+  function atwater(m) { return 4 * m.p + 4 * m.c + 9 * m.f; }
+
+  /* scale the energy items to hit the meal's calories; vegetables stay put */
+  function dishAt(dish, kcal) {
+    var items = [], fixed = 0, scal = 0, i, it, x;
+    for (i = 0; i < dish.items.length; i++) {
+      it = dish.items[i];
+      x = rowOf(it[0], it[1]);
+      if (it[2]) scal += x.k; else fixed += x.k;
+    }
+    var s = scal <= 0 ? 1 : (kcal - fixed) / scal;
+    if (s < 0.5) s = 0.5; if (s > 2) s = 2;
+    for (i = 0; i < dish.items.length; i++) {
+      it = dish.items[i];
+      var g = it[2] ? Math.max(5, Math.round(it[1] * s / 5) * 5) : it[1];
+      items.push({ ing: it[0], g: g, n: rowOf(it[0], g) });
+    }
+    var m = sum(items.map(function (e) { return e.n; }));
+    var aw = atwater(m);
+    return { items: items, m: m, aw: aw, delta: m.k ? (aw - m.k) / m.k * 100 : 0, ok: m.k ? Math.abs((aw - m.k) / m.k * 100) <= 5 : false };
+  }
+
+  function dishById(id) {
+    for (var i = 0; i < D.dishes.length; i++) if (D.dishes[i].id === id) return D.dishes[i];
+    return null;
+  }
+  function slotPct(slot) {
+    for (var i = 0; i < SPLIT.length; i++) if (SPLIT[i][0] === slot) return SPLIT[i][1];
+    return 0;
+  }
+  function pool(slot) {
+    return D.dishes.filter(function (d) { return d.slot === slot; });
+  }
+
+  /* the seven days: one dish per slot, then the protein / carb / fat portions are
+     solved so the day lands on the target on calories and on every macro */
+  function solve3(A, b) {
+    function det(m) {
+      return m[0][0] * (m[1][1] * m[2][2] - m[1][2] * m[2][1])
+           - m[0][1] * (m[1][0] * m[2][2] - m[1][2] * m[2][0])
+           + m[0][2] * (m[1][0] * m[2][1] - m[1][1] * m[2][0]);
+    }
+    var d = det(A), out = [], c, r, M;
+    if (Math.abs(d) < 1e-9) return null;
+    for (c = 0; c < 3; c++) {
+      M = [[A[0][0], A[0][1], A[0][2]], [A[1][0], A[1][1], A[1][2]], [A[2][0], A[2][1], A[2][2]]];
+      for (r = 0; r < 3; r++) M[r][c] = b[r];
+      out.push(det(M) / d);
+    }
+    return out;
+  }
+  function gidx(g) { return g === 'p' ? 0 : g === 'c' ? 1 : g === 'f' ? 2 : -1; }
+
+  function totals(meals) {
+    var T = { k: 0, p: 0, c: 0, f: 0 }, i, j, x;
+    for (i = 0; i < meals.length; i++) {
+      for (j = 0; j < meals[i].items.length; j++) {
+        x = rowOf(meals[i].items[j].ing, meals[i].items[j].g);
+        T.k += x.k; T.p += x.p; T.c += x.c; T.f += x.f;
+      }
+    }
+    return T;
+  }
+  function devs(t, meals) {
+    var T = totals(meals);
+    return { T: T, d: { k: (T.k - t.kcal) / t.kcal * 100, p: (T.p - t.p) / t.p * 100,
+                        c: (T.c - t.c) / t.c * 100, f: (T.f - t.f) / t.f * 100 } };
+  }
+
+  function daySolve(t, dayIndex, over) {
+    var meals = [], j, d, r, i, it, slot, p, items;
+    for (j = 0; j < SPLIT.length; j++) {
+      slot = SPLIT[j][0];
+      p = pool(slot);
+      if (!p.length) continue;
+      d = p[dayIndex % p.length];
+      if (over && over[slot]) { var alt = dishById(over[slot]); if (alt) d = alt; }
+      r = dishAt(d, t.kcal * slotPct(slot) / 100);
+      items = [];
+      for (i = 0; i < r.items.length; i++) {
+        it = r.items[i];
+        items.push({ ing: it.ing, g: it.g, grp: (d.items[i] && d.items[i][3]) || 'v' });
+      }
+      meals.push({ slot: slot, dish: d, items: items, target: r0(t.kcal * slotPct(slot) / 100) });
+    }
+    var tgt = [t.p, t.c, t.f], round, k, m, A, fixed, b, x, gi, vals, sol, mult;
+    for (round = 0; round < 6; round++) {
+      A = [[0, 0, 0], [0, 0, 0], [0, 0, 0]];
+      fixed = [0, 0, 0];
+      for (m = 0; m < meals.length; m++) {
+        for (i = 0; i < meals[m].items.length; i++) {
+          it = meals[m].items[i];
+          x = rowOf(it.ing, it.g);
+          gi = gidx(it.grp);
+          vals = [x.p, x.c, x.f];
+          for (k = 0; k < 3; k++) {
+            if (gi >= 0) A[k][gi] += vals[k]; else fixed[k] += vals[k];
+          }
+        }
+      }
+      b = [tgt[0] - fixed[0], tgt[1] - fixed[1], tgt[2] - fixed[2]];
+      sol = solve3(A, b);
+      if (!sol) break;
+      for (m = 0; m < meals.length; m++) {
+        for (i = 0; i < meals[m].items.length; i++) {
+          it = meals[m].items[i];
+          gi = gidx(it.grp);
+          if (gi < 0) continue;
+          mult = Math.max(0.45, Math.min(2.0, sol[gi]));
+          it.g = Math.max(0, it.g * mult);
+        }
+      }
+      if (round === 5) {
+        for (m = 0; m < meals.length; m++) {
+          for (i = 0; i < meals[m].items.length; i++) {
+            meals[m].items[i].g = Math.max(1, Math.round(meals[m].items[i].g));
+          }
+        }
+      }
+    }
+    /* a gram at a time on the biggest item of whichever number is furthest off,
+       calories included, until all four sit inside the target */
+    var pass, dv, worstK, worstV, cand, perG, grp, step;
+    for (pass = 0; pass < 120; pass++) {
+      dv = devs(t, meals).d;
+      worstK = 'k'; worstV = dv.k;
+      if (Math.abs(dv.p) > Math.abs(worstV)) { worstK = 'p'; worstV = dv.p; }
+      if (Math.abs(dv.c) > Math.abs(worstV)) { worstK = 'c'; worstV = dv.c; }
+      if (Math.abs(dv.f) > Math.abs(worstV)) { worstK = 'f'; worstV = dv.f; }
+      if (Math.abs(worstV) <= 0.9) break;
+      grp = worstK === 'k' ? 'c' : worstK;
+      cand = null;
+      for (m = 0; m < meals.length; m++) {
+        for (i = 0; i < meals[m].items.length; i++) {
+          it = meals[m].items[i];
+          if (it.grp !== grp) continue;
+          if (!cand || it.g > cand.g) cand = it;
+        }
+      }
+      if (!cand) break;
+      perG = (grp === 'c' ? ing(cand.ing).c : ing(cand.ing)[grp]) / 100;
+      if (!(perG > 0)) break;
+      step = worstV > 0 ? -1 : 1;
+      cand.g = Math.max(1, cand.g + step);
+    }
+    var out = [], tot = { k: 0, p: 0, c: 0, f: 0 }, rows, mt, aw;
+    for (m = 0; m < meals.length; m++) {
+      rows = [];
+      for (i = 0; i < meals[m].items.length; i++) {
+        it = meals[m].items[i];
+        rows.push({ ing: it.ing, g: it.g, n: rowOf(it.ing, it.g) });
+      }
+      mt = sum(rows.map(function (e) { return e.n; }));
+      aw = atwater(mt);
+      out.push({ slot: meals[m].slot, dish: meals[m].dish, items: rows, m: mt, target: meals[m].target,
+                 delta: mt.k ? (aw - mt.k) / mt.k * 100 : 0,
+                 ok: mt.k ? Math.abs((aw - mt.k) / mt.k * 100) <= 5 : false });
+      tot.k += mt.k; tot.p += mt.p; tot.c += mt.c; tot.f += mt.f;
+    }
+    return { meals: out, tot: tot };
+  }
+
+  function plan(t, over) {
+    var days = [], i, d;
+    for (i = 0; i < 7; i++) {
+      d = daySolve(t, i, over && over[i + 1]);
+      days.push({ n: i + 1, meals: d.meals, k: r0(d.tot.k), p: r0(d.tot.p), c: r0(d.tot.c), f: r0(d.tot.f) });
+    }
+    return days;
+  }
+
+  /* swaps: same slot, within 80 kcal of the dish's own portion, at least its protein */
+  function swapsFor(dish, t) {
+    var kcal = t.kcal * slotPct(dish.slot) / 100, base = dishAt(dish, kcal).m;
+    var out = [], p = pool(dish.slot), i, d, m;
+    for (i = 0; i < p.length; i++) {
+      d = p[i];
+      if (d.id === dish.id) continue;
+      m = dishAt(d, kcal).m;
+      if (Math.abs(m.k - base.k) <= 80 && m.p >= base.p - 0.5) {
+        out.push({ dish: d, k: r0(m.k), p: r1(m.p) });
+      }
+    }
+    out.sort(function (a, b) { return Math.abs(a.k - base.k) - Math.abs(b.k - base.k); });
+    return out.slice(0, 4);
+  }
+
+  window.__DIET = { target: target, plan: plan, daySolve: daySolve, dishAt: dishAt, swapsFor: swapsFor, ing: ing, D: D,
+                    trainDays: trainDays, latestWeight: latestWeight, storedHeight: storedHeight };
+  window.__DIET_STR = function (l) { return S[l] || S.ar; };
+  window.__DIET_T = T;
+})();
+
+/* ---------- the screen ---------- */
+(function () {
+  var E = window.__DIET;
+  var PROF = 'yasin-diet-prof-v1', DAY_KEY = 'yasin-diet-day-v1';
+  var st = { day: 1, step: 0, swap: null, over: {}, draft: { w: null, h: null, a: null, g: 'cut', init: 0 } };
+  var ICON = {
+    breakfast: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
+    lunch: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M12 7.5V4"/><path d="M9 3.5h6"/></svg>',
+    snack: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M12 8c3.2 0 5.5 2.6 5.5 6.2 0 3.4-2.3 6.3-5.5 6.3s-5.5-2.9-5.5-6.3C6.5 10.6 8.8 8 12 8z"/><path d="M12 8c0-2 1.4-3.6 3.4-3.6"/></svg>',
+    dinner: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="8"/><circle cx="12" cy="12" r="3.2"/></svg>'
+  };
+  var SLOTLBL = { breakfast: 'mealB', lunch: 'mealL', snack: 'mealS', dinner: 'mealD' };
+
+  function T(k, v) { return window.__DIET_T ? window.__DIET_T(k, v) : k; }
+  function byId(id) { return document.getElementById(id); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function readJSON(k, f) { try { var r = localStorage.getItem(k); if (!r) return f; var v = JSON.parse(r); return v === null ? f : v; } catch (e) { return f; } }
+  function writeJSON(k, v) { try { localStorage.setItem(k, JSON.stringify(v)); return true; } catch (e) { return false; } }
+  function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+  function r0(x) { return Math.round(x); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function lang() { try { return window.__LANG ? window.__LANG() : 'ar'; } catch (e) { return 'ar'; } }
+  function L(key, vars) {
+    var d = window.__DIET_STR ? window.__DIET_STR(lang()) : {};
+    var s = d[key] || key;
+    if (vars) for (var p in vars) if (vars.hasOwnProperty(p)) s = s.split('{' + p + '}').join(vars[p]);
+    return s;
+  }
+  function dateOf(i) {
+    var d = new Date(); d.setDate(d.getDate() + i);
+    return { n: d.getDate(), wd: d.getDay() };
+  }
+  function wdName(i) {
+    var names = lang() === 'ar'
+      ? ['الأحد', 'الاتنين', 'التلات', 'الأربع', 'الخميس', 'الجمعة', 'السبت']
+      : ['Sun', 'Mon', 'Tue', 'Wed', 'Thu', 'Fri', 'Sat'];
+    return names[i];
+  }
+
+  /* ---------- the four-step ask ---------- */
+  function askHtml() {
+    var d = st.draft, step = st.step, body = '', i;
+    var steps = '';
+    for (i = 0; i < 4; i++) steps += '<i class="' + (i <= step ? 'on' : '') + '"></i>';
+    if (step === 0) {
+      body = '<div class="d-card"><label>' + esc(L('w')) + '</label>' +
+        '<div class="d-field"><input id="d-in" type="number" inputmode="decimal" step="0.1" min="30" max="250" ' +
+        'placeholder="—" value="' + (d.w === null ? '' : d.w) + '" aria-label="' + esc(L('w')) + '"><span>' + esc(L('kg')) + '</span></div></div>';
+    } else if (step === 1) {
+      body = '<div class="d-card"><label>' + esc(L('h')) + '</label>' +
+        '<div class="d-field"><input id="d-in" type="number" inputmode="decimal" step="1" min="120" max="230" ' +
+        'placeholder="—" value="' + (d.h === null ? '' : d.h) + '" aria-label="' + esc(L('h')) + '"><span>' + esc(L('cm')) + '</span></div></div>';
+    } else if (step === 2) {
+      body = '<div class="d-card"><label>' + esc(L('a')) + '</label>' +
+        '<div class="d-field"><input id="d-in" type="number" inputmode="numeric" step="1" min="12" max="90" ' +
+        'placeholder="—" value="' + (d.a === null ? '' : d.a) + '" aria-label="' + esc(L('a')) + '"><span>' + esc(L('yr')) + '</span></div></div>';
+    } else {
+      var gs = [['cut', 'cutS'], ['maintain', 'maintainS'], ['bulk', 'bulkS']], g;
+      body = '<div class="d-card"><label>' + esc(L('g')) + '</label><div class="d-goals">';
+      for (i = 0; i < gs.length; i++) {
+        g = gs[i];
+        body += '<button type="button" class="d-goal' + (d.g === g[0] ? ' on' : '') + '" data-goal="' + g[0] + '">' +
+          '<span class="dot"></span><b>' + esc(L(g[0])) + '</b><em>' + esc(L(g[1])) + '</em></button>';
+      }
+      body += '</div></div>';
+    }
+    return '<div class="d-ask">' +
+      '<div class="hd"><h2>' + esc(L('askH')) + '</h2><p>' + esc(L('askP')) + '</p></div>' +
+      '<div class="d-steps">' + steps + '</div>' + body +
+      '<div class="d-nav">' +
+      (step > 0 ? '<button type="button" id="d-back">' + esc(L('back')) + '</button>' : '') +
+      '<button type="button" class="pri" id="d-next">' + esc(step === 3 ? L('done') : L('next')) + '</button>' +
+      '</div><p class="d-fine">' + esc(L('step', { n: step + 1 })) + ' · ' + esc(L('fine')) + '</p></div>';
+  }
+
+  function askWire() {
+    var inp = byId('d-in'), nx = byId('d-next'), bk = byId('d-back');
+    if (inp) {
+      inp.addEventListener('keydown', function (e) {
+        if (e.key === 'Enter' || e.keyCode === 13) { e.preventDefault(); nx.click(); }
+      }, false);
+    }
+    if (bk) bk.addEventListener('click', function () { st.step = Math.max(0, st.step - 1); paint(); }, false);
+    if (nx) nx.addEventListener('click', function () {
+      var d = st.draft;
+      if (st.step === 0) {
+        var w = num(inp.value);
+        if (w === null || w < 30 || w > 250) { inp.focus(); return; }
+        d.w = r1(w);
+      } else if (st.step === 1) {
+        var h = num(inp.value);
+        if (h === null || h < 120 || h > 230) { inp.focus(); return; }
+        d.h = r1(h);
+      } else if (st.step === 2) {
+        var a = num(inp.value);
+        if (a === null || a < 12 || a > 90) { inp.focus(); return; }
+        d.a = r0(a);
+      } else {
+        writeJSON(PROF, { a: d.a, g: d.g, s: new Date().toISOString().slice(0, 10) });
+        st.step = 0;
+        paint();
+        return;
+      }
+      st.step++;
+      paint();
+    }, false);
+    var gs = document.querySelectorAll('#view-diet .d-goal');
+    for (var i = 0; i < gs.length; i++) {
+      gs[i].addEventListener('click', function () {
+        st.draft.g = this.getAttribute('data-goal');
+        paint();
+      }, false);
+    }
+  }
+
+  /* ---------- the plan ---------- */
+  function headHtml() {
+    return '<div class="vhead"><h2>' + esc(L('title')) + '</h2><div class="vh-r"><span>' + esc(L('days')) +
+      '</span></div></div>';
+  }
+  function whoHtml(t) {
+    var gl = { cut: 'cut', maintain: 'maintain', bulk: 'bulk' }[t.goal];
+    return '<div class="d-who"><span>' + esc(L('who', { w: r1(t.w), h: r1(t.h), a: t.a, goal: L(gl) })) +
+      '</span><button type="button" id="d-edit">' + esc(L('edit')) + '</button></div>';
+  }
+  function daysHtml() {
+    var h = '<div class="d-days">', i, d;
+    for (i = 0; i < 7; i++) {
+      d = dateOf(i);
+      h += '<button type="button" class="d-day' + (st.day === i + 1 ? ' on' : '') + '" data-day="' + (i + 1) + '">' +
+        esc(wdName(d.wd)) + '<b>' + d.n + '</b></button>';
+    }
+    return h + '</div>';
+  }
+  function mealHtml(day, t, idx) {
+    var m = day.meals[idx], d = m.dish, items = m.items, i, li = '', ix;
+    for (i = 0; i < items.length; i++) {
+      ix = E.ing(items[i].ing);
+      li += '<li><i>•</i><span>' + esc(lang() === 'ar' ? ix.ar : (ix.en || ix.ar)) + ' — <bdi dir="ltr">' + r0(items[i].g) + '</bdi> ' +
+        esc(L('g_')) + '</span></li>';
+    }
+    return '<div class="d-meal"><div class="top"><div class="mt">' +
+      '<div class="k">' + esc(L(SLOTLBL[m.slot])) + '</div>' +
+      '<div class="n">' + esc(lang() === 'ar' ? d.ar : d.en) + '</div>' +
+      '<div class="d-chips"><span class="d-chip"><bdi dir="ltr">' + r0(m.m.k) + '</bdi> <em>' + esc(L('kcal')) + '</em></span>' +
+      '<span class="d-chip"><bdi dir="ltr">' + r1(m.m.p) + '</bdi> <em>' + esc(L('p')) + '</em></span></div>' +
+      '</div><div class="ico">' + ICON[m.slot] + '</div></div>' +
+      '<ul class="d-items">' + li + '</ul>' +
+      '<button type="button" class="d-swap" data-swap="' + idx + '">' + esc(L('swap')) + '</button></div>';
+  }
+
+  function planHtml(t) {
+    var days = E.plan(t, st.over), day = days[st.day - 1] || days[0], i;
+    var tot = { k: 0, p: 0, c: 0, f: 0 };
+    for (i = 0; i < day.meals.length; i++) {
+      tot.k += day.meals[i].m.k; tot.p += day.meals[i].m.p;
+      tot.c += day.meals[i].m.c; tot.f += day.meals[i].m.f;
+    }
+    var pct = Math.min(100, Math.round(tot.k / t.kcal * 100));
+    var h = headHtml() + whoHtml(t) + daysHtml() +
+      '<div class="d-total"><div class="l">' + esc(L('target')) + '</div>' +
+      '<div class="k"><b>' + r0(tot.k) + '</b><i>' + esc(L('kcal')) + '</i><span class="of">' + esc(L('of', { k: t.kcal })) + '</span></div>' +
+      '<div class="d-bar"><i style="width:' + pct + '%"></i></div>' +
+      '<div class="d-macs">' +
+      '<div class="d-mac"><span>' + esc(L('p')) + '</span><b><bdi dir="ltr">' + r0(tot.p) + '</bdi><small>/' + t.p + '</small></b></div>' +
+      '<div class="d-mac"><span>' + esc(L('c')) + '</span><b><bdi dir="ltr">' + r0(tot.c) + '</bdi><small>/' + t.c + '</small></b></div>' +
+      '<div class="d-mac"><span>' + esc(L('f')) + '</span><b><bdi dir="ltr">' + r0(tot.f) + '</bdi><small>/' + t.f + '</small></b></div>' +
+      '</div></div>';
+    for (i = 0; i < day.meals.length; i++) h += mealHtml(day, t, i);
+    h += '<p class="d-note">' + esc(L('atw')) + '</p>';
+    return h;
+  }
+
+  function paint() {
+    var view = byId('view-diet');
+    if (!view) return;
+    var p = readJSON(PROF, null);
+    var ok = p && typeof p === 'object' && num(p.a) !== null && (p.g === 'cut' || p.g === 'maintain' || p.g === 'bulk');
+    if (!ok) {
+      if (!st.draft.init) {
+        st.draft = { w: E.latestWeight ? E.latestWeight() : null,
+                     h: E.storedHeight ? E.storedHeight() : null,
+                     a: null, g: 'cut', init: 1 };
+      }
+      view.innerHTML = askHtml();
+      askWire();
+      return;
+    }
+    var w = (E.latestWeight && E.latestWeight()) || st.draft.w || 75;
+    var hgt = (E.storedHeight && E.storedHeight()) || st.draft.h || 175;
+    var t = E.target(w, hgt, r0(num(p.a)), p.g, (window.__DIET_TD ? window.__DIET_TD() : 5));
+    st.t = t;
+    view.innerHTML = planHtml(t);
+    wirePlan();
+  }
+
+  function wirePlan() {
+    var view = byId('view-diet');
+    var db = view.querySelectorAll('[data-day]');
+    for (var i = 0; i < db.length; i++) {
+      db[i].addEventListener('click', function () {
+        st.day = parseInt(this.getAttribute('data-day'), 10) || 1;
+        writeJSON(DAY_KEY, st.day);
+        paint();
+      }, false);
+    }
+    var ed = byId('d-edit');
+    if (ed) ed.addEventListener('click', function () {
+      st.draft = { w: null, h: null, a: null, g: 'cut', init: 0 };
+      try { localStorage.removeItem(PROF); } catch (e) {}
+      st.step = 0;
+      paint();
+    }, false);
+    var sw = view.querySelectorAll('[data-swap]');
+    for (i = 0; i < sw.length; i++) {
+      sw[i].addEventListener('click', function () { openSwap(parseInt(this.getAttribute('data-swap'), 10)); }, false);
+    }
+  }
+
+  /* ---------- swap sheet ---------- */
+  function openSwap(idx) {
+    var t = st.t, days = E.plan(t, st.over), day = days[st.day - 1];
+    var m = day.meals[idx], dish = m.dish;
+    var opts = E.swapsFor(dish, t);
+    var h = '<div class="d-handle"></div><h3>' + esc(L('swapT', { n: lang() === 'ar' ? dish.ar : dish.en })) + '</h3>' +
+      '<p>' + esc(L('swapS')) + '</p>';
+    if (!opts.length) h += '<div class="d-opt"><div class="t"><b>' + esc(L('none')) + '</b></div></div>';
+    for (var i = 0; i < opts.length; i++) {
+      h += '<button type="button" class="d-opt" data-pick="' + opts[i].dish.id + '"><div class="t"><b>' +
+        esc(lang() === 'ar' ? opts[i].dish.ar : opts[i].dish.en) + '</b><span><bdi dir="ltr">' + opts[i].k + '</bdi> ' +
+        esc(L('kcal')) + ' · ' + esc(L('p')) + ' <bdi dir="ltr">' + opts[i].p + '</bdi> ' + esc(L('g_')) + '</span></div>' +
+        '<div class="v"></div></button>';
+    }
+    h += '<button type="button" class="d-cancel" id="d-cancel">' + esc(L('cancel')) + '</button>';
+    var scrim = byId('d-scrim'), sheet = byId('d-sheet');
+    if (!scrim || !sheet) return;
+    sheet.innerHTML = h;
+    scrim.className = 'd-scrim on'; sheet.className = 'd-sheet on';
+    var picks = sheet.querySelectorAll('[data-pick]');
+    for (i = 0; i < picks.length; i++) {
+      picks[i].addEventListener('click', function () {
+        var id = this.getAttribute('data-pick');
+        st.over[st.day] = st.over[st.day] || {};
+        st.over[st.day][m.slot] = id;
+        closeSwap(); paint();
+      }, false);
+    }
+    byId('d-cancel').addEventListener('click', closeSwap, false);
+    scrim.addEventListener('click', closeSwap, false);
+  }
+  function closeSwap() {
+    byId('d-scrim').className = 'd-scrim';
+    byId('d-sheet').className = 'd-sheet';
+  }
+
+  window.__dietRender = paint;
+  window.__DIET_TD = function () {
+    try { return E.trainDays ? E.trainDays() : 5; } catch (e) { return 5; }
+  };
+
+  function boot() {
+    st.day = parseInt(readJSON(DAY_KEY, 1), 10) || 1;
+    if (st.day < 1 || st.day > 7) st.day = 1;
+    paint();
+    var lb = document.querySelectorAll('.lang');
+    for (var i = 0; i < lb.length; i++) {
+      lb[i].addEventListener('click', function () {
+        window.setTimeout(function () { var v = byId('view-diet'); if (v && !v.hidden) paint(); }, 30);
+      }, false);
+    }
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
 })();
 
 /* Day by day: the plan shows one card per training day, tapping a day opens it,
