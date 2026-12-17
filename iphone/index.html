@@ -226,7 +226,7 @@ img{border:0}
 .clear-ticks{width:100%;margin-top:6px;background:none;border:0;color:#6E7975;font-size:12px;
   font-family:inherit;padding:7px 0}
 .clear-ticks:active{color:#D7FF3F}
-#view-plan{padding-bottom:44px}
+#view-plan{padding-bottom:54px}
 
 /* keep toasts above the tab bar */
 .toast{bottom:calc(96px + env(safe-area-inset-bottom,0px))}
@@ -378,6 +378,7 @@ html[dir="rtl"] .pnote,html[dir="rtl"] .foot{letter-spacing:0}
 
 /* ---------- never let content sit under the tab bar ---------- */
 .wrap{padding-bottom:calc(118px + env(safe-area-inset-bottom,0px))}
+#view-progs,#view-track{padding-bottom:54px}
 .tabs button{white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
 html[dir="rtl"] .tabs button{font-size:12.5px;letter-spacing:.02em}
 
@@ -766,6 +767,17 @@ html[dir=rtl] .pnm{align-items:flex-end}
 .danger{width:100%;margin-top:4px;padding:12px;border-radius:12px;background:rgba(255,138,76,.09);
   border:1px solid rgba(255,138,76,.32);color:#FF8A4C;font-family:inherit;font-size:12.5px;line-height:1.35}
 .danger.warn{background:rgba(255,138,76,.2);border-color:rgba(255,138,76,.6)}
+.wafb{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;box-sizing:border-box;
+  margin:14px 0 6px;padding:13px 14px;border-radius:14px;background:#25D366;color:#04170C;
+  font-size:13px;font-weight:900;text-decoration:none;font-family:inherit}
+.wafb svg{flex:none;width:19px;height:19px}
+.wafb:active{background:#1FBE5B}
+
+.wafab{position:fixed;left:12px;bottom:66px;z-index:44;width:42px;height:42px;border-radius:50%;
+  background:#25D366;color:#04170C;display:flex;align-items:center;justify-content:center;
+  box-shadow:0 6px 18px rgba(0,0,0,.45);text-decoration:none}
+.wafab svg{width:23px;height:23px}
+.wafab[hidden]{display:none}
 
 /* Rest timer card, exercise history sheet and share card. */
 
@@ -929,7 +941,7 @@ a.infopay{text-decoration:none;display:flex;align-items:center;justify-content:c
 .cal-left #cal-of{font-size:12px;color:#7C8783;margin-inline-start:2px}
 
 /* ---------- diet plan (mockup) ---------- */
-#view-diet{padding-bottom:120px}
+#view-diet{padding-bottom:54px}
 .d-days{display:flex;gap:6px;padding:6px 14px 10px}
 .d-day{flex:1 1 0;text-align:center;border:1px solid rgba(255,255,255,.09);background:#0E1315;
   color:#8A9691;border-radius:12px;padding:8px 0;font-family:inherit;font-size:12px;font-weight:700}
@@ -1208,7 +1220,7 @@ body.dv-page .updbar,body.dv-page #prog-days:not(.dv-holding){display:none!impor
 body.dv-page #mine-days .day:not(.dv-open),body.dv-page #prog-days .day:not(.dv-open){display:none}
 body.dv-page #mine-days,body.dv-page #prog-days{margin-top:0}
 body.dv-page .day.dv-open{margin:0;border-radius:0;border-left:none;border-right:none;padding-top:0;min-height:60vh}
-body.dv-page .wrap{padding-bottom:calc(110px + env(safe-area-inset-bottom,0px))}
+body.dv-page .wrap{padding-bottom:calc(172px + env(safe-area-inset-bottom,0px))}
 .dp-top{position:sticky;top:0;z-index:40;display:flex;align-items:center;gap:10px;
   background:rgba(10,12,13,.97);border-bottom:1px solid rgba(255,255,255,.07);
   padding:calc(10px + env(safe-area-inset-top,0px)) 12px 10px;margin:0 -13px 6px}
@@ -1932,6 +1944,8 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
       '<label class="acct-lab"><span>' + esc(T('prof.name')) + '</span>' +
         '<input id="p-name" type="text" maxlength="24" value="' + esc(p.name) + '"></label>' +
       '<button type="button" class="acct-go" id="p-save">' + esc(T('prof.save')) + '</button>' +
+      '<a class="wafb" id="p-fb" href="' + fbHref() + '" target="_blank" rel="noopener">' + WA_SVG +
+        '<span>' + esc(T('prof.fb.btn')) + '</span></a>' +
       '<div class="sect">' + esc(T('prof.switch')) + '</div>' +
       rows +
       '<button type="button" class="pnew" id="p-new">+ ' + esc(T('prof.new')) + '</button>' +
@@ -1941,10 +1955,59 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
     paintSheetAvatar();
     var s = el('prof');
     if (s) s.hidden = false;
+    fabSync();
   }
+  /* «قول رأيك»: WhatsApp to his own number, with the version and the program
+     already in the message so he knows what the person is talking about. */
+  var FB_NUMBER = '201223597815';
+  var WA_SVG = '<svg viewBox="0 0 24 24" fill="currentColor" aria-hidden="true">' +
+    '<path d="M12.04 2C6.6 2 2.2 6.4 2.2 11.84c0 1.74.46 3.44 1.32 4.94L2 22l5.36-1.4a9.8 9.8 0 0 0 4.68 1.2h.01c5.43 0 9.84-4.4 9.84-9.84 0-2.63-1.02-5.1-2.88-6.96A9.78 9.78 0 0 0 12.04 2zm0 17.9a8.1 8.1 0 0 1-4.13-1.13l-.3-.18-3.07.8.82-3-.19-.3a8.07 8.07 0 0 1-1.24-4.3c0-4.48 3.65-8.12 8.13-8.12 2.17 0 4.2.85 5.74 2.38a8.07 8.07 0 0 1 2.38 5.75c0 4.48-3.65 8.12-8.13 8.12z"/>' +
+    '<path d="M17.5 14.4c-.3-.15-1.75-.86-2.02-.96-.27-.1-.47-.15-.66.15-.2.3-.76.96-.93 1.16-.17.2-.34.22-.63.07-.3-.15-1.25-.46-2.38-1.47-.88-.78-1.47-1.75-1.64-2.05-.17-.3-.02-.46.13-.6.13-.13.3-.35.45-.52.15-.17.2-.3.3-.5.1-.2.05-.37-.02-.52-.07-.15-.66-1.6-.9-2.18-.24-.58-.48-.5-.66-.5h-.56c-.2 0-.5.07-.76.37-.26.3-1 .97-1 2.37 0 1.4 1.02 2.75 1.16 2.94.15.2 2 3.18 4.86 4.34 2.86 1.16 2.86.77 3.38.72.52-.05 1.68-.68 1.92-1.35.24-.66.24-1.23.17-1.35-.07-.12-.27-.2-.56-.34z"/>' +
+    '</svg>';
+  function fbHref() {
+    var v = (window.__VNAME || '') + (window.__VCODE ? ' (' + window.__VCODE + ')' : '');
+    var prog = '', id = '', L = window.__PROGRAMS || [], i;
+    try {
+      var a = JSON.parse(localStorage.getItem('yasin-active-v1') || 'null') || {};
+      id = a.id || '';
+    } catch (e) { id = ''; }
+    if (id === 'mine') prog = T('prof.fb.mine');
+    else if (id) {
+      for (i = 0; i < L.length; i++) if (L[i].id === id) { prog = L[i].name || id; break; }
+      if (!prog) prog = id;
+    }
+    var msg = T('prof.fb.msg', { v: v, p: prog || T('prof.fb.none') });
+    return 'https://wa.me/' + FB_NUMBER + '?text=' + encodeURIComponent(msg);
+  }
+
+  /* the floating WhatsApp button: on every screen, not inside the profile sheet */
+  var fab = null;
+  function fabEl() {
+    if (fab && document.body && document.body.contains(fab)) return fab;
+    fab = document.createElement('a');
+    fab.id = 'wafab';
+    fab.className = 'wafab';
+    fab.setAttribute('target', '_blank');
+    fab.setAttribute('rel', 'noopener');
+    fab.setAttribute('aria-label', T('prof.fb.btn'));
+    fab.innerHTML = WA_SVG;
+    fab.addEventListener('click', function () { fab.setAttribute('href', fbHref()); }, false);
+    if (document.body) document.body.appendChild(fab);
+    return fab;
+  }
+  function fabSync() {
+    if (!document.body) return;
+    var e = fabEl(), p = cur(), s = el('prof');
+    var sheetOpen = !!(s && !s.hidden);
+    e.setAttribute('href', fbHref());
+    e.hidden = !p || sheetOpen;
+  }
+  window.__FABSYNC = fabSync;
+
   function closeSheet() {
     var s = el('prof');
     if (s) s.hidden = true;
+    fabSync();
   }
 
   function saveSheet() {
@@ -2080,6 +2143,7 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
     }
 
     if (!p) openGate();
+    fabSync();
   }
 
   if (document.readyState === 'loading') {
@@ -2704,6 +2768,11 @@ installEnhancer();
       'prof.this': 'This profile',
       'prof.reset': 'Reset this profile',
       'prof.reset.confirm': 'Tap again to erase its numbers and photos',
+      'prof.fb': 'Send your feedback',
+      'prof.fb.btn': 'Send your feedback on WhatsApp',
+      'prof.fb.msg': 'My feedback on S Plans \u2014 version {v} \u00b7 program: {p}\n\n',
+      'prof.fb.none': 'no program', 'prof.fb.mine': 'my own program',
+
       'prof.chg': 'Change photo',
       'prof.you': 'CURRENT',
       'prof.saved': 'Saved',
@@ -2812,6 +2881,11 @@ installEnhancer();
       'adm.none': 'No programs unlocked',
       'adm.joined': 'Joined {d}',
       'adm.act.title': 'Activity',
+      'adm.fun.title': 'Diet questions',
+      'adm.fun.line': 'Started {s} \u00b7 finished {d} \u00b7 most stop at question {k}',
+      'adm.fun.none': 'Nobody has started the diet questions yet.',
+      'adm.fun.from': 'from this phone', 'adm.fun.all': 'from all accounts',
+
       'adm.act.open': 'opened',
       'adm.act.unlock': 'unlocked',
       'adm.act.none': 'No activity yet.',
@@ -2934,6 +3008,11 @@ installEnhancer();
       'prof.this': '\u0627\u0644\u0645\u0644\u0641 \u0627\u0644\u062d\u0627\u0644\u064a',
       'prof.reset': '\u062a\u0635\u0641\u064a\u0631 \u0627\u0644\u0645\u0644\u0641',
       'prof.reset.confirm': '\u0627\u0636\u063a\u0637 \u0645\u0631\u0629 \u062a\u0627\u0646\u064a\u0629 \u0644\u0645\u0633\u062d \u0623\u0631\u0642\u0627\u0645\u0647 \u0648\u0635\u0648\u0631\u0647',
+      'prof.fb': '\u0642\u0648\u0644 \u0631\u0623\u064a\u0643',
+      'prof.fb.btn': '\u0642\u0648\u0644 \u0631\u0623\u064a\u0643 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628',
+      'prof.fb.msg': '\u0631\u0623\u064a\u064a \u0641\u064a \u062a\u0637\u0628\u064a\u0642 S Plans \u2014 \u0627\u0644\u0646\u0633\u062e\u0629 {v} \u00b7 \u0627\u0644\u062c\u062f\u0648\u0644: {p}\n\n',
+      'prof.fb.none': '\u0645\u0646 \u063a\u064a\u0631 \u062c\u062f\u0648\u0644', 'prof.fb.mine': '\u062c\u062f\u0648\u0644\u064a',
+
       'prof.chg': '\u062a\u063a\u064a\u064a\u0631 \u0627\u0644\u0635\u0648\u0631\u0629',
       'prof.you': '\u0627\u0644\u062d\u0627\u0644\u064a',
       'prof.saved': '\u062a\u0645 \u0627\u0644\u062d\u0641\u0638',
@@ -3042,6 +3121,11 @@ installEnhancer();
       'adm.none': '\u0645\u0641\u064a\u0634 \u0628\u0631\u0627\u0645\u062c \u0645\u0641\u062a\u0648\u062d\u0629',
       'adm.joined': '\u0627\u062a\u0633\u062c\u0644 {d}',
       'adm.act.title': '\u0627\u0644\u0646\u0634\u0627\u0637',
+      'adm.fun.title': '\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062f\u0627\u064a\u062a',
+      'adm.fun.line': '\u0628\u062f\u0623\u0648\u0627 {s} \u00b7 \u0643\u0645\u0651\u0644\u0648\u0627 {d} \u00b7 \u0623\u0643\u062a\u0631 \u0648\u0642\u0641\u0629 \u0639\u0646\u062f \u0633\u0624\u0627\u0644 {k}',
+      'adm.fun.none': '\u0644\u0633\u0647 \u0645\u062d\u062f\u0634 \u0628\u062f\u0623 \u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062f\u0627\u064a\u062a.',
+      'adm.fun.from': '\u0645\u0646 \u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646 \u062f\u0647', 'adm.fun.all': '\u0645\u0646 \u0643\u0644 \u0627\u0644\u062d\u0633\u0627\u0628\u0627\u062a',
+
       'adm.act.open': '\u0641\u062a\u062d',
       'adm.act.unlock': '\u0641\u062a\u062d \u0628\u0643\u0648\u062f',
       'adm.act.none': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0646\u0634\u0627\u0637.',
@@ -4833,7 +4917,7 @@ window.__PROGSV = 1;
     'yasin-cal-v1', 'yasin-food-v1', 'yasin-water-v1', 'yasin-water-goal-v1',
     'yasin-water-rem-v1', 'yasin-sessions-log-v1', 'yasin-hist-v1', 'yasin-done-v1',
     /* the diet profile: age and goal; weight and height come from the tracking keys */
-    'yasin-diet-prof-v1',
+    'yasin-diet-prof-v1', 'yasin-diet-funnel-v1',
     TS_KEY
   ];
 
@@ -5741,8 +5825,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 94;
-window.__VNAME = '1.47.8';
+window.__VCODE = 97;
+window.__VNAME = '1.47.11';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -5827,6 +5911,7 @@ window.__VNAME = '1.47.8';
     fb1: 'Full Body 1 Day', fb2: 'Full Body 2 Day', home: 'Home Workout', ppl6: 'Push Pull Legs 6 Days',
     ppl5tl: 'PPL Torso Limbs' };
   var rows = null, busy = false, timer = null, failed = false;
+  var fun = null;
   var codes = null, codesFailed = false, codeBusy = false, editing = null, tab = 'accounts';
   var coachRows = null, ccEditing = null;
   var actRows = null;
@@ -5897,6 +5982,7 @@ window.__VNAME = '1.47.8';
 
   function draw() {
     var body = byId('admin-body'), cnt = byId('admin-count');
+    /* the diet-question funnel, from the server when it can answer, else this phone */
     if (!body) return;
     if (openUser && !failed) return drawAccount();
     if (failed) { body.innerHTML = '<p class="hint">' + esc(T('adm.err')) + '</p>'; return; }
@@ -5906,8 +5992,15 @@ window.__VNAME = '1.47.8';
     var accts = rows, withProg = 0, i;
     for (i = 0; i < accts.length; i++) if (accts[i].progs.length) withProg++;
     if (cnt) cnt.textContent = T('adm.count', { n: accts.length, k: withProg });
-    if (!accts.length) { body.innerHTML = '<p class="hint">' + esc(T('adm.empty')) + '</p>'; return; }
-    var h = '', j, a, it, act = actMap(), k, r0;
+    var funCard = '';
+    if (fun && fun.s) {
+      funCard = '<div class="adm-card adm-act"><p class="adm-act-h">' + esc(T('adm.fun.title')) + '</p>' +
+           '<div class="adm-act-line on">' +
+           esc(T('adm.fun.line', { s: fun.s, d: fun.d || 0, k: topStop(fun.stops || {}) })) +
+           ' \u00b7 ' + esc(T(fun.local ? 'adm.fun.from' : 'adm.fun.all')) + '</div></div>';
+    }
+    if (!accts.length) { body.innerHTML = funCard + '<p class="hint">' + esc(T('adm.empty')) + '</p>'; return; }
+    var h = funCard, j, a, it, act = actMap(), k, r0;
     if (actRows && actRows.length) {
       h += '<div class="adm-card adm-act"><p class="adm-act-h">' + esc(T('adm.act.title')) + '</p>';
       for (k = 0; k < actRows.length && k < 6; k++) {
@@ -6188,11 +6281,37 @@ window.__VNAME = '1.47.8';
     else { openUser = null; }
   }
 
+  function topStop(stops) {
+    var best = 0, at = 0, k;
+    for (k in stops) if (stops.hasOwnProperty(k)) {
+      if (stops[k] > best) { best = stops[k]; at = parseInt(k, 10) || 0; }
+    }
+    return at;
+  }
+  function localFun() {
+    try {
+      var f = JSON.parse(localStorage.getItem('yasin-diet-funnel-v1') || 'null');
+      if (f && typeof f === 'object') { f.local = 1; return f; }
+    } catch (e) {}
+    return null;
+  }
+  function loadFun() {
+    fun = null;
+    if (!window.__RPC) { fun = localFun(); return; }
+    rpc('admin_funnel', {}).then(function (res) {
+      var r = res;
+      if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = null; } }
+      if (r && typeof r === 'object') fun = r; else fun = localFun();
+      draw();
+    }).catch(function () { fun = localFun(); draw(); });
+  }
+
   function load() {
     rows = null;
     failed = false;
     draw();
     loadAct();
+    loadFun();
     rpc('admin_accounts', {}).then(function (list) {
       rows = norm((list instanceof Array) ? list : []);
       failed = false;
@@ -8685,6 +8804,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         writeJSON(PROF, { a: d.a, g: d.g, act: d.act, td: d.td, sl: d.sl, tm: d.tm,
                           disD: d.disD, disI: d.disI, alg: d.alg,
                           s: new Date().toISOString().slice(0, 10) });
+        funDone();
         st.step = 0;
         startBuild();
         return;
@@ -8919,6 +9039,36 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     return h;
   }
 
+  /* ---------- where people stop in the diet questions ----------
+     One small record on the phone: how many started, how many finished, and
+     which question each unfinished run stopped on. It travels with the account
+     like everything else (it is in SYNC_KEYS) so it can be read later. */
+  var FKEY = 'yasin-diet-funnel-v1';
+  function funRead() {
+    var f = readJSON(FKEY, null);
+    if (!f || typeof f !== 'object') f = { s: 0, d: 0, last: 0, stops: {}, at: '' };
+    if (!f.stops || typeof f.stops !== 'object') f.stops = {};
+    return f;
+  }
+  function funWrite(f) { f.at = new Date().toISOString(); writeJSON(FKEY, f); }
+  var FUN_GAP = 15 * 60000;   /* a run left alone this long counts as a new one */
+  function funStep(step) {
+    var f = funRead(), n = r0(step) + 1, gap = 1e12;
+    if (f.at) { var t0 = Date.parse(f.at); if (!isNaN(t0)) gap = Date.now() - t0; }
+    if (!f.open || gap > FUN_GAP) {
+      if (f.open && f.last) f.stops[String(f.last)] = (f.stops[String(f.last)] || 0) + 1;
+      f.s = (f.s || 0) + 1; f.open = 1; f.last = 1;
+    }
+    if (n > (f.last || 0)) f.last = n;
+    funWrite(f);
+  }
+  function funDone() {
+    var f = funRead();
+    f.d = (f.d || 0) + 1; f.open = 0; f.last = 0;
+    funWrite(f);
+  }
+  window.__DIETFUN = { read: funRead };
+
   function paint() {
     var view = byId('view-diet');
     if (!view) return;
@@ -8937,6 +9087,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       E.setFilter([], [], []);
       view.innerHTML = askHtml();
       askWire();
+      funStep(st.step || 0);
       return;
     }
     var pr = E.prof();
