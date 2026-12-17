@@ -1061,6 +1061,44 @@ a.infopay{text-decoration:none;display:flex;align-items:center;justify-content:c
 #view-diet .d-card .d-chipbtn{font-size:11px;padding:6px 10px;border-radius:999px}
 #view-diet .d-card .d-chipsrow{gap:5px}
 #view-diet .d-sub{margin:10px 0 6px}
+/* training / rest tag under the day number */
+.d-day .d-tag{display:block;font-style:normal;font-size:8.5px;font-weight:800;margin-top:2px;color:#5E686C;letter-spacing:.2px}
+.d-day .d-tag.on{color:#D7FF3F}
+
+/* ---------- ask your plan ---------- */
+.askbtn{display:block;width:calc(100% - 30px);margin:0 15px 12px;padding:13px 14px;border-radius:16px;
+  background:#12171A;border:1px solid rgba(215,255,63,.35);color:#D7FF3F;font-family:inherit;
+  font-size:13px;font-weight:900;text-align:center}
+.ask{position:fixed;inset:0 0 62px 0;z-index:45;background:#0A0C0D;overflow:auto;padding:16px 0 24px;
+  -webkit-overflow-scrolling:touch}
+.ask-hd{display:flex;align-items:center;justify-content:space-between;padding:0 15px 10px}
+.ask-hd h2{font-size:19px;font-weight:900;margin:0;color:#EAF0EE}
+.ask-back{background:transparent;border:1px solid rgba(255,255,255,.12);border-radius:999px;
+  color:#C8D0CE;font-family:inherit;font-size:11px;font-weight:800;padding:6px 11px}
+.ask-lead{margin:0 15px 14px;font-size:12px;line-height:1.9;color:#8A9490}
+.ask-card{background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:20px;padding:14px 13px;margin:0 15px 12px}
+.ask-cap{font-size:10.5px;font-weight:800;color:#6E7975;margin-bottom:10px}
+.ask-qs{display:flex;flex-direction:column;gap:7px}
+.ask-q{display:flex;align-items:center;gap:9px;background:#0E1315;border:1px solid rgba(255,255,255,.09);
+  border-radius:14px;padding:11px 12px;font-family:inherit;font-size:12.5px;font-weight:700;color:#C8D0CE;text-align:start;width:100%}
+.ask-q:active{border-color:#D7FF3F;color:#D7FF3F}
+.ask-q i{flex:none;width:22px;height:22px;border-radius:7px;background:rgba(255,255,255,.06);display:flex;
+  align-items:center;justify-content:center;font-style:normal;font-size:11px;color:#8A9490}
+.ask-ans{background:#12171A;border:1px solid rgba(215,255,63,.35);border-radius:20px;padding:15px 14px;margin:0 15px 10px}
+.ask-ans .top{display:flex;align-items:center;justify-content:space-between;margin-bottom:10px;gap:8px}
+.ask-ans .top b{font-size:13px;font-weight:900;color:#D7FF3F}
+.ask-ans .top em{font-style:normal;font-size:10px;font-weight:800;color:#6E7975;
+  border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:4px 8px;white-space:nowrap}
+.ask-ans p{margin:0 0 9px;font-size:12.5px;line-height:1.95;color:#E2E8E6}
+.ask-ans .opt{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#0E1315;
+  border:1px solid rgba(255,255,255,.08);border-radius:13px;padding:10px 11px;margin-bottom:7px}
+.ask-ans .opt b{font-size:12.5px;font-weight:800;color:#EAF0EE}
+.ask-ans .opt span{font-size:11px;font-weight:700;color:#8A9490;white-space:nowrap}
+.ask-ans .opt span b{color:#D7FF3F;font-size:11.5px}
+.ask-ans .foot{margin-top:11px;padding-top:10px;border-top:1px solid rgba(255,255,255,.07);
+  font-size:10.5px;line-height:1.8;color:#6E7975}
+.ask-back2{display:block;width:100%;margin-top:12px;padding:12px;border-radius:14px;background:#D7FF3F;
+  border:0;color:#0A0C0D;font-family:inherit;font-size:13.5px;font-weight:900}
 
 /* ---------- day by day: plan cards + session ---------- */
 .day.dv-card{padding-bottom:0}
@@ -1402,6 +1440,8 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 </button>
 
 
+
+
 <div class="planbar" id="planbar" hidden>
 <div class="pb-l"><span class="pb-tag" data-i18n="planbar.tag">ACTIVE PLAN</span><b id="pb-name">—</b></div>
 <button type="button" id="pb-back" data-i18n="planbar.back">Back to my plan</button>
@@ -1674,6 +1714,7 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 </div>
 
 <section class="view" id="view-diet" hidden></section>
+
 <div class="d-scrim" id="d-scrim"></div>
 <div class="d-sheet" id="d-sheet"></div>
 <nav class="tabs">
@@ -5730,8 +5771,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 91;
-window.__VNAME = '1.47.5';
+window.__VCODE = 92;
+window.__VNAME = '1.47.6';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -7902,6 +7943,11 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   var BKEY = 'yasin-body-v1';
   var DAY_KEY = 'yasin-diet-day-v1';
   var SPLIT = [['breakfast', 25], ['snack', 10], ['lunch', 30], ['pre', 10], ['dinner', 25]];
+  /* a morning trainer eats the pre-workout meal first, so the same five meals
+     land in a different order on the day */
+  var SPLIT_MORN = [['pre', 10], ['breakfast', 25], ['snack', 10], ['lunch', 30], ['dinner', 25]];
+  var DAY_MODE = { tm: 'night' };
+  function splitOrder() { return DAY_MODE.tm === 'morning' ? SPLIT_MORN : SPLIT; }
 
   var S = {
     ar: {
@@ -7914,6 +7960,11 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       actDesk: 'قاعد أو شغل مكتبي', actErrands: 'مشاوير كتير', actPhysical: 'شغل بدني',
       tdH: 'بتتمرن كام مرة في الأسبوع؟', tdD: 'من غير ما نحسب النشاط مرتين',
       tdNone: 'مش بتمرن', tdN: '{n} أيام',
+      slH: 'التمرين بياخد قد إيه؟', slD: 'مدة الحصة الواحدة، عشان نظبط سعرات يوم التمرين',
+      sl30: '٣٠ دقيقة', sl45: '٤٥ دقيقة', sl60: 'ساعة', sl90: 'ساعة ونص',
+      tmH: 'بتتمرن امتى؟', tmD: 'عشان نحط وجبة قبل التمرين في مكانها الصح',
+      tmMorn: 'الصبح', tmNight: 'بالليل',
+      trainDay: 'تمرين', restDay: 'راحة',
       disH: 'أكل مش بتحبه أو زهقت منه؟', disD: 'اختار اللي مش بتحبه وده مش هيظهر في خطتك ولا في البدائل.',
       disDish: 'أطباق', disIng: 'مكونات', disNone: 'ولا حاجة، كله تمام',
       algH: 'عندك حساسية من؟', algD: 'بنشيل المكون ده من كل طبق، مش الطبق بس.',
@@ -7934,7 +7985,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       maintain: 'ثبات', maintainS: 'نفس الوزن، شكل أحسن',
       bulk: 'تضخيم', bulkS: 'عضل أكتر، سعرات أعلى',
       next: 'كمل', back: 'رجوع', done: 'اعمل الخطة',
-      step: 'خطوة {n} من 8',
+      step: 'خطوة {n} من 10',
       fine: 'الأرقام بتتخزن على تليفونك وبتتبع حسابك لما تسجل دخول.',
       target: 'هدف اليوم', of: 'من {k}',
       p: 'بروتين', c: 'كارب', f: 'دهون',
@@ -7945,7 +7996,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       gapP: 'بروتين أقل {g} جم', gapM: 'بروتين أكتر {g} جم', gapK: '{g} سعرة زيادة',
       none: 'مفيش بديل في الجدول بيطابق الشرط ده',
       cancel: 'إلغاء',
-      edit: 'عدّل بياناتك',
+      edit: 'عدّل بياناتك', ask: 'اسأل خطتك',
       who: '{w} كجم · {h} سم · {a} سنة · {goal}',
       kcal: 'سعرة',
       atw: 'محسوبة من مكونات USDA',
@@ -7965,6 +8016,11 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       actDesk: 'Sitting or office work', actErrands: 'Lots of errands', actPhysical: 'Physical work',
       tdH: 'How many times a week do you train?', tdD: 'Counted once, not twice',
       tdNone: 'I do not train', tdN: '{n} days',
+      slH: 'How long is a session?', slD: 'So a training day gets the calories it needs',
+      sl30: '30 min', sl45: '45 min', sl60: '1 hour', sl90: '1.5 hours',
+      tmH: 'When do you train?', tmD: 'So the pre-workout meal lands in the right place',
+      tmMorn: 'Morning', tmNight: 'Evening',
+      trainDay: 'training', restDay: 'rest',
       disH: 'Anything you do not like?', disD: 'Pick what you do not like and it will not show up in your plan or your swaps.',
       disDish: 'Dishes', disIng: 'Ingredients', disNone: 'Nothing, all good',
       algH: 'Any allergy?', algD: 'We remove the ingredient itself, not just the dish.',
@@ -7985,7 +8041,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       maintain: 'Maintain', maintainS: 'Same weight, better shape',
       bulk: 'Build muscle', bulkS: 'More muscle, more calories',
       next: 'Next', back: 'Back', done: 'Build my plan',
-      step: 'Step {n} of 8',
+      step: 'Step {n} of 10',
       fine: 'Saved on your phone and kept with your account when you sign in.',
       target: 'Today’s target', of: 'of {k}',
       p: 'Protein', c: 'Carbs', f: 'Fat',
@@ -7996,7 +8052,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       gapP: '{g} g less protein', gapM: '{g} g more protein', gapK: '{g} kcal over',
       none: 'No dish in the table meets that rule',
       cancel: 'Cancel',
-      edit: 'Edit your numbers',
+      edit: 'Edit your numbers', ask: 'Ask your plan',
       who: '{w} kg · {h} cm · {a} years · {goal}',
       kcal: 'kcal',
       atw: 'Built from USDA ingredient rows',
@@ -8066,6 +8122,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (g !== 'cut' && g !== 'maintain' && g !== 'bulk') return null;
     var act = (p.act === 'desk' || p.act === 'errands' || p.act === 'physical') ? p.act : 'desk';
     var td = num(p.td); td = (td === null || td < 0 || td > 7) ? 0 : r0(td);
+    var sl = num(p.sl); sl = (sl === 30 || sl === 45 || sl === 60 || sl === 90) ? sl : 60;
+    var tm = (p.tm === 'morning' || p.tm === 'night') ? p.tm : 'night';
     var alg = (p.alg instanceof Array) ? p.alg.slice(0, 8) : [];
     var bad = [], i2;
     for (i2 = 0; i2 < alg.length; i2++) if (!ALG[alg[i2]]) bad.push(alg[i2]);
@@ -8077,7 +8135,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       var old = (p.dis instanceof Array) ? p.dis.slice(0, 200) : [];
       for (var q = 0; q < old.length; q++) (D.ing[old[q]] ? disI : disD).push(old[q]);
     }
-    return { a: r0(a), g: g, act: act, td: td, disD: disD, disI: disI, alg: alg, bad: bad };
+    return { a: r0(a), g: g, act: act, td: td, sl: sl, tm: tm, disD: disD, disI: disI, alg: alg, bad: bad };
   }
 
   /* ---------- the numbers ---------- */
@@ -8180,10 +8238,10 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
      food he excluded. */
   function slots() {
     if (FILTER._slots) return FILTER._slots;
-    var list = [], drop = [], i, s, p, tot = 0;
-    for (i = 0; i < SPLIT.length; i++) {
-      s = SPLIT[i][0]; p = pool(s);
-      if (p.length) { list.push([s, SPLIT[i][1]]); tot += SPLIT[i][1]; }
+    var list = [], drop = [], i, s, p, tot = 0, SO = splitOrder();
+    for (i = 0; i < SO.length; i++) {
+      s = SO[i][0]; p = pool(s);
+      if (p.length) { list.push([s, SO[i][1]]); tot += SO[i][1]; }
       else drop.push(s);
     }
     for (i = 0; i < list.length; i++) list[i][1] = tot > 0 ? list[i][1] * 100 / tot : 0;
@@ -8375,6 +8433,38 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     return { day: best, choice: choice };
   }
 
+  /* training days and rest days do not eat the same: the weekly total stays
+     where his numbers put it, the training day goes up and the rest day down */
+  function trainFlags() {
+    var act = readJSON('yasin-active-v1', null) || {};
+    var id = act && act.id, i, j, p, out, n;
+    if (id && id !== 'mine' && window.__PROGRAMS) {
+      for (i = 0; i < window.__PROGRAMS.length; i++) {
+        p = window.__PROGRAMS[i];
+        if (!p || p.id !== id || !p.days || !p.days.length) continue;
+        out = []; n = p.days.length;
+        for (j = 0; j < 7; j++) {
+          var d = p.days[j % n] || {};
+          out.push(!/rest/i.test(String(d.en || '')));
+        }
+        return out;
+      }
+    }
+    return null;
+  }
+  function dayTarget(t, i) {
+    var base = t.kcal, sh = t.shift || 0, td = t.td || 0;
+    if (!sh || !td || td >= 7) return t;
+    var flags = t.days, isT;
+    if (flags && flags.length === 7) isT = !!flags[i];
+    else isT = Math.floor((i + 1) * td / 7) > Math.floor(i * td / 7);
+    var k = isT ? base + sh : r0(base - sh * td / (7 - td));
+    var c = Math.max(0, r0((k - 4 * t.p - 9 * t.f) / 4));
+    var o = { bmr: t.bmr, tdee: t.tdee, act: t.act, kcal: k, p: t.p, f: t.f, c: c,
+              w: t.w, h: t.h, a: t.a, goal: t.goal, td: td, actKey: t.actKey,
+              shift: sh, days: flags, train: isT };
+    return o;
+  }
   function planDay(t, i, used, over) {
     var fixed = (over && over[i + 1]) || null, r = dayBest(t, i, used, fixed), j, slot, SL = slots();
     for (j = 0; j < SL.length; j++) {
@@ -8386,8 +8476,13 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
              c: r0(r.day.tot.c), f: r0(r.day.tot.f), choice: r.choice };
   }
   function plan(t, over) {
-    var days = [], i, used = {};
-    for (i = 0; i < 7; i++) days.push(planDay(t, i, used, over));
+    var days = [], i, used = {}, dt;
+    for (i = 0; i < 7; i++) {
+      dt = dayTarget(t, i);
+      var d = planDay(dt, i, used, over);
+      d.kcal = dt.kcal; d.train = dt.train;
+      days.push(d);
+    }
     return days;
   }
 
@@ -8422,6 +8517,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
 
   window.__DIET = { target: target, plan: plan, dayBest: dayBest, dishAt: dishAt, prof: prof, swapsFor: swapsFor, ing: ing, D: D,
                     setFilter: setFilter, slots: slots, planDay: planDay, ALG: ALG, SPLIT: SPLIT,
+                    dayTarget: dayTarget, trainFlags: trainFlags, splitOrder: splitOrder,
+                    setDayMode: function (m) { DAY_MODE.tm = m; FILTER._slots = null; },
                     trainDays: trainDays, latestWeight: latestWeight, storedHeight: storedHeight };
   window.__DIET_STR = function (l) { return S[l] || S.ar; };
   window.__DIET_T = T;
@@ -8431,7 +8528,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
 (function () {
   var E = window.__DIET;
   var PROF = 'yasin-diet-prof-v1', DAY_KEY = 'yasin-diet-day-v1';
-  var st = { day: 1, step: 0, swap: null, over: {}, days: null, daysKey: '', draft: { w: null, h: null, a: null, g: 'cut', init: 0 } };
+  var st = { day: 1, step: 0, swap: null, over: {}, days: null, daysKey: '', draft: { w: null, h: null, a: null, g: 'cut', sl: 60, tm: 'night', init: 0 } };
   var ICON = {
     breakfast: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
     lunch: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><path d="M4 11h16a8 8 0 0 1-16 0z"/><path d="M12 7.5V4"/><path d="M9 3.5h6"/></svg>',
@@ -8480,7 +8577,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function askHtml() {
     var d = st.draft, step = st.step, body = '', i;
     var steps = '';
-    for (i = 0; i < 8; i++) steps += '<i class="' + (i <= step ? 'on' : '') + '"></i>';
+    for (i = 0; i < 10; i++) steps += '<i class="' + (i <= step ? 'on' : '') + '"></i>';
     if (step === 0) {
       body = '<div class="d-card"><label>' + esc(L('w')) + '</label>' +
         '<div class="d-field"><input id="d-in" type="number" inputmode="decimal" step="0.1" min="30" max="250" ' +
@@ -8520,6 +8617,24 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       }
       body += '</div></div>';
     } else if (step === 6) {
+      var sls = [['30', 'sl30'], ['45', 'sl45'], ['60', 'sl60'], ['90', 'sl90']], sq;
+      body = '<div class="d-card"><label>' + esc(L('slD')) + '</label><div class="d-goals">';
+      for (i = 0; i < sls.length; i++) {
+        sq = sls[i];
+        body += '<button type="button" class="d-goal' + (String(d.sl) === sq[0] ? ' on' : '') + '" data-sl="' + sq[0] + '">' +
+          '<span class="dot"></span><b>' + esc(L(sq[1])) + '</b></button>';
+      }
+      body += '</div></div>';
+    } else if (step === 7) {
+      var tms = [['morning', 'tmMorn'], ['night', 'tmNight']], tq;
+      body = '<div class="d-card"><label>' + esc(L('tmD')) + '</label><div class="d-goals">';
+      for (i = 0; i < tms.length; i++) {
+        tq = tms[i];
+        body += '<button type="button" class="d-goal' + (d.tm === tq[0] ? ' on' : '') + '" data-tm="' + tq[0] + '">' +
+          '<span class="dot"></span><b>' + esc(L(tq[1])) + '</b></button>';
+      }
+      body += '</div></div>';
+    } else if (step === 8) {
       body = '<div class="d-card"><label>' + esc(L('disIngD')) + '</label>' +
         '<div class="d-sub">' + esc(L('disIng')) + '</div><div class="d-chipsrow">' +
         chipRow(mainIngs(), 'dis-i', d.disI, true, 'ing') + '</div>' +
@@ -8536,13 +8651,14 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       }
       body += '</div></div>';
     }
-    var head = step === 4 ? L('actH') : step === 5 ? L('tdH') : step === 6 ? L('disH') : step === 7 ? L('algH') : L('askH');
+    var head = step === 4 ? L('actH') : step === 5 ? L('tdH') : step === 6 ? L('slH') : step === 7 ? L('tmH')
+      : step === 8 ? L('disH') : step === 9 ? L('algH') : L('askH');
     return '<div class="d-ask">' +
       '<div class="hd"><h2>' + esc(head) + '</h2><p>' + esc(L('askP')) + '</p></div>' +
       '<div class="d-steps">' + steps + '</div>' + body +
       '<div class="d-nav">' +
       (step > 0 ? '<button type="button" id="d-back">' + esc(L('back')) + '</button>' : '') +
-      '<button type="button" class="pri" id="d-next">' + esc(step === 7 ? L('done') : L('next')) + '</button>' +
+      '<button type="button" class="pri" id="d-next">' + esc(step === 9 ? L('done') : L('next')) + '</button>' +
       '</div><p class="d-fine">' + esc(L('step', { n: step + 1 })) + ' · ' + esc(L('fine')) + '</p></div>';
   }
 
@@ -8595,8 +8711,9 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         var a = num(inp.value);
         if (a === null || a < 12 || a > 90) { inp.focus(); return; }
         d.a = r0(a);
-      } else if (st.step === 7) {
-        writeJSON(PROF, { a: d.a, g: d.g, act: d.act, td: d.td, disD: d.disD, disI: d.disI, alg: d.alg,
+      } else if (st.step === 9) {
+        writeJSON(PROF, { a: d.a, g: d.g, act: d.act, td: d.td, sl: d.sl, tm: d.tm,
+                          disD: d.disD, disI: d.disI, alg: d.alg,
                           s: new Date().toISOString().slice(0, 10) });
         st.step = 0;
         startBuild();
@@ -8612,6 +8729,14 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     els = document.querySelectorAll('#view-diet [data-act]');
     for (i = 0; i < els.length; i++) els[i].addEventListener('click', function () {
       d.act = this.getAttribute('data-act'); paint();
+    }, false);
+    els = document.querySelectorAll('#view-diet [data-sl]');
+    for (i = 0; i < els.length; i++) els[i].addEventListener('click', function () {
+      d.sl = parseInt(this.getAttribute('data-sl'), 10); paint();
+    }, false);
+    els = document.querySelectorAll('#view-diet [data-tm]');
+    for (i = 0; i < els.length; i++) els[i].addEventListener('click', function () {
+      d.tm = this.getAttribute('data-tm'); paint();
     }, false);
     els = document.querySelectorAll('#view-diet [data-td]');
     for (i = 0; i < els.length; i++) els[i].addEventListener('click', function () {
@@ -8657,7 +8782,10 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var w = (E.latestWeight && E.latestWeight()) || st.draft.w || 75;
     var hgt = (E.storedHeight && E.storedHeight()) || st.draft.h || 175;
     E.setFilter(pr.disD, pr.disI, pr.alg);
+    if (E.setDayMode) E.setDayMode(pr.tm);
     var t = E.target(w, hgt, pr.a, pr.g, pr.td, pr.act);
+    t.shift = shiftFor(pr.sl);
+    t.days = E.trainFlags ? E.trainFlags() : null;
     st.pr = pr; st.t = t; st.days = null; st.daysKey = '';
     view.innerHTML = buildHtml();
     var t0 = (window.performance && performance.now) ? performance.now() : +new Date();
@@ -8711,14 +8839,18 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function whoHtml(t) {
     var gl = { cut: 'cut', maintain: 'maintain', bulk: 'bulk' }[t.goal];
     return '<div class="d-who"><span>' + esc(L('who', { w: r1(t.w), h: r1(t.h), a: t.a, goal: L(gl) })) +
-      '</span><button type="button" id="d-edit">' + esc(L('edit')) + '</button></div>' + exHtml();
+      '</span><button type="button" id="d-edit">' + esc(L('edit')) + '</button>' +
+      (window.__ASK ? '<button type="button" id="d-ask">' + esc(L('ask')) + '</button>' : '') + '</div>' + exHtml();
   }
-  function daysHtml() {
-    var h = '<div class="d-days">', i, d;
+  function daysHtml(t) {
+    var h = '<div class="d-days">', i, d, dt;
     for (i = 0; i < 7; i++) {
       d = dateOf(i);
+      dt = E.dayTarget ? E.dayTarget(t, i) : t;
       h += '<button type="button" class="d-day' + (st.day === i + 1 ? ' on' : '') + '" data-day="' + (i + 1) + '">' +
-        esc(wdName(d.wd)) + '<b>' + d.n + '</b></button>';
+        esc(wdName(d.wd)) + '<b>' + d.n + '</b>' +
+        (t.shift && t.td && t.td < 7 ? '<i class="d-tag' + (dt.train ? ' on' : '') + '">' +
+          esc(L(dt.train ? 'trainDay' : 'restDay')) + '</i>' : '') + '</button>';
     }
     return h + '</div>';
   }
@@ -8780,6 +8912,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       '<button type="button" class="d-swap" data-unblock="' + esc(disNames.join(',')) + '">' +
       esc(L('dropFix', { a: lbl })) + '</button></div>';
   }
+  /* how many calories a training day adds, from the session length he picked */
+  function shiftFor(sl) { return sl === 30 ? 90 : sl === 45 ? 135 : sl === 90 ? 270 : 180; }
   function planHtml(t) {
     if (!E.slots().length) {
       return headHtml() + whoHtml(t) +
@@ -8793,19 +8927,21 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       tot.k += day.meals[i].m.k; tot.p += day.meals[i].m.p;
       tot.c += day.meals[i].m.c; tot.f += day.meals[i].m.f;
     }
-    var pct = Math.min(100, Math.round(tot.k / t.kcal * 100));
-    var h = headHtml() + whoHtml(t) + daysHtml() +
+    var dt = E.dayTarget ? E.dayTarget(t, st.day - 1) : t;
+    var pct = Math.min(100, Math.round(tot.k / dt.kcal * 100));
+    var h = headHtml() + whoHtml(t) + daysHtml(t) +
       '<div class="d-total"><div class="l">' + esc(L('target')) + '</div>' +
-      '<div class="k"><b>' + r0(tot.k) + '</b><i>' + esc(L('kcal')) + '</i><span class="of">' + esc(L('of', { k: t.kcal })) + '</span></div>' +
+      '<div class="k"><b>' + r0(tot.k) + '</b><i>' + esc(L('kcal')) + '</i><span class="of">' + esc(L('of', { k: dt.kcal })) + '</span></div>' +
       '<div class="d-bar"><i style="width:' + pct + '%"></i></div>' +
       '<div class="d-macs">' +
-      '<div class="d-mac"><span>' + esc(L('p')) + '</span><b><bdi dir="ltr">' + r0(tot.p) + '</bdi><small>/' + t.p + '</small></b></div>' +
-      '<div class="d-mac"><span>' + esc(L('c')) + '</span><b><bdi dir="ltr">' + r0(tot.c) + '</bdi><small>/' + t.c + '</small></b></div>' +
-      '<div class="d-mac"><span>' + esc(L('f')) + '</span><b><bdi dir="ltr">' + r0(tot.f) + '</bdi><small>/' + t.f + '</small></b></div>' +
+      '<div class="d-mac"><span>' + esc(L('p')) + '</span><b><bdi dir="ltr">' + r0(tot.p) + '</bdi><small>/' + dt.p + '</small></b></div>' +
+      '<div class="d-mac"><span>' + esc(L('c')) + '</span><b><bdi dir="ltr">' + r0(tot.c) + '</bdi><small>/' + dt.c + '</small></b></div>' +
+      '<div class="d-mac"><span>' + esc(L('f')) + '</span><b><bdi dir="ltr">' + r0(tot.f) + '</bdi><small>/' + dt.f + '</small></b></div>' +
       '</div></div>';
     for (i = 0; i < day.meals.length; i++) bySlot[day.meals[i].slot] = day.meals[i];
-    for (i = 0; i < E.SPLIT.length; i++) {
-      slot = E.SPLIT[i][0];
+    var SO = E.splitOrder ? E.splitOrder() : E.SPLIT;
+    for (i = 0; i < SO.length; i++) {
+      slot = SO[i][0];
       if (bySlot[slot]) h += mealHtml(bySlot[slot], t, i);
       else h += dropHtml(slot, i);
     }
@@ -8822,7 +8958,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       if (!st.draft.init) {
         st.draft = { w: E.latestWeight ? E.latestWeight() : null,
                      h: E.storedHeight ? E.storedHeight() : null,
-                     a: null, g: 'cut', act: 'desk', td: 3, disD: [], disI: [], alg: [], init: 1 };
+                     a: null, g: 'cut', act: 'desk', td: 3, sl: 60, tm: 'night',
+                     disD: [], disI: [], alg: [], init: 1 };
       }
       if (!(st.draft.disD instanceof Array)) st.draft.disD = [];
       if (!(st.draft.disI instanceof Array)) st.draft.disI = [];
@@ -8845,7 +8982,10 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       return;
     }
     E.setFilter(pr.disD, pr.disI, pr.alg);
+    if (E.setDayMode) E.setDayMode(pr.tm);
     var t = E.target(w, hgt, pr.a, pr.g, pr.td, pr.act);
+    t.shift = shiftFor(pr.sl);
+    t.days = E.trainFlags ? E.trainFlags() : null;
     st.t = t;
     st.pr = pr;
     view.innerHTML = planHtml(t);
@@ -8862,6 +9002,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         paint();
       }, false);
     }
+    var ak = byId('d-ask');
+    if (ak) ak.addEventListener('click', function () { if (window.__ASK) window.__ASK.open(); }, false);
     var ed2 = byId('d-edit2');
     if (ed2) ed2.addEventListener('click', function () {
       st.draft = { w: null, h: null, a: null, g: 'cut', init: 0 };
@@ -8900,7 +9042,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function openSwap(slot) {
     var t = st.t, days = daysFor(t), day = days[st.day - 1], m = null, idx = 0, q;
     for (q = 0; q < day.meals.length; q++) if (day.meals[q].slot === slot) m = day.meals[q];
-    for (q = 0; q < E.SPLIT.length; q++) if (E.SPLIT[q][0] === slot) idx = q;
+    var SO2 = E.splitOrder ? E.splitOrder() : E.SPLIT;
+    for (q = 0; q < SO2.length; q++) if (SO2[q][0] === slot) idx = q;
     if (!m) return;
     var dish = m.dish;
     var opts = E.swapsFor(dish, t);
@@ -8956,6 +9099,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
   else boot();
 })();
+
 
 /* Day by day: the plan shows one card per training day, tapping a day opens it,
    a timer runs while it is open, and «إنهاء التمرين» closes the day and offers the next one. */
