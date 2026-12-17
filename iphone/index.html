@@ -4672,10 +4672,15 @@ window.__PROGSV = 1;
   var SESSION_KEY = 'yasin-acct-v1';
   var BUCKET = 'photos';
   var STATE_TABLE = 'state';
+  var TS_KEY = 'yasin-sync-t-v1';   /* when each key was last written on this phone */
   var SYNC_KEYS = [
     'yasin-weight-v1', 'yasin-body-v1', 'yasin-setdone-v1', 'yasin-days-v1',
     'yasin-gym-v2', 'yasin-active-v1', 'yasin-rem-v1',
-    'yasin-lang-v1', 'yasin-photos-v1'
+    'yasin-lang-v1', 'yasin-photos-v1',
+    /* daily numbers, the meal log, water, workout history, per-exercise bests, day marks */
+    'yasin-cal-v1', 'yasin-food-v1', 'yasin-water-v1', 'yasin-water-goal-v1',
+    'yasin-water-rem-v1', 'yasin-sessions-log-v1', 'yasin-hist-v1', 'yasin-done-v1',
+    TS_KEY
   ];
 
   function cfg() { return (SUPABASE_URL && SUPABASE_ANON) ? { url: SUPABASE_URL.replace(/\/+$/, ''), key: SUPABASE_ANON } : null; }
@@ -4862,7 +4867,110 @@ window.__PROGSV = 1;
     }
     return out;
   }
-  function mergeKey(key, local, cloud) {
+  /* ---------- the newer additions: per-item merges, nothing thrown away ---------- */
+  function isObj(v) { return !!v && typeof v === 'object' && !(v instanceof Array); }
+  function copyObj(o) { var out = {}, k; for (k in o) if (Object.prototype.hasOwnProperty.call(o, k)) out[k] = o[k]; return out; }
+  function pruneDays(o, keep) {
+    /* keep the newest `keep` day keys, and anything that is not a plain date */
+    var ks = [], other = [], k;
+    for (k in o) {
+      if (!Object.prototype.hasOwnProperty.call(o, k)) continue;
+      if (/^\d{4}-\d{2}-\d{2}$/.test(k)) ks.push(k); else other.push(k);
+    }
+    ks.sort();
+    while (ks.length > keep) delete o[ks.shift()];
+    return o;
+  }
+  function tsMap() {
+    try { var v = parse(window.localStorage.getItem(TS_KEY), {}); return isObj(v) ? v : {}; } catch (e) { return {}; }
+  }
+  function cloudTs(cloudAll) {
+    if (!cloudAll) return {};
+    var v = parse(cloudAll[TS_KEY], {});
+    return isObj(v) ? v : {};
+  }
+  function localIsNewer(key, cloudAll) {
+    var a = Number(tsMap()[key] || 0), b = Number(cloudTs(cloudAll)[key] || 0);
+    return a > b;
+  }
+  function mergeTs(a, b) {
+    var out = copyObj(a), k;
+    for (k in b) if (Object.prototype.hasOwnProperty.call(b, k)) {
+      out[k] = Math.max(Number(out[k] || 0), Number(b[k] || 0));
+    }
+    return out;
+  }
+  function mergeFood(a, b) {
+    var out = copyObj(isObj(a) ? a : {}), k;
+    b = isObj(b) ? b : {};
+    for (k in b) {
+      if (!Object.prototype.hasOwnProperty.call(b, k)) continue;
+      var mine = (out[k] instanceof Array) ? out[k] : [];
+      var theirs = (b[k] instanceof Array) ? b[k] : [];
+      var seen = {}, list = [], i, s2;
+      for (i = 0; i < mine.length; i++) { s2 = JSON.stringify(mine[i]); if (!seen[s2]) { seen[s2] = 1; list.push(mine[i]); } }
+      for (i = 0; i < theirs.length; i++) { s2 = JSON.stringify(theirs[i]); if (!seen[s2]) { seen[s2] = 1; list.push(theirs[i]); } }
+      out[k] = list;
+    }
+    return pruneDays(out, 60);          /* 60 days of meals is plenty */
+  }
+  function mergeWaterDays(a, b) {
+    var out = copyObj(isObj(a) ? a : {}), k;
+    b = isObj(b) ? b : {};
+    for (k in b) {
+      if (!Object.prototype.hasOwnProperty.call(b, k)) continue;
+      out[k] = Math.max(Number(out[k] || 0), Number(b[k] || 0));   /* water only goes up in a day */
+    }
+    return pruneDays(out, 60);
+  }
+  function mergeSessions(a, b) {
+    var by = {}, list = [], i, r, k;
+    a = a instanceof Array ? a : []; b = b instanceof Array ? b : [];
+    for (i = 0; i < a.length; i++) { r = a[i]; if (r && r.id) by[r.id] = r; }
+    for (i = 0; i < b.length; i++) {
+      r = b[i];
+      if (!r || !r.id) continue;
+      var p = by[r.id];
+      if (!p || String(r.at || '') > String(p.at || '')) by[r.id] = r;
+    }
+    for (k in by) list.push(by[k]);
+    list.sort(function (x, y) { return String(y.at || '').localeCompare(String(x.at || '')); });
+    return list.slice(0, 300);          /* the newest 300 finished workouts */
+  }
+  function mergeHist(a, b) {
+    var out = copyObj(isObj(a) ? a : {}), k, i, e, d;
+    b = isObj(b) ? b : {};
+    for (k in b) {
+      if (!Object.prototype.hasOwnProperty.call(b, k)) continue;
+      if (!(out[k] instanceof Array)) { out[k] = (b[k] instanceof Array) ? b[k] : []; continue; }
+      var by = {}, arr = [];
+      for (i = 0; i < out[k].length; i++) { e = out[k][i]; if (e && e.d) by[e.d] = e; }
+      var theirs = (b[k] instanceof Array) ? b[k] : [];
+      for (i = 0; i < theirs.length; i++) {
+        e = theirs[i];
+        if (!e || !e.d) continue;
+        var cur = by[e.d];
+        if (!cur || ((e.sets || []).length >= (cur.sets || []).length)) by[e.d] = e;
+      }
+      for (d in by) arr.push(by[d]);
+      arr.sort(function (x, y) { return String(x.d || '').localeCompare(String(y.d || '')); });
+      out[k] = arr;
+    }
+    return out;
+  }
+  function mergeDone(a, b) {
+    var out = copyObj(isObj(a) ? a : {}), k;
+    b = isObj(b) ? b : {};
+    for (k in b) {
+      if (!Object.prototype.hasOwnProperty.call(b, k)) continue;
+      if (!out[k]) { out[k] = b[k]; continue; }
+      var da = Number((out[k] || {}).day || 0), db = Number((b[k] || {}).day || 0);
+      if (db > da) out[k] = b[k];        /* a later day in the program wins, never a rollback */
+    }
+    return pruneDays(out, 400);
+  }
+
+  function mergeKey(key, local, cloud, cloudAll) {
     var a = parse(local, null), b = parse(cloud, null);
     if (b === null) return null;
     if (a === null) return b;
@@ -4872,6 +4980,17 @@ window.__PROGSV = 1;
       case 'yasin-setdone-v1': return mergeByLatest(a, b);
       case 'yasin-gym-v2': return mergeEx(a, b);
       case 'yasin-photos-v1': return mergePhotos(a, b);
+      case TS_KEY: return mergeTs(isObj(a) ? a : {}, isObj(b) ? b : {});
+      case 'yasin-food-v1': return mergeFood(a, b);
+      case 'yasin-water-v1': return mergeWaterDays(a, b);
+      case 'yasin-sessions-log-v1': return mergeSessions(a, b);
+      case 'yasin-hist-v1': return mergeHist(a, b);
+      case 'yasin-done-v1': return mergeDone(a, b);
+      case 'yasin-cal-v1':
+      case 'yasin-water-goal-v1':
+      case 'yasin-water-rem-v1':
+        /* one value each: whichever phone wrote it last wins */
+        return localIsNewer(key, cloudAll) ? a : b;
       case 'yasin-unlocks-v1':
         var o = {}, k, i;
         var la = a instanceof Array ? a : (a && typeof a === 'object' ? Object.keys(a) : []);
@@ -5048,7 +5167,7 @@ window.__PROGSV = 1;
         if (SYNC_KEYS.indexOf(k) < 0) continue;
         var before = null;
         try { before = window.localStorage.getItem(k); } catch (e) {}
-        var merged = mergeKey(k, before, cloud[k]);
+        var merged = mergeKey(k, before, cloud[k], cloud);
         if (merged === null) continue;
         var next = (typeof merged === 'string') ? merged : JSON.stringify(merged);
         if (next !== before) {
@@ -5380,8 +5499,23 @@ window.__PROGSV = 1;
       /* every local save marks the account as needing a push */
       try {
         var prevSet = Storage.prototype.setItem;
+        var inTs = false;
         Storage.prototype.setItem = function (k, v) {
           var out = prevSet.call(this, k, v);
+          var bare = String(k).replace(/^yasin-p\.[^.]+\./, '');   /* profiles prefix every key */
+          try {
+            /* remember when each synced key was written, so two phones can tell which is newer */
+            if (!inTs && bare !== TS_KEY && SYNC_KEYS.indexOf(bare) >= 0) {
+              inTs = true;
+              try {
+                var m = parse(window.localStorage.getItem(TS_KEY), {});
+                if (!isObj(m)) m = {};
+                m[bare] = Date.now();
+                window.localStorage.setItem(TS_KEY, JSON.stringify(m));
+              } catch (e2) {}
+              inTs = false;
+            }
+          } catch (e3) { inTs = false; }
           try { if (String(k).indexOf('yasin-acct') < 0) dirty(); } catch (e) {}
           return out;
         };
@@ -5452,8 +5586,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 84;
-window.__VNAME = '1.45.0';
+window.__VCODE = 85;
+window.__VNAME = '1.46.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
