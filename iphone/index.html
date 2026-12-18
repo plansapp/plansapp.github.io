@@ -634,6 +634,9 @@ html[dir="ltr"] .mrow .mgo.chev{transform:scaleX(-1)}
 .hero-plain .hero-right{gap:8px}
 .hero-plain .brand{font-size:20px}
 
+/* the short split name under the program name on its card */
+.pc-sub{font-size:11px;line-height:1.1;color:#8A9490;letter-spacing:.5px;font-weight:600}
+
 #acct [hidden]{display:none !important}
 
 /* ---------- accounts: gate links + account card ---------- */
@@ -816,6 +819,18 @@ html[dir="rtl"] .adm-back{text-align:right}
 .adm-act-t{flex:0 0 auto;color:#8A9691;font-size:11px}
 .adm-act-line{margin-top:5px;font-family:'Cairo',sans-serif;font-size:11.5px;color:#7C8783}
 .adm-act-line.on{color:#D7FF3F}
+
+/* private programs: the client list, the form, the coach counters */
+.adm-pv-cc{display:flex;flex-wrap:wrap;gap:8px;margin-top:6px}
+.adm-pv-ccrow{background:#1A1F1B;border:1px solid #26302B;border-radius:20px;padding:5px 11px;font-size:12px;color:#9AA5A0}
+.adm-pv-ccrow b{color:#D7FF3F}
+.adm-pv-form .adm-pv-row{display:flex;align-items:center;gap:10px;margin:8px 0}
+.adm-pv-form .adm-pv-row.col{display:block}
+.adm-pv-form label{font-size:12px;color:#8A9490;min-width:96px}
+.adm-pv-form input,.adm-pv-form textarea{flex:1 1 auto;width:100%;box-sizing:border-box;background:#0A0C0D;border:1px solid #2C3631;border-radius:10px;padding:9px 11px;color:#F2F5F1;font-size:14px;font-family:inherit}
+.adm-pv-form textarea{font-size:12px;line-height:1.6;direction:ltr;text-align:left}
+.adm-pv-actions{display:flex;gap:8px;margin-top:10px}
+.adm-pv-item.off{opacity:.55}
 
 /* ---------- account / profile ---------- */
 .pstrip{display:flex;align-items:center;gap:11px;width:100%;margin:16px 0 2px;padding:10px 18px;
@@ -1549,6 +1564,36 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
   font-family:'Cairo',sans-serif;font-size:15px;font-weight:700;padding:13px 12px;letter-spacing:0}
 .upd-later:active{background:rgba(255,255,255,.05)}
 
+/* private programs: the coach's code button, the client's own cards, the sheet */
+#pvt-zone{margin:12px 12px 0}
+.pvt-h{font-size:12px;font-weight:700;color:#8A9490;letter-spacing:.6px;margin:4px 2px 7px}
+.pvt-card{display:flex;align-items:center;gap:10px;width:100%;text-align:right;background:#141816;border:1px solid #26302B;border-radius:16px;padding:13px 14px;margin-bottom:9px;color:#F2F5F1;font-family:inherit}
+.pvt-card .pvt-n{flex:1 1 auto;font-size:16px;font-weight:700}
+.pvt-card .pvt-s{font-size:12px;color:#9AA5A0}
+.pvt-card svg{stroke:#6E7975;flex:0 0 auto}
+.pvt-open{display:flex;align-items:center;justify-content:center;gap:9px;width:100%;background:rgba(215,255,63,.08);border:1.5px solid #D7FF3F;color:#D7FF3F;border-radius:16px;padding:14px;font-size:15px;font-weight:700;font-family:inherit;margin:6px 0 4px}
+.pvt-open svg{stroke:#D7FF3F}
+body.pvt-lock{overflow:hidden}
+#pvt-sheet[hidden]{display:none}
+#pvt-sheet{position:fixed;inset:0;z-index:9999;display:flex;align-items:flex-end;justify-content:center}
+#pvt-backdrop{position:absolute;inset:0;background:rgba(0,0,0,.62)}
+.pvt-box{position:relative;width:100%;max-width:420px;background:#101413;border:1px solid #26302B;border-radius:22px 22px 0 0;padding:20px 18px 26px}
+.pvt-head{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:0 0 8px}
+.pvt-t{font-size:19px;font-weight:700;margin:0;color:#F2F5F1}
+.pvt-hint{font-size:13px;color:#9AA5A0;margin:0 0 16px;line-height:1.5}
+#pvt-code{width:100%;box-sizing:border-box;background:#0A0C0D;border:1px solid #2C3631;border-radius:14px;padding:15px;color:#F2F5F1;font-size:24px;letter-spacing:8px;text-align:center;font-family:inherit}
+#pvt-code::placeholder{font-size:14px;letter-spacing:1px;color:#5E686C}
+#pvt-go{width:100%;margin-top:14px;background:#D7FF3F;color:#0A0C0D;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;font-family:inherit}
+#pvt-go:disabled{opacity:.6}
+#pvt-err{color:#FF8A6B;font-size:13px;margin:10px 0 0;text-align:center}
+#pvt-close{position:static;flex:0 0 auto;background:none;padding:0 2px;border:0;color:#8A9490;font-size:22px;line-height:1;font-family:inherit}
+.pvt-coach{display:flex;align-items:center;gap:11px;width:100%;background:#151A18;border:1px solid #26302B;border-radius:16px;padding:13px 14px;margin-bottom:9px;color:#F2F5F1;font-family:inherit;font-size:16px;font-weight:700;text-align:right}
+.pvt-coach svg{stroke:#6E7975}
+.pvt-av{width:38px;height:38px;border-radius:50%;background:#D7FF3F;color:#0A0C0D;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:0 0 auto}
+.pvt-cn{flex:1 1 auto}
+.pvt-wait{color:#8A9490;font-size:13px;text-align:center;padding:14px 0}
+.pvt-back{width:100%;margin-top:9px;background:none;border:0;color:#8A9490;font-size:14px;font-family:inherit;padding:10px}
+
 </style>
 <meta name="description" content="افتح S Plans من المتصفح: خطط تدريب جاهزة، تسجيل التمارين والأوزان، السعرات والبروتين والمية، ومتابعة الوزن وصور قبل وبعد. تقدر تضيفه على الشاشة الرئيسية ويشتغل زي التطبيق.">
 <link rel="canonical" href="https://plansapp.github.io/iphone/">
@@ -1643,20 +1688,22 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 </div>
 
 <section class="view" id="view-progs" hidden>
-<div class="vhead"><h2 data-i18n="progs.h">READY PROGRAMS</h2><div class="vh-r"><span dir="ltr" id="progs-count">10 Programs</span><button class="lang" type="button" aria-label="language">ع</button></div></div>
+<div class="vhead"><h2 data-i18n="progs.h">READY PROGRAMS</h2><div class="vh-r"><span dir="ltr" id="progs-count">11 Programs</span><button class="lang" type="button" aria-label="language">ع</button></div></div>
 <p class="pnote" data-i18n="progs.note">Pick your program by the days you can actually train. Ready-made programs with photos and exercises, and you come back to them any time.</p>
+<div id="pvt-zone"></div>
 <div class="ptabs" id="ptabs"></div>
 <div id="progs-list">
 <section class="prog" data-prog="mine" data-days="5"><button type="button" class="pcard" data-openprog="mine"><span class="pc-l"><span class="pc-name" dir="auto">Push Pull Legs</span><span class="pc-days"><bdi dir="ltr">5</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-mine" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-mine" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-mine"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Push%20Pull%20Legs%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="mine"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-mine" data-coachin="mine" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="mine" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-mine" hidden>الكود مش صح</p></div><div class="cblock" id="code-mine"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-mine" data-codein="mine" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="mine" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-mine" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-mine" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="mine" id="getbtn-mine" hidden>افتح الخطة</button></div></section>
-<section class="prog" data-prog="ul4" data-days="4" data-sub="4 days a week"><button type="button" class="pcard" data-openprog="ul4"><span class="pc-l"><span class="pc-name" dir="auto">Upper Lower</span><span class="pc-days"><bdi dir="ltr">4</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-ul4" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-ul4" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-ul4"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Upper%20Lower%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="ul4"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-ul4" data-coachin="ul4" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="ul4" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-ul4" hidden>الكود مش صح</p></div><div class="cblock" id="code-ul4"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-ul4" data-codein="ul4" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="ul4" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-ul4" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-ul4" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="ul4" id="getbtn-ul4" hidden>افتح الخطة</button></div></section>
+<section class="prog" data-prog="ulr4" data-days="4" data-sub="UL R UL"><button type="button" class="pcard" data-openprog="ulr4"><span class="pc-l"><span class="pc-name" dir="auto">Upper Lower</span><span class="pc-sub" dir="ltr">UL R UL</span><span class="pc-days"><bdi dir="ltr">4</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-ulr4" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-ulr4" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-ulr4"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Upper%20Lower%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="ulr4"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-ulr4" data-coachin="ulr4" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="ulr4" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-ulr4" hidden>الكود مش صح</p></div><div class="cblock" id="code-ulr4"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-ulr4" data-codein="ulr4" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="ulr4" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-ulr4" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-ulr4" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="ulr4" id="getbtn-ulr4" hidden>افتح الخطة</button></div></section>
+<section class="prog" data-legacy="1" hidden data-prog="ul4" data-days="4" data-sub="4 days a week"><button type="button" class="pcard" data-openprog="ul4"><span class="pc-l"><span class="pc-name" dir="auto">Upper Lower</span><span class="pc-days"><bdi dir="ltr">4</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-ul4" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-ul4" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-ul4"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Upper%20Lower%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="ul4"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-ul4" data-coachin="ul4" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="ul4" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-ul4" hidden>الكود مش صح</p></div><div class="cblock" id="code-ul4"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-ul4" data-codein="ul4" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="ul4" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-ul4" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-ul4" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="ul4" id="getbtn-ul4" hidden>افتح الخطة</button></div></section>
 <section class="prog" data-prog="fb2" data-days="2" data-sub="2 days a week"><button type="button" class="pcard" data-openprog="fb2"><span class="pc-l"><span class="pc-name" dir="auto">Full Body 2</span><span class="pc-days"><bdi dir="ltr">2</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-fb2" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-fb2" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-fb2"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Full%20Body%202%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="fb2"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-fb2" data-coachin="fb2" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="fb2" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-fb2" hidden>الكود مش صح</p></div><div class="cblock" id="code-fb2"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-fb2" data-codein="fb2" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="fb2" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-fb2" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-fb2" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="fb2" id="getbtn-fb2" hidden>افتح الخطة</button></div></section>
 <section class="prog" data-prog="fb1" data-days="1" data-sub="1 days a week"><button type="button" class="pcard" data-openprog="fb1"><span class="pc-l"><span class="pc-name" dir="auto">Full Body 1</span><span class="pc-days"><bdi dir="ltr">1</bdi><span class="d-en">DAY</span><span class="d-ar">يوم</span></span></span><span class="pc-r"><span class="ptag" id="price-fb1" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-fb1" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-fb1"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Full%20Body%201%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="fb1"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-fb1" data-coachin="fb1" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="fb1" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-fb1" hidden>الكود مش صح</p></div><div class="cblock" id="code-fb1"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-fb1" data-codein="fb1" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="fb1" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-fb1" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-fb1" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="fb1" id="getbtn-fb1" hidden>افتح الخطة</button></div></section>
 <section class="prog" data-prog="arnold5" data-days="5" data-sub="5 days a week"><button type="button" class="pcard" data-openprog="arnold5"><span class="pc-l"><span class="pc-name" dir="auto">Arnold Split</span><span class="pc-days"><bdi dir="ltr">5</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-arnold5" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-arnold5" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-arnold5"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Arnold%20Split%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="arnold5"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-arnold5" data-coachin="arnold5" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="arnold5" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-arnold5" hidden>الكود مش صح</p></div><div class="cblock" id="code-arnold5"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-arnold5" data-codein="arnold5" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="arnold5" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-arnold5" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-arnold5" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="arnold5" id="getbtn-arnold5" hidden>افتح الخطة</button></div></section>
 <section class="prog" data-prog="arnold6" data-days="6" data-sub="6 days a week"><button type="button" class="pcard" data-openprog="arnold6"><span class="pc-l"><span class="pc-name" dir="auto">Arnold Split 6 Days</span><span class="pc-days"><bdi dir="ltr">6</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-arnold6" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-arnold6" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-arnold6"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Arnold%20Split%206%20Days%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="arnold6"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-arnold6" data-coachin="arnold6" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="arnold6" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-arnold6" hidden>الكود مش صح</p></div><div class="cblock" id="code-arnold6"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-arnold6" data-codein="arnold6" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="arnold6" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-arnold6" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-arnold6" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="arnold6" id="getbtn-arnold6" hidden>افتح الخطة</button></div></section>
 <section class="prog" data-prog="d3" data-days="3" data-sub="3 days a week"><button type="button" class="pcard" data-openprog="d3"><span class="pc-l"><span class="pc-name" dir="auto">Full Body</span><span class="pc-days"><bdi dir="ltr">3</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-d3" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-d3" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-d3"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Full%20Body%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="d3"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-d3" data-coachin="d3" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="d3" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-d3" hidden>الكود مش صح</p></div><div class="cblock" id="code-d3"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-d3" data-codein="d3" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="d3" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-d3" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-d3" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="d3" id="getbtn-d3" hidden>افتح الخطة</button></div></section>
 <section class="prog" data-prog="home" data-days="3" data-sub="3 days a week"><button type="button" class="pcard" data-openprog="home"><span class="pc-l"><span class="pc-name" dir="auto">Home Workout</span><span class="pc-days"><bdi dir="ltr">3</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-home" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-home" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-home"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Home%20Workout%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="home"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-home" data-coachin="home" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="home" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-home" hidden>الكود مش صح</p></div><div class="cblock" id="code-home"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-home" data-codein="home" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="home" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-home" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-home" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="home" id="getbtn-home" hidden>افتح الخطة</button></div></section>
-<section class="prog" data-prog="ppl6" data-days="6" data-sub="PPL R PPL"><button type="button" class="pcard" data-openprog="ppl6"><span class="pc-l"><span class="pc-name" dir="auto">Push Pull Legs</span><span class="pc-days"><bdi dir="ltr">6</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-ppl6" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-ppl6" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-ppl6"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Push%20Pull%20Legs%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="ppl6"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-ppl6" data-coachin="ppl6" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="ppl6" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-ppl6" hidden>الكود مش صح</p></div><div class="cblock" id="code-ppl6"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-ppl6" data-codein="ppl6" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="ppl6" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-ppl6" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-ppl6" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="ppl6" id="getbtn-ppl6" hidden>افتح الخطة</button></div></section>
-<section class="prog" data-prog="ppl5tl" data-days="5" data-sub="PPL R TL"><button type="button" class="pcard" data-openprog="ppl5tl"><span class="pc-l"><span class="pc-name" dir="auto">PPL Torso Limbs</span><span class="pc-days"><bdi dir="ltr">5</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-ppl5tl" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-ppl5tl" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-ppl5tl"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20PPL%20Torso%20Limbs%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="ppl5tl"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-ppl5tl" data-coachin="ppl5tl" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="ppl5tl" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-ppl5tl" hidden>الكود مش صح</p></div><div class="cblock" id="code-ppl5tl"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-ppl5tl" data-codein="ppl5tl" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="ppl5tl" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-ppl5tl" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-ppl5tl" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="ppl5tl" id="getbtn-ppl5tl" hidden>افتح الخطة</button></div></section>
+<section class="prog" data-prog="ppl6" data-days="6" data-sub="PPL R PPL"><button type="button" class="pcard" data-openprog="ppl6"><span class="pc-l"><span class="pc-name" dir="auto">Push Pull Legs</span><span class="pc-sub" dir="ltr">PPL R PPL</span><span class="pc-days"><bdi dir="ltr">6</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-ppl6" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-ppl6" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-ppl6"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20Push%20Pull%20Legs%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="ppl6"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-ppl6" data-coachin="ppl6" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="ppl6" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-ppl6" hidden>الكود مش صح</p></div><div class="cblock" id="code-ppl6"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-ppl6" data-codein="ppl6" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="ppl6" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-ppl6" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-ppl6" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="ppl6" id="getbtn-ppl6" hidden>افتح الخطة</button></div></section>
+<section class="prog" data-prog="ppl5tl" data-days="5" data-sub="PPL R TL"><button type="button" class="pcard" data-openprog="ppl5tl"><span class="pc-l"><span class="pc-name" dir="auto">PPL Torso Limbs</span><span class="pc-sub" dir="ltr">PPL R TL</span><span class="pc-days"><bdi dir="ltr">5</bdi><span class="d-en">DAYS</span><span class="d-ar">أيام</span></span></span><span class="pc-r"><span class="ptag" id="price-ppl5tl" dir="rtl"><b class="pv">100</b><span class="pdash">بدل</span><s>250</s></span><span class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</span></span><span class="utag" id="utag-ppl5tl" hidden data-i18n="card.unlocked">OPEN</span><svg class="chev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M9 6l6 6-6 6"/></svg></button><div class="prog-act" hidden><div class="lockbox" id="lock-ppl5tl"><a class="pay" href="https://wa.me/201223597815?text=%D8%A3%D9%86%D8%A7%20%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%A3%D8%B4%D8%AA%D8%B1%D9%8A%20%D8%AC%D8%AF%D9%88%D9%84%20PPL%20Torso%20Limbs%20%D8%A8%D8%B3%D8%B9%D8%B1%20100%20%D8%AC%D9%86%D9%8A%D9%87%D8%8C%20%D9%88%D8%B9%D8%A7%D9%8A%D8%B2%20%D8%B1%D9%82%D9%85%20%D9%81%D9%88%D8%AF%D8%A7%D9%81%D9%88%D9%86%20%D9%83%D8%A7%D8%B4" target="_blank" rel="noopener" data-payprog="ppl5tl"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a><div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow"><input class="cin" id="cci-ppl5tl" data-coachin="ppl5tl" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم"><button type="button" class="cgo" data-coachgo="ppl5tl" data-i18n="btn.apply">تطبيق</button></div><p class="cerr" id="ccerr-ppl5tl" hidden>الكود مش صح</p></div><div class="cblock" id="code-ppl5tl"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow"><input class="cin" id="codein-ppl5tl" data-codein="ppl5tl" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" data-codego="ppl5tl" data-i18n="btn.confirm">تأكيد</button></div><p class="codeerr" id="codeerr-ppl5tl" hidden>الكود غلط، جرب تاني</p></div></div><p class="unote" id="unote-ppl5tl" hidden data-i18n="card.onAccount">On your account</p><button type="button" class="get open" data-get="ppl5tl" id="getbtn-ppl5tl" hidden>افتح الخطة</button></div></section>
 </div>
 <div class="foot" style="margin-top:20px" data-i18n="progs.foot">Open the plan to log your weights.</div>
 </section>
@@ -1843,12 +1890,21 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 <div class="sheet-in adm-in">
 <div class="sheet-head"><h3 data-i18n="adm.title">لوحة المدرب</h3><button type="button" id="admin-x" aria-label="close">&#215;</button></div>
 <div class="adm-ver"><span id="adm-vline" dir="auto"></span><button type="button" class="adm-btn plain" id="adm-check">تحقق من التحديث</button></div>
-<div class="adm-tabs"><button type="button" class="adm-tab on" data-admtab="accounts" data-i18n="adm.tab.accounts">الحسابات</button><button type="button" class="adm-tab" data-admtab="codes" data-i18n="adm.tab.codes">الأكواد</button></div>
+<div class="adm-tabs"><button type="button" class="adm-tab on" data-admtab="accounts" data-i18n="adm.tab.accounts">الحسابات</button><button type="button" class="adm-tab" data-admtab="codes" data-i18n="adm.tab.codes">الأكواد</button><button type="button" class="adm-tab" data-admtab="private" data-i18n="adm.tab.private">البرامج الخاصة</button></div>
 <div class="adm-head" id="admin-head"><span class="adm-count" id="admin-count"></span><button type="button" class="adm-refresh" id="admin-refresh" data-i18n="adm.refresh">تحديث</button></div>
 <div id="admin-body"></div>
 <div id="admin-codes" hidden></div>
 <div id="admin-coach" hidden></div>
+<div id="admin-private" hidden></div>
 <p class="hint" data-i18n="adm.hint">لوحة لحسابك أنت فقط.</p>
+</div>
+</div>
+
+<div id="pvt-sheet" hidden>
+<span id="pvt-backdrop"></span>
+<div class="pvt-box">
+<div class="pvt-head"><p class="pvt-t" id="pvt-tt">أكواد المدربين</p><button type="button" id="pvt-close" aria-label="close">×</button></div>
+<div id="pvt-body"></div>
 </div>
 </div>
 
@@ -3094,6 +3150,23 @@ installEnhancer();
       'rem.pickDay': 'Pick at least one day above.',
       'rem.setFor': 'Reminder at {t} on {days}. It can arrive a few minutes late while the phone is asleep.',
       'rem.webHint': 'Reminders fire in the installed app on your phone. A browser tab cannot schedule them.',
+      'pvt.coaches': 'Coach codes',
+      'pvt.pick': 'Pick your coach, then type the code they gave you.',
+      'pvt.loading': 'Loading coaches...',
+      'pvt.nocoaches': 'Coach codes are not open yet. Try again in a bit.',
+      'pvt.soon': 'Coach codes are not open yet. Try again in a bit.',
+      'pvt.back': 'Another coach',
+      'pvt.btn': 'Coach codes',
+      'pvt.mine': 'Your programs',
+      'pvt.title': 'Open your program',
+      'pvt.hint': 'Type the code your coach sent you. It opens on one phone only.',
+      'pvt.ph': '3 to 5 digits',
+      'pvt.open': 'Open',
+      'pvt.bad': 'Wrong code',
+      'pvt.taken': 'This code is already open on another phone',
+      'pvt.off': 'This code has been stopped',
+      'pvt.offline': 'No internet. Try again when you are online.',
+      'pvt.ok': 'Program opened',
       'progs.h': 'READY PROGRAMS',
       'progs.sub': '{n} Programs',
       'progs.note': 'Pick your program by the days you can actually train. Ready-made programs with photos and exercises, and you come back to them any time.',
@@ -3127,6 +3200,28 @@ installEnhancer();
       'adm.back': 'Back',
       'adm.state.on': 'Open',
       'adm.state.off': 'Stopped',
+      'adm.tab.private': 'Client programs',
+      'adm.pv.count': '{n} private programs',
+      'adm.pv.coaches': 'Coaches',
+      'adm.pv.newcoach': 'New coach',
+      'adm.pv.addcoach': 'Add coach',
+      'adm.pv.new': 'New private program',
+      'adm.pv.edit': 'Edit private program',
+      'adm.pv.client': 'Client name',
+      'adm.pv.name': 'Program label',
+      'adm.pv.coach': 'Coach',
+      'adm.pv.code': 'Code (3-5 digits)',
+      'adm.pv.days': 'Days and exercises',
+      'adm.pv.save': 'Save',
+      'adm.pv.cancel': 'Cancel',
+      'adm.pv.editb': 'Edit',
+      'adm.pv.on': 'Turn on',
+      'adm.pv.off': 'Stop',
+      'adm.pv.none': 'No private programs yet.',
+      'adm.pv.ok': 'Saved',
+      'adm.pv.bad': 'Fill the name, a 3-5 digit code and at least one day',
+      'adm.pv.opened': 'opened {d}',
+      'adm.pv.notyet': 'not opened yet',
       'adm.tab.codes': 'Codes',
       'adm.codes.empty': 'No programs yet.',
       'adm.code.ph': 'New code',
@@ -3358,6 +3453,23 @@ installEnhancer();
       'rem.pickDay': '\u0627\u062e\u062a\u0627\u0631 \u064a\u0648\u0645 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644.',
       'rem.setFor': '\u062a\u0630\u0643\u064a\u0631 \u0627\u0644\u0633\u0627\u0639\u0629 {t} \u064a\u0648\u0645 {days}. \u0645\u0645\u0643\u0646 \u064a\u062a\u0623\u062e\u0631 \u062f\u0642\u0627\u0626\u0642 \u0648\u0627\u0644\u062a\u0644\u064a\u0641\u0648\u0646 \u0646\u0627\u064a\u0645.',
       'rem.webHint': '\u0627\u0644\u062a\u0630\u0643\u064a\u0631\u0627\u062a \u062a\u0634\u062a\u063a\u0644 \u0641\u064a \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0627\u0644\u0645\u062b\u0628\u062a \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646\u0643. \u0635\u0641\u062d\u0629 \u0627\u0644\u0645\u062a\u0635\u0641\u062d \u0645\u0627 \u062a\u0642\u062f\u0631\u0634 \u062a\u062c\u062f\u0648\u0644\u0647\u0627.',
+      'pvt.coaches': '\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
+      'pvt.pick': '\u0627\u062e\u062a\u0627\u0631 \u0643\u0627\u0628\u062a\u0646\u0643 \u0628\u0639\u062f\u064a\u0646 \u0627\u0643\u062a\u0628 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0627\u062f\u0627\u0647\u0648\u0644\u0643.',
+      'pvt.loading': '\u0628\u064a\u062c\u064a\u0628 \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646...',
+      'pvt.nocoaches': '\u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d\u0629. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.',
+      'pvt.soon': '\u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d\u0629. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.',
+      'pvt.back': '\u0643\u0627\u0628\u062a\u0646 \u062a\u0627\u0646\u064a',
+      'pvt.btn': '\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
+      'pvt.mine': '\u0628\u0631\u0627\u0645\u062c\u0643',
+      'pvt.title': '\u0627\u0641\u062a\u062d \u0628\u0631\u0646\u0627\u0645\u062c\u0643',
+      'pvt.hint': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0628\u0639\u062a\u0647\u0648\u0644\u0643 \u0627\u0644\u0643\u0648\u062a\u0634. \u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646 \u0648\u0627\u062d\u062f \u0628\u0633.',
+      'pvt.ph': '\u0645\u0646 3 \u0644\u0640 5 \u0623\u0631\u0642\u0627\u0645',
+      'pvt.open': '\u0627\u0641\u062a\u062d',
+      'pvt.bad': '\u0627\u0644\u0643\u0648\u062f \u063a\u0644\u0637',
+      'pvt.taken': '\u0627\u0644\u0643\u0648\u062f \u062f\u0647 \u0645\u0641\u062a\u0648\u062d \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646 \u062a\u0627\u0646\u064a',
+      'pvt.off': '\u0627\u0644\u0643\u0648\u062f \u062f\u0647 \u0645\u062a\u0648\u0642\u0641',
+      'pvt.offline': '\u0645\u0641\u064a\u0634 \u0646\u062a. \u062c\u0631\u0628 \u0644\u0645\u0627 \u0627\u0644\u0646\u062a \u064a\u0631\u062c\u0639.',
+      'pvt.ok': '\u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c \u0627\u062a\u0641\u062a\u062d',
       'progs.h': '\u0628\u0631\u0627\u0645\u062c \u062c\u0627\u0647\u0632\u0629',
       'progs.sub': '{n} \u0628\u0631\u0627\u0645\u062c',
       'progs.note': 'اختار برنامجك التدريبي حسب الأيام اللي تقدر تتمرن فيها. برامج جاهزة بالصور والتمارين، وترجع لها وقت ما تحب.',
@@ -3391,6 +3503,28 @@ installEnhancer();
       'adm.back': '\u0631\u062c\u0648\u0639',
       'adm.state.on': '\u0645\u0641\u062a\u0648\u062d',
       'adm.state.off': '\u0645\u0648\u0642\u0648\u0641',
+      'adm.tab.private': '\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u0639\u0645\u0644\u0627\u0621',
+      'adm.pv.count': '{n} \u0628\u0631\u0646\u0627\u0645\u062c \u062e\u0627\u0635',
+      'adm.pv.coaches': '\u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
+      'adm.pv.newcoach': '\u0645\u062f\u0631\u0628 \u062c\u062f\u064a\u062f',
+      'adm.pv.addcoach': '\u0625\u0636\u0627\u0641\u0629 \u0645\u062f\u0631\u0628',
+      'adm.pv.new': '\u0628\u0631\u0646\u0627\u0645\u062c \u062e\u0627\u0635 \u062c\u062f\u064a\u062f',
+      'adm.pv.edit': '\u062a\u0639\u062f\u064a\u0644 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c',
+      'adm.pv.client': '\u0627\u0633\u0645 \u0627\u0644\u0639\u0645\u064a\u0644',
+      'adm.pv.name': '\u0627\u0633\u0645 \u0627\u0644\u0628\u0631\u0646\u0627\u0645\u062c',
+      'adm.pv.coach': '\u0627\u0644\u0643\u0648\u062a\u0634',
+      'adm.pv.code': '\u0627\u0644\u0643\u0648\u062f (3-5 \u0623\u0631\u0642\u0627\u0645)',
+      'adm.pv.days': '\u0627\u0644\u0623\u064a\u0627\u0645 \u0648\u0627\u0644\u062a\u0645\u0627\u0631\u064a\u0646',
+      'adm.pv.save': '\u062d\u0641\u0638',
+      'adm.pv.cancel': '\u0625\u0644\u063a\u0627\u0621',
+      'adm.pv.editb': '\u062a\u0639\u062f\u064a\u0644',
+      'adm.pv.on': '\u062a\u0634\u063a\u064a\u0644',
+      'adm.pv.off': '\u0625\u064a\u0642\u0627\u0641',
+      'adm.pv.none': '\u0645\u0641\u064a\u0634 \u0628\u0631\u0627\u0645\u062c \u062e\u0627\u0635\u0629 \u0644\u0633\u0647.',
+      'adm.pv.ok': '\u0627\u062a\u062d\u0641\u0638',
+      'adm.pv.bad': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0648\u0643\u0648\u062f \u0645\u0646 3 \u0644\u0640 5 \u0623\u0631\u0642\u0627\u0645 \u0648\u064a\u0648\u0645 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644',
+      'adm.pv.opened': '\u0627\u062a\u0641\u062a\u062d {d}',
+      'adm.pv.notyet': '\u0644\u0633\u0647 \u0645\u062a\u0641\u062a\u062d\u0634',
       'adm.tab.codes': '\u0627\u0644\u0623\u0643\u0648\u0627\u062f',
       'adm.codes.empty': '\u0645\u0641\u064a\u0634 \u0628\u0631\u0627\u0645\u062c.',
       'adm.code.ph': '\u0627\u0644\u0643\u0648\u062f \u0627\u0644\u062c\u062f\u064a\u062f',
@@ -3675,11 +3809,11 @@ installEnhancer();
 
 </script>
 <script>
-window.__PROGRAMS = [{"id": "ul4", "name": "Upper Lower", "days": [{"n": 1, "en": "Upper Power", "mus": "Chest · Back · Shoulders · Arms", "ex": [["Barbell Bench Press", "3-5", 3], ["Incline Dumbbell Bench Press", "6-10", 3], ["Bent Over Row", "3-5", 3], ["Lat Pulldown", "6-10", 3], ["Overhead Press", "5-8", 3], ["Barbell Curl", "6-10", 3], ["Skullcrusher", "6-10", 3]]}, {"n": 2, "en": "Lower Power", "mus": "Legs", "ex": [["Squat", "3-5", 3], ["Deadlift", "3-5", 3], ["Leg Press", "10-15", 4], ["Leg Curl", "6-10", 4], ["Standing Calf Raise", "6-10", 4]]}, {"n": 3, "en": "Upper Hypertrophy", "mus": "Chest · Back · Shoulders · Arms", "ex": [["Incline Barbell Bench Press", "8-12", 3], ["Flat Bench Dumbbell Flye", "8-12", 3], ["Seated Cable Row", "8-12", 3], ["One Arm Dumbbell Row", "8-12", 3], ["Dumbbell Lateral Raise", "8-12", 3], ["Seated Incline Dumbbell Curl", "8-12", 3], ["Cable Triceps Extension", "8-12", 3]]}, {"n": 4, "en": "Lower Hypertrophy", "mus": "Legs", "ex": [["Front Squat", "8-12", 3], ["Barbell Lunge", "8-12", 3], ["Leg Extension", "10-15", 3], ["Leg Curl", "10-15", 3], ["Seated Calf Raise", "8-12", 3], ["Calf Press", "8-12", 3]]}], "warm": 1}, {"id": "fb2", "name": "Full Body 2", "days": [{"n": 1, "en": "Full Body A", "mus": "Legs · Chest · Back", "ex": [["Squat", "5-10", 3], ["Bench Press", "5-10", 3], ["Romanian Deadlift", "5-10", 3], ["Barbell Row", "5-10", 3]]}, {"n": 2, "en": "Full Body B", "mus": "Legs · Shoulders · Back", "ex": [["Deadlift", "5-10", 3], ["Overhead Press", "5-10", 3], ["Front Squat", "5-10", 3], ["Lat Pulldown", "5-10", 3]]}], "warm": 1}, {"id": "fb1", "name": "Full Body 1", "days": [{"n": 1, "en": "Full Body", "mus": "Legs · Chest · Back · Arms · Abs", "ex": [["Leg Press", "8-12", 3], ["Machine Chest Press", "8-12", 3], ["Lat Pulldown", "8-12", 3], ["Seated Leg Curl", "8-12", 3], ["Dumbbell Lateral Raise", "12-15", 3], ["Cable Curl", "10-12", 3], ["Triceps Pushdown", "10-12", 3], ["Cable Crunch", "10-15", 3]]}], "warm": 1}, {"id": "arnold5", "name": "Arnold Split", "days": [{"n": 1, "en": "Chest & Back", "mus": "Chest · Back", "warm": "push", "ex": [["Pec Dec fly", "8~12", 3], ["Wide grip lat Pulldown", "8~12", 2], ["Incline chest press machine", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["Tbar row", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 2, "en": "Shoulders & Arms", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Reverse pec deck fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist curl", "8~12", 2]]}, {"n": 3, "en": "Leg", "mus": "Legs", "warm": "none", "ex": [["Leg press", "6~12", 2], ["Leg extension", "8~12", 2], ["RDL", "8~12", 2], ["Leg curl", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 2], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 1]]}, {"n": 4, "en": "Rest", "mus": "", "warm": "none", "ex": []}, {"n": 5, "en": "Chest & Back (2)", "mus": "Chest · Back", "warm": "push", "ex": [["Incline chest press machine", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Pec Dec fly", "8~12", 3], ["Wide grip lat Pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 6, "en": "Shoulders & Arms (2)", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Seated DB overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Cable Reverse fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist flexion", "8~12", 2]]}], "warm": 1}, {"id": "arnold6", "name": "Arnold Split 6 Days", "days": [{"n": 1, "en": "Chest & Back", "mus": "Chest · Back", "warm": "push", "ex": [["Pec Dec fly", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["Incline chest press machine", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 2, "en": "Shoulders & Arms", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Reverse pec deck fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist curl", "8~12", 2]]}, {"n": 3, "en": "Legs (1)", "mus": "Legs · Core", "warm": "none", "ex": [["Dead bug", "10~12", 2], ["Air squat", "10~12", 2], ["Leg press", "6~12", 2], ["Leg curl", "8~12", 3], ["Leg extension", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}, {"n": 4, "en": "Chest & Back (2)", "mus": "Chest · Back", "warm": "push", "ex": [["Incline chest press machine", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Pec Dec fly", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 5, "en": "Shoulders & Arms (2)", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Seated DB overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Cable reverse fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist flexion", "8~12", 2]]}, {"n": 6, "en": "Legs (2)", "mus": "Legs · Core", "warm": "none", "ex": [["Dead bug", "10~12", 2], ["Air squat", "10~12", 2], ["Barbell RDL", "6~12", 2], ["Leg extension", "8~12", 3], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}], "warm": 1}, {"id": "d3", "name": "Full Body", "days": [{"n": 1, "en": "Full Body A", "mus": "Legs · Chest · Back · Shoulders · Arms · Abs", "ex": [["Squat", "4-8", 4], ["Bench Press", "4-8", 3], ["Barbell Row", "4-8", 3], ["Overhead Press", "4-8", 3], ["Romanian Deadlift", "6-8", 3], ["Close-Grip Bench Press", "8", 3], ["Barbell Biceps Curl", "6-8", 2], ["Hanging Leg Raise", "8-15", 3]]}, {"n": 2, "en": "Full Body B", "mus": "Legs · Chest · Back · Shoulders · Arms · Abs", "ex": [["Deadlift", "6-8", 3], ["Incline Bench Press", "10", 3], ["Lat Pulldown Pronated Grip", "10", 3], ["Leg Press", "10", 3], ["Seated Leg Curl", "10", 3], ["Dumbbell Shoulder Press", "10", 3], ["Lying Triceps Extension", "10", 2], ["Hammer Curl", "10", 2], ["Cable Crunch", "10", 2]]}, {"n": 3, "en": "Full Body C", "mus": "Legs · Chest · Back · Shoulders · Arms · Abs", "ex": [["Barbell Lunge", "12", 3], ["Leg Extension", "15", 2], ["Standing Cable Chest Fly", "12", 3], ["Dumbbell Row", "12", 3], ["Seated Leg Curl", "12", 3], ["Dumbbell Lateral Raise", "12", 3], ["Triceps Pushdown", "12", 3], ["Barbell Preacher Curl", "12", 2], ["Ab Wheel Rollout", "10-15", 2]]}], "warm": 1}, {"id": "home", "name": "Home Workout", "days": [{"n": 1, "en": "Full Body A", "mus": "Chest · Legs · Core", "ex": [["Push Up", "8-12", 3], ["Squat", "12-15", 3], ["Lunge", "10 each leg", 3], ["Plank", "30-45 sec", 3], ["Glute Bridge", "12-15", 3]], "warm": "none"}, {"n": 2, "en": "Full Body B", "mus": "Chest · Legs · Core", "ex": [["Push Up", "10-15", 4], ["Squat", "15-20", 3], ["Lunge", "12 each leg", 3], ["Plank", "40-60 sec", 3], ["Glute Bridge", "15-20", 3]], "warm": "none"}, {"n": 3, "en": "Full Body C", "mus": "Chest · Legs · Core", "ex": [["Push Up", "6-10 slow", 3], ["Squat", "20", 3], ["Lunge", "12 each leg", 3], ["Plank", "60 sec", 2], ["Glute Bridge", "20", 3]], "warm": "none"}], "warm": 1}, {"id": "ppl6", "name": "Push Pull Legs", "days": [{"n": 1, "en": "Push 1", "mus": "Chest · Shoulders · Triceps · Forearms", "ex": [["Pec Dec fly", "8~12", 3, "بيك ديك"], ["Incline chest press machine", "8~12", 2, "مكنة انكلاين"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]], "warm": "push"}, {"n": 2, "en": "Pull 1", "mus": "Back · Rear Delts · Biceps · Traps", "ex": [["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]], "warm": "pull"}, {"n": 3, "en": "Leg 1", "mus": "Legs · Core · Shoulders", "ex": [["Dead bug", "10~12", 2, "ديد باج"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"], ["Air squat", "10~12", 2, "سكوات هواء"], ["Leg press", "6~12", 2, "مكبس"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Leg curl", "8~12", 3, "ليج كيرل"], ["Leg extension", "8~12", 2, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]], "warm": "none"}, {"n": 4, "en": "Push 2", "mus": "Chest · Shoulders · Triceps · Forearms", "ex": [["Incline DB press", "8~12", 2, "بنش مايل دامبل"], ["Pec Dec", "8~12", 3, "بيك ديك"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]], "warm": "push"}, {"n": 5, "en": "Pull 2", "mus": "Back · Rear Delts · Biceps · Traps", "ex": [["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]], "warm": "pull"}, {"n": 6, "en": "Leg 2", "mus": "Legs · Core · Shoulders · Forearms", "ex": [["Dead bug", "10~12", 2, "ديد باج"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"], ["Air squat", "10~12", 2, "سكوات هواء"], ["Barbell RDL", "6~12", 2, "ار دي ال بار"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Leg extension", "8~12", 3, "ليج اكستنشن"], ["Reverse curl", "8~12", 2, "بايسبس عكسي"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]], "warm": "none"}], "warm": 1}, {"id": "ppl5tl", "name": "PPL Torso Limbs", "days": [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps · Forearms", "warm": "push", "ex": [["Incline DB press", "8~12", 2, "بنش مايل دامبل"], ["Pec Dec", "8~12", 3, "بيك ديك"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable lateral raises", "8~12", 2, "رفرفة كابل"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]]}, {"n": 2, "en": "Pull", "mus": "Back · Rear Delts · Biceps · Traps", "warm": "pull", "ex": [["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]]}, {"n": 3, "en": "Leg", "mus": "Legs · Shoulders", "warm": "none", "ex": [["Leg press", "6~12", 2, "مكبس"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Leg curl", "8~12", 3, "ليج كيرل"], ["Leg extension", "8~12", 2, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]]}, {"n": 4, "en": "Torso", "mus": "Chest · Back · Shoulders · Forearms", "warm": "push", "ex": [["Low incline DB press", "8~12", 2, "بنش مايل منخفض دامبل"], ["Wide grip lat pulldown", "8~12", 2, "سحب عالي واسع"], ["Pec Dec", "8~12", 2, "بيك ديك"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Tbar row", "8~12", 2, "تي بار"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]]}, {"n": 5, "en": "Limbs", "mus": "Arms · Legs · Core", "warm": "push", "ex": [["Barbell RDL", "6~12", 2, "ار دي ال بار"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["DB Preacher Curl", "8~12", 1, "بريتشر دامبل"], ["Triceps cable rope pushdown", "8~12", 1, "ترايسبس حبل"], ["Leg extension", "8~12", 3, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"]]}], "warm": 1}];
+window.__PROGRAMS = [{"id": "ulr4", "name": "Upper Lower", "days": [{"n": 1, "en": "Upper 1", "mus": "Chest · Back · Shoulders · Arms", "warm": "push", "ex": [["Flat chest press machine", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 1], ["Close grip shoulder press", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["Table row", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 1], ["Preacher curl", "8~12", 1], ["Reverse pec deck fly", "8~12", 2]]}, {"n": 2, "en": "Lower 1", "mus": "Legs · Delts · Forearms · Abs", "warm": "none", "ex": [["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Leg press", "6~12", 2], ["Leg extension", "8~12", 2], ["Leg curl", "8~12", 3], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 2], ["Cable wrist curl", "8~12", 2], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}, {"n": 3, "en": "Upper 2", "mus": "Chest · Back · Shoulders · Arms", "warm": "push", "ex": [["Incline DB press", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["Table row", "8~12", 1], ["Pec Dec fly", "8~12", 2], ["Wide grip lat pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 1], ["Close grip shoulder press", "8~12", 1], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Triceps cable overhead extension", "8~12", 1], ["Seated DB curl", "8~12", 1], ["Cable shrugs", "8~12", 2], ["Reverse pec deck fly", "8~12", 2]]}, {"n": 4, "en": "Lower 2", "mus": "Legs · Delts · Forearms · Abs", "warm": "none", "ex": [["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["RDL", "6~12", 2], ["Leg extension", "8~12", 3], ["Cable wrist curl", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 2], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}], "warm": 1}, {"id": "ul4", "name": "Upper Lower", "days": [{"n": 1, "en": "Upper Power", "mus": "Chest · Back · Shoulders · Arms", "ex": [["Barbell Bench Press", "3-5", 3], ["Incline Dumbbell Bench Press", "6-10", 3], ["Bent Over Row", "3-5", 3], ["Lat Pulldown", "6-10", 3], ["Overhead Press", "5-8", 3], ["Barbell Curl", "6-10", 3], ["Skullcrusher", "6-10", 3]]}, {"n": 2, "en": "Lower Power", "mus": "Legs", "ex": [["Squat", "3-5", 3], ["Deadlift", "3-5", 3], ["Leg Press", "10-15", 4], ["Leg Curl", "6-10", 4], ["Standing Calf Raise", "6-10", 4]]}, {"n": 3, "en": "Upper Hypertrophy", "mus": "Chest · Back · Shoulders · Arms", "ex": [["Incline Barbell Bench Press", "8-12", 3], ["Flat Bench Dumbbell Flye", "8-12", 3], ["Seated Cable Row", "8-12", 3], ["One Arm Dumbbell Row", "8-12", 3], ["Dumbbell Lateral Raise", "8-12", 3], ["Seated Incline Dumbbell Curl", "8-12", 3], ["Cable Triceps Extension", "8-12", 3]]}, {"n": 4, "en": "Lower Hypertrophy", "mus": "Legs", "ex": [["Front Squat", "8-12", 3], ["Barbell Lunge", "8-12", 3], ["Leg Extension", "10-15", 3], ["Leg Curl", "10-15", 3], ["Seated Calf Raise", "8-12", 3], ["Calf Press", "8-12", 3]]}], "warm": 1}, {"id": "fb2", "name": "Full Body 2", "days": [{"n": 1, "en": "Full Body A", "mus": "Legs · Chest · Back", "ex": [["Squat", "5-10", 3], ["Bench Press", "5-10", 3], ["Romanian Deadlift", "5-10", 3], ["Barbell Row", "5-10", 3]]}, {"n": 2, "en": "Full Body B", "mus": "Legs · Shoulders · Back", "ex": [["Deadlift", "5-10", 3], ["Overhead Press", "5-10", 3], ["Front Squat", "5-10", 3], ["Lat Pulldown", "5-10", 3]]}], "warm": 1}, {"id": "fb1", "name": "Full Body 1", "days": [{"n": 1, "en": "Full Body", "mus": "Legs · Chest · Back · Arms · Abs", "ex": [["Leg Press", "8-12", 3], ["Machine Chest Press", "8-12", 3], ["Lat Pulldown", "8-12", 3], ["Seated Leg Curl", "8-12", 3], ["Dumbbell Lateral Raise", "12-15", 3], ["Cable Curl", "10-12", 3], ["Triceps Pushdown", "10-12", 3], ["Cable Crunch", "10-15", 3]]}], "warm": 1}, {"id": "arnold5", "name": "Arnold Split", "days": [{"n": 1, "en": "Chest & Back", "mus": "Chest · Back", "warm": "push", "ex": [["Pec Dec fly", "8~12", 3], ["Wide grip lat Pulldown", "8~12", 2], ["Incline chest press machine", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["Tbar row", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 2, "en": "Shoulders & Arms", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Reverse pec deck fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist curl", "8~12", 2]]}, {"n": 3, "en": "Leg", "mus": "Legs", "warm": "none", "ex": [["Leg press", "6~12", 2], ["Leg extension", "8~12", 2], ["RDL", "8~12", 2], ["Leg curl", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 2], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 1]]}, {"n": 4, "en": "Rest", "mus": "", "warm": "none", "ex": []}, {"n": 5, "en": "Chest & Back (2)", "mus": "Chest · Back", "warm": "push", "ex": [["Incline chest press machine", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Pec Dec fly", "8~12", 3], ["Wide grip lat Pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 6, "en": "Shoulders & Arms (2)", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Seated DB overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Cable Reverse fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist flexion", "8~12", 2]]}], "warm": 1}, {"id": "arnold6", "name": "Arnold Split 6 Days", "days": [{"n": 1, "en": "Chest & Back", "mus": "Chest · Back", "warm": "push", "ex": [["Pec Dec fly", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["Incline chest press machine", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 2, "en": "Shoulders & Arms", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Reverse pec deck fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist curl", "8~12", 2]]}, {"n": 3, "en": "Legs (1)", "mus": "Legs · Core", "warm": "none", "ex": [["Dead bug", "10~12", 2], ["Air squat", "10~12", 2], ["Leg press", "6~12", 2], ["Leg curl", "8~12", 3], ["Leg extension", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}, {"n": 4, "en": "Chest & Back (2)", "mus": "Chest · Back", "warm": "push", "ex": [["Incline chest press machine", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Pec Dec fly", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 5, "en": "Shoulders & Arms (2)", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Seated DB overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Cable reverse fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist flexion", "8~12", 2]]}, {"n": 6, "en": "Legs (2)", "mus": "Legs · Core", "warm": "none", "ex": [["Dead bug", "10~12", 2], ["Air squat", "10~12", 2], ["Barbell RDL", "6~12", 2], ["Leg extension", "8~12", 3], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}], "warm": 1}, {"id": "d3", "name": "Full Body", "days": [{"n": 1, "en": "Full Body A", "mus": "Legs · Chest · Back · Shoulders · Arms · Abs", "ex": [["Squat", "4-8", 4], ["Bench Press", "4-8", 3], ["Barbell Row", "4-8", 3], ["Overhead Press", "4-8", 3], ["Romanian Deadlift", "6-8", 3], ["Close-Grip Bench Press", "8", 3], ["Barbell Biceps Curl", "6-8", 2], ["Hanging Leg Raise", "8-15", 3]]}, {"n": 2, "en": "Full Body B", "mus": "Legs · Chest · Back · Shoulders · Arms · Abs", "ex": [["Deadlift", "6-8", 3], ["Incline Bench Press", "10", 3], ["Lat Pulldown Pronated Grip", "10", 3], ["Leg Press", "10", 3], ["Seated Leg Curl", "10", 3], ["Dumbbell Shoulder Press", "10", 3], ["Lying Triceps Extension", "10", 2], ["Hammer Curl", "10", 2], ["Cable Crunch", "10", 2]]}, {"n": 3, "en": "Full Body C", "mus": "Legs · Chest · Back · Shoulders · Arms · Abs", "ex": [["Barbell Lunge", "12", 3], ["Leg Extension", "15", 2], ["Standing Cable Chest Fly", "12", 3], ["Dumbbell Row", "12", 3], ["Seated Leg Curl", "12", 3], ["Dumbbell Lateral Raise", "12", 3], ["Triceps Pushdown", "12", 3], ["Barbell Preacher Curl", "12", 2], ["Ab Wheel Rollout", "10-15", 2]]}], "warm": 1}, {"id": "home", "name": "Home Workout", "days": [{"n": 1, "en": "Full Body A", "mus": "Chest · Legs · Core", "ex": [["Push Up", "8-12", 3], ["Squat", "12-15", 3], ["Lunge", "10 each leg", 3], ["Plank", "30-45 sec", 3], ["Glute Bridge", "12-15", 3]], "warm": "none"}, {"n": 2, "en": "Full Body B", "mus": "Chest · Legs · Core", "ex": [["Push Up", "10-15", 4], ["Squat", "15-20", 3], ["Lunge", "12 each leg", 3], ["Plank", "40-60 sec", 3], ["Glute Bridge", "15-20", 3]], "warm": "none"}, {"n": 3, "en": "Full Body C", "mus": "Chest · Legs · Core", "ex": [["Push Up", "6-10 slow", 3], ["Squat", "20", 3], ["Lunge", "12 each leg", 3], ["Plank", "60 sec", 2], ["Glute Bridge", "20", 3]], "warm": "none"}], "warm": 1}, {"id": "ppl6", "name": "Push Pull Legs", "days": [{"n": 1, "en": "Push 1", "mus": "Chest · Shoulders · Triceps · Forearms", "ex": [["Pec Dec fly", "8~12", 3, "بيك ديك"], ["Incline chest press machine", "8~12", 2, "مكنة انكلاين"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]], "warm": "push"}, {"n": 2, "en": "Pull 1", "mus": "Back · Rear Delts · Biceps · Traps", "ex": [["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]], "warm": "pull"}, {"n": 3, "en": "Leg 1", "mus": "Legs · Core · Shoulders", "ex": [["Dead bug", "10~12", 2, "ديد باج"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"], ["Air squat", "10~12", 2, "سكوات هواء"], ["Leg press", "6~12", 2, "مكبس"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Leg curl", "8~12", 3, "ليج كيرل"], ["Leg extension", "8~12", 2, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]], "warm": "none"}, {"n": 4, "en": "Push 2", "mus": "Chest · Shoulders · Triceps · Forearms", "ex": [["Incline DB press", "8~12", 2, "بنش مايل دامبل"], ["Pec Dec", "8~12", 3, "بيك ديك"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]], "warm": "push"}, {"n": 5, "en": "Pull 2", "mus": "Back · Rear Delts · Biceps · Traps", "ex": [["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]], "warm": "pull"}, {"n": 6, "en": "Leg 2", "mus": "Legs · Core · Shoulders · Forearms", "ex": [["Dead bug", "10~12", 2, "ديد باج"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"], ["Air squat", "10~12", 2, "سكوات هواء"], ["Barbell RDL", "6~12", 2, "ار دي ال بار"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Leg extension", "8~12", 3, "ليج اكستنشن"], ["Reverse curl", "8~12", 2, "بايسبس عكسي"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]], "warm": "none"}], "warm": 1}, {"id": "ppl5tl", "name": "PPL Torso Limbs", "days": [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps · Forearms", "warm": "push", "ex": [["Incline DB press", "8~12", 2, "بنش مايل دامبل"], ["Pec Dec", "8~12", 3, "بيك ديك"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable lateral raises", "8~12", 2, "رفرفة كابل"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]]}, {"n": 2, "en": "Pull", "mus": "Back · Rear Delts · Biceps · Traps", "warm": "pull", "ex": [["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]]}, {"n": 3, "en": "Leg", "mus": "Legs · Shoulders", "warm": "none", "ex": [["Leg press", "6~12", 2, "مكبس"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Leg curl", "8~12", 3, "ليج كيرل"], ["Leg extension", "8~12", 2, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]]}, {"n": 4, "en": "Torso", "mus": "Chest · Back · Shoulders · Forearms", "warm": "push", "ex": [["Low incline DB press", "8~12", 2, "بنش مايل منخفض دامبل"], ["Wide grip lat pulldown", "8~12", 2, "سحب عالي واسع"], ["Pec Dec", "8~12", 2, "بيك ديك"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Tbar row", "8~12", 2, "تي بار"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]]}, {"n": 5, "en": "Limbs", "mus": "Arms · Legs · Core", "warm": "push", "ex": [["Barbell RDL", "6~12", 2, "ار دي ال بار"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["DB Preacher Curl", "8~12", 1, "بريتشر دامبل"], ["Triceps cable rope pushdown", "8~12", 1, "ترايسبس حبل"], ["Leg extension", "8~12", 3, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"]]}], "warm": 1}];
 window.__MYDAYS = [{"n": 1, "en": "Push 1", "mus": "Chest · Shoulders · Triceps"}, {"n": 2, "en": "Pull 1", "mus": "Back · Biceps · Rear delts"}, {"n": 3, "en": "Leg 1", "mus": "Quads · Hams · Calves · Core"}, {"n": 4, "en": "Rest", "mus": ""}, {"n": 5, "en": "Push 2", "mus": "Chest · Shoulders · Triceps"}, {"n": 6, "en": "Pull 2", "mus": "Back · Biceps · Rear delts"}];
 window.__MYDAYS_TD = 5;   /* training days in his own week: the rest row does not count */
 window.__WARMPHOTOS = {};
-window.__EXIMG = {"Upper Back Machine Row": "../img/upper-back-machine-row.webp", "Lat Pulldown Wide Grip": "../img/lat-pulldown-wide-grip.webp", "Incline Chest Press Machine": "../img/incline-chest-press-machine.webp", "Dumbbell Preacher Curl": "../img/dumbbell-preacher-curl.webp", "Dumbbell Lateral Raise": "../img/dumbbell-lateral-raise.webp", "Single-Arm Cable Triceps Pushdown": "../img/single-arm-cable-triceps-pushdown.webp", "45 Degree Leg Press": "../img/45-degree-leg-press.webp", "Incline Dumbbell Press": "../img/incline-dumbbell-press.webp", "Flat Chest Press Machine": "../img/flat-chest-press-machine.webp", "Pec Deck Fly": "../img/pec-deck-fly.webp", "Single-Arm Cable Curl": "../img/single-arm-cable-curl.webp", "Single-Arm Machine Curl": "../img/single-arm-machine-curl.webp", "Leg Extension Machine": "../img/leg-extension-machine.webp", "Seated Leg Curl Machine": "../img/seated-leg-curl-machine.webp", "Standing Calf Raise Machine": "../img/standing-calf-raise-machine.webp", "Seated Shoulder Press Machine": "../img/seated-shoulder-press-machine.webp", "Seated Dumbbell Shoulder Press": "../img/seated-dumbbell-shoulder-press.webp", "T-Bar Row": "../img/t-bar-row.webp", "Cable Rear Delt Fly": "../img/cable-rear-delt-fly.webp", "Single-Arm Cable Rear Delt": "../img/single-arm-cable-rear-delt.webp", "Machine Lateral Raise": "../img/machine-lateral-raise.webp", "Dumbbell Hammer Curl": "../img/dumbbell-hammer-curl.webp", "Preacher Curl Machine": "../img/preacher-curl-machine.webp", "Overhead Dumbbell Triceps Extension": "../img/overhead-dumbbell-triceps-extension.webp", "Straight-Arm Cable Pulldown": "../img/straight-arm-cable-pulldown.webp", "Seated Chest Press Machine": "../img/seated-chest-press-machine.webp", "EZ-Bar Curl": "../img/ez-bar-curl.webp", "Hip Abductor Machine": "../img/hip-abductor-machine.webp", "Cable Rope Triceps Pushdown": "../img/cable-rope-triceps-pushdown.webp", "Cable lateral raises": "../img/cable-lateral-raises.webp", "Y raises": "../img/y-raises.webp", "Barbell RDL": "../img/barbell-rdl.webp", "Hanging leg raises": "../img/hanging-leg-raises.webp", "Crunches": "../img/crunches.webp", "Air squat": "../img/air-squat.webp", "Seated DB curl": "../img/seated-db-curl.webp", "Triceps cable overhead extension": "../img/triceps-cable-overhead-extension.webp", "Pallof press": "../img/pallof-press.webp", "Adduction": "../img/adduction.webp", "Back extension": "../img/back-extension.webp", "Cable shrugs": "../img/cable-shrugs.webp", "Cable wrist flexion": "../img/cable-wrist-flexion.webp", "Reverse pec deck fly": "../img/reverse-pec-deck-fly.webp", "Reverse curl": "../img/reverse-curl.webp", "Pec Dec fly": "../img/pec-deck-fly.webp", "Pec Dec": "../img/pec-deck-fly.webp", "Incline chest press machine": "../img/incline-chest-press-machine.webp", "Wide grip shoulder press": "../img/seated-shoulder-press-machine.webp", "DB lateral raises": "../img/dumbbell-lateral-raise.webp", "Triceps cable rope pushdown": "../img/cable-rope-triceps-pushdown.webp", "Wide grip lat Pulldown": "../img/lat-pulldown-wide-grip.webp", "Tbar row": "../img/t-bar-row.webp", "SA cable lat pullover": "../img/straight-arm-cable-pulldown.webp", "Preacher curl": "../img/dumbbell-preacher-curl.webp", "Cable Reverse fly": "../img/cable-rear-delt-fly.webp", "Leg press": "../img/45-degree-leg-press.webp", "Leg curl": "../img/seated-leg-curl-machine.webp", "Leg extension": "../img/leg-extension-machine.webp", "Calf raises": "../img/standing-calf-raise-machine.webp", "Incline DB press": "../img/incline-dumbbell-press.webp", "Low incline DB press": "../img/incline-dumbbell-press.webp", "DB Preacher Curl": "../img/dumbbell-preacher-curl.webp", "Wide grip lat pulldown": "../img/lat-pulldown-wide-grip.webp", "RDL": "../img/barbell-rdl.webp", "Cable wrist curl": "../img/cable-wrist-flexion.webp", "Seated DB overhead extension": "../img/overhead-dumbbell-triceps-extension.webp", "T-bar row": "../img/t-bar-row.webp", "Kelso shrugs": "../img/t-bar-row.webp", "Cable reverse fly": "../img/cable-rear-delt-fly.webp"};
+window.__EXIMG = {"Upper Back Machine Row": "../img/upper-back-machine-row.webp", "Lat Pulldown Wide Grip": "../img/lat-pulldown-wide-grip.webp", "Incline Chest Press Machine": "../img/incline-chest-press-machine.webp", "Dumbbell Preacher Curl": "../img/dumbbell-preacher-curl.webp", "Dumbbell Lateral Raise": "../img/dumbbell-lateral-raise.webp", "Single-Arm Cable Triceps Pushdown": "../img/single-arm-cable-triceps-pushdown.webp", "45 Degree Leg Press": "../img/45-degree-leg-press.webp", "Incline Dumbbell Press": "../img/incline-dumbbell-press.webp", "Flat Chest Press Machine": "../img/flat-chest-press-machine.webp", "Pec Deck Fly": "../img/pec-deck-fly.webp", "Single-Arm Cable Curl": "../img/single-arm-cable-curl.webp", "Single-Arm Machine Curl": "../img/single-arm-machine-curl.webp", "Leg Extension Machine": "../img/leg-extension-machine.webp", "Seated Leg Curl Machine": "../img/seated-leg-curl-machine.webp", "Standing Calf Raise Machine": "../img/standing-calf-raise-machine.webp", "Seated Shoulder Press Machine": "../img/seated-shoulder-press-machine.webp", "Seated Dumbbell Shoulder Press": "../img/seated-dumbbell-shoulder-press.webp", "T-Bar Row": "../img/t-bar-row.webp", "Cable Rear Delt Fly": "../img/cable-rear-delt-fly.webp", "Single-Arm Cable Rear Delt": "../img/single-arm-cable-rear-delt.webp", "Machine Lateral Raise": "../img/machine-lateral-raise.webp", "Dumbbell Hammer Curl": "../img/dumbbell-hammer-curl.webp", "Preacher Curl Machine": "../img/preacher-curl-machine.webp", "Overhead Dumbbell Triceps Extension": "../img/overhead-dumbbell-triceps-extension.webp", "Straight-Arm Cable Pulldown": "../img/straight-arm-cable-pulldown.webp", "Seated Chest Press Machine": "../img/seated-chest-press-machine.webp", "EZ-Bar Curl": "../img/ez-bar-curl.webp", "Hip Abductor Machine": "../img/hip-abductor-machine.webp", "Cable Rope Triceps Pushdown": "../img/cable-rope-triceps-pushdown.webp", "Cable lateral raises": "../img/cable-lateral-raises.webp", "Y raises": "../img/y-raises.webp", "Barbell RDL": "../img/barbell-rdl.webp", "Hanging leg raises": "../img/hanging-leg-raises.webp", "Crunches": "../img/crunches.webp", "Air squat": "../img/air-squat.webp", "Seated DB curl": "../img/seated-db-curl.webp", "Triceps cable overhead extension": "../img/triceps-cable-overhead-extension.webp", "Pallof press": "../img/pallof-press.webp", "Adduction": "../img/adduction.webp", "Back extension": "../img/back-extension.webp", "Cable shrugs": "../img/cable-shrugs.webp", "Cable wrist flexion": "../img/cable-wrist-flexion.webp", "Reverse pec deck fly": "../img/reverse-pec-deck-fly.webp", "Reverse curl": "../img/reverse-curl.webp", "Pec Dec fly": "../img/pec-deck-fly.webp", "Pec Dec": "../img/pec-deck-fly.webp", "Incline chest press machine": "../img/incline-chest-press-machine.webp", "Wide grip shoulder press": "../img/seated-shoulder-press-machine.webp", "DB lateral raises": "../img/dumbbell-lateral-raise.webp", "Triceps cable rope pushdown": "../img/cable-rope-triceps-pushdown.webp", "Wide grip lat Pulldown": "../img/lat-pulldown-wide-grip.webp", "Tbar row": "../img/t-bar-row.webp", "SA cable lat pullover": "../img/straight-arm-cable-pulldown.webp", "Preacher curl": "../img/dumbbell-preacher-curl.webp", "Cable Reverse fly": "../img/cable-rear-delt-fly.webp", "Leg press": "../img/45-degree-leg-press.webp", "Leg curl": "../img/seated-leg-curl-machine.webp", "Leg extension": "../img/leg-extension-machine.webp", "Calf raises": "../img/standing-calf-raise-machine.webp", "Incline DB press": "../img/incline-dumbbell-press.webp", "Low incline DB press": "../img/incline-dumbbell-press.webp", "DB Preacher Curl": "../img/dumbbell-preacher-curl.webp", "Wide grip lat pulldown": "../img/lat-pulldown-wide-grip.webp", "RDL": "../img/barbell-rdl.webp", "Cable wrist curl": "../img/cable-wrist-flexion.webp", "Seated DB overhead extension": "../img/overhead-dumbbell-triceps-extension.webp", "T-bar row": "../img/t-bar-row.webp", "Kelso shrugs": "../img/t-bar-row.webp", "Cable reverse fly": "../img/cable-rear-delt-fly.webp", "Flat chest press machine": "../img/flat-chest-press-machine.webp", "Close grip shoulder press": "../img/seated-shoulder-press-machine.webp"};
 window.__WARMCFG = {};
 </script>
 <script>
@@ -4400,7 +4534,7 @@ window.__WARMCFG = {};
 (function () {
   var NAMES = { mine: 'Push Pull Legs', ul4: 'Upper Lower', arnold5: 'Arnold Split', arnold6: 'Arnold Split 6 Days', d3: 'Full Body',
     fb1: 'Full Body 1 Day', fb2: 'Full Body 2 Day', home: 'Home Workout', ppl6: 'Push Pull Legs 6 Days',
-    ppl5tl: 'PPL Torso Limbs' };
+    ppl5tl: 'PPL Torso Limbs', ulr4: 'Upper Lower' };
   var UKEY = 'yasin-unlocks-v1';   /* per profile: cache of what the account has */
 
   function T(k, v) { return window.__T ? window.__T(k, v) : k; }
@@ -4424,7 +4558,15 @@ window.__WARMCFG = {};
   function isOwner() {
     try { return window.localStorage.getItem('yasin-owner-v1') === '1'; } catch (e) { return false; }
   }
-  function isUnlocked(id) { return isOwner() || !!unlocks()[id]; }
+  /* a private program (coach code) lives in the runtime list, not the catalog:
+     it is open because the code was already checked before it was added */
+  function isPriv(id) { return String(id || '').indexOf('pvt-') === 0 && !!findProg(id); }
+  function findProg(id) {
+    var l = window.__PROGRAMS || [], i;
+    for (i = 0; i < l.length; i++) if (l[i] && l[i].id === id) return l[i];
+    return null;
+  }
+  function isUnlocked(id) { return isOwner() || isPriv(id) || !!unlocks()[id]; }
   window.__ALLPROGS = Object.keys(NAMES);
   window.__ISOWNER = isOwner;
 
@@ -4452,7 +4594,7 @@ window.__WARMCFG = {};
     try {
       var v = JSON.parse(localStorage.getItem('yasin-active-v1') || 'null');
       var id = (v && typeof v === 'object' && typeof v.id === 'string') ? v.id : 'mine';
-      if (id !== 'mine' && !NAMES[id]) id = 'mine';
+      if (id !== 'mine' && !NAMES[id] && !isPriv(id)) id = 'mine';
       return id;
     } catch (e) { return 'mine'; }
   }
@@ -4614,6 +4756,8 @@ window.__WARMCFG = {};
       get = byId('getbtn-' + id);
       form = byId('code-' + id);
       var open = isUnlocked(id);
+      /* a program pulled from the catalog stays here for accounts that own it */
+      if (c.getAttribute('data-legacy') === '1') c.hidden = !open;
       if (lock) lock.hidden = open;
       if (get) {
         get.hidden = !open;
@@ -4638,7 +4782,8 @@ window.__WARMCFG = {};
     var vp = byId('view-plan');
     if (vp) vp.className = locked ? 'plan-locked' : '';
     var nm = byId('pl-name');
-    if (nm) nm.textContent = NAMES[id] || 'Push Pull Legs';
+    var pp = isPriv(id) ? findProg(id) : null;
+    if (nm) nm.textContent = (pp && pp.name) || NAMES[id] || 'Push Pull Legs';
     var pay = byId('pl-pay');
     if (pay) pay.href = payUrl(NAMES[id] || 'Push Pull Legs', priceNow(), coach());
     var err = byId('pl-err');
@@ -4957,9 +5102,11 @@ window.__PROGSV = 1;
     }
     var price = parseInt(p.price, 10) || 100;
     var sub = p.sub ? ' data-sub="' + esc(p.sub) + '"' : '';
-    return '<section class="prog" data-prog="' + esc(p.id) + '" data-days="' + nd + '"' + sub + '>'
+    var leg = p.legacy ? ' data-legacy="1" hidden' : '';
+    return '<section class="prog" data-prog="' + esc(p.id) + '" data-days="' + nd + '"' + sub + leg + '>'
       + '<button type="button" class="pcard" data-openprog="' + esc(p.id) + '">'
       + '<span class="pc-l"><span class="pc-name" dir="auto">' + esc(p.name) + '</span>'
+      + (p.sub && p.sub.indexOf('days a week') < 0 ? '<span class="pc-sub" dir="ltr">' + esc(p.sub) + '</span>' : '')
       + '<span class="pc-days"><bdi dir="ltr">' + nd + '</bdi><span class="d-en">' + (nd === 1 ? 'DAY' : 'DAYS') + '</span>'
       + '<span class="d-ar">' + (nd === 1 ? 'يوم' : 'أيام') + '</span></span></span>'
       + '<span class="pc-r"><span class="ptag" id="price-' + esc(p.id) + '" dir="rtl"><b class="pv">' + price + '</b>'
@@ -4999,7 +5146,11 @@ window.__PROGSV = 1;
 
     host.innerHTML = html;
     var cnt = byId('progs-count');
-    if (cnt) cnt.textContent = (list.length + 1) + ' Programs';
+    if (cnt) {
+      var shown = 0, si;
+      for (si = 0; si < list.length; si++) if (!list[si].legacy) shown++;
+      cnt.textContent = (shown + 1) + ' Programs';
+    }
     if (window.__PROGTABS) { try { window.__PROGTABS(); } catch (e) {} }
     if (window.__PAYPAINT) { try { window.__PAYPAINT(); } catch (e) {} }
     return true;
@@ -5776,6 +5927,17 @@ window.__PROGSV = 1;
 
   window.__UNLOCK = unlockCode;
 
+  /* a private program: the coach's code, bound to this phone on first use */
+  function privateGet(coach, code, device) {
+    return rpc('private_get', { p_coach: String(coach || ''), p_code: String(code || ''), p_device: String(device || '') })
+      .then(function (res) {
+        if (!res) return { ok: false, err: 'bad' };
+        if (typeof res === 'string') { try { res = JSON.parse(res); } catch (e) { return { ok: false, err: 'bad' }; } }
+        return res;
+      });
+  }
+  window.__PVT_RPC = privateGet;
+
   /* ---------- push / pull ---------- */
   var busy = false, dirtyFlag = false, timer = null;
 
@@ -6240,8 +6402,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 103;
-window.__VNAME = '1.51.1';
+window.__VCODE = 104;
+window.__VNAME = '1.52.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -6331,6 +6493,7 @@ window.__VNAME = '1.51.1';
   var coachRows = null, ccEditing = null;
   var actRows = null;
   var openUser = null;
+  var privRows = null, privFailed = false, privBusy = false, privEdit = null;
 
   function T(k, v) { return window.__T ? window.__T(k, v) : k; }
   function byId(id) { return document.getElementById(id); }
@@ -6681,6 +6844,120 @@ window.__VNAME = '1.51.1';
     });
   }
 
+  /* ---------- private programs, one per client ---------- */
+  function parseDays(txt) {
+    var out = [], cur = null, lines = String(txt || '').split(/\r?\n/), i, ln, m, parts;
+    for (i = 0; i < lines.length; i++) {
+      ln = lines[i].trim();
+      if (!ln) continue;
+      m = ln.match(/^day\s*(\d+)\s*[:\-]?\s*(.*)$/i);
+      if (m) {
+        cur = { n: parseInt(m[1], 10) || (out.length + 1), en: 'Day ' + (parseInt(m[1], 10) || (out.length + 1)), mus: m[2] || '', ex: [] };
+        out.push(cur);
+        continue;
+      }
+      parts = ln.split('|');
+      if (!cur || parts.length < 2) continue;
+      cur.ex.push([parts[0].trim(), (parts[1] || '8~12').trim(), parseInt(parts[2], 10) || 3]);
+    }
+    return out;
+  }
+  function daysText(days) {
+    var out = [], i, j, d;
+    for (i = 0; i < (days || []).length; i++) {
+      d = days[i];
+      out.push('Day ' + (d.n || i + 1) + ': ' + (d.mus || ''));
+      for (j = 0; j < (d.ex || []).length; j++) out.push(d.ex[j][0] + ' | ' + d.ex[j][1] + ' | ' + (d.ex[j][2] || 3));
+      out.push('');
+    }
+    return out.join('\n');
+  }
+  function coachCounts(list) {
+    var m = {}, i, k = [];
+    for (i = 0; i < list.length; i++) {
+      var c = list[i].coach || '\u2014';
+      if (!m[c]) { m[c] = 0; k.push(c); }
+      m[c]++;
+    }
+    return k.map(function (c) { return { coach: c, n: m[c] }; });
+  }
+  function drawPriv() {
+    var host = byId('admin-private');
+    if (!host) return;
+    if (privFailed) { host.innerHTML = '<p class="hint">' + esc(T('adm.err')) + '</p>'; return; }
+    if (!privRows) { host.innerHTML = '<p class="hint">' + esc(T('adm.loading')) + '</p>'; return; }
+    var list = privRows, i, r, h = '';
+    var cs = coachCounts(list), c, total = list.length;
+    h += '<div class="adm-card"><p class="adm-act-h">' + esc(T('adm.pv.count', { n: total })) + '</p>';
+    if (cs.length) {
+      h += '<div class="adm-pv-cc">';
+      for (i = 0; i < cs.length; i++) {
+        c = cs[i];
+        h += '<span class="adm-pv-ccrow"><b>' + esc(c.coach) + '</b> \u00b7 ' + c.n + '</span>';
+      }
+      h += '</div>';
+    }
+    h += '</div>';
+    h += '<div class="adm-card adm-pv-form">' +
+      '<p class="adm-act-h">' + esc(T('adm.pv.coaches')) + '</p>' +
+      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.newcoach')) + '</label>' +
+      '<input id="pv-coachnew" type="text" placeholder="\u0643\u0627\u0628\u062a\u0646 \u0639\u0645\u0631"></div>' +
+      '<div class="adm-pv-actions"><button type="button" class="adm-btn back" id="pv-coachadd">' + esc(T('adm.pv.addcoach')) + '</button></div></div>';
+    var ed = privEdit || { code: '', client: '', name: '', coach: '', days: '' };
+    h += '<div class="adm-card adm-pv-form">' +
+      '<p class="adm-act-h">' + esc(T(privEdit ? 'adm.pv.edit' : 'adm.pv.new')) + '</p>' +
+      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.client')) + '</label><input id="pv-client" type="text" value="' + esc(ed.client) + '" placeholder="\u0623\u062d\u0645\u062f"></div>' +
+      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.name')) + '</label><input id="pv-name" type="text" value="' + esc(ed.name) + '" placeholder="4 \u0623\u064a\u0627\u0645"></div>' +
+      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.coach')) + '</label><input id="pv-coach" type="text" value="' + esc(ed.coach) + '" placeholder="\u0645\u062d\u0645\u0648\u062f"></div>' +
+      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.code')) + '</label><input id="pv-code" type="tel" inputmode="numeric" maxlength="5" value="' + esc(ed.code) + '" placeholder="4271"></div>' +
+      '<div class="adm-pv-row col"><label>' + esc(T('adm.pv.days')) + '</label><textarea id="pv-days" rows="7" placeholder="Day 1: Chest, Back\nFlat chest press machine | 8-12 | 3\nWide grip lat pulldown | 8-12 | 2">' + esc(daysText(ed.days ? parseDays(ed.days) : null) || ed.days) + '</textarea></div>' +
+      '<div class="adm-pv-actions"><button type="button" class="adm-btn back" id="pv-save"' + (privBusy ? ' disabled' : '') + '>' + esc(T('adm.pv.save')) + '</button>' +
+      (privEdit ? '<button type="button" class="adm-btn plain" id="pv-cancel">' + esc(T('adm.pv.cancel')) + '</button>' : '') +
+      '</div></div>';
+    if (!list.length) { h += '<p class="hint">' + esc(T('adm.pv.none')) + '</p>'; }
+    for (i = 0; i < list.length; i++) {
+      r = list[i];
+      h += '<div class="adm-card adm-pv-item' + (r.on === false ? ' off' : '') + '">' +
+        '<div class="adm-top"><span class="adm-phone">' + esc(r.client) + '</span><span class="adm-when" dir="ltr">' + esc(r.code) + '</span></div>' +
+        '<div class="adm-act-line on">' + esc(r.name || '') + (r.coach ? ' \u00b7 ' + esc(r.coach) : '') +
+        (r.opened_at ? ' \u00b7 ' + esc(T('adm.pv.opened', { d: fmtDay(r.opened_at) })) : ' \u00b7 ' + esc(T('adm.pv.notyet'))) + '</div>' +
+        '<div class="adm-pv-actions">' +
+        '<button type="button" class="adm-btn plain" data-pvedit="' + esc(r.code) + '">' + esc(T('adm.pv.editb')) + '</button>' +
+        '<button type="button" class="adm-btn' + (r.on === false ? ' back' : '') + '" data-pvtoggle="' + esc(r.code) + '" data-pvon="' + (r.on === false ? '1' : '0') + '">' + esc(T(r.on === false ? 'adm.pv.on' : 'adm.pv.off')) + '</button>' +
+        '</div></div>';
+    }
+    host.innerHTML = h;
+  }
+  function loadPriv() {
+    privRows = null; privFailed = false; drawPriv();
+    rpc('admin_private_list', {}).then(function (list) {
+      privRows = (list instanceof Array) ? list : [];
+      privFailed = false; drawPriv();
+    }).catch(function () {
+      privRows = null; privFailed = true; drawPriv(); toast(T('adm.err'));
+    });
+  }
+  function savePriv() {
+    if (privBusy) return;
+    var client = String((byId('pv-client') || {}).value || '').trim();
+    var name = String((byId('pv-name') || {}).value || '').trim();
+    var coach = String((byId('pv-coach') || {}).value || '').trim();
+    var code = String((byId('pv-code') || {}).value || '').replace(/\D/g, '');
+    var days = parseDays((byId('pv-days') || {}).value);
+    if (!client || code.length < 3 || code.length > 5 || !days.length) { toast(T('adm.pv.bad')); return; }
+    privBusy = true; drawPriv();
+    rpc('admin_private_save', { p_code: code, p_client: client, p_name: name || (days.length + ' \u0623\u064a\u0627\u0645'), p_coach: coach, p_days: days, p_on: true })
+      .then(function (res) {
+        privBusy = false;
+        var out = (typeof res === 'string') ? res.replace(/^"|"$/g, '') : String(res);
+        if (out === 'ok') { privEdit = null; toast(T('adm.pv.ok')); loadPriv(); return; }
+        toast(T('adm.pv.' + out) || T('adm.err')); drawPriv();
+      }).catch(function () { privBusy = false; toast(T('adm.err')); drawPriv(); });
+  }
+  function togglePriv(code, on) {
+    rpc('admin_private_off', { p_code: code, p_on: !!on }).then(function () { loadPriv(); }).catch(function () { toast(T('adm.err')); });
+  }
+
   function showTab(which) {
     tab = which;
     var b = byId('admin-body'), c = byId('admin-codes'), cnt = byId('admin-count'), head = byId('admin-head');
@@ -6692,7 +6969,9 @@ window.__VNAME = '1.51.1';
     if (head) head.hidden = (which !== 'accounts');
     if (c) c.hidden = (which !== 'codes');
     var cc = byId('admin-coach'); if (cc) cc.hidden = (which !== 'codes');
+    var pv = byId('admin-private'); if (pv) pv.hidden = (which !== 'private');
     if (which === 'codes') { editing = null; openUser = null; loadCodes(); loadCoach(); }
+    else if (which === 'private') { openUser = null; loadPriv(); }
     else { openUser = null; }
   }
 
@@ -6826,12 +7105,41 @@ window.__VNAME = '1.51.1';
     }
   }
 
+  function onPrivClick(e) {
+    var t = e.target;
+    if (!t || !t.closest) return false;
+    if (t.closest('#pv-save')) { e.preventDefault(); savePriv(); return true; }
+    if (t.closest('#pv-cancel')) { e.preventDefault(); privEdit = null; drawPriv(); return true; }
+    if (t.closest('#pv-coachadd')) {
+      e.preventDefault();
+      var cn = byId('pv-coachnew'), nm = String((cn && cn.value) || '').trim();
+      if (!nm) { toast(T('adm.pv.bad')); return true; }
+      rpc('admin_coach_save', { p_name: nm, p_on: true }).then(function () {
+        if (cn) cn.value = '';
+        toast(T('adm.pv.ok'));
+        loadPriv();
+      }).catch(function () { toast(T('adm.err')); });
+      return true;
+    }
+    var ed = t.closest('[data-pvedit]');
+    if (ed) {
+      e.preventDefault();
+      var code = ed.getAttribute('data-pvedit'), i, r;
+      for (i = 0; i < (privRows || []).length; i++) if (privRows[i].code === code) r = privRows[i];
+      if (r) { privEdit = { code: r.code, client: r.client, name: r.name, coach: r.coach, days: r.days }; drawPriv(); }
+      return true;
+    }
+    var tg = t.closest('[data-pvtoggle]');
+    if (tg) { e.preventDefault(); togglePriv(tg.getAttribute('data-pvtoggle'), tg.getAttribute('data-pvon') === '1'); return true; }
+    return false;
+  }
+
   function open() {
     var s = byId('admin');
     if (!s) return;
     s.hidden = false;
     if (!s._wired) {
-      s.addEventListener('click', onClick, false);
+      s.addEventListener('click', function (e) { if (onPrivClick(e)) return; onClick(e); }, false);
       s.addEventListener('click', function (e) {
         var t = e.target;
         if (!t || !t.closest) return;
@@ -10381,6 +10689,216 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   window.__ASK = { open: open, close: close, label: label };
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
   else boot();
+})();
+
+/* Private programs: a coach writes a program for one client and sends a short
+   code. The code opens that program on the first phone that uses it and the
+   program is shown under the client's name, with no price and no buy button.
+   Everything the phone learned is cached, so the program keeps working with
+   no internet after the first open. */
+(function () {
+  var KEY = 'yasin-private-v1';      /* [{code, client, name, coach, days, at}] */
+  var DEV = 'yasin-device-v1';       /* this phone's id, sent with the code */
+
+  function T(k, v) { return window.__T ? window.__T(k, v) : k; }
+  function byId(i) { return document.getElementById(i); }
+  function read() {
+    try {
+      var v = JSON.parse(localStorage.getItem(KEY) || '[]');
+      return (v instanceof Array) ? v.filter(function (x) { return x && x.code && x.days; }) : [];
+    } catch (e) { return []; }
+  }
+  function write(list) {
+    try { localStorage.setItem(KEY, JSON.stringify(list)); } catch (e) {}
+  }
+  function device() {
+    var d = '';
+    try { d = localStorage.getItem(DEV) || ''; } catch (e) {}
+    if (!d) {
+      d = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+      try { localStorage.setItem(DEV, d); } catch (e) {}
+    }
+    return d;
+  }
+  function pid(code) { return 'pvt-' + code; }
+
+  /* the server answers; the app never blocks on it */
+  function ask(coach, code) {
+    if (!window.__PVT_RPC) return Promise.resolve({ ok: false, err: 'offline' });
+    return window.__PVT_RPC(coach, code, device()).catch(function () {
+      return { ok: false, err: (navigator.onLine === false) ? 'offline' : 'soon' };
+    });
+  }
+  function coaches(done) {
+    if (!window.__PVT_COACHES) { done(readCoaches()); return; }
+    window.__PVT_COACHES().then(function (list) {
+      if (list instanceof Array && list.length) { writeCoaches(list); done(list); }
+      else done(readCoaches());
+    }).catch(function () { done(readCoaches()); });
+  }
+  function readCoaches() {
+    try { var v = JSON.parse(localStorage.getItem('yasin-coaches-v1') || '[]'); return (v instanceof Array) ? v : []; }
+    catch (e) { return []; }
+  }
+  function writeCoaches(l) { try { localStorage.setItem('yasin-coaches-v1', JSON.stringify(l)); } catch (e) {} }
+
+  function programs() { return window.__PROGRAMS || (window.__PROGRAMS = []); }
+  function inject(p) {
+    var list = programs(), id = pid(p.code), i;
+    for (i = 0; i < list.length; i++) if (list[i].id === id) {
+      list[i].name = p.client + ' \u2014 ' + p.name;
+      list[i].days = p.days;
+      return;
+    }
+    list.push({ id: id, name: p.client + ' \u2014 ' + p.name, days: p.days, warm: 1, priv: 1 });
+  }
+  function open(id) {
+    try { localStorage.setItem('yasin-active-v1', JSON.stringify({ id: id, at: Date.now() })); } catch (e) {}
+    if (window.__PAYPAINT) { try { window.__PAYPAINT(); } catch (e) {} }
+    if (window.__PROGPAINT) { try { window.__PROGPAINT(); } catch (e) {} }
+    /* the plan header carries the client's own name, not a generic split label */
+    var list = read(), i, me = null, code = String(id).replace(/^pvt-/, '');
+    for (i = 0; i < list.length; i++) if (list[i].code === code) me = list[i];
+    if (me) {
+      var bar = byId('planbar'), nm = byId('pb-name'), meta = byId('week-meta');
+      if (bar) bar.hidden = false;
+      if (nm) nm.textContent = me.client + ' \u2014 ' + me.name;
+      if (meta) meta.textContent = me.client + ' \u2014 ' + me.name;
+    }
+    if (window.__stats && window.__stats.go) { try { window.__stats.go('plan'); } catch (e) {} }
+  }
+
+  /* ---------- the cards above the day tabs ---------- */
+  function paint() {
+    var zone = byId('pvt-zone');
+    if (!zone) return;
+    var list = read(), i, h = '';
+    if (list.length) {
+      h += '<div class="pvt-h">' + T('pvt.mine') + '</div>';
+      for (i = 0; i < list.length; i++) {
+        h += '<button type="button" class="pvt-card" data-pvtopen="' + list[i].code + '">' +
+             '<span class="pvt-n">' + esc(list[i].client) + '</span>' +
+             '<span class="pvt-s">' + esc(list[i].name) + '</span>' +
+             '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>' +
+             '</button>';
+      }
+    }
+    h += '<button type="button" class="pvt-open" id="pvt-open">' +
+         '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke-width="1.8" stroke-linecap="round"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg>' +
+         '<span data-i18n="pvt.btn">' + T('pvt.btn') + '</span></button>';
+    zone.innerHTML = h;
+  }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+
+  /* ---------- the code sheet ---------- */
+  var step = 'coach', curCoach = '';
+
+  function sheet(openIt) {
+    var sh = byId('pvt-sheet');
+    if (!sh) return;
+    sh.hidden = !openIt;
+    document.body.classList[openIt ? 'add' : 'remove']('pvt-lock');
+    if (openIt) { step = 'coach'; curCoach = ''; err(''); renderSheet(); }
+  }
+  function renderSheet() {
+    var body = byId('pvt-body'), title = byId('pvt-tt');
+    if (!body) return;
+    if (step === 'coach') {
+      if (title) title.textContent = T('pvt.coaches');
+      body.innerHTML = '<div id="pvt-coachlist"><p class="pvt-wait">' + T('pvt.loading') + '</p></div>';
+      coaches(function (list) {
+        var host = byId('pvt-coachlist');
+        if (!host) return;
+        if (!list.length) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.nocoaches') + '</p>'; return; }
+        host.insertAdjacentHTML('beforebegin', '<p class="pvt-hint">' + T('pvt.pick') + '</p>');
+        var h = '', i;
+        for (i = 0; i < list.length; i++) {
+          var nm = (typeof list[i] === 'string') ? list[i] : (list[i].name || list[i].coach || '');
+          if (!nm) continue;
+          h += '<button type="button" class="pvt-coach" data-pvtcoach="' + esc(nm) + '">' +
+               '<span class="pvt-av">' + esc(String(nm).replace(/^\S+\s+/, '').slice(0, 1) || String(nm).slice(0, 1)) + '</span>' +
+               '<span class="pvt-cn">' + esc(nm) + '</span>' +
+               '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg></button>';
+        }
+        host.innerHTML = h;
+      });
+      return;
+    }
+    if (title) title.textContent = curCoach;
+    body.innerHTML = '<p class="pvt-hint">' + T('pvt.hint') + '</p>' +
+      '<input id="pvt-code" type="tel" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="' + T('pvt.ph') + '" />' +
+      '<p id="pvt-err" hidden></p>' +
+      '<button type="button" id="pvt-go">' + T('pvt.open') + '</button>' +
+      '<button type="button" class="pvt-back" id="pvt-back">' + T('pvt.back') + '</button>';
+    var inp = byId('pvt-code');
+    if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+  }
+  function err(k) {
+    var e = byId('pvt-err');
+    if (!e) return;
+    e.textContent = k ? T('pvt.' + k) : '';
+    e.hidden = !k;
+  }
+  function submit() {
+    var inp = byId('pvt-code'), btn = byId('pvt-go');
+    var code = String((inp && inp.value) || '').replace(/\D/g, '');
+    if (code.length < 3 || code.length > 5) { err('bad'); return; }
+    err('');
+    if (btn) btn.disabled = true;
+    ask(curCoach, code).then(function (res) {
+      if (btn) btn.disabled = false;
+      if (!res || !res.ok) { err((res && res.err) || 'bad'); return; }
+      var list = read(), i, at = -1, p;
+      for (i = 0; i < list.length; i++) if (list[i].code === code) at = i;
+      p = mix(at >= 0 ? list[at] : {}, res, code);
+      if (at >= 0) list[at] = p; else list.push(p);
+      write(list);
+      inject(p);
+      paint();
+      sheet(false);
+      if (window.__TOAST) { try { window.__TOAST(T('pvt.ok')); } catch (e) {} }
+      open(pid(code));
+    });
+  }
+  function res2prog(res, code) { return { code: code, client: res.client, name: res.name, coach: res.coach, days: res.days }; }
+  function mix(old, res, code) {
+    var p = res2prog(res, code);
+    p.at = (old && old.at) || Date.now();
+    return p;
+  }
+
+  function boot() {
+    var list = read(), i;
+    for (i = 0; i < list.length; i++) inject(list[i]);
+    paint();
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('button[data-view="progs"]')) { setTimeout(paint, 60); return; }
+    if (t.closest('#pvt-open')) { e.preventDefault(); sheet(true); return; }
+    var c = t.closest('[data-pvtopen]');
+    if (c) { e.preventDefault(); open(pid(c.getAttribute('data-pvtopen'))); return; }
+    var co = t.closest('[data-pvtcoach]');
+    if (co) { e.preventDefault(); curCoach = co.getAttribute('data-pvtcoach'); step = 'code'; renderSheet(); return; }
+    if (t.closest('#pvt-back')) { e.preventDefault(); step = 'coach'; renderSheet(); return; }
+    if (t.closest('#pvt-close') || t.closest('#pvt-backdrop')) { e.preventDefault(); sheet(false); return; }
+    if (t.closest('#pvt-go')) { e.preventDefault(); submit(); return; }
+  }, false);
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape') sheet(false);
+    if (e.key === 'Enter' && byId('pvt-sheet') && !byId('pvt-sheet').hidden) submit();
+  }, false);
+
+  window.__PVTPAINT = paint;
+  window.__PVTBOOT = boot;
+  if (document.readyState !== 'loading') boot();
+  else document.addEventListener('DOMContentLoaded', boot);
 })();
 
 /* Day by day: the plan shows one card per training day, tapping a day opens it,
