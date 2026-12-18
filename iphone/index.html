@@ -1635,6 +1635,16 @@ body.pvt-lock{overflow:hidden}
 .pvt-res .pvt-ab{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:.1em;
   color:#D7FF3F;background:rgba(215,255,63,.09);border:1px solid rgba(215,255,63,.28);border-radius:8px;padding:2px 8px}
 
+/* «your plan by ... is open» - a short note at the top, never in the way */
+#pvt-note{position:fixed;left:12px;right:12px;top:calc(env(safe-area-inset-top,0px) + 10px);z-index:9300;
+  display:flex;align-items:center;gap:10px;background:#151A18;border:1px solid rgba(215,255,63,.42);
+  border-radius:16px;padding:12px 14px;box-shadow:0 14px 34px rgba(0,0,0,.55);pointer-events:none;
+  transform:translateY(-150%);opacity:0;transition:transform .26s ease,opacity .26s ease}
+#pvt-note.on{transform:translateY(0);opacity:1}
+.pvt-nk{flex:0 0 auto;width:26px;height:26px;border-radius:50%;background:#D7FF3F;display:flex;align-items:center;justify-content:center}
+.pvt-nt{flex:1 1 auto;color:#F2F5F1;font-size:14px;font-weight:700;line-height:1.5;text-align:start}
+.pvt-nb{color:#D7FF3F;font-weight:800}
+
 </style>
 <meta name="description" content="افتح S Plans من المتصفح: خطط تدريب جاهزة، تسجيل التمارين والأوزان، السعرات والبروتين والمية، ومتابعة الوزن وصور قبل وبعد. تقدر تضيفه على الشاشة الرئيسية ويشتغل زي التطبيق.">
 <link rel="canonical" href="https://plansapp.github.io/iphone/">
@@ -3210,9 +3220,11 @@ installEnhancer();
       'pvt.btn': 'Coach codes',
       'pvt.mine': 'Your programs',
       'pvt.title': 'Open your program',
-      'pvt.hint': 'Type your name or the code your coach sent you. The code opens on one phone only.',
-      'pvt.search': 'Your name or your code',
-      'pvt.type2': 'Type at least two letters of your name, or your code.',
+      'pvt.hint': 'Type your full three-word name or the code your coach sent you. The code opens on one phone only.',
+      'pvt.search': 'Type the full name (three words) or the code',
+      'pvt.type2': 'Type the full three-word name, or the whole code.',
+      'pvt.opened': 'This plan was written for you by {coach} and opens in the Plan tab',
+      'pvt.coachword': 'Coach',
       'pvt.nores': 'Nothing matched. Check the spelling or the code.',
       'pvt.ph': '3 to 5 digits',
       'pvt.open': 'Open',
@@ -3528,9 +3540,11 @@ installEnhancer();
       'pvt.btn': '\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
       'pvt.mine': '\u0628\u0631\u0627\u0645\u062c\u0643',
       'pvt.title': '\u0627\u0641\u062a\u062d \u0628\u0631\u0646\u0627\u0645\u062c\u0643',
-      'pvt.hint': '\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0628\u0639\u062a\u0647\u0648\u0644\u0643 \u0627\u0644\u0643\u0648\u062a\u0634. \u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646 \u0648\u0627\u062d\u062f \u0628\u0633.',
-      'pvt.search': '\u0627\u0633\u0645\u0643 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f \u0628\u062a\u0627\u0639\u0643',
-      'pvt.type2': '\u0627\u0643\u062a\u0628 \u062d\u0631\u0641\u064a\u0646 \u0645\u0646 \u0627\u0633\u0645\u0643 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0623\u0648 \u0627\u0644\u0643\u0648\u062f.',
+      'pvt.hint': '\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0627\u0644\u062b\u0644\u0627\u062b\u064a \u0643\u0627\u0645\u0644 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0628\u0639\u062a\u0647\u0648\u0644\u0643 \u0627\u0644\u0643\u0648\u062a\u0634. \u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646 \u0648\u0627\u062d\u062f \u0628\u0633.',
+      'pvt.search': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u062b\u0644\u0627\u062b\u064a \u0643\u0627\u0645\u0644 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f',
+      'pvt.type2': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u062b\u0644\u0627\u062b\u064a \u0643\u0627\u0645\u0644 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f.',
+      'pvt.opened': '\u0627\u0644\u062e\u0637\u0629 \u062f\u064a \u0643\u0627\u062a\u0628\u0647\u0627 \u0644\u0643 {coach} \u2014 \u0647\u062a\u0641\u062a\u062d\u0644\u0643 \u0641\u064a \u062a\u0627\u0628 \u0627\u0644\u062e\u0637\u0629',
+      'pvt.coachword': '\u0643\u0627\u0628\u062a\u0646',
       'pvt.nores': '\u0645\u0641\u064a\u0634 \u0646\u062a\u064a\u062c\u0629. \u0631\u0627\u062c\u0639 \u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f.',
       'pvt.ph': '\u0645\u0646 3 \u0644\u0640 5 \u0623\u0631\u0642\u0627\u0645',
       'pvt.open': '\u0627\u0641\u062a\u062d',
@@ -6573,8 +6587,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 110;
-window.__VNAME = '1.52.6';
+window.__VCODE = 111;
+window.__VNAME = '1.52.7';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -11061,12 +11075,60 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (meta) meta.textContent = me.client + ' \u2014 ' + me.name;
   }
 
+  /* ---------- «your plan by ... is open» ---------- */
+  var noteT = null, noteAt = 0, noteCode = '';
+  function coachName(nm) {
+    var s = String(nm == null ? '' : nm).trim();
+    if (!s) return T('pvt.coachword');
+    if (/^(كابتن|كوتش|coach|capt)/i.test(s)) return s;
+    return T('pvt.coachword') + ' ' + s;
+  }
+  function note(coach) {
+    var el = byId('pvt-note');
+    if (!el) {
+      el = document.createElement('div');
+      el.id = 'pvt-note';
+      el.setAttribute('role', 'status');
+      el.setAttribute('aria-live', 'polite');
+      el.innerHTML = '<span class="pvt-nk"><svg viewBox="0 0 24 24" width="14" height="14" fill="none" stroke="#0A0C0D" stroke-width="3.4" stroke-linecap="round" stroke-linejoin="round"><path d="M4.5 12.6l4.8 4.8L19.5 6.6"/></svg></span><span class="pvt-nt"></span>';
+      document.body.appendChild(el);
+    }
+    var tx = el.querySelector('.pvt-nt');
+    if (tx) {
+      var parts = String(T('pvt.opened', { coach: '\u0001' })).split('\u0001');
+      tx.innerHTML = esc(parts[0]) + '<bdi class="pvt-nb">' + esc(coach) + '</bdi>' + esc(parts[1] || '');
+    }
+    el.className = 'on';
+    clearTimeout(noteT);
+    noteT = window.setTimeout(function () { el.className = ''; }, 3800);
+  }
+  function activePriv() {
+    var act = null;
+    try { act = JSON.parse(localStorage.getItem('yasin-active-v1') || 'null'); } catch (e) { act = null; }
+    var id = (act && act.id) ? String(act.id) : '';
+    if (id.indexOf('pvt-') !== 0) return null;
+    var list = read(), code = id.replace(/^pvt-/, ''), i;
+    for (i = 0; i < list.length; i++) if (list[i].code === code) return list[i];
+    return null;
+  }
+  /* the same note fires wherever a coach program is opened: the search, the
+     cards on the plan tab, the today card - once, not twice in a row */
+  function noteActive() {
+    var p = activePriv();
+    if (!p) return;
+    if (noteCode === p.code && (Date.now() - noteAt) < 6000) return;
+    noteCode = p.code; noteAt = Date.now();
+    note(p.coach);
+  }
+  window.__PVTNOTE = noteActive;
+
   function open(id) {
     try { localStorage.setItem('yasin-active-v1', JSON.stringify({ id: id, at: Date.now() })); } catch (e) {}
     if (window.__PAYPAINT) { try { window.__PAYPAINT(); } catch (e) {} }
     if (window.__PROGPAINT) { try { window.__PROGPAINT(); } catch (e) {} }
     /* the plan header carries the client's own name, not a generic split label */
     markActive();
+    noteActive();
     if (window.__stats && window.__stats.go) { try { window.__stats.go('plan'); } catch (e) {} }
   }
 
@@ -11157,13 +11219,21 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var inp = byId('pvt-code');
     if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
   }
-  /* search: nothing is shown until the client types at least two letters */
+  /* a code on its own (3 to 5 digits), or a name of three words or more */
+  function fullQuery(q) {
+    if (!q) return false;
+    if (/^[0-9]+$/.test(q)) return q.length >= 3 && q.length <= 5;
+    return q.split(/\s+/).filter(function (w) { return w.length > 0; }).length >= 3;
+  }
+  /* search: nothing is shown until the whole name or the whole code is typed */
   var qSeq = 0, qTimer = null;
   function search() {
     var inp = byId('pvt-q'), host = byId('pvt-res');
     if (!inp || !host) return;
     var q = String(inp.value || '').trim();
-    if (q.length < 2) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.type2') + '</p>'; return; }
+    /* the sheet never shows a client from a fragment: only the whole code,
+       or the full three-part name, is allowed to ask the server */
+    if (!fullQuery(q)) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.type2') + '</p>'; return; }
     if (!window.__PVT_SEARCH) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.soon') + '</p>'; return; }
     var mine = ++qSeq;
     host.innerHTML = '<p class="pvt-wait">' + T('pvt.loading') + '</p>';
@@ -11249,6 +11319,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var t = e.target;
     if (!t || !t.closest) return;
     if (t.closest('button[data-view="progs"]')) { setTimeout(paint, 60); return; }
+    if (t.closest('nav.tabs [data-view="plan"]')) { window.setTimeout(noteActive, 90); return; }
     if (t.closest('#pvt-open')) { e.preventDefault(); sheet(true); return; }
     var c = t.closest('[data-pvtopen]');
     if (c) { e.preventDefault(); open(pid(c.getAttribute('data-pvtopen'))); return; }
@@ -12344,6 +12415,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         if (window.__stats && window.__stats.go) window.__stats.go('plan');
         return;
       }
+      if (window.__PVTNOTE) { try { window.__PVTNOTE(); } catch (e) {} }
       openWorkout(theDay());
       return;
     }
@@ -12367,6 +12439,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
           try { if (window.__stats && window.__stats.go) window.__stats.go('plan'); } catch (e) {}
           return;
         }
+        if (window.__PVTNOTE) { try { window.__PVTNOTE(); } catch (e) {} }
         openWorkout(theDay());
       }, false);
       card.addEventListener('keydown', function (e) {
