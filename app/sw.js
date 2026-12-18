@@ -1,5 +1,5 @@
 /* S Plans web app: offline after the first load. */
-var CACHE = 'splans-app-18';
+var CACHE = 'splans-app-19';
 var CORE = ['./', './index.html', './app.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
