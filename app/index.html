@@ -667,6 +667,10 @@ html[dir="ltr"] .mrow .mgo.chev{transform:scaleX(-1)}
 .acct-card a.acct-coach{display:block;text-align:center;text-decoration:none;line-height:1.5;
   font-family:'Cairo',sans-serif;margin-top:8px}
 .acct-card a.acct-coach[hidden]{display:none}
+/* the inline "sign in with this number" button under a signup error */
+#acct .acct-cta{width:100%;background:#D7FF3F;border:0;border-radius:12px;padding:12px;
+  font-family:'Cairo',sans-serif;font-size:14px;font-weight:800;color:#0A0C0D;margin:10px 0 0}
+#acct .acct-cta:active{background:#c6ee32}
 
 /* ---------- before / after photos ---------- */
 .ba{display:grid;grid-template-columns:1fr 1fr;gap:10px}
@@ -6569,8 +6573,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 109;
-window.__VNAME = '1.52.5';
+window.__VCODE = 110;
+window.__VNAME = '1.52.6';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
