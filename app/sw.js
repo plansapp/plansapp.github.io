@@ -1,5 +1,5 @@
 /* S Plans web app: offline after the first load. */
-var CACHE = 'splans-app-28';
+var CACHE = 'splans-app-29';
 var CORE = ['./', './index.html', './app.webmanifest', './icon-180.png', './icon-192.png', './icon-512.png'];
 
 self.addEventListener('install', function (e) {
@@ -19,6 +19,7 @@ self.addEventListener('fetch', function (e) {
   if (req.method !== 'GET') return;
   var url = new URL(req.url);
   if (url.origin !== self.location.origin) return;        /* accounts, the site's own files */
+  if (url.pathname.indexOf('/videos/') >= 0) return;       /* video: the browser's own cache, never ours */
   if (url.pathname.indexOf('/app/') !== 0) return;        /* only this app's own files */
   if (req.mode === 'navigate') {
     e.respondWith(fetch(req).then(function (r) {
