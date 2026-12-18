@@ -832,6 +832,33 @@ html[dir="rtl"] .adm-back{text-align:right}
 .adm-pv-actions{display:flex;gap:8px;margin-top:10px}
 .adm-pv-item.off{opacity:.55}
 
+/* coach sections: his clients, their split shorthand, and the plan itself */
+.adm-pv-coach{padding-bottom:6px}
+.adm-pv-coach.off{opacity:.6}
+.adm-pv-chead{display:flex;align-items:center;gap:8px;margin:0 0 8px}
+.adm-pv-cname{flex:1 1 auto;font-size:15px;font-weight:800;color:#F2F5F1}
+.adm-pv-ccount{font-size:12px;color:#9AA5A0;background:#1A1F1B;border:1px solid #26302B;border-radius:20px;padding:3px 9px;white-space:nowrap}
+.adm-pv-add{flex:0 0 auto;padding:6px 10px !important;font-size:11.5px !important}
+.adm-pv-cl{border-top:1px solid rgba(255,255,255,.06)}
+.adm-pv-cl.off{opacity:.55}
+.adm-pv-cbtn{display:grid;grid-template-columns:1fr auto;grid-template-rows:auto auto;align-items:center;
+  gap:2px 8px;width:100%;background:none;border:0;padding:11px 2px;text-align:right;color:#F2F5F1;font-family:inherit}
+.adm-pv-cn{grid-column:1;font-size:14.5px;font-weight:700;line-height:1.3}
+.adm-pv-ab{grid-column:2;grid-row:1;font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;
+  letter-spacing:.1em;color:#D7FF3F;background:rgba(215,255,63,.09);border:1px solid rgba(215,255,63,.28);
+  border-radius:8px;padding:2px 8px;white-space:nowrap}
+.adm-pv-meta{grid-column:1;grid-row:2;font-size:11.5px;color:#7C8783;letter-spacing:0}
+.adm-pv-chev{grid-column:2;grid-row:2;justify-self:end;stroke:#6E7975;transition:transform .15s}
+.adm-pv-cl.open .adm-pv-chev{transform:rotate(180deg)}
+.adm-pv-plan{margin:2px 0 10px;border:1px solid #26302B;border-radius:12px;background:#0C100E;padding:10px 12px}
+.adm-pv-day + .adm-pv-day{margin-top:9px;border-top:1px solid rgba(255,255,255,.06);padding-top:9px}
+.adm-pv-dh{display:flex;align-items:baseline;gap:8px;margin-bottom:4px}
+.adm-pv-dh b{font-family:'Barlow Condensed',sans-serif;font-size:13px;letter-spacing:.06em;color:#D7FF3F}
+.adm-pv-dh span{font-size:11.5px;color:#9AA5A0}
+.adm-pv-ex{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#C7CFCC;padding:2px 0}
+.adm-pv-exr{color:#8A9490;white-space:nowrap;font-family:'Barlow Condensed',sans-serif;font-size:12.5px}
+.adm-pv-none{font-size:12.5px;color:#7C8783;margin:4px 2px 10px}
+
 /* ---------- account / profile ---------- */
 .pstrip{display:flex;align-items:center;gap:11px;width:100%;margin:16px 0 2px;padding:10px 18px;
   background:transparent;border:0;color:inherit;text-align:start;font-family:inherit}
@@ -1589,10 +1616,20 @@ body.pvt-lock{overflow:hidden}
 #pvt-close{position:static;flex:0 0 auto;background:none;padding:0 2px;border:0;color:#8A9490;font-size:22px;line-height:1;font-family:inherit}
 .pvt-coach{display:flex;align-items:center;gap:11px;width:100%;background:#151A18;border:1px solid #26302B;border-radius:16px;padding:13px 14px;margin-bottom:9px;color:#F2F5F1;font-family:inherit;font-size:16px;font-weight:700;text-align:right}
 .pvt-coach svg{stroke:#6E7975}
-.pvt-av{width:38px;height:38px;border-radius:50%;background:#D7FF3F;color:#0A0C0D;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:800;flex:0 0 auto}
+.pvt-av{width:38px;height:38px;border-radius:50%;background:#D7FF3F;color:#0A0C0D;display:flex;align-items:center;justify-content:center;font-family:'Cairo',sans-serif;font-size:20px;font-weight:800;line-height:1;flex:0 0 auto;padding:0 0 2px;box-sizing:border-box}
 .pvt-cn{flex:1 1 auto}
 .pvt-wait{color:#8A9490;font-size:13px;text-align:center;padding:14px 0}
 .pvt-back{width:100%;margin-top:9px;background:none;border:0;color:#8A9490;font-size:14px;font-family:inherit;padding:10px}
+
+#pvt-q{width:100%;box-sizing:border-box;background:#0A0C0D;border:1px solid #2C3631;border-radius:14px;
+  padding:14px 15px;color:#F2F5F1;font-size:16px;font-family:inherit;text-align:right}
+#pvt-q::placeholder{color:#5E686C;font-size:14px}
+#pvt-res{margin-top:10px;max-height:46vh;overflow-y:auto}
+.pvt-res{display:flex;align-items:center;gap:10px;width:100%;background:#151A18;border:1px solid #26302B;
+  border-radius:14px;padding:12px 13px;margin-bottom:8px;color:#F2F5F1;font-family:inherit;text-align:right}
+.pvt-res .pvt-cn{flex:1 1 auto;font-size:15px;font-weight:700}
+.pvt-res .pvt-ab{font-family:'Barlow Condensed',sans-serif;font-size:14px;font-weight:800;letter-spacing:.1em;
+  color:#D7FF3F;background:rgba(215,255,63,.09);border:1px solid rgba(215,255,63,.28);border-radius:8px;padding:2px 8px}
 
 </style>
 <meta name="description" content="افتح S Plans من المتصفح: خطط تدريب جاهزة، تسجيل التمارين والأوزان، السعرات والبروتين والمية، ومتابعة الوزن وصور قبل وبعد. تقدر تضيفه على الشاشة الرئيسية ويشتغل زي التطبيق.">
@@ -1998,11 +2035,15 @@ body.pvt-lock{overflow:hidden}
   }
 
   /* ---------- namespace everything under the open profile ---------- */
-  var PREFIX = 'yasin-p.' + ((cur() || {}).id || NONE) + '.';
+  /* The prefix is resolved on every read and write, never captured once: a
+     value written before the account profile opened (or right after a switch)
+     must land in the same namespace the app reads it back from. */
+  function prefixNow() { return 'yasin-p.' + ((cur() || {}).id || NONE) + '.'; }
+  var PREFIX = prefixNow();
   function pass(k) { return k === REG || k === PTR || k.indexOf('yasin-dev.') === 0; }
-  Storage.prototype.getItem = function (k) { return raw.get.call(this, pass(k) ? k : PREFIX + k); };
-  Storage.prototype.setItem = function (k, v) { return raw.set.call(this, pass(k) ? k : PREFIX + k, v); };
-  Storage.prototype.removeItem = function (k) { return raw.del.call(this, pass(k) ? k : PREFIX + k); };
+  Storage.prototype.getItem = function (k) { return raw.get.call(this, pass(k) ? k : prefixNow() + k); };
+  Storage.prototype.setItem = function (k, v) { return raw.set.call(this, pass(k) ? k : prefixNow() + k, v); };
+  Storage.prototype.removeItem = function (k) { return raw.del.call(this, pass(k) ? k : prefixNow() + k); };
 
   /* ---------- photo picking (same gallery path as Before/After) ---------- */
   var fileInput = null, onPicked = null;
@@ -3159,7 +3200,10 @@ installEnhancer();
       'pvt.btn': 'Coach codes',
       'pvt.mine': 'Your programs',
       'pvt.title': 'Open your program',
-      'pvt.hint': 'Type the code your coach sent you. It opens on one phone only.',
+      'pvt.hint': 'Type your name or the code your coach sent you. The code opens on one phone only.',
+      'pvt.search': 'Your name or your code',
+      'pvt.type2': 'Type at least two letters of your name, or your code.',
+      'pvt.nores': 'Nothing matched. Check the spelling or the code.',
       'pvt.ph': '3 to 5 digits',
       'pvt.open': 'Open',
       'pvt.bad': 'Wrong code',
@@ -3201,7 +3245,7 @@ installEnhancer();
       'adm.state.on': 'Open',
       'adm.state.off': 'Stopped',
       'adm.tab.private': 'Client programs',
-      'adm.pv.count': '{n} private programs',
+      'adm.pv.count': '{n} clients in the private programs',
       'adm.pv.coaches': 'Coaches',
       'adm.pv.newcoach': 'New coach',
       'adm.pv.addcoach': 'Add coach',
@@ -3222,6 +3266,12 @@ installEnhancer();
       'adm.pv.bad': 'Fill the name, a 3-5 digit code and at least one day',
       'adm.pv.opened': 'opened {d}',
       'adm.pv.notyet': 'not opened yet',
+      'adm.pv.nclients': '{n} clients',
+      'adm.pv.addclient': 'Add client',
+      'adm.pv.noclients': 'No clients yet.',
+      'adm.pv.abbr': 'Split shorthand',
+      'adm.pv.stopped': 'stopped',
+      'adm.pv.nodays': 'No days yet.',
       'adm.tab.codes': 'Codes',
       'adm.codes.empty': 'No programs yet.',
       'adm.code.ph': 'New code',
@@ -3462,7 +3512,10 @@ installEnhancer();
       'pvt.btn': '\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
       'pvt.mine': '\u0628\u0631\u0627\u0645\u062c\u0643',
       'pvt.title': '\u0627\u0641\u062a\u062d \u0628\u0631\u0646\u0627\u0645\u062c\u0643',
-      'pvt.hint': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0628\u0639\u062a\u0647\u0648\u0644\u0643 \u0627\u0644\u0643\u0648\u062a\u0634. \u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646 \u0648\u0627\u062d\u062f \u0628\u0633.',
+      'pvt.hint': '\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0628\u0639\u062a\u0647\u0648\u0644\u0643 \u0627\u0644\u0643\u0648\u062a\u0634. \u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646 \u0648\u0627\u062d\u062f \u0628\u0633.',
+      'pvt.search': '\u0627\u0633\u0645\u0643 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f \u0628\u062a\u0627\u0639\u0643',
+      'pvt.type2': '\u0627\u0643\u062a\u0628 \u062d\u0631\u0641\u064a\u0646 \u0645\u0646 \u0627\u0633\u0645\u0643 \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644\u060c \u0623\u0648 \u0627\u0644\u0643\u0648\u062f.',
+      'pvt.nores': '\u0645\u0641\u064a\u0634 \u0646\u062a\u064a\u062c\u0629. \u0631\u0627\u062c\u0639 \u0627\u0644\u0627\u0633\u0645 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f.',
       'pvt.ph': '\u0645\u0646 3 \u0644\u0640 5 \u0623\u0631\u0642\u0627\u0645',
       'pvt.open': '\u0627\u0641\u062a\u062d',
       'pvt.bad': '\u0627\u0644\u0643\u0648\u062f \u063a\u0644\u0637',
@@ -3504,7 +3557,7 @@ installEnhancer();
       'adm.state.on': '\u0645\u0641\u062a\u0648\u062d',
       'adm.state.off': '\u0645\u0648\u0642\u0648\u0641',
       'adm.tab.private': '\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u0639\u0645\u0644\u0627\u0621',
-      'adm.pv.count': '{n} \u0628\u0631\u0646\u0627\u0645\u062c \u062e\u0627\u0635',
+      'adm.pv.count': '{n} \u0639\u0645\u064a\u0644 \u0641\u064a \u0627\u0644\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u062e\u0627\u0635\u0629',
       'adm.pv.coaches': '\u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
       'adm.pv.newcoach': '\u0645\u062f\u0631\u0628 \u062c\u062f\u064a\u062f',
       'adm.pv.addcoach': '\u0625\u0636\u0627\u0641\u0629 \u0645\u062f\u0631\u0628',
@@ -3525,6 +3578,12 @@ installEnhancer();
       'adm.pv.bad': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0648\u0643\u0648\u062f \u0645\u0646 3 \u0644\u0640 5 \u0623\u0631\u0642\u0627\u0645 \u0648\u064a\u0648\u0645 \u0648\u0627\u062d\u062f \u0639\u0644\u0649 \u0627\u0644\u0623\u0642\u0644',
       'adm.pv.opened': '\u0627\u062a\u0641\u062a\u062d {d}',
       'adm.pv.notyet': '\u0644\u0633\u0647 \u0645\u062a\u0641\u062a\u062d\u0634',
+      'adm.pv.nclients': '{n} \u0639\u0645\u064a\u0644',
+      'adm.pv.addclient': '\u0625\u0636\u0627\u0641\u0629 \u0639\u0645\u064a\u0644',
+      'adm.pv.noclients': '\u0645\u0641\u064a\u0634 \u0639\u0645\u0644\u0627\u0621 \u0644\u0633\u0647.',
+      'adm.pv.abbr': '\u0627\u062e\u062a\u0635\u0627\u0631 \u0627\u0644\u062c\u062f\u0648\u0644',
+      'adm.pv.stopped': '\u0645\u062a\u0648\u0642\u0641',
+      'adm.pv.nodays': '\u0645\u0641\u064a\u0634 \u0623\u064a\u0627\u0645 \u0644\u0633\u0647.',
       'adm.tab.codes': '\u0627\u0644\u0623\u0643\u0648\u0627\u062f',
       'adm.codes.empty': '\u0645\u0641\u064a\u0634 \u0628\u0631\u0627\u0645\u062c.',
       'adm.code.ph': '\u0627\u0644\u0643\u0648\u062f \u0627\u0644\u062c\u062f\u064a\u062f',
@@ -5450,6 +5509,9 @@ window.__PROGSV = 1;
   var SYNC_KEYS = [
     'yasin-weight-v1', 'yasin-body-v1', 'yasin-setdone-v1', 'yasin-days-v1',
     'yasin-gym-v2', 'yasin-active-v1', 'yasin-rem-v1',
+    /* the coach's private program: it must come back after a reload or on a
+       new phone once the client signs in */
+    'yasin-private-v1',
     'yasin-lang-v1', 'yasin-photos-v1',
     /* daily numbers, the meal log, water, workout history, per-exercise bests, day marks */
     'yasin-cal-v1', 'yasin-food-v1', 'yasin-water-v1', 'yasin-water-goal-v1',
@@ -5889,24 +5951,29 @@ window.__PROGSV = 1;
   }
 
   function refreshEntitlements(userId) {
+    /* The owner is never told a program was stopped: his phone unlocks every
+       program on purpose, so comparing that list with the server's real
+       grants would read as a hundred revocations. Ask who he is first. */
     var prev = [];
     try {
       var p = JSON.parse(window.localStorage.getItem('yasin-unlocks-v1') || '[]');
       if (p instanceof Array) prev = p;
     } catch (e) {}
-    var serverList = [];
-    return rpc('my_unlocks', {}).then(function (list) {
+    var serverList = [], isOwner = false;
+    return rpc('i_am_owner', {}).then(function (owner) {
+      isOwner = (owner === true || String(owner).replace(/^"|"$/g, '') === 'true');
+      try { window.localStorage.setItem('yasin-owner-v1', isOwner ? '1' : '0'); } catch (e) {}
+      return rpc('my_unlocks', {});
+    }).then(function (list) {
       if (list instanceof Array) {
         serverList = list;
         try { window.localStorage.setItem('yasin-unlocks-v1', JSON.stringify(list)); } catch (e) {}
-        var gone = [], i;
-        for (i = 0; i < prev.length; i++) { if (list.indexOf(prev[i]) < 0) gone.push(prev[i]); }
-        if (gone.length && window.__REVOKED) { try { window.__REVOKED(gone); } catch (e) {} }
+        if (!isOwner) {
+          var gone = [], i;
+          for (i = 0; i < prev.length; i++) { if (list.indexOf(prev[i]) < 0) gone.push(prev[i]); }
+          if (gone.length && window.__REVOKED) { try { window.__REVOKED(gone); } catch (e) {} }
+        }
       }
-      return rpc('i_am_owner', {});
-    }).then(function (owner) {
-      var isOwner = (owner === true || String(owner).replace(/^"|"$/g, '') === 'true');
-      try { window.localStorage.setItem('yasin-owner-v1', isOwner ? '1' : '0'); } catch (e) {}
       if (isOwner) ownerUnlockAll(serverList);
     }).catch(function () {});
   }
@@ -5937,6 +6004,18 @@ window.__PROGSV = 1;
       });
   }
   window.__PVT_RPC = privateGet;
+
+  /* searching one coach's clients by name or code. The sheet asks the server
+     only after the client types, so nobody sees a list they did not ask for. */
+  function privateSearch(coach, q) {
+    return rpc('private_search', { p_coach: String(coach || ''), p_q: String(q || '') })
+      .then(function (res) {
+        if (!res) return [];
+        if (typeof res === 'string') { try { res = JSON.parse(res); } catch (e) { return []; } }
+        return (res instanceof Array) ? res : [];
+      });
+  }
+  window.__PVT_SEARCH = privateSearch;
 
   /* the coaches a client can pick from: the list lives on the server */
   function privateCoaches() {
@@ -5987,6 +6066,20 @@ window.__PROGSV = 1;
     });
   }
 
+  /* is a private (coach) program the one open on this phone? */
+  function activeIdOf(raw) {
+    var v = parse(raw, null);
+    if (v && typeof v === 'object' && v.id) return String(v.id);
+    if (typeof raw === 'string' && raw.indexOf('pvt-') === 0) return raw;
+    return '';
+  }
+  function isPrivActive(local, cloud) {
+    var a = activeIdOf(local);
+    if (a.indexOf('pvt-') !== 0) return false;
+    var b = activeIdOf(cloud);
+    return b === '' || b !== a;
+  }
+
   function pull(userId) {
     return req('/rest/v1/' + STATE_TABLE + '?user_id=eq.' + userId + '&select=data').then(function (rows) {
       var cloud = (rows && rows[0] && rows[0].data) || null;
@@ -5996,6 +6089,9 @@ window.__PROGSV = 1;
         if (SYNC_KEYS.indexOf(k) < 0) continue;
         var before = null;
         try { before = window.localStorage.getItem(k); } catch (e) {}
+        /* a private program the client opened stays the open one: a blank or
+           older value in the account never locks it back */
+        if (k === 'yasin-active-v1' && isPrivActive(before, cloud[k])) continue;
         var merged = mergeKey(k, before, cloud[k], cloud);
         if (merged === null) continue;
         var next = (typeof merged === 'string') ? merged : JSON.stringify(merged);
@@ -6418,8 +6514,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 105;
-window.__VNAME = '1.52.1';
+window.__VCODE = 106;
+window.__VNAME = '1.52.2';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -6510,6 +6606,7 @@ window.__VNAME = '1.52.1';
   var actRows = null;
   var openUser = null;
   var privRows = null, privFailed = false, privBusy = false, privEdit = null;
+  var privOpen = null, coachList = null;
 
   function T(k, v) { return window.__T ? window.__T(k, v) : k; }
   function byId(id) { return document.getElementById(id); }
@@ -6897,13 +6994,85 @@ window.__VNAME = '1.52.1';
     }
     return k.map(function (c) { return { coach: c, n: m[c] }; });
   }
+  /* the split shorthand the trainer knows by heart (UL R UL, PPL R PPL...).
+     He types it when he has one; otherwise it is built from the day titles. */
+  function deriveAbbr(days) {
+    var out = [], i, j, d, t, w, ini;
+    for (i = 0; i < (days || []).length; i++) {
+      d = days[i] || {};
+      t = String(d.mus || d.en || '').trim();
+      if (!t) continue;
+      if (/^(rest|\u0631\u0627\u062d)/i.test(t)) { out.push('R'); continue; }
+      w = t.split(/[\s,&+\/]+/);
+      ini = '';
+      for (j = 0; j < w.length; j++) if (w[j] && /[A-Za-z]/.test(w[j].charAt(0))) ini += w[j].charAt(0).toUpperCase();
+      out.push(ini || t.slice(0, 1));
+    }
+    return out.join(' ');
+  }
+  function abbrOf(r) {
+    var a = String((r && r.abbr) || '').trim();
+    return a || deriveAbbr(r && r.days) || '\u2014';
+  }
+  function planHtml(r) {
+    var days = (r && r.days) || [], i, j, d, ex, h = '<div class="adm-pv-plan">';
+    if (!days.length) h += '<p class="adm-pv-none">' + esc(T('adm.pv.nodays')) + '</p>';
+    for (i = 0; i < days.length; i++) {
+      d = days[i] || {};
+      h += '<div class="adm-pv-day"><div class="adm-pv-dh"><b>Day ' + esc(d.n || (i + 1)) + '</b>' +
+           '<span dir="ltr">' + esc(d.mus || '') + '</span></div>';
+      for (j = 0; j < (d.ex || []).length; j++) {
+        ex = d.ex[j] || [];
+        h += '<div class="adm-pv-ex"><span dir="ltr">' + esc(ex[0]) + '</span>' +
+             '<span class="adm-pv-exr" dir="ltr">' + esc(ex[1] || '') + ' \u00d7 ' + esc(ex[2] || 3) + '</span></div>';
+      }
+      h += '</div>';
+    }
+    return h + '</div>';
+  }
+  function clientRow(r) {
+    var on = r.on !== false, open = privOpen === r.code;
+    var h = '<div class="adm-pv-cl' + (on ? '' : ' off') + (open ? ' open' : '') + '">' +
+      '<button type="button" class="adm-pv-cbtn" data-pvopen="' + esc(r.code) + '">' +
+      '<span class="adm-pv-cn">' + esc(r.client) + '</span>' +
+      '<span class="adm-pv-ab" dir="ltr">' + esc(abbrOf(r)) + '</span>' +
+      '<span class="adm-pv-meta">' + esc(r.code) + ' \u00b7 ' +
+        (r.opened_at ? esc(T('adm.pv.opened', { d: fmtDay(r.opened_at) })) : esc(T('adm.pv.notyet'))) +
+        (on ? '' : ' \u00b7 ' + esc(T('adm.pv.stopped'))) + '</span>' +
+      '<svg class="adm-pv-chev" viewBox="0 0 24 24" width="15" height="15" fill="none" stroke-width="2" stroke-linecap="round"><path d="M6 9l6 6 6-6"/></svg>' +
+      '</button>';
+    if (open) {
+      h += planHtml(r) + '<div class="adm-pv-actions">' +
+        '<button type="button" class="adm-btn plain" data-pvedit="' + esc(r.code) + '">' + esc(T('adm.pv.editb')) + '</button>' +
+        '<button type="button" class="adm-btn' + (on ? '' : ' back') + '" data-pvtoggle="' + esc(r.code) + '" data-pvon="' + (on ? '0' : '1') + '">' + esc(T(on ? 'adm.pv.off' : 'adm.pv.on')) + '</button>' +
+        '</div>';
+    }
+    return h + '</div>';
+  }
+  function coachNames(list) {
+    var out = [], seen = {}, i, nm, cl, cs = coachCounts(list);
+    if (coachList instanceof Array) {
+      for (i = 0; i < coachList.length; i++) {
+        cl = coachList[i];
+        nm = (typeof cl === 'string') ? cl : String((cl && cl.name) || '');
+        if (!nm || seen[nm]) continue;
+        seen[nm] = 1;
+        out.push({ name: nm, on: !(cl && cl.on === false) });
+      }
+    }
+    for (i = 0; i < cs.length; i++) {
+      if (!seen[cs[i].coach]) { seen[cs[i].coach] = 1; out.push({ name: cs[i].coach, on: true }); }
+    }
+    return out;
+  }
   function drawPriv() {
     var host = byId('admin-private');
     if (!host) return;
     if (privFailed) { host.innerHTML = '<p class="hint">' + esc(T('adm.err')) + '</p>'; return; }
     if (!privRows) { host.innerHTML = '<p class="hint">' + esc(T('adm.loading')) + '</p>'; return; }
-    var list = privRows, i, r, h = '';
-    var cs = coachCounts(list), c, total = list.length;
+    var list = privRows, i, k, h = '', c, cs = coachCounts(list), total = list.length;
+    var names = coachNames(list);
+
     h += '<div class="adm-card"><p class="adm-act-h">' + esc(T('adm.pv.count', { n: total })) + '</p>';
     if (cs.length) {
       h += '<div class="adm-pv-cc">';
@@ -6914,15 +7083,31 @@ window.__VNAME = '1.52.1';
       h += '</div>';
     }
     h += '</div>';
+
+    /* one card per coach: his clients, each client's split, and his plan */
+    for (i = 0; i < names.length; i++) {
+      var cn = names[i].name, rows = [];
+      for (k = 0; k < list.length; k++) if (String(list[k].coach || '\u2014') === cn) rows.push(list[k]);
+      h += '<div class="adm-card adm-pv-coach' + (names[i].on ? '' : ' off') + '">' +
+        '<div class="adm-pv-chead"><span class="adm-pv-cname">' + esc(cn) + '</span>' +
+        '<span class="adm-pv-ccount">' + esc(T('adm.pv.nclients', { n: rows.length })) + '</span>' +
+        '<button type="button" class="adm-btn back adm-pv-add" data-pvadd="' + esc(cn) + '">+ ' + esc(T('adm.pv.addclient')) + '</button></div>';
+      if (!rows.length) h += '<p class="adm-pv-none">' + esc(T('adm.pv.noclients')) + '</p>';
+      for (k = 0; k < rows.length; k++) h += clientRow(rows[k]);
+      h += '</div>';
+    }
+
     h += '<div class="adm-card adm-pv-form">' +
       '<p class="adm-act-h">' + esc(T('adm.pv.coaches')) + '</p>' +
       '<div class="adm-pv-row"><label>' + esc(T('adm.pv.newcoach')) + '</label>' +
       '<input id="pv-coachnew" type="text" placeholder="\u0643\u0627\u0628\u062a\u0646 \u0639\u0645\u0631"></div>' +
       '<div class="adm-pv-actions"><button type="button" class="adm-btn back" id="pv-coachadd">' + esc(T('adm.pv.addcoach')) + '</button></div></div>';
-    var ed = privEdit || { code: '', client: '', name: '', coach: '', days: '' };
-    h += '<div class="adm-card adm-pv-form">' +
+
+    var ed = privEdit || { code: '', client: '', name: '', abbr: '', coach: '', days: '' };
+    h += '<div class="adm-card adm-pv-form" id="pv-form">' +
       '<p class="adm-act-h">' + esc(T(privEdit ? 'adm.pv.edit' : 'adm.pv.new')) + '</p>' +
-      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.client')) + '</label><input id="pv-client" type="text" value="' + esc(ed.client) + '" placeholder="\u0623\u062d\u0645\u062f"></div>' +
+      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.client')) + '</label><input id="pv-client" type="text" value="' + esc(ed.client) + '" placeholder="\u0623\u062d\u0645\u062f \u0645\u062d\u0645\u062f \u0639\u0644\u064a"></div>' +
+      '<div class="adm-pv-row"><label>' + esc(T('adm.pv.abbr')) + '</label><input id="pv-abbr" type="text" dir="ltr" value="' + esc(ed.abbr || '') + '" placeholder="UL R UL"></div>' +
       '<div class="adm-pv-row"><label>' + esc(T('adm.pv.name')) + '</label><input id="pv-name" type="text" value="' + esc(ed.name) + '" placeholder="4 \u0623\u064a\u0627\u0645"></div>' +
       '<div class="adm-pv-row"><label>' + esc(T('adm.pv.coach')) + '</label><input id="pv-coach" type="text" value="' + esc(ed.coach) + '" placeholder="\u0645\u062d\u0645\u0648\u062f"></div>' +
       '<div class="adm-pv-row"><label>' + esc(T('adm.pv.code')) + '</label><input id="pv-code" type="tel" inputmode="numeric" maxlength="5" value="' + esc(ed.code) + '" placeholder="4271"></div>' +
@@ -6930,22 +7115,18 @@ window.__VNAME = '1.52.1';
       '<div class="adm-pv-actions"><button type="button" class="adm-btn back" id="pv-save"' + (privBusy ? ' disabled' : '') + '>' + esc(T('adm.pv.save')) + '</button>' +
       (privEdit ? '<button type="button" class="adm-btn plain" id="pv-cancel">' + esc(T('adm.pv.cancel')) + '</button>' : '') +
       '</div></div>';
-    if (!list.length) { h += '<p class="hint">' + esc(T('adm.pv.none')) + '</p>'; }
-    for (i = 0; i < list.length; i++) {
-      r = list[i];
-      h += '<div class="adm-card adm-pv-item' + (r.on === false ? ' off' : '') + '">' +
-        '<div class="adm-top"><span class="adm-phone">' + esc(r.client) + '</span><span class="adm-when" dir="ltr">' + esc(r.code) + '</span></div>' +
-        '<div class="adm-act-line on">' + esc(r.name || '') + (r.coach ? ' \u00b7 ' + esc(r.coach) : '') +
-        (r.opened_at ? ' \u00b7 ' + esc(T('adm.pv.opened', { d: fmtDay(r.opened_at) })) : ' \u00b7 ' + esc(T('adm.pv.notyet'))) + '</div>' +
-        '<div class="adm-pv-actions">' +
-        '<button type="button" class="adm-btn plain" data-pvedit="' + esc(r.code) + '">' + esc(T('adm.pv.editb')) + '</button>' +
-        '<button type="button" class="adm-btn' + (r.on === false ? ' back' : '') + '" data-pvtoggle="' + esc(r.code) + '" data-pvon="' + (r.on === false ? '1' : '0') + '">' + esc(T(r.on === false ? 'adm.pv.on' : 'adm.pv.off')) + '</button>' +
-        '</div></div>';
-    }
+
     host.innerHTML = h;
+  }
+  function loadCoachList() {
+    rpc('admin_coach_list', {}).then(function (l) {
+      coachList = (l instanceof Array) ? l : null;
+      drawPriv();
+    }).catch(function () { coachList = null; });
   }
   function loadPriv() {
     privRows = null; privFailed = false; drawPriv();
+    loadCoachList();
     rpc('admin_private_list', {}).then(function (list) {
       privRows = (list instanceof Array) ? list : [];
       privFailed = false; drawPriv();
@@ -6957,18 +7138,27 @@ window.__VNAME = '1.52.1';
     if (privBusy) return;
     var client = String((byId('pv-client') || {}).value || '').trim();
     var name = String((byId('pv-name') || {}).value || '').trim();
+    var abbr = String((byId('pv-abbr') || {}).value || '').trim();
     var coach = String((byId('pv-coach') || {}).value || '').trim();
     var code = String((byId('pv-code') || {}).value || '').replace(/\D/g, '');
     var days = parseDays((byId('pv-days') || {}).value);
     if (!client || code.length < 3 || code.length > 5 || !days.length) { toast(T('adm.pv.bad')); return; }
     privBusy = true; drawPriv();
-    rpc('admin_private_save', { p_code: code, p_client: client, p_name: name || (days.length + ' \u0623\u064a\u0627\u0645'), p_coach: coach, p_days: days, p_on: true })
-      .then(function (res) {
-        privBusy = false;
-        var out = (typeof res === 'string') ? res.replace(/^"|"$/g, '') : String(res);
-        if (out === 'ok') { privEdit = null; toast(T('adm.pv.ok')); loadPriv(); return; }
-        toast(T('adm.pv.' + out) || T('adm.err')); drawPriv();
-      }).catch(function () { privBusy = false; toast(T('adm.err')); drawPriv(); });
+    var args = { p_code: code, p_client: client, p_name: name || (days.length + ' \u0623\u064a\u0627\u0645'),
+      p_coach: coach, p_days: days, p_on: true, p_abbr: abbr || null };
+    function done(res) {
+      privBusy = false;
+      var out = (typeof res === 'string') ? res.replace(/^"|"$/g, '') : String(res);
+      if (out === 'ok') { privEdit = null; privOpen = code; toast(T('adm.pv.ok')); loadPriv(); return; }
+      toast(T('adm.pv.' + out) || T('adm.err')); drawPriv();
+    }
+    function fail() { privBusy = false; toast(T('adm.err')); drawPriv(); }
+    rpc('admin_private_save', args).then(done).catch(function () {
+      /* a database that has not had the abbreviation column added yet:
+         save everything else, so the form never dies on one field */
+      delete args.p_abbr;
+      rpc('admin_private_save', args).then(done).catch(fail);
+    });
   }
   function togglePriv(code, on) {
     rpc('admin_private_off', { p_code: code, p_on: !!on }).then(function () { loadPriv(); }).catch(function () { toast(T('adm.err')); });
@@ -7137,12 +7327,36 @@ window.__VNAME = '1.52.1';
       }).catch(function () { toast(T('adm.err')); });
       return true;
     }
+    var ad = t.closest('[data-pvadd]');
+    if (ad) {
+      e.preventDefault();
+      privEdit = { code: '', client: '', name: '', abbr: '', coach: ad.getAttribute('data-pvadd'), days: '' };
+      drawPriv();
+      var f = byId('pv-client');
+      if (f) { try { f.focus(); } catch (x) {} }
+      var card = byId('pv-form');
+      if (card && card.scrollIntoView) { try { card.scrollIntoView({ block: 'center' }); } catch (x) {} }
+      return true;
+    }
+    var op = t.closest('[data-pvopen]');
+    if (op) {
+      e.preventDefault();
+      var oc = op.getAttribute('data-pvopen');
+      privOpen = (privOpen === oc) ? null : oc;
+      drawPriv();
+      return true;
+    }
     var ed = t.closest('[data-pvedit]');
     if (ed) {
       e.preventDefault();
       var code = ed.getAttribute('data-pvedit'), i, r;
       for (i = 0; i < (privRows || []).length; i++) if (privRows[i].code === code) r = privRows[i];
-      if (r) { privEdit = { code: r.code, client: r.client, name: r.name, coach: r.coach, days: r.days }; drawPriv(); }
+      if (r) {
+        privEdit = { code: r.code, client: r.client, name: r.name, abbr: r.abbr || '', coach: r.coach, days: r.days };
+        drawPriv();
+        var c2 = byId('pv-form');
+        if (c2 && c2.scrollIntoView) { try { c2.scrollIntoView({ block: 'center' }); } catch (x) {} }
+      }
       return true;
     }
     var tg = t.closest('[data-pvtoggle]');
@@ -10768,19 +10982,27 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     }
     list.push({ id: id, name: p.client + ' \u2014 ' + p.name, days: p.days, warm: 1, priv: 1 });
   }
+  /* the plan header carries the client's own name, not a generic split label */
+  function markActive() {
+    var act = null;
+    try { act = JSON.parse(localStorage.getItem('yasin-active-v1') || 'null'); } catch (e) { act = null; }
+    var id = (act && act.id) ? String(act.id) : '';
+    if (id.indexOf('pvt-') !== 0) return;
+    var list = read(), i, me = null, code = id.replace(/^pvt-/, '');
+    for (i = 0; i < list.length; i++) if (list[i].code === code) me = list[i];
+    if (!me) return;
+    var bar = byId('planbar'), nm = byId('pb-name'), meta = byId('week-meta');
+    if (bar) bar.hidden = false;
+    if (nm) nm.textContent = me.client + ' \u2014 ' + me.name;
+    if (meta) meta.textContent = me.client + ' \u2014 ' + me.name;
+  }
+
   function open(id) {
     try { localStorage.setItem('yasin-active-v1', JSON.stringify({ id: id, at: Date.now() })); } catch (e) {}
     if (window.__PAYPAINT) { try { window.__PAYPAINT(); } catch (e) {} }
     if (window.__PROGPAINT) { try { window.__PROGPAINT(); } catch (e) {} }
     /* the plan header carries the client's own name, not a generic split label */
-    var list = read(), i, me = null, code = String(id).replace(/^pvt-/, '');
-    for (i = 0; i < list.length; i++) if (list[i].code === code) me = list[i];
-    if (me) {
-      var bar = byId('planbar'), nm = byId('pb-name'), meta = byId('week-meta');
-      if (bar) bar.hidden = false;
-      if (nm) nm.textContent = me.client + ' \u2014 ' + me.name;
-      if (meta) meta.textContent = me.client + ' \u2014 ' + me.name;
-    }
+    markActive();
     if (window.__stats && window.__stats.go) { try { window.__stats.go('plan'); } catch (e) {} }
   }
 
@@ -10818,7 +11040,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (!sh) return;
     sh.hidden = !openIt;
     document.body.classList[openIt ? 'add' : 'remove']('pvt-lock');
-    if (openIt) { step = 'coach'; curCoach = ''; err(''); renderSheet(); }
+    if (openIt) { step = 'coach'; curCoach = ''; qSeq++; err(''); renderSheet(); }
   }
   function renderSheet() {
     var body = byId('pvt-body'), title = byId('pvt-tt');
@@ -10846,12 +11068,52 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     }
     if (title) title.textContent = curCoach;
     body.innerHTML = '<p class="pvt-hint">' + T('pvt.hint') + '</p>' +
+      '<input id="pvt-q" type="text" autocomplete="off" placeholder="' + T('pvt.search') + '" />' +
+      '<div id="pvt-res"><p class="pvt-wait">' + T('pvt.type2') + '</p></div>' +
+      '<button type="button" class="pvt-back" id="pvt-back">' + T('pvt.back') + '</button>';
+    var inp = byId('pvt-q');
+    if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+  }
+  /* the older database has no search: fall back to typing the code itself */
+  function codeBox() {
+    var body = byId('pvt-body');
+    if (!body) return;
+    body.innerHTML = '<p class="pvt-hint">' + T('pvt.hint') + '</p>' +
       '<input id="pvt-code" type="tel" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="' + T('pvt.ph') + '" />' +
       '<p id="pvt-err" hidden></p>' +
       '<button type="button" id="pvt-go">' + T('pvt.open') + '</button>' +
       '<button type="button" class="pvt-back" id="pvt-back">' + T('pvt.back') + '</button>';
     var inp = byId('pvt-code');
     if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
+  }
+  /* search: nothing is shown until the client types at least two letters */
+  var qSeq = 0, qTimer = null;
+  function search() {
+    var inp = byId('pvt-q'), host = byId('pvt-res');
+    if (!inp || !host) return;
+    var q = String(inp.value || '').trim();
+    if (q.length < 2) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.type2') + '</p>'; return; }
+    if (!window.__PVT_SEARCH) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.soon') + '</p>'; return; }
+    var mine = ++qSeq;
+    host.innerHTML = '<p class="pvt-wait">' + T('pvt.loading') + '</p>';
+    window.__PVT_SEARCH(curCoach, q).then(function (list) {
+      if (mine !== qSeq) return;
+      var h = '', i, r, nm, ab;
+      for (i = 0; i < (list || []).length; i++) {
+        r = list[i] || {};
+        nm = r.client || r.name || '';
+        if (!nm) continue;
+        ab = String(r.abbr || '').trim();
+        h += '<button type="button" class="pvt-res" data-pvtres="' + esc(r.code) + '">' +
+             '<span class="pvt-cn">' + esc(nm) + '</span>' +
+             (ab ? '<span class="pvt-ab" dir="ltr">' + esc(ab) + '</span>' : '') +
+             '</button>';
+      }
+      host.innerHTML = h || '<p class="pvt-wait">' + T('pvt.nores') + '</p>';
+    }).catch(function () {
+      if (mine !== qSeq) return;
+      codeBox();
+    });
   }
   function err(k) {
     var e = byId('pvt-err');
@@ -10860,14 +11122,20 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     e.hidden = !k;
   }
   function submit() {
-    var inp = byId('pvt-code'), btn = byId('pvt-go');
+    var inp = byId('pvt-code');
     var code = String((inp && inp.value) || '').replace(/\D/g, '');
     if (code.length < 3 || code.length > 5) { err('bad'); return; }
     err('');
+    openCode(code, null);
+  }
+  function openCode(code, btn) {
     if (btn) btn.disabled = true;
     ask(curCoach, code).then(function (res) {
       if (btn) btn.disabled = false;
-      if (!res || !res.ok) { err((res && res.err) || 'bad'); return; }
+      if (!res || !res.ok) {
+        if (btn) { toastErr((res && res.err) || 'bad'); return; }
+        err((res && res.err) || 'bad'); return;
+      }
       var list = read(), i, at = -1, p;
       for (i = 0; i < list.length; i++) if (list[i].code === code) at = i;
       p = mix(at >= 0 ? list[at] : {}, res, code);
@@ -10880,6 +11148,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       open(pid(code));
     });
   }
+  function toastErr(k) { if (window.__TOAST) { try { window.__TOAST(T('pvt.' + k)); } catch (e) {} } }
   function res2prog(res, code) { return { code: code, client: res.client, name: res.name, coach: res.coach, days: res.days }; }
   function mix(old, res, code) {
     var p = res2prog(res, code);
@@ -10891,6 +11160,18 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var list = read(), i;
     for (i = 0; i < list.length; i++) inject(list[i]);
     paint();
+    if (!list.length) return;
+    /* The plan screen can be painted before this file has put the coach's
+       program back in place, which would leave the week locked after a
+       reload. Repaint once now and once after the other screens boot. */
+    function repaint() {
+      if (window.__PAYPAINT) { try { window.__PAYPAINT(); } catch (e) {} }
+      if (window.__PROGPAINT) { try { window.__PROGPAINT(); } catch (e) {} }
+      markActive();
+    }
+    repaint();
+    window.setTimeout(repaint, 300);
+    window.setTimeout(repaint, 1200);
   }
 
   document.addEventListener('click', function (e) {
@@ -10905,16 +11186,30 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (t.closest('#pvt-back')) { e.preventDefault(); step = 'coach'; renderSheet(); return; }
     if (t.closest('#pvt-close') || t.closest('#pvt-backdrop')) { e.preventDefault(); sheet(false); return; }
     if (t.closest('#pvt-go')) { e.preventDefault(); submit(); return; }
+    var rs = t.closest('[data-pvtres]');
+    if (rs) { e.preventDefault(); openCode(String(rs.getAttribute('data-pvtres')), rs); return; }
   }, false);
   document.addEventListener('keydown', function (e) {
     if (e.key === 'Escape') sheet(false);
-    if (e.key === 'Enter' && byId('pvt-sheet') && !byId('pvt-sheet').hidden) submit();
+    if (e.key === 'Enter' && byId('pvt-sheet') && !byId('pvt-sheet').hidden) {
+      if (byId('pvt-code')) submit();
+      else { var q = byId('pvt-q'); if (q) search(); }
+    }
+  }, false);
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.id || t.id !== 'pvt-q') return;
+    clearTimeout(qTimer);
+    qTimer = setTimeout(search, 320);
   }, false);
 
   window.__PVTPAINT = paint;
   window.__PVTBOOT = boot;
-  if (document.readyState !== 'loading') boot();
-  else document.addEventListener('DOMContentLoaded', boot);
+  /* The profile namespace can settle a moment after this file first runs, so
+     read again: the coach's program must come back on every start. */
+  function bootNow() { boot(); window.setTimeout(boot, 400); window.setTimeout(boot, 1500); }
+  if (document.readyState !== 'loading') bootNow();
+  else document.addEventListener('DOMContentLoaded', bootNow);
 })();
 
 /* Day by day: the plan shows one card per training day, tapping a day opens it,
