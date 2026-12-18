@@ -624,6 +624,16 @@ html[dir="ltr"] .mrow .mgo.chev{transform:scaleX(-1)}
 #planbar{display:none!important}
 #ask-open[hidden]{display:none!important}
 
+/* --- compact header on the today tab: brand + avatar only, so the streak, the
+   today card and the workout all fit on one screen (approved 18 Dec) --- */
+.hero-plain .hero-copy{display:none}
+.hero-plain .hero-top{padding:10px 0 8px}
+.hero-plain .pill{display:none}
+.hero-plain #pstrip{padding:0;background:none;border:0;min-width:0}
+.hero-plain #pstrip .pnm{display:none}
+.hero-plain .hero-right{gap:8px}
+.hero-plain .brand{font-size:20px}
+
 #acct [hidden]{display:none !important}
 
 /* ---------- accounts: gate links + account card ---------- */
@@ -6230,8 +6240,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 102;
-window.__VNAME = '1.51.0';
+window.__VCODE = 103;
+window.__VNAME = '1.51.1';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
