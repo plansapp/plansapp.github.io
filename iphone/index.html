@@ -4200,10 +4200,19 @@ window.__WARMCFG = {};
     }
   }
 
+  var _planShownId = null;
+
   function renderPlanIn() {
-    try { if (window.__DAYRESET) window.__DAYRESET(); } catch (e) {}   /* drop the old program's open day */
+    var id = activeId();
+    /* A different program drops the old day page and its timer. The same
+       program repainted (the account sync, a code, a refresh) must leave a
+       workout that is running exactly where it was. */
+    if (_planShownId !== null && _planShownId !== id) {
+      try { if (window.__DAYRESET) window.__DAYRESET(); } catch (e) {}
+    }
+    _planShownId = id;
     try { paintHero(); } catch (e) {}
-    var id = activeId(), mine = byId('mine-days'), box = byId('prog-days'), bar = byId('planbar');
+    var mine = byId('mine-days'), box = byId('prog-days'), bar = byId('planbar');
     if (!mine || !box) return;
     var prog = id === 'mine' ? null : findProg(id);
     var meta = byId('week-meta');
@@ -4215,8 +4224,10 @@ window.__WARMCFG = {};
       if (meta) meta.textContent = T('week.meta', { n: window.__MYDAYS_TD || (window.__MYDAYS || []).length || 5 });
       if (window.__DAYVIEW) { try { window.__DAYVIEW(); } catch (e) {} }
       if (window.__SETSUM) { try { window.__SETSUM(); } catch (e) {} }
+      if (window.__DAYRESTORE) { try { window.__DAYRESTORE(); } catch (e) {} }
       return;
     }
+    try { if (window.__DV_DRAFT) window.__DV_DRAFT.save(); } catch (e) {}   /* keep the weights typed so far */
     box.innerHTML = progDaysHtml(prog);
     box.hidden = false;
     mine.hidden = true;
@@ -4228,6 +4239,7 @@ window.__WARMCFG = {};
     if (window.__DAYVIEW) { try { window.__DAYVIEW(); } catch (e) {} }   /* paint the new days */
     if (window.__SETSUM) { try { window.__SETSUM(); } catch (e) {} }
     if (window.__GYM_BOOT__) { try { window.__GYM_BOOT__(); } catch (e) {} }
+    if (window.__DAYRESTORE) { try { window.__DAYRESTORE(); } catch (e) {} }
   }
 
   /* ---------- the header follows the plan that is open ---------- */
@@ -6622,8 +6634,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 112;
-window.__VNAME = '1.52.8';
+window.__VCODE = 113;
+window.__VNAME = '1.52.9';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -11675,6 +11687,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (sec.parentNode && sec.parentNode.id) sec.parentNode.classList.add('dv-holding');
     sec.classList.remove('dv-next');
     document.body.classList.add('dv-page');
+    fillDay(sec);              /* the rows are stored, not painted: fill them now */
     chrome(sec);
     var live = read(LIVE);
     if (!live || live.key !== key || live.day !== n) {
@@ -11910,10 +11923,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function boot() {
     try { draftRestore(); } catch (e) {}
     paint();
-    var live = read(LIVE);
-    if (live && live.key === planKey()) {
-      visibleDays().forEach(function (d) { if (dayOf(d) === live.day) openDay(d, true); });
-    }
+    try { restoreDay(true); } catch (e) {}
   }
 
   /* switching program must not carry the previous program's day page, timer or
@@ -11935,6 +11945,28 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     stopTimer();
   }
   window.__DAYRESET = resetDays;
+
+  /* Repainting the plan for the same program (the account sync does it) must
+     not throw away a workout that is running: put the day page back with its
+     timer and the weights already typed. */
+  function restoreDay(showIt) {
+    var live = read(LIVE);
+    if (!live || live.key !== planKey()) return;
+    /* a locked plan hides the whole week: never reopen into a hidden list */
+    var vp = document.getElementById('view-plan');
+    if (vp && String(vp.className || '').indexOf('plan-locked') >= 0) return;
+    var target = null;
+    visibleDays().forEach(function (d) { if (!target && dayOf(d) === live.day) target = d; });
+    if (!target) return;
+    if (!target.classList.contains('dv-open')) openDay(target, true);
+    try { draftRestore(); } catch (e) {}
+    /* coming back to the app mid-workout: land on the day page, not the week */
+    if (showIt) {
+      var nav = document.querySelector('nav.tabs [data-view="plan"]');
+      if (nav) { try { nav.click(); } catch (e) {} }
+    }
+  }
+  window.__DAYRESTORE = function () { restoreDay(false); };
 
   function syncMode() {
     var anyOpen = !!document.querySelector('.day.dv-open');
