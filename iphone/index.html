@@ -3194,7 +3194,9 @@ installEnhancer();
       'pvt.coaches': 'Coach codes',
       'pvt.pick': 'Pick your coach, then type the code they gave you.',
       'pvt.loading': 'Loading coaches...',
-      'pvt.nocoaches': 'Coach codes are not open yet. Try again in a bit.',
+      'pvt.nocoaches': 'No coaches are listed right now.',
+      'pvt.signin': 'Sign in to open your coach code',
+      'pvt.retry': 'Try again',
       'pvt.soon': 'Coach codes are not open yet. Try again in a bit.',
       'pvt.back': 'Another coach',
       'pvt.btn': 'Coach codes',
@@ -3506,7 +3508,9 @@ installEnhancer();
       'pvt.coaches': '\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
       'pvt.pick': '\u0627\u062e\u062a\u0627\u0631 \u0643\u0627\u0628\u062a\u0646\u0643 \u0628\u0639\u062f\u064a\u0646 \u0627\u0643\u062a\u0628 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0627\u062f\u0627\u0647\u0648\u0644\u0643.',
       'pvt.loading': '\u0628\u064a\u062c\u064a\u0628 \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646...',
-      'pvt.nocoaches': '\u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d\u0629. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.',
+      'pvt.nocoaches': '\u0645\u0641\u064a\u0634 \u0645\u062f\u0631\u0628\u064a\u0646 \u0645\u062a\u0627\u062d\u064a\u0646 \u062f\u0644\u0648\u0642\u062a\u064a.',
+      'pvt.signin': '\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0641\u062a\u062d \u0643\u0648\u062f \u0627\u0644\u0645\u062f\u0631\u0628',
+      'pvt.retry': '\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a',
       'pvt.soon': '\u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d\u0629. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.',
       'pvt.back': '\u0643\u0627\u0628\u062a\u0646 \u062a\u0627\u0646\u064a',
       'pvt.btn': '\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
@@ -6019,6 +6023,11 @@ window.__PROGSV = 1;
 
   /* the coaches a client can pick from: the list lives on the server */
   function privateCoaches() {
+    /* the sheet needs to tell the client the truth: signed out is not the
+       same as no coaches, and neither is a dead connection */
+    var signed = false;
+    try { signed = !!(sess && sess()); } catch (e) { signed = false; }
+    if (!signed) return Promise.reject({ code: 'signin' });
     return rpc('private_coaches', {}).then(function (res) {
       if (!res) return [];
       if (typeof res === 'string') { try { res = JSON.parse(res); } catch (e) { return []; } }
@@ -6029,6 +6038,8 @@ window.__PROGSV = 1;
         if (nm) out.push(nm);
       }
       return out;
+    }).catch(function () {
+      return Promise.reject({ code: (navigator.onLine === false) ? 'offline' : 'soon' });
     });
   }
   window.__PVT_COACHES = privateCoaches;
@@ -6514,8 +6525,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 106;
-window.__VNAME = '1.52.2';
+window.__VCODE = 107;
+window.__VNAME = '1.52.3';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -10960,11 +10971,16 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     });
   }
   function coaches(done) {
-    if (!window.__PVT_COACHES) { done(readCoaches()); return; }
+    if (!window.__PVT_COACHES) { done(readCoaches(), 'soon'); return; }
     window.__PVT_COACHES().then(function (list) {
-      if (list instanceof Array && list.length) { writeCoaches(list); done(list); }
-      else done(readCoaches());
-    }).catch(function () { done(readCoaches()); });
+      if (list instanceof Array && list.length) { writeCoaches(list); done(list, ''); return; }
+      var cached = readCoaches();
+      done(cached, cached.length ? '' : 'nocoaches');
+    }).catch(function (e) {
+      var cached = readCoaches();
+      if (cached.length) { done(cached, ''); return; }
+      done([], (e && e.code) || ((navigator.onLine === false) ? 'offline' : 'soon'));
+    });
   }
   function readCoaches() {
     try { var v = JSON.parse(localStorage.getItem('yasin-coaches-v1') || '[]'); return (v instanceof Array) ? v : []; }
@@ -11048,10 +11064,17 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (step === 'coach') {
       if (title) title.textContent = T('pvt.coaches');
       body.innerHTML = '<div id="pvt-coachlist"><p class="pvt-wait">' + T('pvt.loading') + '</p></div>';
-      coaches(function (list) {
+      coaches(function (list, why) {
         var host = byId('pvt-coachlist');
         if (!host) return;
-        if (!list.length) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.nocoaches') + '</p>'; return; }
+        if (!list.length) {
+          var msg = T('pvt.' + (why || 'nocoaches'));
+          host.innerHTML = '<p class="pvt-wait">' + esc(msg) + '</p>' +
+            (why === 'signin'
+              ? '<button type="button" class="pvt-open" id="pvt-signin"><span>' + esc(T('pvt.signin')) + '</span></button>'
+              : '<button type="button" class="pvt-back" id="pvt-retry">' + esc(T('pvt.retry')) + '</button>');
+          return;
+        }
         host.insertAdjacentHTML('beforebegin', '<p class="pvt-hint">' + T('pvt.pick') + '</p>');
         var h = '', i;
         for (i = 0; i < list.length; i++) {
@@ -11184,6 +11207,13 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var co = t.closest('[data-pvtcoach]');
     if (co) { e.preventDefault(); curCoach = co.getAttribute('data-pvtcoach'); step = 'code'; renderSheet(); return; }
     if (t.closest('#pvt-back')) { e.preventDefault(); step = 'coach'; renderSheet(); return; }
+    if (t.closest('#pvt-retry')) { e.preventDefault(); renderSheet(); return; }
+    if (t.closest('#pvt-signin')) {
+      e.preventDefault();
+      sheet(false);
+      if (window.__ACC && window.__ACC.openSheet) { try { window.__ACC.openSheet(); } catch (x) {} }
+      return;
+    }
     if (t.closest('#pvt-close') || t.closest('#pvt-backdrop')) { e.preventDefault(); sheet(false); return; }
     if (t.closest('#pvt-go')) { e.preventDefault(); submit(); return; }
     var rs = t.closest('[data-pvtres]');
