@@ -518,6 +518,112 @@ html[dir="rtl"] .unote{text-align:right}
 .ex-top .e{overflow-wrap:normal;word-break:normal;hyphens:none}
 .ex-top .rx{flex:0 1 auto;min-width:0;white-space:normal}
 
+/* ---------- streak on the plan screen (1.49.0) ---------- */
+.skchip{display:inline-flex;align-items:center;gap:6px;margin:2px 14px 12px;padding:7px 13px;
+  border-radius:999px;background:rgba(215,255,63,.1);border:1px solid rgba(215,255,63,.32);
+  color:#D7FF3F;font-family:inherit;font-size:12.5px;font-weight:800;line-height:1}
+.skchip[hidden]{display:none}
+.skchip svg{flex:none;opacity:.9}
+.skchip b{font-size:14px;font-weight:800}
+.skchip span{color:#C9D2CE;font-weight:700}
+.skchip i{font-style:normal;color:#7C8783;font-weight:700;font-size:11.5px}
+.skchip[data-on="1"]{background:rgba(215,255,63,.18);border-color:rgba(215,255,63,.55)}
+html[dir="rtl"] .skchip{margin:2px 14px 12px}
+
+/* ---------- «النهاردة» card (1.49.0) ---------- */
+.tcard{margin:0 12px 14px;background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:20px;
+  padding:12px 13px 6px}
+.tcard .th{font-size:11.5px;font-weight:800;color:#8A9691;letter-spacing:.02em;margin:0 2px 6px}
+.trow{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;
+  border-top:1px solid rgba(255,255,255,.06);padding:11px 2px;font-family:inherit;text-align:start;color:#F2F5F3}
+.trow:first-of-type{border-top:0}
+.trow .tic{flex:none;width:34px;height:34px;border-radius:11px;background:rgba(215,255,63,.1);
+  color:#D7FF3F;display:flex;align-items:center;justify-content:center}
+.trow .ttx{flex:1 1 auto;min-width:0}
+.trow .ttx b{display:block;font-size:14.5px;font-weight:800;line-height:1.3}
+.trow .ttx span{display:block;font-size:11.5px;color:#8A9691;margin-top:1px}
+.trow .tgo{flex:none;color:#6E7975;display:flex;align-items:center}
+.trow .tgo .tstart{font-style:normal;font-size:12px;font-weight:800;color:#0A0C0D;background:#D7FF3F;
+  border-radius:999px;padding:5px 12px}
+.trow:active{background:rgba(255,255,255,.03)}
+
+/* Big streak card on the home screen (TikTok style). Sits where the small chip
+   used to be; the same numbers as the tracking card, said big. */
+.skcard{position:relative;display:block;overflow:hidden;margin:2px 12px 14px;padding:16px 16px 13px;
+ border-radius:22px;background:radial-gradient(120% 150% at 100% 0%,rgba(215,255,63,.20),transparent 58%),#12171A;
+ border:1px solid rgba(215,255,63,.30);cursor:pointer;-webkit-tap-highlight-color:transparent;
+ transition:box-shadow .25s,border-color .25s,transform .12s}
+html[dir="ltr"] .skcard{background:radial-gradient(120% 150% at 0% 0%,rgba(215,255,63,.20),transparent 58%),#12171A}
+.skcard:active{transform:scale(.993)}
+.skcard[data-on="1"]{border-color:rgba(215,255,63,.55);
+ box-shadow:0 0 0 1px rgba(215,255,63,.35),0 14px 40px -12px rgba(215,255,63,.35)}
+.sk-glow{position:absolute;top:-90px;right:-70px;width:230px;height:230px;border-radius:50%;pointer-events:none;
+ background:radial-gradient(circle,rgba(215,255,63,.22),transparent 65%);opacity:.45;transition:opacity .3s}
+html[dir="ltr"] .sk-glow{right:auto;left:-70px}
+.skcard[data-on="1"] .sk-glow{opacity:1;animation:skpulse 2.6s ease-in-out infinite}
+@keyframes skpulse{0%,100%{opacity:.6;transform:scale(.95)}50%{opacity:1;transform:scale(1.06)}}
+.sk-top{display:flex;align-items:center;gap:12px;position:relative}
+.sk-flame{flex:none;width:62px;height:62px;border-radius:50%;display:flex;align-items:center;justify-content:center;
+ background:radial-gradient(circle at 50% 62%,rgba(215,255,63,.45),rgba(215,255,63,.06) 72%);
+ color:#D7FF3F;box-shadow:0 0 26px -4px rgba(215,255,63,.55)}
+.sk-flame svg{width:36px;height:36px;filter:drop-shadow(0 0 7px rgba(215,255,63,.65))}
+.skcard[data-on="1"] .sk-flame{animation:skflame 2.2s ease-in-out infinite}
+@keyframes skflame{0%,100%{box-shadow:0 0 22px -6px rgba(215,255,63,.5)}50%{box-shadow:0 0 34px -2px rgba(215,255,63,.8)}}
+.sk-num{flex:none;font-family:'Barlow Condensed',sans-serif;font-size:56px;font-weight:700;line-height:.88;
+ letter-spacing:-.03em;color:#fff}
+html[dir="rtl"] .sk-num{font-family:'Cairo',sans-serif;font-size:46px;font-weight:900}
+.sk-lbl{flex:1 1 auto;min-width:0}
+.sk-lbl b{display:block;font-size:14.5px;font-weight:800;color:#E8EFEA;line-height:1.3}
+.sk-sub{display:block;margin-top:4px;font-size:11.5px;font-weight:700;color:#8A9691}
+.sk-sub em{font-style:normal;color:#D7FF3F;font-weight:800}
+.sk-week{display:flex;gap:7px;margin-top:15px;position:relative}
+.skd{flex:1 1 0;display:flex;flex-direction:column;align-items:center;gap:6px}
+.skd i{width:31px;height:31px;border-radius:50%;border:2px solid #2A3237;display:flex;align-items:center;
+ justify-content:center;color:transparent;font-style:normal}
+.skd i svg{width:15px;height:15px}
+.skd.on i{background:#D7FF3F;border-color:#D7FF3F;color:#0A0C0D}
+.skd.today i{border-color:#D7FF3F;box-shadow:0 0 0 4px rgba(215,255,63,.20)}
+.skd.today.on i{box-shadow:0 0 0 4px rgba(215,255,63,.28),0 0 18px rgba(215,255,63,.5)}
+.skd b{font-size:9.5px;font-weight:800;color:#6E7975}
+.skd.on b{color:#C9D2CE}
+.skd.today b{color:#D7FF3F}
+
+/* ---------- today tab: the one workout of the day ---------- */
+.twc{position:relative;display:block;width:calc(100% - 24px);margin:0 12px 12px;padding:13px 13px 10px;
+ background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:20px;overflow:hidden;cursor:pointer;
+ -webkit-tap-highlight-color:transparent;transition:opacity .15s}
+.twc::before{content:"";position:absolute;top:14px;bottom:14px;right:0;width:3px;border-radius:3px 0 0 3px;
+ background:var(--dc,#D7FF3F);opacity:.85}
+html[dir="ltr"] .twc::before{right:auto;left:0;border-radius:0 3px 3px 0}
+.twc:active{opacity:.9}
+.twc[hidden]{display:none}
+.twc .day-head{padding:0 4px}
+.twc .dvtag.next{display:inline-block}
+
+/* profile avatar in the header */
+.hero-top .pstrip{display:flex;align-items:center;gap:0;width:auto;margin:0;padding:0;background:none;border:0}
+.hero-top .pstrip .pnm,.hero-top .pstrip .chev{display:none}
+.hero-top .pstrip .pav{width:38px;height:38px;border:1px solid rgba(215,255,63,.4)}
+.hero-top .pstrip:active{opacity:.8}
+
+/* rows inside the profile sheet */
+.mrow{display:flex;align-items:center;gap:11px;width:100%;margin:0 0 8px;padding:12px;border-radius:14px;
+ background:rgba(255,255,255,.045);border:1px solid rgba(255,255,255,.09);color:#fff;font:inherit;text-align:start}
+.mrow:active{opacity:.85}
+.mrow .mic{flex:0 0 auto;width:34px;height:34px;border-radius:10px;display:flex;align-items:center;justify-content:center;
+ background:rgba(215,255,63,.12);color:#D7FF3F}
+.mrow .mtx{flex:1 1 auto;min-width:0}
+.mrow .mtx b{display:block;font-size:13.5px;font-weight:800;color:#fff}
+.mrow .mtx small{display:block;margin-top:2px;font-size:11px;color:#8A9691}
+.mrow .mgo{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#D7FF3F;background:rgba(215,255,63,.14);
+ border:1px solid rgba(215,255,63,.4);border-radius:10px;padding:6px 10px}
+.mrow .mgo.chev{background:none;border:0;padding:0;color:#5E686C;display:flex}
+html[dir="ltr"] .mrow .mgo.chev{transform:scaleX(-1)}
+
+/* the old plan strip and FAQ button now live inside the profile sheet */
+#planbar{display:none!important}
+#ask-open[hidden]{display:none!important}
+
 #acct [hidden]{display:none !important}
 
 /* ---------- accounts: gate links + account card ---------- */
@@ -1354,6 +1460,14 @@ html[dir="rtl"] .ex-sum .last{margin:7px 57px 0 0}
 .rx b{color:#E8EFEA;font-weight:800}
 .rx i{font-style:normal;color:#6E7975;padding:0 2px}
 
+/* his best on this exercise, and the moment he beats it */
+.ex-sum .last .slab.bs .slab-k{color:#8A9691}
+.ex-sum .last .slab.bs .stx{background:rgba(215,255,63,.07);border-color:rgba(215,255,63,.22);color:#E6EFD9}
+.ex-sum .last .slab.pr{background:rgba(215,255,63,.16);border:1px solid rgba(215,255,63,.5);border-radius:10px;padding:2px 8px}
+.ex-sum .last .slab.pr .slab-k{color:#D7FF3F;font-weight:800}
+.ex-sum .last .slab.pr .stx{background:transparent;border:0;padding:0;color:#F4FFD6}
+.ex-sum .last .slab.pr .stx b{color:#D7FF3F}
+
 /* ---------- compact program cards ---------- */
 #progs-list .prog{margin:9px 12px 0;padding:0;border-radius:16px}
 #progs-list .prog .prog-act{display:none}
@@ -1453,20 +1567,29 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 <div class="wrap">
 <div id="storage-note" class="note" hidden>Storage is blocked in this browser, so your numbers will not be saved.</div>
 
-<div id="view-plan">
+<section class="view" id="view-today">
 <header class="hero hero-plain">
-<div class="hero-top"><div class="brand" id="brand">S Plans<i></i></div><div class="hero-right"><div class="pill" dir="ltr" data-i18n="hero.pill">5 Days · PPL</div><button class="lang" type="button" aria-label="language">ع</button></div></div>
+<div class="hero-top"><div class="brand" id="brand">S Plans<i></i></div><div class="hero-right"><button type="button" class="pstrip" id="pstrip" hidden aria-label="profile"><span class="pav" id="pav"><b>?</b></span><span class="pnm"><b id="pnm"></b><small data-i18n="prof.sub">Your profile</small></span></button><div class="pill" dir="ltr" data-i18n="hero.pill">5 Days · PPL</div><button class="lang" type="button" aria-label="language">ع</button></div></div>
 <div class="hero-copy"><h1>S Plans</h1><p><b data-i18n="hero.days">5 DAYS</b> <span data-i18n="hero.split">· PUSH PULL LEGS</span></p></div>
 </header>
+<div class="skcard" id="sk-card" role="button" tabindex="0" data-on="0">
+<span class="sk-glow"></span>
+<span class="sk-top"><span class="sk-flame"><svg viewBox="0 0 24 24" fill="currentColor"><path d="M12 2c.6 2.6 2.2 4.3 3.6 6 1.5 1.9 2.4 3.7 2.4 5.8A6 6 0 0 1 6 13.8c0-1.6.6-3.1 1.7-4.7.4 1 1 1.7 1.8 2.1-.4-3.4.6-6.4 2.5-9.2z"/></svg></span>
+<span class="sk-num" id="sk-num">0</span>
+<span class="sk-lbl"><b id="sk-lbl" data-i18n="sk.big">days in a row</b><span class="sk-sub" id="sk-bsub"></span></span>
+</span>
+<span class="sk-week" id="sk-wrow"></span>
+</div>
 
-<button type="button" class="pstrip" id="pstrip" hidden>
-<span class="pav" id="pav"><b>?</b></span>
-<span class="pnm"><b id="pnm"></b><small data-i18n="prof.sub">Your profile</small></span>
-<svg class="chev" viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="2"><path d="M9 6l6 6-6 6"></path></svg>
-</button>
+<div class="card tcard" id="today-card"></div>
+<div id="tw-card" hidden></div>
+</section>
+
+<div id="view-plan" hidden>
 
 
-<button type="button" class="askbtn" id="ask-open">أهم الأسئلة الشائعة</button>
+
+<button type="button" class="askbtn" id="ask-open" hidden>أهم الأسئلة الشائعة</button>
 
 <div class="planbar" id="planbar" hidden>
 <div class="pb-l"><span class="pb-tag" data-i18n="planbar.tag">ACTIVE PLAN</span><b id="pb-name">—</b></div>
@@ -1744,8 +1867,9 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
 <div class="d-scrim" id="d-scrim"></div>
 <div class="d-sheet" id="d-sheet"></div>
 <nav class="tabs">
-<button type="button" data-view="plan" class="on" data-i18n="tab.plan">Plan</button>
-<button type="button" data-view="progs" data-i18n="tab.progs">جداول جاهزة</button>
+<button type="button" data-view="today" class="on" data-i18n="tab.today">النهاردة</button>
+<button type="button" data-view="plan" data-i18n="tab.plan">الخطة</button>
+<button type="button" data-view="progs" data-i18n="tab.progs">الجداول</button>
 <button type="button" data-view="track" data-i18n="tab.track">Tracking</button>
 <button type="button" data-view="diet" data-i18n="tab.diet">الدايت</button>
 </nav>
@@ -1960,6 +2084,18 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
       : '<b>' + esc(String(shown.name || '?').trim().charAt(0)) + '</b>';
   }
 
+  function planName() {
+    try { if (window.__HEROINFO) { var h = window.__HEROINFO(); if (h && h.name) return h.name; } } catch (e) {}
+    return 'Push Pull Legs';
+  }
+  function planIsProgram() {
+    var bar = el('planbar');
+    return !!(bar && !bar.hidden);
+  }
+  var MIC_GEAR = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>';
+  var MIC_HELP = '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.2a2.6 2.6 0 1 1 3.6 2.4c-.7.3-1.1.9-1.1 1.7v.3"/><path d="M12 17.2h.01"/></svg>';
+  var CHEV = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+
   function openSheet() {
     var p = cur();
     if (!p) { openGate(); return; }
@@ -1990,6 +2126,20 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
       '<button type="button" class="acct-go" id="p-save">' + esc(T('prof.save')) + '</button>' +
       '<a class="wafb" id="p-fb" href="' + fbHref() + '" target="_blank" rel="noopener">' + WA_SVG +
         '<span>' + esc(T('prof.fb.btn')) + '</span></a>' +
+      '<div class="sect">' + esc(T('prof.plansec')) + '</div>' +
+      '<button type="button" class="mrow" id="p-plan">' +
+        '<span class="mic">' + MIC_GEAR + '</span>' +
+        '<span class="mtx"><b>' + esc(planName()) + '</b><small>' + esc(T('prof.plansub')) + '</small></span>' +
+        '<span class="mgo">' + esc(T('prof.planchg')) + '</span></button>' +
+      (planIsProgram() ? '<button type="button" class="mrow" id="p-planback">' +
+        '<span class="mic">' + MIC_GEAR + '</span>' +
+        '<span class="mtx"><b>' + esc(T('prof.planback')) + '</b></span>' +
+        '<span class="mgo chev">' + CHEV + '</span></button>' : '') +
+      '<div class="sect">' + esc(T('prof.helpsec')) + '</div>' +
+      '<button type="button" class="mrow" id="p-faq">' +
+        '<span class="mic">' + MIC_HELP + '</span>' +
+        '<span class="mtx"><b>' + esc(T('prof.faq')) + '</b><small>' + esc(T('prof.faqsub')) + '</small></span>' +
+        '<span class="mgo chev">' + CHEV + '</span></button>' +
       '<div class="sect">' + esc(T('prof.switch')) + '</div>' +
       rows +
       '<button type="button" class="pnew" id="p-new">+ ' + esc(T('prof.new')) + '</button>' +
@@ -2000,6 +2150,25 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
     var s = el('prof');
     if (s) s.hidden = false;
     fabSync();
+
+    var pl = el('p-plan');
+    if (pl) pl.addEventListener('click', function () {
+      closeSheet();
+      var t = document.querySelector('nav.tabs [data-view="progs"]');
+      if (t) t.click();
+    }, false);
+    var pb = el('p-planback');
+    if (pb) pb.addEventListener('click', function () {
+      closeSheet();
+      var b = el('pb-back');
+      if (b) b.click();
+    }, false);
+    var fq = el('p-faq');
+    if (fq) fq.addEventListener('click', function () {
+      closeSheet();
+      var b = el('ask-open');
+      if (b) b.click();
+    }, false);
   }
   /* «قول رأيك»: WhatsApp to his own number, with the version and the program
      already in the message so he knows what the person is talking about. */
@@ -2048,6 +2217,33 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
   }
   window.__FABSYNC = fabSync;
 
+  /* the avatar rides with the account like the rest of his numbers: it is
+     small (the picker shrinks it), so it goes inside the synced state instead
+     of the photo bucket. */
+  function mirrorAvatar(img) {
+    try {
+      window.localStorage.setItem('yasin-pav-v1', JSON.stringify({ img: img || '', at: new Date().toISOString() }));
+    } catch (e) {}
+  }
+  window.__PAVMIRROR = mirrorAvatar;
+  /* after a sync on a fresh install: the profile is new, the picture is not */
+  window.__PAVSYNC = function () {
+    var p = cur();
+    if (!p || p.img) return false;
+    var v = null;
+    try { v = JSON.parse(window.localStorage.getItem('yasin-pav-v1') || 'null'); } catch (e) { v = null; }
+    if (!v || !v.img) return false;
+    var r = reg(), i, hit = false;
+    for (i = 0; i < r.list.length; i++) {
+      if (r.list[i].id === p.id && !r.list[i].img) { r.list[i].img = v.img; hit = true; }
+    }
+    if (!hit) return false;
+    saveReg(r);
+    try { renderStrip(); } catch (e) {}
+    try { if (window.__PROFRENDER) window.__PROFRENDER(); } catch (e) {}
+    return true;
+  };
+
   function closeSheet() {
     var s = el('prof');
     if (s) s.hidden = true;
@@ -2068,6 +2264,7 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
       }
     }
     saveReg(r);
+    mirrorAvatar(editImg || '');
     renderStrip();
     toast(T('prof.saved'));
   }
@@ -2205,6 +2402,7 @@ html[dir="rtl"] .pp-back svg{transform:scaleX(-1)}
     for (i = 0; i < r.list.length; i++) if (r.list[i].id === id) found = r.list[i];
     if (!found) {
       found = { id: id, name: String(name || 'Client').slice(0, 24), img: img || '' };
+      if (img) mirrorAvatar(img);
       r.list.push(found);
       saveReg(r);
     } else if (name && found.name !== name) {
@@ -2655,7 +2853,7 @@ installEnhancer();
   }
 
   function switchView(name) {
-    var ids = { plan: 'view-plan', progs: 'view-progs', track: 'view-track', diet: 'view-diet' };
+    var ids = { today: 'view-today', plan: 'view-plan', progs: 'view-progs', track: 'view-track', diet: 'view-diet' };
     var tabs = document.querySelectorAll('.tabs button');
     var any = false, k, el;
     for (k in ids) {
@@ -2723,7 +2921,8 @@ installEnhancer();
   var D = {
     en: {
       'tab.plan': 'Plan',
-      'tab.progs': '\u062c\u062f\u0627\u0648\u0644 \u062c\u0627\u0647\u0632\u0629',
+      'tab.today': 'Today',
+      'tab.progs': 'Programs',
       'tab.track': 'Tracking',
       'tab.diet': 'Diet',
       'hero.days': '5 DAYS',
@@ -2764,6 +2963,22 @@ installEnhancer();
       'sk.today': 'Trained today',
       'sk.nottoday': 'Nothing logged today yet',
       'sk.none': 'Tick a set or save an exercise and the count starts.',
+      'sk.chip': 'in a row',
+      'sk.chipbest': 'best {n}',
+            'sk.big': 'days in a row',
+      'sk.big1': 'day in a row',
+      'sk.big2': 'days in a row',
+      'sk.bestshort': 'Best streak',
+      'sk.weekshort': 'This week',
+      'sk.start': 'Tick a set or save an exercise and the streak starts.',
+      'sk.wd0': 'Sat',
+      'sk.wd1': 'Sun',
+      'sk.wd2': 'Mon',
+      'sk.wd3': 'Tue',
+      'sk.wd4': 'Wed',
+      'sk.wd5': 'Thu',
+      'sk.wd6': 'Fri',
+'sk.chipnone': 'start your streak',
       'acct.h': 'Who is training?',
       'acct.sub': 'Your name and a photo. Everything stays on this phone.',
       'acct.photo': 'Tap to pick a photo from your gallery',
@@ -2804,6 +3019,13 @@ installEnhancer();
       'acc.offline': 'Saved on this phone, syncs when online',
       'acct.note': 'No account, no sign-up, no internet. Your plan, weights and photos stay in this app on this phone.',
       'prof.sub': 'Your profile',
+      'prof.plansec': 'Plan',
+      'prof.plansub': 'Your active plan',
+      'prof.planchg': 'Change',
+      'prof.planback': 'Back to my plan',
+      'prof.helpsec': 'Help',
+      'prof.faq': 'Top questions',
+      'prof.faqsub': 'Prices, codes and paying',
       'prof.h': 'PROFILE',
       'prof.name': 'Name',
       'prof.save': 'Save',
@@ -2963,7 +3185,8 @@ installEnhancer();
     },
     ar: {
       'tab.plan': '\u0627\u0644\u062e\u0637\u0629',
-      'tab.progs': '\u062c\u062f\u0627\u0648\u0644 \u062c\u0627\u0647\u0632\u0629',
+      'tab.today': '\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629',
+      'tab.progs': '\u0627\u0644\u062c\u062f\u0627\u0648\u0644',
       'tab.track': '\u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629',
       'tab.diet': '\u0627\u0644\u062f\u0627\u064a\u062a',
       'hero.days': '5 \u0623\u064a\u0627\u0645',
@@ -3004,6 +3227,22 @@ installEnhancer();
       'sk.today': '\u062a\u0645\u0631\u0646\u062a \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629',
       'sk.nottoday': '\u0644\u0633\u0647 \u0645\u0627 \u062a\u0645\u0631\u0646\u062a\u0634 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629',
       'sk.none': '\u0639\u0644\u0651\u0645 \u0639\u0644\u0649 \u0645\u062c\u0645\u0648\u0639\u0629 \u0623\u0648 \u0627\u062d\u0641\u0638 \u062a\u0645\u0631\u064a\u0646 \u0648\u0627\u0644\u0639\u062f\u0627\u062f \u064a\u0628\u062f\u0623.',
+      'sk.chip': '\u064a\u0648\u0645 \u0645\u062a\u062a\u0627\u0644\u064a',
+      'sk.chipbest': '\u0623\u062d\u0633\u0646 {n}',
+            'sk.big': '\u0623\u064a\u0627\u0645 \u0648\u0631\u0627 \u0628\u0639\u0636',
+      'sk.big1': '\u064a\u0648\u0645 \u0648\u0631\u0627 \u0628\u0639\u0636',
+      'sk.big2': '\u064a\u0648\u0645\u064a\u0646 \u0648\u0631\u0627 \u0628\u0639\u0636',
+      'sk.bestshort': '\u0623\u062d\u0633\u0646 \u0633\u0644\u0633\u0644\u0629',
+      'sk.weekshort': '\u0627\u0644\u0623\u0633\u0628\u0648\u0639 \u062f\u0647',
+      'sk.start': '\u0639\u0644\u0651\u0645 \u0639\u0644\u0649 \u0645\u062c\u0645\u0648\u0639\u0629 \u0623\u0648 \u0627\u062d\u0641\u0638 \u062a\u0645\u0631\u064a\u0646 \u0648\u0627\u0644\u0633\u0644\u0633\u0644\u0629 \u062a\u0628\u062f\u0623.',
+      'sk.wd0': '\u0627\u0644\u0633\u0628\u062a',
+      'sk.wd1': '\u0627\u0644\u0623\u062d\u062f',
+      'sk.wd2': '\u0627\u0644\u0627\u062a\u0646\u064a\u0646',
+      'sk.wd3': '\u0627\u0644\u062a\u0644\u0627\u062a',
+      'sk.wd4': '\u0627\u0644\u0623\u0631\u0628\u0639',
+      'sk.wd5': '\u0627\u0644\u062e\u0645\u064a\u0633',
+      'sk.wd6': '\u0627\u0644\u062c\u0645\u0639\u0629',
+'sk.chipnone': '\u0627\u0628\u062f\u0623 \u0633\u0644\u0633\u0644\u062a\u0643',
       'acct.h': '\u0645\u064a\u0646 \u0627\u0644\u0644\u064a \u0628\u064a\u062a\u0645\u0631\u0646\u061f',
       'acct.sub': '\u0627\u0633\u0645\u0643 \u0648\u0635\u0648\u0631\u0629. \u0643\u0644 \u062d\u0627\u062c\u0629 \u0628\u062a\u0641\u0636\u0644 \u0639\u0644\u0649 \u0627\u0644\u062a\u0644\u0641\u0648\u0646 \u062f\u0647.',
       'acct.photo': '\u0627\u0636\u063a\u0637 \u0644\u062a\u062e\u062a\u0627\u0631 \u0635\u0648\u0631\u0629 \u0645\u0646 \u0627\u0644\u0645\u0639\u0631\u0636',
@@ -3044,6 +3283,13 @@ installEnhancer();
       'acc.offline': '\u0645\u062d\u0641\u0648\u0638 \u0639\u0644\u0649 \u0627\u0644\u0645\u0648\u0628\u0627\u064a\u0644 \u0648\u064a\u062a\u0632\u0627\u0645\u0646 \u0644\u0645\u0627 \u0627\u0644\u0646\u062a \u064a\u0631\u062c\u0639',
       'acct.note': '\u0645\u0641\u064a\u0634 \u062d\u0633\u0627\u0628 \u0648\u0644\u0627 \u062a\u0633\u062c\u064a\u0644 \u0648\u0644\u0627 \u0625\u0646\u062a\u0631\u0646\u062a. \u062e\u0637\u062a\u0643 \u0648\u0623\u0648\u0632\u0627\u0646\u0643 \u0648\u0635\u0648\u0631\u0643 \u0628\u062a\u0641\u0636\u0644 \u062c\u0648\u0647 \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0639\u0644\u0649 \u0627\u0644\u062a\u0644\u0641\u0648\u0646 \u062f\u0647.',
       'prof.sub': '\u0645\u0644\u0641\u0643',
+      'prof.plansec': '\u0627\u0644\u062e\u0637\u0629',
+      'prof.plansub': '\u0627\u0644\u062e\u0637\u0629 \u0627\u0644\u0634\u063a\u0651\u0627\u0644\u0629 \u062f\u0644\u0648\u0642\u062a\u064a',
+      'prof.planchg': '\u062a\u063a\u064a\u064a\u0631',
+      'prof.planback': '\u0631\u062c\u0648\u0639 \u0644\u062e\u0637\u062a\u064a',
+      'prof.helpsec': '\u0645\u0633\u0627\u0639\u062f\u0629',
+      'prof.faq': '\u0623\u0647\u0645 \u0627\u0644\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u0634\u0627\u0626\u0639\u0629',
+      'prof.faqsub': '\u0627\u0644\u0623\u0633\u0639\u0627\u0631 \u0648\u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0648\u0627\u0644\u062f\u0641\u0639',
       'prof.h': '\u0627\u0644\u0645\u0644\u0641',
       'prof.name': '\u0627\u0644\u0627\u0633\u0645',
       'prof.save': '\u062d\u0641\u0638',
@@ -3748,6 +3994,7 @@ window.__WARMCFG = {};
     if (sEl) sEl.textContent = T('hero.splitDyn', { name: h.name.toUpperCase() });
   }
   window.__HERO = paintHero;
+  window.__HEROINFO = heroInfo;
 
   window.__PROGPAINT = renderPlan;
   window.__CARDPAINT = paintCards;
@@ -4871,22 +5118,70 @@ window.__PROGSV = 1;
       prev = pd;
     }
 
-    /* This week, Monday to Sunday, the same order the reminders use. */
-    var wd = (now.getDay() + 6) % 7;
-    var mon = new Date(now.getFullYear(), now.getMonth(), now.getDate() - wd);
+    /* This week, Saturday to Friday, the same order as the circles on the
+       home card, so the number and the circles never disagree. */
+    var wd = (now.getDay() + 1) % 7;
+    var sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() - wd);
     var week = 0;
     for (i = 0; i < 7; i++) {
-      var dd = new Date(mon.getFullYear(), mon.getMonth(), mon.getDate() + i);
+      var dd = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + i);
       if (set[iso(dd)]) week++;
     }
 
     return { cur: cur, best: best, week: week, today: !!set[t], total: days.length };
   }
 
+  var CHK = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3" stroke-linecap="round" stroke-linejoin="round"><path d="M5 12.5l4.5 4.5L19 7"/></svg>';
+
+  /* The seven circles on the home card: Saturday to Friday, filled on the days
+     he trained, the ring on today. */
+  function weekCells(days) {
+    var set = {}, i;
+    for (i = 0; i < days.length; i++) set[days[i]] = 1;
+    var now = new Date(), t = iso(now);
+    var wd = (now.getDay() + 1) % 7;
+    var sat = new Date(now.getFullYear(), now.getMonth(), now.getDate() - wd);
+    var cells = [], week = 0;
+    for (i = 0; i < 7; i++) {
+      var d = new Date(sat.getFullYear(), sat.getMonth(), sat.getDate() + i);
+      var k = iso(d), on = !!set[k];
+      if (on) week++;
+      cells.push({ on: on, today: k === t });
+    }
+    return { cells: cells, week: week };
+  }
+
+  function renderCard(s, days) {
+    var card = byId('sk-card');
+    if (!card) return;
+    card.setAttribute('data-on', s.today ? '1' : '0');
+    var n = byId('sk-num');
+    if (n) n.textContent = String(s.cur);
+    var lb = byId('sk-lbl');
+    if (lb) lb.textContent = (s.cur === 1) ? T('sk.big1') : (s.cur === 2 ? T('sk.big2') : T('sk.big'));
+    var w = weekCells(days);
+    var sub = byId('sk-bsub');
+    if (sub) {
+      if (!s.total) sub.textContent = T('sk.start');
+      else sub.innerHTML = T('sk.bestshort') + ' <em><bdi dir="ltr">' + s.best + '</bdi></em> \u00b7 ' +
+        T('sk.weekshort') + ' <em><bdi dir="ltr">' + w.week + '</bdi></em>';
+    }
+    var row = byId('sk-wrow');
+    if (row) {
+      var html = '', i;
+      for (i = 0; i < 7; i++) {
+        html += '<span class="skd' + (w.cells[i].on ? ' on' : '') + (w.cells[i].today ? ' today' : '') +
+          '"><i>' + (w.cells[i].on ? CHK : '') + '</i><b>' + T('sk.wd' + i) + '</b></span>';
+      }
+      row.innerHTML = html;
+    }
+  }
+
   function render() {
+    var days = seed(), s = stats(days);
+    try { renderCard(s, days); } catch (e) {}
     var card = byId('streak-card');
     if (!card) return;
-    var s = stats(seed());
     var cur = byId('sk-cur'), best = byId('sk-best'), week = byId('sk-week'), sub = byId('sk-sub');
     var unit = byId('sk-unit');
     if (cur) cur.textContent = String(s.cur);
@@ -4900,11 +5195,43 @@ window.__PROGSV = 1;
       sub.className = 'sk-sub' + (s.today ? ' on' : '');
     }
     card.setAttribute('data-state', s.today ? 'on' : (s.cur ? 'keep' : 'zero'));
+
+    /* the same numbers, said once on the plan screen so he sees them while he
+       trains, not only inside tracking */
+    var chip = byId('sk-chip');
+    if (chip) {
+      if (!s.total && !s.cur) { chip.hidden = true; }
+      else {
+        chip.hidden = false;
+        chip.setAttribute('data-on', s.today ? '1' : '0');
+        var cn = byId('sk-chip-n'), cu = byId('sk-chip-u'), cb = byId('sk-chip-b');
+        if (cn) cn.textContent = String(s.cur);
+        if (cu) cu.textContent = (s.cur === 1) ? T('sk.unit1') : (s.cur === 2 ? T('sk.unit2') : T('sk.unit'));
+        if (cb) cb.textContent = s.best ? '· ' + T('sk.chipbest', { n: s.best }) : '';
+      }
+    }
   }
 
   window.__STREAKRENDER = render;
+  window.__STREAKSTATS = function () { try { return stats(seed()); } catch (e) { return null; } };
 
   function wire() {
+    var big = byId('sk-card');
+    if (big) {
+      var go = function () {
+        var t = document.querySelector('nav.tabs [data-view="track"]');
+        if (t) t.click();
+      };
+      big.addEventListener('click', go, false);
+      big.addEventListener('keydown', function (e) {
+        if (e && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); go(); }
+      }, false);
+    }
+    var chip = byId('sk-chip');
+    if (chip) chip.addEventListener('click', function () {
+      var t = document.querySelector('nav.tabs [data-view="track"]');
+      if (t) t.click();
+    }, false);
     document.addEventListener('click', function (e) {
       var t = e.target;
       if (!t || !t.closest) return;
@@ -4962,6 +5289,8 @@ window.__PROGSV = 1;
     'yasin-water-rem-v1', 'yasin-sessions-log-v1', 'yasin-hist-v1', 'yasin-done-v1',
     /* the diet profile: age and goal; weight and height come from the tracking keys */
     'yasin-diet-prof-v1', 'yasin-diet-funnel-v1', 'yasin-diet-eaten-v1',
+    /* the profile picture, small enough to ride in the row */
+    'yasin-pav-v1',
     TS_KEY
   ];
 
@@ -5489,13 +5818,16 @@ window.__PROGSV = 1;
       .then(function () { return withToken(function () { return push(uid); }); })
       .then(function () {
         busy = false;
+        try { if (window.__PAVSYNC) window.__PAVSYNC(); } catch (e) {}
         paintCard();
         try { if (window.__STREAKRENDER) window.__STREAKRENDER(); } catch (e) {}
         try { if (window.__stats && window.__stats.render) window.__stats.render(); } catch (e) {}
         try { if (window.__PHOTORENDER) window.__PHOTORENDER(); } catch (e) {}
         return true;
       })
-      .catch(function (e) { busy = false; paintCard(e); return false; });
+      /* a sync that failed (network dropped mid-flight) must stay dirty, or the
+         change would sit on the phone until something else saved */
+      .catch(function (e) { busy = false; dirtyFlag = true; paintCard(e); return false; });
   }
 
   function dirty() {
@@ -5869,8 +6201,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 98;
-window.__VNAME = '1.48.0';
+window.__VCODE = 100;
+window.__VNAME = '1.50.0';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -9550,6 +9882,23 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     byId('d-cancel').addEventListener('click', closeSwap, false);
   }
 
+  /* what the «النهاردة» card asks for: today's target and what he already ate */
+  window.__DIETTODAY = function () {
+    try {
+      var t = st.t;
+      if (!t) return null;
+      var days = daysFor(t), day = days[0];
+      if (!day) return null;
+      var dt = E.dayTarget ? E.dayTarget(t, 0) : t;
+      var eaten = 0, n = 0, done = 0, i;
+      for (i = 0; i < day.meals.length; i++) {
+        n++;
+        if (isEaten(0, day.meals[i].slot)) { eaten += day.meals[i].m.k; done++; }
+      }
+      return { kcal: r0(dt.kcal), eaten: r0(eaten), left: r0(dt.kcal - eaten), meals: n, done: done };
+    } catch (e) { return null; }
+  };
+
   window.__dietRender = paint;
   window.__DIET_TD = function () {
     try { return E.trainDays ? E.trainDays() : 5; } catch (e) { return 5; }
@@ -10629,11 +10978,12 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   var GYM = 'yasin-gym-v2';
 
   var D = {
-    en: { sets: 'sets', set: 'set', eachSide: 'each side', last: 'last time', kg: 'kg', reps: 'reps', none: 'no weights logged yet', target: 'target', hset: '#', hweight: 'weight (kg)', hreps: 'reps' },
+    en: { sets: 'sets', set: 'set', eachSide: 'each side', last: 'last time', kg: 'kg', reps: 'reps', none: 'no weights logged yet', target: 'target', hset: '#', hweight: 'weight (kg)', hreps: 'reps', best: 'best', newbest: 'new best' },
     ar: { sets: '\u0645\u062c\u0645\u0648\u0639\u0627\u062a', set: '\u0645\u062c\u0645\u0648\u0639\u0629',
           eachSide: '\u0644\u0643\u0644 \u062c\u0647\u0629',
           last: '\u0622\u062e\u0631 \u0645\u0631\u0629', kg: '\u0643\u062c\u0645', reps: '\u0639\u062f\u0627\u062a',
-          none: '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0623\u0648\u0632\u0627\u0646', target: '\u0627\u0644\u0647\u062f\u0641', hset: '\u0645\u062c\u0645\u0648\u0639\u0629', hweight: '\u0627\u0644\u0648\u0632\u0646 (\u0643\u062c\u0645)', hreps: '\u0627\u0644\u0639\u062f\u0627\u062a' }
+          none: '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u0623\u0648\u0632\u0627\u0646', target: '\u0627\u0644\u0647\u062f\u0641', hset: '\u0645\u062c\u0645\u0648\u0639\u0629', hweight: '\u0627\u0644\u0648\u0632\u0646 (\u0643\u062c\u0645)', hreps: '\u0627\u0644\u0639\u062f\u0627\u062a',
+          best: '\u0623\u062d\u0633\u0646', newbest: '\u0631\u0642\u0645 \u062c\u062f\u064a\u062f' }
   };
   function lang() { try { return window.__LANG ? window.__LANG() : 'en'; } catch (e) { return 'en'; } }
   function T(k) { var d = D[lang()] || D.en; return (d[k] !== undefined) ? d[k] : D.en[k]; }
@@ -10689,6 +11039,33 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     return out.length ? out : null;
   }
 
+  /* his best set on this exercise so far: heaviest weight, and on a tie the
+     most reps at that weight. Reads the history the app already keeps. */
+  function bestOf(id) {
+    var h = readJSON(HIST, {}), per = h && h[id], i, j, best = null;
+    if (!(per instanceof Array)) return null;
+    for (i = 0; i < per.length; i++) {
+      var sets = per[i] && per[i].sets;
+      if (!(sets instanceof Array)) continue;
+      for (j = 0; j < sets.length; j++) {
+        if (!sets[j]) continue;
+        var w = num(sets[j][0]), r = num(sets[j][1]);
+        if (w === null) continue;
+        if (!best || w > best.w || (w === best.w && (r || 0) > best.r)) best = { w: w, r: r || 0 };
+      }
+    }
+    return best;
+  }
+  function topOf(list) {
+    var best = null, i;
+    for (i = 0; i < list.length; i++) {
+      if (list[i].w === null) continue;
+      var r = list[i].r === null ? 0 : list[i].r;
+      if (!best || list[i].w > best.w || (list[i].w === best.w && r > best.r)) best = { w: list[i].w, r: r };
+    }
+    return best;
+  }
+
   function paintRow(row) {
     var id = row.getAttribute('data-ex');
     if (!id) return;
@@ -10713,6 +11090,14 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       var last = lastOf(id);
       if (last) html += '<span class="slab"><i class="slab-k">' + T('last') + '</i>' + chips(last) + '</span>';
       else html += '<span class="slab"><i class="slab-k">' + T('none') + '</i></span>';
+    }
+    var best = bestOf(id), cur = filled.length ? topOf(filled) : null;
+    if (best) {
+      if (cur && (cur.w > best.w || (cur.w === best.w && cur.r > best.r))) {
+        html += '<span class="slab pr"><i class="slab-k">' + T('newbest') + '</i>' + one(cur) + '</span>';
+      } else {
+        html += '<span class="slab bs"><i class="slab-k">' + T('best') + '</i>' + one(best) + '</span>';
+      }
     }
     if (box.innerHTML !== html) box.innerHTML = html;
     box.setAttribute('data-sum', '1');
@@ -10810,6 +11195,190 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     setTimeout(paintAll, 2500);
     if (window.__DAYVIEW) { try { window.__DAYVIEW(); } catch (e) {} }
   }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+})();
+
+/* «النهاردة»: one card on the plan screen that says what is left today - the
+   workout, the food and the water - read from the screens that already own
+   those numbers, so nothing is counted twice. */
+(function () {
+  var WK = 'yasin-water-v1', WG = 'yasin-water-goal-v1';
+  var D = {
+    en: { h: 'Today', rest: 'Rest day', exs: 'exercises', ex1: 'exercise', start: 'Start',
+          left: 'left of', meals: '{a} of {b} meals', nodiet: 'Set up your diet',
+          water: 'Water', glass: 'glasses', nowater: 'not logged yet', done: 'done',
+          tagtoday: 'Today', wkh: 'Today\u2019s workout' },
+    ar: { h: 'النهاردة', rest: 'يوم راحة', exs: 'تمرين', ex1: 'تمرين', start: 'ابدأ',
+          left: 'فاضل من', meals: '{a} من {b} وجبات', nodiet: 'ظبط الدايت',
+          water: 'المية', glass: 'كوب', nowater: 'لسه مسجلتش', done: 'خلصت',
+          tagtoday: 'النهاردة', wkh: 'تمرين النهاردة' }
+  };
+  var ICON = {
+    w: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M4 9v6M7 7v10M17 7v10M20 9v6M7 12h10"/></svg>',
+    f: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M7 3v8M5 3v4a2 2 0 0 0 4 0V3M7 11v10M16 3c-1.5 1.5-2 3.5-2 6s.7 3 2 3 2-1 2-3-.5-4.5-2-6zM16 12v9"/></svg>',
+    d: '<svg viewBox="0 0 24 24" width="18" height="18" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round"><path d="M12 3c3.2 4 5 6.6 5 9a5 5 0 0 1-10 0c0-2.4 1.8-5 5-9z"/></svg>'
+  };
+  function lang() { try { return window.__LANG ? window.__LANG() : 'ar'; } catch (e) { return 'ar'; } }
+  function T(k, v) {
+    var d = D[lang()] || D.ar, s = (d[k] !== undefined) ? d[k] : k;
+    if (v) for (var p in v) if (v.hasOwnProperty(p)) s = s.split('{' + p + '}').join(v[p]);
+    return s;
+  }
+  function byId(id) { return document.getElementById(id); }
+  function readJSON(k, f) {
+    try { var r = localStorage.getItem(k); if (!r) return f; var v = JSON.parse(r); return v === null ? f : v; }
+    catch (e) { return f; }
+  }
+  function pad2(n) { return (n < 10 ? '0' : '') + n; }
+  function today() { var d = new Date(); return d.getFullYear() + '-' + pad2(d.getMonth() + 1) + '-' + pad2(d.getDate()); }
+
+  function workout() {
+    var card = document.querySelector('.day.dv-next') || document.querySelector('.day:not(.rest)');
+    if (!card) return null;
+    var rest = card.classList.contains('rest');
+    var h3 = card.querySelector('.day-head .dt h3');
+    var n = card.querySelectorAll('.ex').length;
+    var now = card.querySelector('.day-head .dvtag.now');
+    return { rest: rest, name: h3 ? h3.textContent.trim() : '', n: n, isNow: !!(now && now.style.display !== 'none') };
+  }
+  function water() {
+    var all = readJSON(WK, {}), cups = 0;
+    if (all && typeof all === 'object' && !(all instanceof Array)) cups = Number(all[today()]) || 0;
+    var g = readJSON(WG, null), goal = 8;
+    if (typeof g === 'number') goal = g;
+    else if (g && typeof g === 'object' && typeof g.g === 'number') goal = g.g;
+    return { cups: cups, goal: goal || 8 };
+  }
+  function diet() {
+    try { return window.__DIETTODAY ? window.__DIETTODAY() : null; } catch (e) { return null; }
+  }
+
+  function row(kind, title, sub, right) {
+    return '<button type="button" class="trow" data-tgo="' + kind + '">' +
+      '<span class="tic">' + (ICON[kind] || ICON.w) + '</span>' +
+      '<span class="ttx"><b>' + title + '</b><span>' + sub + '</span></span>' +
+      '<span class="tgo">' + right + '</span></button>';
+  }
+
+  function render() {
+    var box = byId('today-card');
+    if (!box) return;
+    var w = workout(), f = diet(), wt = water(), h = '';
+    var right = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"><path d="M9 6l6 6-6 6"/></svg>';
+
+    if (w && !w.rest) {
+      h += row('w', w.name, '<bdi dir="ltr">' + w.n + '</bdi> ' + T(w.n === 1 ? 'ex1' : 'exs'),
+        '<em class="tstart">' + T('start') + '</em>');
+    } else {
+      h += row('w', T('rest'), '', right);
+    }
+    if (f) {
+      h += row('f', '<bdi dir="ltr">' + f.left + '</bdi> ' + T('left') + ' <bdi dir="ltr">' + f.kcal + '</bdi>',
+        T('meals', { a: '<bdi dir="ltr">' + f.done + '</bdi>', b: '<bdi dir="ltr">' + f.meals + '</bdi>' }), right);
+    } else {
+      h += row('f', T('nodiet'), '', right);
+    }
+    h += row('d', T('water') + ' <bdi dir="ltr">' + wt.cups + '/' + wt.goal + '</bdi>',
+      wt.cups ? T('glass') : T('nowater'), right);
+
+    var html = '<div class="th">' + T('h') + '</div>' + h;
+    if (box.getAttribute('data-h') !== html) { box.innerHTML = html; box.setAttribute('data-h', html); }
+    try { renderCard(); } catch (e) {}
+  }
+
+  /* the one workout of the day, on its own tab: a copy of the day card from
+     the plan, tap it and the same day opens */
+  function theDay() {
+    return document.querySelector('.day.dv-next') ||
+      document.querySelector('#mine-days .day:not(.rest)') ||
+      document.querySelector('#prog-days .day:not(.rest)');
+  }
+
+  function renderCard() {
+    var box = byId('tw-card');
+    if (!box) return;
+    var day = theDay();
+    var head = day ? day.querySelector('.day-head') : null;
+    if (!day || !head) { box.hidden = true; box.innerHTML = ''; return; }
+    var key = (day.getAttribute('data-day') || '') + '|' + (head.textContent || '').trim() + '|' + lang();
+    if (box.getAttribute('data-k') === key) { box.hidden = false; return; }
+    box.setAttribute('data-k', key);
+    box.className = 'twc';
+    box.hidden = false;
+    box.setAttribute('data-dc', day.style.getPropertyValue('--dc') || '#D7FF3F');
+    box.innerHTML = head.outerHTML;
+    var tg = box.querySelector('.dvtag.next');
+    if (!tg) {
+      tg = document.createElement('span');
+      tg.className = 'dvtag next';
+      var hd = box.querySelector('.day-head');
+      if (hd) hd.appendChild(tg);
+    }
+    if (tg) tg.textContent = T('tagtoday');
+    var kids = box.querySelectorAll('*');
+    for (var i = 0; i < kids.length; i++) kids[i].style.pointerEvents = 'none';
+  }
+
+  function go(kind) {
+    if (kind === 'w') {
+      var card = document.querySelector('.day.dv-next') || document.querySelector('.day:not(.rest)');
+      if (!card) return;
+      try { if (window.__stats && window.__stats.go) window.__stats.go('plan'); } catch (e) {}
+      window.setTimeout(function () {
+        var b = card.querySelector('.dp-start') || card.querySelector('.day-head');
+        if (b) b.click();
+      }, 40);
+      return;
+    }
+    var nav = document.querySelector('nav.tabs [data-view="' + (kind === 'f' ? 'diet' : 'track') + '"]');
+    if (nav) nav.click();
+    if (kind === 'd') {
+      window.setTimeout(function () {
+        var t = document.querySelector('[data-trtab="water"]');
+        if (t) t.click();
+      }, 120);
+    }
+  }
+
+  function boot() {
+    var box = byId('today-card');
+    if (!box) return;
+    var card = byId('tw-card');
+    if (card) {
+      card.addEventListener('click', function () {
+        var day = theDay();
+        if (!day) return;
+        try { if (window.__stats && window.__stats.go) window.__stats.go('plan'); } catch (e) {}
+        window.setTimeout(function () {
+          var b = day.querySelector('.dp-start') || day.querySelector('.day-head');
+          if (b) b.click();
+        }, 40);
+      }, false);
+      card.addEventListener('keydown', function (e) {
+        if (e && (e.key === 'Enter' || e.key === ' ')) { e.preventDefault(); card.click(); }
+      }, false);
+    }
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+      var b = t.closest('[data-tgo]');
+      if (b) { e.preventDefault(); go(b.getAttribute('data-tgo')); return; }
+      if (t.closest('[data-view]') || t.closest('[data-tick]') || t.closest('[data-save]') || t.closest('.lang')) {
+        window.setTimeout(render, 60);
+      }
+    }, false);
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); }, false);
+    window.addEventListener('storage', render, false);
+    try {
+      var list = document.querySelector('#view-today, #view-plan .days, #view-plan');
+      if (list && window.MutationObserver) new MutationObserver(function () { render(); }).observe(list, { childList: true, subtree: true });
+    } catch (e) {}
+    window.setInterval(render, 4000);
+    render();
+  }
+  window.__TODAYRENDER = render;
+
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
   else boot();
 })();
