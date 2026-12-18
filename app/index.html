@@ -3111,6 +3111,9 @@ installEnhancer();
       'acc.err.net': 'No connection right now. The app still works offline.',
       'acc.err.busy': 'The server is busy right now. Try again in a minute.',
       'acc.err.generic': 'Something went wrong. Try again.',
+      'acc.err.phone': 'That mobile number is not valid. Check it and try again.',
+      'acc.err.server': 'The server said: {m}',
+      'acc.err.existsbtn': 'Sign in with this number',
       'acc.h': 'ACCOUNT',
       'code.bad': 'Wrong code, try again.',
       'code.slow': 'Too many tries. Wait a few minutes and try again.',
@@ -3426,6 +3429,9 @@ installEnhancer();
       'acc.err.net': '\u0645\u0641\u064a\u0634 \u0646\u062a \u062f\u0644\u0648\u0642\u062a\u064a. \u0627\u0644\u062a\u0637\u0628\u064a\u0642 \u0634\u063a\u0627\u0644 \u0639\u0627\u062f\u064a \u0645\u0646 \u063a\u064a\u0631\u0647.',
       'acc.err.busy': '\u0627\u0644\u0633\u064a\u0631\u0641\u0631 \u0645\u0634\u063a\u0648\u0644 \u062f\u0644\u0648\u0642\u062a\u064a. \u062c\u0631\u0651\u0628 \u0628\u0639\u062f \u062f\u0642\u064a\u0642\u0629.',
       'acc.err.generic': '\u062d\u0635\u0644\u062a \u0645\u0634\u0643\u0644\u0629. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.',
+      'acc.err.phone': '\u0627\u0644\u0631\u0642\u0645 \u062f\u0647 \u0645\u0634 \u0635\u062d\u064a\u062d. \u0631\u0627\u062c\u0639\u0647 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.',
+      'acc.err.server': '\u0627\u0644\u0633\u064a\u0631\u0641\u0631 \u0631\u062f: {m}',
+      'acc.err.existsbtn': '\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0628\u0627\u0644\u0631\u0642\u0645 \u062f\u0647',
       'acc.h': '\u0627\u0644\u062d\u0633\u0627\u0628',
       'code.bad': '\u0627\u0644\u0643\u0648\u062f \u063a\u0644\u0637\u060c \u062c\u0631\u0628 \u062a\u0627\u0646\u064a',
       'code.slow': '\u0645\u062d\u0627\u0648\u0644\u0627\u062a \u0643\u062a\u064a\u0631. \u0627\u0633\u062a\u0646\u0649 \u0634\u0648\u064a\u0629 \u0648\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a.',
@@ -6327,6 +6333,8 @@ window.__PROGSV = 1;
   function err(msg) {
     var e = byId('acct-err');
     if (!e) return;
+    var sw = byId('acct-err-switch');
+    if (sw && sw.parentNode) sw.parentNode.removeChild(sw);
     if (!msg) { e.hidden = true; e.textContent = ''; return; }
     e.hidden = false;
     e.textContent = msg;
@@ -6351,21 +6359,55 @@ window.__PROGSV = 1;
       location.reload();
     }).catch(function (e) {
       go.disabled = false;
+      var kind = classify(e);
       setMode(mode);
       err(explain(e));
+      if (kind === 'exists') switchToSignIn();
     });
   }
 
+  /* Which case is this? The server's own error code decides, never a guess
+     from the wording, so "no internet" can only mean a real dead connection. */
+  function classify(e) {
+    var m = String((e && e.message) || '');
+    var b = (e && e.body) || {};
+    var code = String(b.error_code || b.code || '');
+    var status = (e && e.status) || 0;
+    if (code === 'user_already_exists' || code === 'email_exists' || /already registered|already been registered|already exists/i.test(m)) return 'exists';
+    if (code === 'invalid_credentials' || /invalid login credentials|invalid_grant/i.test(m)) return 'creds';
+    if (code === 'weak_password' || /password should be|password is too short|password.*at least/i.test(m)) return 'pass';
+    if (code === 'email_address_invalid' || /unable to validate email|email address .*invalid|invalid email/i.test(m)) return 'phone';
+    if (code === 'over_email_send_rate_limit' || code === 'over_request_rate_limit' || status === 429) return 'busy';
+    if (!status && (navigator.onLine === false || /failed to fetch|networkerror|load failed/i.test(m))) return 'net';
+    return 'server';
+  }
   function explain(e) {
     var m = String((e && e.message) || '');
+    var status = (e && e.status) || 0;
     try { if (window.__ACC) window.__ACC.lastErr = m; } catch (err) {}
-    if (/rate limit|too many|429/i.test(m)) return T('acc.err.busy');
-    if (/email_address_invalid/i.test(m)) return T('acc.err.generic');
-    if (/already|exists|registered/i.test(m)) return T('acc.err.exists');
-    if (/invalid|credentials|grant/i.test(m)) return T('acc.err.creds');
-    if (/password/i.test(m)) return T('acc.err.pass');
-    if (/fetch|network|Failed/i.test(m)) return T('acc.err.net');
-    return T('acc.err.generic');
+    var kind = classify(e);
+    if (kind === 'server') return T('acc.err.server', { m: m || ('HTTP ' + (status || '?')) });
+    return T('acc.err.' + kind);
+  }
+  /* an account that already exists gets a one-tap way into sign-in */
+  function switchToSignIn() {
+    var box = byId('acct-err');
+    if (!box || !box.parentNode) return;
+    var old = byId('acct-err-switch');
+    if (old) old.parentNode.removeChild(old);
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'acct-err-switch';
+    b.className = 'acct-cta';
+    b.style.marginTop = '10px';
+    b.textContent = T('acc.err.existsbtn');
+    b.addEventListener('click', function () {
+      setMode('login');
+      err(null);
+      var p = byId('acct-pass');
+      if (p) { try { p.focus(); } catch (e) {} }
+    }, false);
+    box.parentNode.insertBefore(b, box.nextSibling);
   }
 
   function mergeProfiles(fromId, toId) {
@@ -6527,8 +6569,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 108;
-window.__VNAME = '1.52.4';
+window.__VCODE = 109;
+window.__VNAME = '1.52.5';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
