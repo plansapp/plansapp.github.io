@@ -3195,7 +3195,8 @@ installEnhancer();
       'pvt.pick': 'Pick your coach, then type the code they gave you.',
       'pvt.loading': 'Loading coaches...',
       'pvt.nocoaches': 'No coaches are listed right now.',
-      'pvt.signin': 'Sign in to open your coach code',
+      'pvt.signinmsg': 'Coach codes need your account. Sign in once and it opens.',
+      'pvt.signin': 'Sign in',
       'pvt.retry': 'Try again',
       'pvt.soon': 'Coach codes are not open yet. Try again in a bit.',
       'pvt.back': 'Another coach',
@@ -3509,7 +3510,8 @@ installEnhancer();
       'pvt.pick': '\u0627\u062e\u062a\u0627\u0631 \u0643\u0627\u0628\u062a\u0646\u0643 \u0628\u0639\u062f\u064a\u0646 \u0627\u0643\u062a\u0628 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0627\u062f\u0627\u0647\u0648\u0644\u0643.',
       'pvt.loading': '\u0628\u064a\u062c\u064a\u0628 \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646...',
       'pvt.nocoaches': '\u0645\u0641\u064a\u0634 \u0645\u062f\u0631\u0628\u064a\u0646 \u0645\u062a\u0627\u062d\u064a\u0646 \u062f\u0644\u0648\u0642\u062a\u064a.',
-      'pvt.signin': '\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644\u0643 \u0639\u0634\u0627\u0646 \u062a\u0641\u062a\u062d \u0643\u0648\u062f \u0627\u0644\u0645\u062f\u0631\u0628',
+      'pvt.signinmsg': '\u0623\u0643\u0648\u0627\u062f \u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646 \u0628\u062a\u062d\u062a\u0627\u062c \u062d\u0633\u0627\u0628\u0643. \u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644 \u0645\u0631\u0629 \u0648\u0647\u064a\u0641\u062a\u062d.',
+      'pvt.signin': '\u0633\u062c\u0651\u0644 \u062f\u062e\u0648\u0644',
       'pvt.retry': '\u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a',
       'pvt.soon': '\u0627\u0644\u0623\u0643\u0648\u0627\u062f \u0644\u0633\u0647 \u0645\u0634 \u0645\u062a\u0627\u062d\u0629. \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a \u0628\u0639\u062f \u0634\u0648\u064a\u0629.',
       'pvt.back': '\u0643\u0627\u0628\u062a\u0646 \u062a\u0627\u0646\u064a',
@@ -6525,8 +6527,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 107;
-window.__VNAME = '1.52.3';
+window.__VCODE = 108;
+window.__VNAME = '1.52.4';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -11068,7 +11070,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         var host = byId('pvt-coachlist');
         if (!host) return;
         if (!list.length) {
-          var msg = T('pvt.' + (why || 'nocoaches'));
+          var msg = T(why === 'signin' ? 'pvt.signinmsg' : 'pvt.' + (why || 'nocoaches'));
           host.innerHTML = '<p class="pvt-wait">' + esc(msg) + '</p>' +
             (why === 'signin'
               ? '<button type="button" class="pvt-open" id="pvt-signin"><span>' + esc(T('pvt.signin')) + '</span></button>'
