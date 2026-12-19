@@ -1874,6 +1874,22 @@ body.vid-lock{overflow:hidden}
 .codebox{margin:6px 0 0;background:rgba(215,255,63,.08);border:1.5px dashed rgba(215,255,63,.55);border-radius:16px;padding:14px;text-align:center}
 .codebox .lb{font-size:11px;color:#9FB0A9;font-weight:700}
 .codebox .cd{font-family:'Barlow Condensed',monospace;font-size:30px;font-weight:700;color:#D7FF3F;letter-spacing:3px;direction:ltr;margin-top:6px}
+#mk-adm-money{padding:0 0 10px}
+.mm-grid{display:grid;grid-template-columns:1fr 1fr;gap:8px;padding:10px 12px 4px}
+.mm-c{background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:12px;padding:9px 11px}
+.mm-c i{display:block;font-style:normal;font-size:10.5px;color:#8A9691;font-weight:700}
+.mm-c b{display:block;font-size:18px;font-weight:900;color:#D7FF3F;margin-top:2px}
+.mm-c b.warn{color:#FF9B5C}
+.mm-h{font-size:11px;font-weight:800;color:#8A9691;padding:12px 14px 6px}
+.mm-row{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.05)}
+.mm-row b{font-size:12.5px;color:#F2F5F1;font-weight:800}
+.mm-row span{font-size:10.5px;color:#8A9691}
+.mm-led{display:flex;align-items:center;gap:8px;padding:8px 14px;border-bottom:1px solid rgba(255,255,255,.05)}
+.mm-led .tx{flex:1;min-width:0}
+.mm-led b{display:block;font-size:12.5px;color:#F2F5F1;font-weight:800;direction:ltr;text-align:start}
+.mm-led span{display:block;font-size:10px;color:#8A9691;margin-top:2px}
+.mm-pay{flex:none;font-family:inherit;font-size:11px;font-weight:800;border-radius:9px;padding:7px 10px;border:1px solid #26302B;background:#12171A;color:#C9D2CE}
+.mm-pay.on{background:#D7FF3F;color:#0A0C0D;border-color:#D7FF3F}
 .mk-empty{color:#8A9691;font-size:12.5px;padding:6px 16px 14px;line-height:1.7}
 .mk-scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:55}
 .mk-soon{background:rgba(215,255,63,.07);border:1px dashed rgba(215,255,63,.45);border-radius:16px;margin:0 14px;padding:16px;text-align:center;color:#C9D2CE;font-size:13px;line-height:1.8}
@@ -13518,7 +13534,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function fresh() {
     return {
       mode: 'home', sheet: false, day: 0,
-      wiz: { name: '', abbr: '', client: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], names: [], err: '' },
+      wiz: { name: '', abbr: '', client: '', coach: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], names: [], err: '' },
       gate: '', gateErr: '', gated: false,
       plan: null
     };
@@ -13556,15 +13572,11 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       '<div class="mk-choice alt" data-act="coach"><span class="ic">&#8962;</span><div class="tx"><b>' + L('جدول لعميل', 'Plan for a client') +
       '</b><span>' + L('للكوتش — تعمل جدول لعميلك وتطلع كود تديله له', 'For the coach: build a plan and generate a code') +
       '</span></div></div>';
-    if (isOwner()) {
-      h += '<div class="mk-plan" style="margin-top:6px"><div class="tx"><b>' + L('كود المدرب', 'Coach code') + '</b><span id="mk-curcode">' + esc(cur.curCode || '…') + '</span></div>' +
-        '<button class="mk-add" data-act="editcode" style="width:auto;padding:0 12px;font-size:12px">' + L('تغيير', 'Change') + '</button></div>';
-    }
     var p = plans(), i;
     h += '<div class="mk-sub" style="padding-top:14px">' + L('جداولي', 'My plans') + '</div>';
     if (!p.length) h += '<div class="mk-empty">' + L('مفيش جداول محفوظة لسه.', 'No saved plans yet.') + '</div>';
     for (i = 0; i < p.length; i++) {
-      h += '<div class="mk-plan"><div class="tx"><b>' + esc(p[i].name) + (p[i].abbr ? ' <span class="mk-abbr">' + esc(p[i].abbr) + '</span>' : '') + '</b><span>' + p[i].days.length +
+      h += '<div class="mk-plan"><div class="tx"><b>' + esc(p[i].name) + (p[i].abbr ? ' <span class="mk-abbr">' + esc(p[i].abbr) + '</span>' : '') + '</b><span>' + (p[i].coach ? esc(p[i].coach) + ' · ' : '') + (p[i].client ? esc(p[i].client) + ' · ' : '') + p[i].days.length +
         L(' يوم', p[i].days.length === 1 ? ' day' : ' days') + ' · ' + count(p[i]) + L(' تمرين', count(p[i]) === 1 ? ' exercise' : ' exercises') + '</span></div>' +
         '<button class="del" data-act="del" data-i="' + i + '" aria-label="del">&#10005;</button></div>';
     }
@@ -13577,8 +13589,10 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var w = cur.wiz, h, i, j;
     h = '<div class="mk-hd"><button class="mk-back" data-act="home">&#8250; ' + L('رجوع', 'Back') + '</button>' +
       '<h2 style="font-size:16px">' + L('أسئلة سريعة', 'Quick setup') + '</h2></div>' +
-      (cur.client ? '<div class="mk-q"><label>' + L('الاسم الثلاثي للعميل', 'Client full name') + '</label>' +
-        '<input class="mk-in" id="mk-client" type="text" value="' + esc(w.client || '') + '" placeholder="' + L('الاسم الثلاثي', 'Full three-part name') + '"></div>' : '') +
+      (cur.client ? '<div class="mk-q"><label>' + L('اسم المدرب', 'Coach name') + '</label>' +
+        '<input class="mk-in" id="mk-coach" type="text" value="' + esc(w.coach || '') + '" placeholder="' + L('اسم المدرب', 'Coach name') + '"></div>' +
+        '<div class="mk-q"><label>' + L('اسم العميل', 'Client name') + '</label>' +
+        '<input class="mk-in" id="mk-client" type="text" value="' + esc(w.client || '') + '" placeholder="' + L('الاسم الثلاثي للعميل', 'Client full three-part name') + '"></div>' : '') +
       '<div class="mk-q"><label>' + L('اسم الجدول', 'Plan name') + '</label>' +
       '<input class="mk-in" id="mk-name" type="text" value="' + esc(w.name) + '" placeholder="' + L('جدولي', 'My plan') + '"></div>' +
       '<div class="mk-q"><label>' + L('الاسم المختصر', 'Short name') + '</label>' +
@@ -13604,7 +13618,8 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
 
   function validate() {
     var w = cur.wiz, i, msg = '', id = '';
-    if (cur.client && !String(w.client || '').trim()) { msg = L('اكتب الاسم الثلاثي للعميل', 'Enter the client full name'); id = 'mk-client'; }
+    if (cur.client && !String(w.coach || '').trim()) { msg = L('اكتب اسم المدرب', 'Enter the coach name'); id = 'mk-coach'; }
+    else if (cur.client && !String(w.client || '').trim()) { msg = L('اكتب اسم العميل', 'Enter the client name'); id = 'mk-client'; }
     else if (!String(w.name || '').trim()) { msg = L('اكتب اسم الجدول', 'Enter the plan name'); id = 'mk-name'; }
     else {
       for (i = 0; i < w.days; i++) {
@@ -13625,7 +13640,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     for (i = 0; i < w.days; i++) {
       days.push({ label: (w.names[i] || (L('اليوم ', 'Day ') + (i + 1))), mus: w.mus[i].slice(), items: [] });
     }
-    cur.plan = { name: (w.name || L('جدولي', 'My plan')), abbr: (w.abbr || ''), client: w.client || '', days: days };
+    cur.plan = { name: (w.name || L('جدولي', 'My plan')), abbr: (w.abbr || ''), client: w.client || '', coach: w.coach || '', days: days };
     cur.mode = 'edit';
   }
 
@@ -13677,7 +13692,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
 
   function doSave() {
     var p = plans();
-    p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, abbr: cur.plan.abbr || '', days: cur.plan.days, at: new Date().toISOString() });
+    p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, abbr: cur.plan.abbr || '', coach: cur.plan.coach || '', client: cur.plan.client || '', days: cur.plan.days, at: new Date().toISOString() });
     savePlans(p);
     cur.mode = 'home'; cur.plan = null; cur.sheet = false;
     render();
@@ -13685,7 +13700,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   }
 
   function payload() {
-    return { name: cur.plan.name, abbr: cur.plan.abbr || '', client: cur.plan.client || '', days: cur.plan.days };
+    return { name: cur.plan.name, abbr: cur.plan.abbr || '', client: cur.plan.client || '', coach: cur.plan.coach || '', days: cur.plan.days };
   }
 
   function confirmGate() {
@@ -13747,7 +13762,8 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     if (cur.sheet === 'plancode') {
       return '<div class="mk-scrim" data-act="okdone"></div><div class="mk-sheet"><h3>' + L('كود العميل', 'Client code') + '</h3>' +
         '<div class="codebox"><div class="lb">' + L('ابعت الكود ده للعميل يدخله في «إنشاء جدول»', 'Send this code to your client to enter') + '</div>' +
-        '<div class="cd">' + esc(cur.newCode || '') + '</div></div>' +
+        '<div class="cd">' + esc(cur.newCode || '') + '</div>' +
+        (cur.plan && cur.plan.client ? '<div class="lb" style="margin-top:6px">' + esc(cur.plan.coach || '') + ' → ' + esc(cur.plan.client) + '</div>' : '') + '</div>' +
         '<button class="mk-save" data-act="okdone">' + L('تمام', 'Done') + '</button></div>';
     }
     if (cur.sheet === 'add' && cur.pending) {
@@ -13795,6 +13811,119 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     }
   }
 
+  function adminCard() {
+    if (!isOwner()) return;
+    var box = document.getElementById('mk-adm-code');
+    if (!box) {
+      var tabs = document.querySelector('#admin .adm-tabs');
+      if (!tabs || !tabs.parentNode) return;
+      box = document.createElement('div');
+      box.id = 'mk-adm-code';
+      tabs.parentNode.insertBefore(box, tabs.nextSibling);
+    }
+    var cur = (window.__ADMCODE || '');
+    box.innerHTML = '<div class="mk-plan" style="margin:10px 12px 4px"><div class="tx"><b>' +
+      L('كود المدرب', 'Coach code') + '</b><span>' + (cur ? esc(cur) : L('…', '…')) + '</span></div></div>' +
+      '<div style="display:flex;gap:8px;margin:0 12px 12px"><input class="mk-in" id="mk-adm-new" type="tel" inputmode="numeric" maxlength="5" placeholder="' +
+      L('كود جديد: ٤ أو ٥ أرقام', 'New code: 4 or 5 digits') + '" style="flex:1"><button class="mk-save" data-act="adm-set" style="width:auto;margin:0;padding:0 16px">' +
+      L('حفظ', 'Save') + '</button></div>' +
+      (window.__ADMERR ? '<div class="mk-err" style="padding:0 12px 10px">' + esc(window.__ADMERR) + '</div>' : '');
+  }
+
+
+  function moneyRender() {
+    var box = document.getElementById('mk-adm-money');
+    if (!box) return;
+    if (!window.__MONEY) { box.innerHTML = '<div class="mk-empty">' + L('بيتحميل…', 'Loading…') + '</div>'; return; }
+    var d = window.__MONEY;
+    if (!d.ok) { box.innerHTML = '<div class="mk-empty">' + esc(d.err || 'error') + '</div>'; return; }
+    var h = '<div class="mk-money">';
+    h += '<div class="mm-grid">' +
+      '<div class="mm-c"><i>' + L('النهاردة', 'Today') + '</i><b>' + d.today + '</b></div>' +
+      '<div class="mm-c"><i>' + L('الأسبوع', 'Week') + '</i><b>' + d.week + '</b></div>' +
+      '<div class="mm-c"><i>' + L('الشهر', 'Month') + '</i><b>' + d.month + '</b></div>' +
+      '<div class="mm-c"><i>' + L('غير مدفوع', 'Unpaid') + '</i><b class="warn">' + d.unpaid + '</b></div>' +
+      '</div>';
+    h += '<div class="mm-h">' + L('جداول الكوتش', 'Coach plans') + ' · ' + d.count + '</div>';
+    var i, c;
+    for (i = 0; i < (d.by_coach || []).length; i++) {
+      c = d.by_coach[i];
+      h += '<div class="mm-row"><b>' + esc(c.coach) + '</b><span>' + c.n + L(' جدول · ', ' plans · ') + c.total + L(' جنيه', ' EGP') +
+        (c.unpaid ? ' · ' + L('متبقي ', 'unpaid ') + c.unpaid : '') + '</span></div>';
+    }
+    h += '<div class="mm-h">' + L('السجل', 'Ledger') + '</div>';
+    for (i = 0; i < (d.rows || []).length; i++) {
+      c = d.rows[i];
+      var dt = String(c.at || '').slice(0, 10);
+      h += '<div class="mm-led"><div class="tx"><b>' + esc(c.name || '-') + '</b><span>' + dt + ' · ' + esc(c.coach || '-') + ' · ' + (c.price || 30) + L(' جنيه', ' EGP') + '</span></div>' +
+        '<button class="mm-pay' + (c.paid ? ' on' : '') + '" data-act="adm-paid" data-id="' + c.id + '" data-p="' + (c.paid ? '0' : '1') + '">' +
+        (c.paid ? L('مدفوع', 'Paid') : L('غير مدفوع', 'Unpaid')) + '</button></div>';
+    }
+    h += '</div>';
+    box.innerHTML = h;
+  }
+
+  function moneyLoad() {
+    if (!isOwner()) return;
+    rpc('coach_plan_stats', {}).then(function (r) {
+      var o = r; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) {} }
+      window.__MONEY = o; moneyRender();
+    }).catch(function () { window.__MONEY = { ok: false, err: 'server' }; moneyRender(); });
+  }
+
+  function moneyTab() {
+    var tabs = document.querySelector('#admin .adm-tabs');
+    if (!tabs) return;
+    if (!tabs.querySelector('[data-admtab="money"]')) {
+      var b = document.createElement('button');
+      b.type = 'button'; b.className = 'adm-tab'; b.setAttribute('data-admtab', 'money');
+      b.textContent = L('الفلوس', 'Money');
+      b.addEventListener('click', function () {
+        var all = document.querySelectorAll('#admin .adm-tab');
+        for (var i = 0; i < all.length; i++) all[i].className = 'adm-tab';
+        b.className = 'adm-tab on';
+        ['admin-body', 'admin-codes', 'admin-coach', 'admin-private'].forEach(function (id) {
+          var el = document.getElementById(id); if (el) el.hidden = true;
+        });
+        var m = document.getElementById('mk-adm-money'); if (m) m.hidden = false;
+        moneyLoad();
+      }, false);
+      tabs.appendChild(b);
+    }
+    var box = document.getElementById('mk-adm-money');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'mk-adm-money';
+      box.hidden = true;
+      tabs.parentNode.appendChild(box);
+    }
+  }
+
+  function adminSync() {
+    if (!isOwner()) return;
+    var adm = document.getElementById('admin');
+    if (!adm || adm.hidden) return;
+    moneyTab();
+    if (!window.__ADMCODE) {
+      rpc('coach_plan_code_view', {}).then(function (c) {
+        var t = (typeof c === 'string') ? c.replace(/^"|"$/g, '') : '';
+        if (t) { window.__ADMCODE = t; adminCard(); }
+      }).catch(function () {});
+    }
+    adminCard();
+  }
+
+  function adminSave() {
+    var inp = document.getElementById('mk-adm-new');
+    var nv = String((inp && inp.value) || '').replace(/\D/g, '');
+    if (nv.length < 4 || nv.length > 5) { window.__ADMERR = L('٤ أو ٥ أرقام بس', '4 or 5 digits only'); adminCard(); return; }
+    rpc('coach_plan_code_admin', { p_new: nv }).then(function (res) {
+      var o = res; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) {} }
+      if (o && o.ok) { window.__ADMCODE = o.code; window.__ADMERR = ''; adminCard(); try { if (window.toast) window.toast(L('اتغير كود المدرب', 'Coach code changed')); } catch (e2) {} }
+      else { window.__ADMERR = L('مش عارف أحفظ، جرب تاني', 'Could not save, try again'); adminCard(); }
+    }).catch(function () { window.__ADMERR = L('مش قادر أوصل للسيرفر', 'Cannot reach the server'); adminCard(); });
+  }
+
   function loadCode() {
     if (!isOwner() || cur.curCode) return;
     rpc('coach_plan_code_view', {}).then(function (c) {
@@ -13832,6 +13961,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     if (t.id === 'mk-name') cur.wiz.name = t.value;
     else if (t.id === 'mk-abbr') cur.wiz.abbr = t.value;
     else if (t.id === 'mk-client') cur.wiz.client = t.value;
+    else if (t.id === 'mk-coach') cur.wiz.coach = t.value;
     else if (t.getAttribute('data-d') !== null && t.className.indexOf('mk-dayname') >= 0) cur.wiz.names[parseInt(t.getAttribute('data-d'), 10)] = t.value;
   }
 
@@ -13872,7 +14002,6 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     else if (act === 'edititem') { cur.sel = cur.plan.days[d].items[i]; cur.sheet = true; }
     else if (act === 'closesheet') { cur.sheet = false; cur.sel = null; cur.pending = null; cur.codeErr = ''; }
     else if (act === 'okgate') { confirmGate(); return; }
-    else if (act === 'editcode') { cur.sheet = 'setcode'; cur.setErr = ''; cur.setVal = ''; }
     else if (act === 'oksetcode') {
       var nv = String(cur.setVal || '').replace(/\D/g, '');
       if (nv.length < 4 || nv.length > 5) { cur.setErr = L('٤ أو ٥ أرقام بس', '4 or 5 digits only'); render(); return; }
@@ -13901,7 +14030,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       if (!isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
       if (isOwner()) { doSave(); return; }
       cur.busy = true; render();
-      rpc('coach_plan_save', { p_plan: payload(), p_coach: cur.plan.client || '', p_entered: cur.gate }).then(function (res) {
+      rpc('coach_plan_save', { p_plan: payload(), p_coach: cur.plan.coach || '', p_coach_phone: (window.__MYPHONE || ''), p_entered: cur.gate }).then(function (res) {
         cur.busy = false;
         var o = res; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) {} }
         if (o && o.ok) { cur.newCode = o.code; cur.sheet = 'plancode'; render(); }
@@ -13919,6 +14048,18 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var i;
     for (i = 0; i < cur.wiz.mus.length; i++) if (!cur.wiz.mus[i].length) cur.wiz.mus[i] = ['Chest'];
   }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    while (t && t.getAttribute && !t.getAttribute('data-act')) t = t.parentNode;
+    if (!t || !t.getAttribute) return;
+    if (t.getAttribute('data-act') === 'adm-set') { e.preventDefault(); adminSave(); }
+    if (t.getAttribute('data-act') === 'adm-paid') {
+      e.preventDefault();
+      var id = t.getAttribute('data-id'), p = t.getAttribute('data-p') === '1';
+      rpc('coach_plan_paid', { p_id: id, p_paid: p }).then(function () { moneyLoad(); }).catch(function () {});
+    }
+  }, false);
 
   function boot() {
     var nav = document.querySelector('nav.tabs');
@@ -13944,6 +14085,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       var want = L('إنشاء جدول', 'New plan');
       if (btn.textContent !== want) { btn.textContent = want; }
       if (cur) render();
+      adminSync();
     }, 900);
     var tabs = document.querySelectorAll('.tabs button'), j;
     for (j = 0; j < tabs.length; j++) {
