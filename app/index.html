@@ -749,6 +749,10 @@ html[dir="rtl"] .wel-t,html[dir="rtl"] .wel-f,html[dir="rtl"] .wel-go{letter-spa
   padding:11px 12px;margin:0 0 10px}
 .adm-top{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:8px}
 .adm-phone{font-family:'Cairo',sans-serif;font-size:14px;font-weight:700;color:#fff;letter-spacing:.04em}
+.adm-name{font-family:'Cairo',sans-serif;font-size:14.5px;font-weight:700;color:#fff;white-space:nowrap;overflow:hidden;text-overflow:ellipsis;min-width:0}
+.adm-name.off{color:#8A9490;font-weight:600}
+.adm-name.big{font-size:18px;white-space:normal}
+.adm-sub{display:flex;align-items:center;justify-content:space-between;gap:10px;margin:-2px 0 6px}
 .adm-when{font-size:10.5px;color:#6E7975;font-variant-numeric:tabular-nums}
 .adm-row{display:flex;align-items:center;gap:9px;padding:7px 0;border-top:1px solid rgba(255,255,255,.05)}
 .adm-row:first-of-type{border-top:0}
@@ -862,6 +866,16 @@ html[dir="rtl"] .adm-back{text-align:right}
 .adm-pv-ex{display:flex;justify-content:space-between;gap:10px;font-size:12px;color:#C7CFCC;padding:2px 0}
 .adm-pv-exr{color:#8A9490;white-space:nowrap;font-family:'Barlow Condensed',sans-serif;font-size:12.5px}
 .adm-pv-none{font-size:12.5px;color:#7C8783;margin:4px 2px 10px}
+
+/* the numbers tab: two counters, three windows */
+.adm-num-card{margin-bottom:10px}
+.adm-num-h{display:flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:10px}
+.adm-num-ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;
+  background:rgba(215,255,63,.12);color:#D7FF3F;flex:0 0 auto}
+.adm-num-row{display:flex;gap:8px}
+.adm-num{flex:1 1 0;min-width:0;background:#0E1214;border:1px solid rgba(255,255,255,.06);border-radius:12px;padding:9px 10px;text-align:center}
+.adm-num-k{display:block;font-size:10.5px;color:#7C8783;margin-bottom:3px}
+.adm-num-v{font-family:'Cairo',sans-serif;font-size:19px;font-weight:700;color:#D7FF3F;font-variant-numeric:tabular-nums}
 
 /* ---------- account / profile ---------- */
 .pstrip{display:flex;align-items:center;gap:11px;width:100%;margin:16px 0 2px;padding:10px 18px;
@@ -3299,6 +3313,13 @@ installEnhancer();
       'adm.state.on': 'Open',
       'adm.state.off': 'Stopped',
       'adm.tab.private': 'Client programs',
+      'adm.tab.numbers': 'Numbers',
+      'adm.num.apk': 'Downloaded the app',
+      'adm.num.page': 'Opened the download page',
+      'adm.num.today': 'Today',
+      'adm.num.month': 'This month',
+      'adm.num.all': 'All',
+      'adm.num.since': 'Counting starts {d}: earlier visits were never recorded.',
       'adm.pv.count': '{n} clients in the private programs',
       'adm.pv.coaches': 'Coaches',
       'adm.pv.newcoach': 'New coach',
@@ -3355,6 +3376,9 @@ installEnhancer();
       'adm.empty': 'No accounts yet.',
       'adm.none': 'No programs unlocked',
       'adm.joined': 'Joined {d}',
+      'adm.noname': 'No name',
+      'adm.lastin': 'Last in {d}',
+      'adm.neverin': 'Never signed in',
       'adm.act.title': 'Activity',
       'adm.fun.title': 'Diet questions',
       'adm.fun.line': 'Started {s} \u00b7 finished {d} \u00b7 most stop at question {k}',
@@ -3622,6 +3646,13 @@ installEnhancer();
       'adm.state.on': '\u0645\u0641\u062a\u0648\u062d',
       'adm.state.off': '\u0645\u0648\u0642\u0648\u0641',
       'adm.tab.private': '\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u0639\u0645\u0644\u0627\u0621',
+      'adm.tab.numbers': '\u0627\u0644\u0623\u0631\u0642\u0627\u0645',
+      'adm.num.apk': '\u0646\u0632\u0651\u0644\u0648\u0627 \u0627\u0644\u062a\u0637\u0628\u064a\u0642',
+      'adm.num.page': '\u0641\u062a\u062d\u0648\u0627 \u0635\u0641\u062d\u0629 \u0627\u0644\u062a\u062d\u0645\u064a\u0644',
+      'adm.num.today': '\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629',
+      'adm.num.month': '\u0627\u0644\u0634\u0647\u0631',
+      'adm.num.all': '\u0627\u0644\u0643\u0644',
+      'adm.num.since': '\u0627\u0644\u0639\u062f\u0651 \u0628\u064a\u0628\u062f\u0623 \u0645\u0646 {d} \u2014 \u0627\u0644\u0632\u064a\u0627\u0631\u0627\u062a \u0627\u0644\u0642\u062f\u064a\u0645\u0629 \u0645\u0627\u062a\u0633\u062c\u0644\u062a\u0634.',
       'adm.pv.count': '{n} \u0639\u0645\u064a\u0644 \u0641\u064a \u0627\u0644\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u062e\u0627\u0635\u0629',
       'adm.pv.coaches': '\u0627\u0644\u0645\u062f\u0631\u0628\u064a\u0646',
       'adm.pv.newcoach': '\u0645\u062f\u0631\u0628 \u062c\u062f\u064a\u062f',
@@ -3678,6 +3709,9 @@ installEnhancer();
       'adm.empty': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062d\u0633\u0627\u0628\u0627\u062a.',
       'adm.none': '\u0645\u0641\u064a\u0634 \u0628\u0631\u0627\u0645\u062c \u0645\u0641\u062a\u0648\u062d\u0629',
       'adm.joined': '\u0627\u062a\u0633\u062c\u0644 {d}',
+      'adm.noname': '\u0645\u0646 \u063a\u064a\u0631 \u0627\u0633\u0645',
+      'adm.lastin': '\u0622\u062e\u0631 \u062f\u062e\u0648\u0644 {d}',
+      'adm.neverin': '\u0644\u0633\u0647 \u0645\u0627 \u062f\u062e\u0644\u0634',
       'adm.act.title': '\u0627\u0644\u0646\u0634\u0627\u0637',
       'adm.fun.title': '\u0623\u0633\u0626\u0644\u0629 \u0627\u0644\u062f\u0627\u064a\u062a',
       'adm.fun.line': '\u0628\u062f\u0623\u0648\u0627 {s} \u00b7 \u0643\u0645\u0651\u0644\u0648\u0627 {d} \u00b7 \u0623\u0643\u062a\u0631 \u0648\u0642\u0641\u0629 \u0639\u0646\u062f \u0633\u0624\u0627\u0644 {k}',
@@ -6130,6 +6164,24 @@ window.__PROGSV = 1;
     return out;
   }
 
+  /* The name he typed in the profile. The trainer dashboard shows it next to
+     the phone number, so it rides with the sync (it never used to be sent). */
+  function profileName() {
+    var raw = null;
+    try { raw = window.localStorage.getItem('yasin-profiles-v1'); } catch (e) { raw = null; }
+    try {
+      var reg = JSON.parse(raw || '{}'), list = (reg && reg.list) || [], cur = '', i, n;
+      try { cur = window.__PROFILE_CURRENT ? window.__PROFILE_CURRENT() : ''; } catch (e) {}
+      for (i = 0; i < list.length; i++) {
+        if (list[i] && list[i].id === cur && list[i].name) return String(list[i].name).trim().slice(0, 40);
+      }
+      for (i = 0; i < list.length; i++) {
+        if (list[i] && list[i].name) return String(list[i].name).trim().slice(0, 40);
+      }
+    } catch (e) {}
+    return '';
+  }
+
   function push(userId) {
     var local = localState();
     var photos = parse(local['yasin-photos-v1'], {}) || {};
@@ -6142,6 +6194,8 @@ window.__PROGSV = 1;
       var payload = {};
       for (var k in local) payload[k] = local[k];
       payload['yasin-photos-v1'] = JSON.stringify(photos);
+      var pn = profileName();
+      if (pn) payload['yasin-pname-v1'] = pn;
       return req('/rest/v1/' + STATE_TABLE, {
         method: 'POST',
         headers: { 'Prefer': 'resolution=merge-duplicates,return=minimal' },
@@ -6634,8 +6688,8 @@ window.__PROGSV = 1;
 </script>
 <script>
 window.__WEB = true;
-window.__VCODE = 113;
-window.__VNAME = '1.52.9';
+window.__VCODE = 114;
+window.__VNAME = '1.52.10';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   if (window.__WEB) return;               /* the web page is always the latest */
@@ -6758,7 +6812,10 @@ window.__VNAME = '1.52.9';
       out.push({
         user: a.user_id,
         phone: a.phone || '',
+        name: a.name || '',
         joined: a.created_at || '',
+        lastIn: a.last_sign_in || '',
+        lastSeen: a.last_seen || '',
         progs: (a.programs instanceof Array) ? a.programs.filter(function (p) { return p && p.id; }) : []
       });
     }
@@ -6810,8 +6867,8 @@ window.__VNAME = '1.52.9';
            esc(T('adm.fun.line', { s: fun.s, d: fun.d || 0, k: topStop(fun.stops || {}) })) +
            ' \u00b7 ' + esc(T(fun.local ? 'adm.fun.from' : 'adm.fun.all')) + '</div></div>';
     }
-    if (!accts.length) { body.innerHTML = funCard + '<p class="hint">' + esc(T('adm.empty')) + '</p>'; return; }
-    var h = funCard, j, a, it, act = actMap(), k, r0;
+    if (!accts.length) { body.innerHTML = numbersBlock() + funCard + '<p class="hint">' + esc(T('adm.empty')) + '</p>'; return; }
+    var h = numbersBlock() + funCard, j, a, it, act = actMap(), k, r0;
     if (actRows && actRows.length) {
       h += '<div class="adm-card adm-act"><p class="adm-act-h">' + esc(T('adm.act.title')) + '</p>';
       for (k = 0; k < actRows.length && k < 6; k++) {
@@ -6828,7 +6885,9 @@ window.__VNAME = '1.52.9';
     for (i = 0; i < accts.length; i++) {
       a = accts[i];
       h += '<div class="adm-card adm-tap" data-admopen="' + esc(a.user) + '"><div class="adm-top">' +
-           '<span class="adm-phone" dir="ltr">' + esc(a.phone || a.user.slice(0, 8)) + '</span>' +
+           '<span class="adm-name' + (a.name ? '' : ' off') + '">' + esc(a.name || T('adm.noname')) + '</span>' +
+           '<span class="adm-when">' + esc(a.lastIn ? T('adm.lastin', { d: fmtDay(a.lastIn) }) : T('adm.neverin')) + '</span></div>' +
+           '<div class="adm-sub"><span class="adm-phone" dir="ltr">' + esc(a.phone || a.user.slice(0, 8)) + '</span>' +
            '<span class="adm-when">' + esc(T('adm.joined', { d: fmtDay(a.joined) })) + '</span></div>';
       var aa = act[a.user];
       h += '<div class="adm-act-line' + (aa && aa.last ? ' on' : '') + '">' +
@@ -6866,8 +6925,10 @@ window.__VNAME = '1.52.9';
     if (head) head.hidden = true;
     var h = '<button type="button" class="adm-back" data-admback="1">' + esc(T('adm.back')) + '</button>';
     h += '<div class="adm-card adm-detail">' +
+         '<div class="adm-dhead"><span class="adm-name big' + (a.name ? '' : ' off') + '">' + esc(a.name || T('adm.noname')) + '</span></div>' +
          '<div class="adm-dhead"><span class="adm-phone big" dir="ltr">' + esc(a.phone || a.user.slice(0, 8)) + '</span></div>' +
-         '<div class="adm-dsub">' + esc(T('adm.joined', { d: fmtDay(a.joined) })) + '</div>';
+         '<div class="adm-dsub">' + esc(T('adm.joined', { d: fmtDay(a.joined) })) +
+         (a.lastIn ? ' \u00b7 ' + esc(T('adm.lastin', { d: fmtDay(a.lastIn) })) : ' \u00b7 ' + esc(T('adm.neverin'))) + '</div>';
     if (!a.progs.length) {
       h += '<div class="adm-row none"><span class="adm-prog">' + esc(T('adm.none')) + '</span></div>';
     }
@@ -7284,6 +7345,47 @@ window.__VNAME = '1.52.9';
     rpc('admin_private_off', { p_code: code, p_on: !!on }).then(function () { loadPriv(); }).catch(function () { toast(T('adm.err')); });
   }
 
+  /* ---------- numbers: how many opened the download page, how many downloaded ---------- */
+  var hits = null, hitsBusy = false;
+
+  function loadHits() {
+    if (hitsBusy) return;
+    hitsBusy = true;
+    rpc('admin_hits', {}).then(function (res) {
+      var r = res;
+      if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = null; } }
+      hits = (r && typeof r === 'object') ? r : null;
+      hitsBusy = false;
+      draw();
+    }).catch(function () { hitsBusy = false; draw(); });
+  }
+
+  function numCell(label, v) {
+    return '<div class="adm-num"><span class="adm-num-k">' + esc(label) + '</span>' +
+           '<b class="adm-num-v" dir="ltr">' + esc(String(v == null ? 0 : v)) + '</b></div>';
+  }
+  function numCard(title, o, icon) {
+    o = o || {};
+    return '<div class="adm-card adm-num-card">' +
+      '<div class="adm-num-h"><span class="adm-num-ic">' + icon + '</span>' + esc(title) + '</div>' +
+      '<div class="adm-num-row">' +
+        numCell(T('adm.num.today'), o.today) +
+        numCell(T('adm.num.month'), o.month) +
+        numCell(T('adm.num.all'), o.all) +
+      '</div></div>';
+  }
+
+  function numbersBlock() {
+    if (!hits) return '';
+    var dl = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>';
+    var eye = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
+    var h = numCard(T('adm.num.apk'), hits.apk, dl) + numCard(T('adm.num.page'), hits.page, eye);
+    if (hits.since) {
+      h += '<p class="hint">' + esc(T('adm.num.since', { d: fmtDay(String(hits.since)) })) + '</p>';
+    }
+    return h;
+  }
+
   function showTab(which) {
     tab = which;
     var b = byId('admin-body'), c = byId('admin-codes'), cnt = byId('admin-count'), head = byId('admin-head');
@@ -7332,6 +7434,7 @@ window.__VNAME = '1.52.9';
     draw();
     loadAct();
     loadFun();
+    loadHits();
     rpc('admin_accounts', {}).then(function (list) {
       rows = norm((list instanceof Array) ? list : []);
       failed = false;
@@ -7505,11 +7608,15 @@ window.__VNAME = '1.52.9';
   function close() { var s = byId('admin'); if (s) s.hidden = true; }
 
   window.__ADMIN = { open: open, close: close, reload: load };
-  window.__ADMINPAINT = function () { if (!byId('admin') || byId('admin').hidden) return; if (tab === 'codes') drawCodes(); else draw(); };
+  window.__ADMINPAINT = function () {
+    if (!byId('admin') || byId('admin').hidden) return;
+    if (tab === 'codes') drawCodes();
+    else draw();
+  };
 
   document.addEventListener('DOMContentLoaded', function () {
     var x = byId('admin-x'); if (x) x.addEventListener('click', close, false);
-    var r = byId('admin-refresh'); if (r) r.addEventListener('click', load, false);
+    var r = byId('admin-refresh'); if (r) r.addEventListener('click', function () { load(); }, false);
     var s = byId('admin');
     if (s) s.addEventListener('click', function (e) { if (e.target === s) close(); }, false);
   }, false);
