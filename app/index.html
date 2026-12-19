@@ -1870,6 +1870,10 @@ body.vid-lock{overflow:hidden}
 .mk-err{color:#FF6B6B;font-size:12.5px;font-weight:700;padding:10px 16px 0;text-align:start}
 .mk-bad{border-color:#FF6B6B!important}
 .mk-abbr{color:#D7FF3F;font-size:11px;font-weight:800;letter-spacing:.5px;direction:ltr;margin-inline-start:6px}
+.mk-wa{display:block;text-align:center;margin-top:9px;background:#25D366;color:#062B15;border-radius:13px;padding:12px;font-size:13.5px;font-weight:900;text-decoration:none}
+.codebox{margin:6px 0 0;background:rgba(215,255,63,.08);border:1.5px dashed rgba(215,255,63,.55);border-radius:16px;padding:14px;text-align:center}
+.codebox .lb{font-size:11px;color:#9FB0A9;font-weight:700}
+.codebox .cd{font-family:'Barlow Condensed',monospace;font-size:30px;font-weight:700;color:#D7FF3F;letter-spacing:3px;direction:ltr;margin-top:6px}
 .mk-empty{color:#8A9691;font-size:12.5px;padding:6px 16px 14px;line-height:1.7}
 .mk-scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:55}
 .mk-soon{background:rgba(215,255,63,.07);border:1px dashed rgba(215,255,63,.45);border-radius:16px;margin:0 14px;padding:16px;text-align:center;color:#C9D2CE;font-size:13px;line-height:1.8}
@@ -13492,6 +13496,18 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     }
   })();
 
+  function isOwner() {
+    try { return localStorage.getItem('yasin-owner-v1') === '1'; } catch (e) { return false; }
+  }
+  function rpc(fn, args) {
+    if (!window.__RPC) return Promise.reject(new Error('no rpc'));
+    return window.__RPC(fn, args || {});
+  }
+  function waLink() {
+    var msg = L('أهلاً، عايز كود مدرب عشان أعمل جدول لعميل — السعر 30 جنيه. جاهز أدفع فودافون كاش.',
+                'Hi, I want a coach code to build a client plan - 30 EGP. Ready to pay by Vodafone Cash.');
+    return 'https://wa.me/201223597815?text=' + encodeURIComponent(msg);
+  }
   function plans() {
     try { var v = JSON.parse(localStorage.getItem(PKEY) || '[]'); return v instanceof Array ? v : []; } catch (e) { return []; }
   }
@@ -13503,6 +13519,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     return {
       mode: 'home', sheet: false, day: 0,
       wiz: { name: '', abbr: '', client: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], names: [], err: '' },
+      gate: '', gateErr: '', gated: false,
       plan: null
     };
   }
@@ -13539,6 +13556,10 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       '<div class="mk-choice alt" data-act="coach"><span class="ic">&#8962;</span><div class="tx"><b>' + L('جدول لعميل', 'Plan for a client') +
       '</b><span>' + L('للكوتش — تعمل جدول لعميلك وتطلع كود تديله له', 'For the coach: build a plan and generate a code') +
       '</span></div></div>';
+    if (isOwner()) {
+      h += '<div class="mk-plan" style="margin-top:6px"><div class="tx"><b>' + L('كود المدرب', 'Coach code') + '</b><span id="mk-curcode">' + esc(cur.curCode || '…') + '</span></div>' +
+        '<button class="mk-add" data-act="editcode" style="width:auto;padding:0 12px;font-size:12px">' + L('تغيير', 'Change') + '</button></div>';
+    }
     var p = plans(), i;
     h += '<div class="mk-sub" style="padding-top:14px">' + L('جداولي', 'My plans') + '</div>';
     if (!p.length) h += '<div class="mk-empty">' + L('مفيش جداول محفوظة لسه.', 'No saved plans yet.') + '</div>';
@@ -13654,7 +13675,81 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     return h;
   }
 
+  function doSave() {
+    var p = plans();
+    p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, abbr: cur.plan.abbr || '', days: cur.plan.days, at: new Date().toISOString() });
+    savePlans(p);
+    cur.mode = 'home'; cur.plan = null; cur.sheet = false;
+    render();
+    try { if (window.toast) window.toast(L('اتحفظ الجدول', 'Plan saved')); } catch (err) {}
+  }
+
+  function payload() {
+    return { name: cur.plan.name, abbr: cur.plan.abbr || '', client: cur.plan.client || '', days: cur.plan.days };
+  }
+
+  function confirmGate() {
+    var code = String(cur.gate || '').replace(/\D/g, '');
+    if (code.length < 4 || code.length > 5) { cur.gateErr = L('الكود 4 أو 5 أرقام', 'The code is 4 or 5 digits'); render(); return; }
+    cur.busy = true; cur.gateErr = ''; render();
+    rpc('coach_plan_code_check', { p_entered: code }).then(function (ok) {
+      cur.busy = false;
+      var good = (ok === true || String(ok) === 'true');
+      if (good) { cur.gate = code; cur.gated = true; cur.sheet = false; cur.gateErr = ''; }
+      else { cur.gateErr = L('الكود غلط أو قديم — الكود بيجي من الكوتش', 'Wrong or old code - the code comes from the coach'); }
+      render();
+    }).catch(function () {
+      cur.busy = false;
+      cur.gateErr = L('مش قادر أوصل للسيرفر، جرب تاني', 'Cannot reach the server, try again');
+      render();
+    });
+  }
+
+  function confirmCode() {
+    var code = String(cur.codeVal || '').replace(/\D/g, '');
+    if (code.length < 4 || code.length > 5) { cur.codeErr = L('الكود 4 أو 5 أرقام', 'The code is 4 or 5 digits'); render(); return; }
+    cur.busy = true; cur.codeErr = ''; render();
+    rpc('coach_plan_save', { p_plan: payload(), p_coach: cur.plan.client || '', p_entered: code }).then(function (res) {
+      cur.busy = false;
+      var o = res;
+      if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) {} }
+      if (o && o.ok) {
+        cur.newCode = o.code;
+        cur.sheet = 'plancode';
+        render();
+      } else {
+        cur.codeErr = L('الكود غلط أو قديم — الكود بيجي من الكوتش', 'Wrong or old code - the code comes from the coach');
+        render();
+      }
+    }).catch(function () {
+      cur.busy = false;
+      cur.codeErr = L('مش قادر أوصل للسيرفر، جرب تاني', 'Cannot reach the server, try again');
+      render();
+    });
+  }
+
   function sheet() {
+    if (cur.sheet === 'setcode') {
+      return '<div class="mk-scrim" data-act="closesheet"></div><div class="mk-sheet"><h3>' + L('كود المدرب الجديد', 'New coach code') + '</h3>' +
+        '<div class="mk-q" style="padding:0"><input class="mk-in' + (cur.setErr ? ' mk-bad' : '') + '" id="mk-newcode" type="tel" inputmode="numeric" maxlength="5" value="' + esc(cur.setVal || '') + '" placeholder="' + L('٤ أو ٥ أرقام', '4 or 5 digits') + '"></div>' +
+        (cur.setErr ? '<div class="mk-err" style="padding:8px 0 0">' + esc(cur.setErr) + '</div>' : '') +
+        '<button class="mk-save" data-act="oksetcode">' + L('حفظ الكود', 'Save code') + '</button>' +
+        '<button class="mk-cancel" data-act="closesheet">' + L('رجوع', 'Back') + '</button></div>';
+    }
+    if (cur.sheet === 'gate') {
+      return '<div class="mk-scrim" data-act="closegate"></div><div class="mk-sheet"><h3>' + L('كود المدرب', 'Coach code') + '</h3>' +
+        '<div class="mk-q" style="padding:0"><input class="mk-in' + (cur.gateErr ? ' mk-bad' : '') + '" id="mk-code" type="tel" inputmode="numeric" maxlength="5" value="' + esc(cur.gate || '') + '" placeholder="' + L('٤ أو ٥ أرقام', '4 or 5 digits') + '"></div>' +
+        (cur.gateErr ? '<div class="mk-err" style="padding:8px 0 0">' + esc(cur.gateErr) + '</div>' : '') +
+        '<button class="mk-save" data-act="okgate"' + (cur.busy ? ' disabled' : '') + '>' + (cur.busy ? L('بيتحقق…', 'Checking…') : L('تأكيد الكود', 'Confirm code')) + '</button>' +
+        '<a class="mk-wa" href="' + waLink() + '" target="_blank" rel="noopener">' + L('محتاج كود؟ ابعته على واتساب — 30 جنيه', 'Need a code? WhatsApp — 30 EGP') + '</a>' +
+        '<button class="mk-cancel" data-act="closegate">' + L('رجوع', 'Back') + '</button></div>';
+    }
+    if (cur.sheet === 'plancode') {
+      return '<div class="mk-scrim" data-act="okdone"></div><div class="mk-sheet"><h3>' + L('كود العميل', 'Client code') + '</h3>' +
+        '<div class="codebox"><div class="lb">' + L('ابعت الكود ده للعميل يدخله في «إنشاء جدول»', 'Send this code to your client to enter') + '</div>' +
+        '<div class="cd">' + esc(cur.newCode || '') + '</div></div>' +
+        '<button class="mk-save" data-act="okdone">' + L('تمام', 'Done') + '</button></div>';
+    }
     if (cur.sheet === 'add' && cur.pending) {
       var pd = cur.pending;
       return '<div class="mk-scrim" data-act="closesheet"></div><div class="mk-sheet"><h3>' + esc(pd.n) + '</h3>' +
@@ -13700,13 +13795,22 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     }
   }
 
+  function loadCode() {
+    if (!isOwner() || cur.curCode) return;
+    rpc('coach_plan_code_view', {}).then(function (c) {
+      var t = (typeof c === 'string') ? c.replace(/^"|"$/g, '') : '';
+      if (t && t !== cur.curCode) { cur.curCode = t; render(); }
+    }).catch(function () {});
+  }
+
   function render() {
     var v = view();
     if (!v) return;
     var h = cur.mode === 'wiz' ? wizScreen() : cur.mode === 'edit' ? editScreen() :
       cur.mode === 'lib' ? libScreen() : cur.mode === 'coach' ? coach() : home();
-    if (cur.sheet && (cur.sel || cur.pending)) h += sheet();
+    if (cur.sheet) h += sheet();
     v.innerHTML = h;
+    if (cur.mode === 'home') loadCode();
     if (cur.mode === 'wiz') {
       var inp = document.getElementById('mk-name');
       if (inp) inp.value = cur.wiz.name;
@@ -13716,6 +13820,8 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function onInput(e) {
     var t = e.target;
     if (!t || !t.id && !t.getAttribute) return;
+    if (t.id === 'mk-code') { cur.codeVal = t.value; return; }
+    if (t.id === 'mk-newcode') { cur.setVal = t.value; return; }
     if (t.id === 'mk-q') {
       var was = (cur.q || '') !== '', now = t.value !== '';
       cur.q = t.value;
@@ -13764,7 +13870,20 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     else if (act === 'ps+' || act === 'ps-') { cur.pending.s = Math.max(1, Math.min(12, cur.pending.s + (act === 'ps+' ? 1 : -1))); }
     else if (act === 'pr+' || act === 'pr-') { cur.pending.r = Math.max(1, Math.min(40, cur.pending.r + (act === 'pr+' ? 1 : -1))); }
     else if (act === 'edititem') { cur.sel = cur.plan.days[d].items[i]; cur.sheet = true; }
-    else if (act === 'closesheet') { cur.sheet = false; cur.sel = null; cur.pending = null; }
+    else if (act === 'closesheet') { cur.sheet = false; cur.sel = null; cur.pending = null; cur.codeErr = ''; }
+    else if (act === 'okgate') { confirmGate(); return; }
+    else if (act === 'editcode') { cur.sheet = 'setcode'; cur.setErr = ''; cur.setVal = ''; }
+    else if (act === 'oksetcode') {
+      var nv = String(cur.setVal || '').replace(/\D/g, '');
+      if (nv.length < 4 || nv.length > 5) { cur.setErr = L('٤ أو ٥ أرقام بس', '4 or 5 digits only'); render(); return; }
+      rpc('coach_plan_code_admin', { p_new: nv }).then(function (res) {
+        var o = res; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) {} }
+        if (o && o.ok) { cur.curCode = o.code; cur.sheet = false; render(); try { if (window.toast) window.toast(L('اتغير كود المدرب', 'Coach code changed')); } catch (e2) {} }
+        else { cur.setErr = L('مش عارف أحفظ، جرب تاني', 'Could not save, try again'); render(); }
+      }).catch(function () { cur.setErr = L('مش قادر أوصل للسيرفر', 'Cannot reach the server'); render(); });
+    }
+    else if (act === 'closegate') { cur.sheet = false; cur.gateErr = ''; }
+    else if (act === 'okdone') { cur.sheet = false; cur.newCode = ''; doSave(); return; }
     else if (act === 'rmitem') {
       var it2 = cur.plan.days[cur.day].items, z;
       for (z = 0; z < cur.plan.days.length; z++) {
@@ -13779,12 +13898,15 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       var total = 0, zz;
       for (zz = 0; zz < cur.plan.days.length; zz++) total += cur.plan.days[zz].items.length;
       if (!total) { cur.plan.err = L('ضيف تمرين واحد على الأقل قبل الحفظ', 'Add at least one exercise before saving'); render(); return; }
-      var p = plans();
-      p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, abbr: cur.plan.abbr || '', days: cur.plan.days, at: new Date().toISOString() });
-      savePlans(p);
-      cur.mode = 'home'; cur.plan = null;
-      render();
-      try { if (window.toast) window.toast(L('اتحفظ الجدول', 'Plan saved')); } catch (err) {}
+      if (!isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
+      if (isOwner()) { doSave(); return; }
+      cur.busy = true; render();
+      rpc('coach_plan_save', { p_plan: payload(), p_coach: cur.plan.client || '', p_entered: cur.gate }).then(function (res) {
+        cur.busy = false;
+        var o = res; if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) {} }
+        if (o && o.ok) { cur.newCode = o.code; cur.sheet = 'plancode'; render(); }
+        else { cur.gateErr = L('الكود غلط أو قديم', 'Wrong or old code'); cur.sheet = 'gate'; render(); }
+      }).catch(function () { cur.busy = false; render(); });
       return;
     }
     else if (act === 'del') { var pp = plans(); pp.splice(i, 1); savePlans(pp); }
@@ -13814,6 +13936,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       hideOthers();
       var v = view();
       if (v) v.hidden = false;
+      if (!isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; }
       render();
       try { window.scrollTo(0, 0); } catch (err) {}
     }, false);
