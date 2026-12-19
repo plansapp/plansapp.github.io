@@ -1865,6 +1865,7 @@ body.vid-lock{overflow:hidden}
 .mk-plan b{display:block;font-size:14px;color:#F2F5F1;font-weight:800}
 .mk-plan span{display:block;font-size:11px;color:#8A9691;margin-top:2px}
 .mk-plan .del{background:none;border:0;color:#7C8783;font-size:17px;font-family:inherit}
+.mk-eq{font-size:11px;font-weight:800;color:#8A9691;letter-spacing:.4px;padding:12px 16px 6px;direction:ltr;text-align:start}
 .mk-empty{color:#8A9691;font-size:12.5px;padding:6px 16px 14px;line-height:1.7}
 .mk-scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:55}
 .mk-soon{background:rgba(215,255,63,.07);border:1px dashed rgba(215,255,63,.45);border-radius:16px;margin:0 14px;padding:16px;text-align:center;color:#C9D2CE;font-size:13px;line-height:1.8}
@@ -13129,16 +13130,160 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     return 'Other';
   }
 
-  var lib = (function () {
-    var seen = {}, out = [], k, key;
-    for (k in PH) {
-      if (!PH.hasOwnProperty(k)) continue;
-      key = String(PH[k]).toLowerCase() + '|' + muscle(k);
-      if (seen[key]) continue;
-      seen[key] = 1;
-      out.push({ n: k, img: PH[k], m: muscle(k) });
+  var LIB = {
+ "Chest": {
+  "Barbell": [
+   "Barbell Bench Press",
+   "Incline Barbell Bench Press",
+   "Decline Barbell Bench Press",
+   "Close-Grip Bench Press",
+   "Floor Press"
+  ],
+  "Dumbbell": [
+   "Dumbbell Bench Press",
+   "Incline Dumbbell Press",
+   "Decline Dumbbell Press",
+   "Dumbbell Fly",
+   "Incline Dumbbell Fly",
+   "Decline Dumbbell Fly",
+   "Dumbbell Pullover",
+   "Svend Press",
+   "Neutral-Grip Dumbbell Press",
+   "Single-Arm Dumbbell Press"
+  ],
+  "Cable": [
+   "Cable Crossover (High to Low)",
+   "Low-to-High Cable Fly",
+   "Mid Cable Fly",
+   "Standing Cable Chest Press",
+   "Single-Arm Cable Fly",
+   "Cable Pullover"
+  ],
+  "Machine": [
+   "Machine Chest Press",
+   "Incline Machine Press",
+   "Decline Machine Press",
+   "Pec Deck Fly (Machine Fly)",
+   "Smith Machine Bench Press",
+   "Smith Machine Incline Press",
+   "Hammer Strength Chest Press"
+  ]
+ },
+ "Back": {
+  "Barbell": [
+   "Conventional Deadlift",
+   "Sumo Deadlift",
+   "Romanian Deadlift",
+   "Barbell Bent-Over Row",
+   "Pendlay Row",
+   "Yates Row",
+   "T-Bar Row",
+   "Barbell Shrug",
+   "Rack Pull",
+   "Good Morning",
+   "Meadows Row"
+  ],
+  "Dumbbell": [
+   "Single-Arm Dumbbell Row",
+   "Dumbbell Bent-Over Row",
+   "Chest-Supported Dumbbell Row",
+   "Incline Bench Dumbbell Row",
+   "Dumbbell Pullover",
+   "Dumbbell Shrug",
+   "Renegade Row",
+   "Seal Row"
+  ],
+  "Cable": [
+   "Lat Pulldown (Wide Grip)",
+   "Close-Grip Lat Pulldown",
+   "Reverse-Grip Lat Pulldown",
+   "Neutral-Grip Lat Pulldown",
+   "Single-Arm Lat Pulldown",
+   "Seated Cable Row",
+   "Wide-Grip Seated Cable Row",
+   "Single-Arm Cable Row",
+   "Straight-Arm Pulldown",
+   "Cable Face Pull",
+   "Cable Shrug",
+   "Kneeling Cable Pullover"
+  ],
+  "Machine": [
+   "Machine Row",
+   "Chest-Supported Machine Row",
+   "Hammer Strength Row",
+   "Hammer Strength High Row",
+   "Hammer Strength Low Row",
+   "Assisted Pull-Up Machine",
+   "Machine Pullover",
+   "Machine Reverse Fly",
+   "Hyperextension Machine",
+   "Smith Machine Bent-Over Row",
+   "Smith Machine Shrug"
+  ]
+ },
+ "Shoulders": {
+  "Barbell": [
+   "Overhead Press (Standing Barbell Press)",
+   "Seated Barbell Shoulder Press",
+   "Push Press",
+   "Behind-the-Neck Press",
+   "Barbell Front Raise",
+   "Barbell Upright Row",
+   "Barbell Shrug",
+   "Z Press",
+   "Barbell Rear Delt Row"
+  ],
+  "Dumbbell": [
+   "Seated Dumbbell Shoulder Press",
+   "Standing Dumbbell Shoulder Press",
+   "Arnold Press",
+   "Single-Arm Dumbbell Press",
+   "Dumbbell Lateral Raise",
+   "Seated Dumbbell Lateral Raise",
+   "Leaning Single-Arm Lateral Raise",
+   "Dumbbell Front Raise",
+   "Dumbbell Rear Delt Fly (Bent-Over)",
+   "Incline Bench Rear Delt Fly",
+   "Dumbbell Upright Row",
+   "Dumbbell Shrug",
+   "Dumbbell Scaption (Y Raise)",
+   "Lying Side Lateral Raise",
+   "Dumbbell Cuban Press"
+  ],
+  "Cable": [
+   "Cable Lateral Raise",
+   "Single-Arm Cable Lateral Raise",
+   "Cable Front Raise",
+   "Cable Rear Delt Fly",
+   "Reverse Cable Crossover",
+   "Cable Face Pull",
+   "Cable Upright Row",
+   "Cable Shoulder Press",
+   "Cable External Rotation",
+   "Cable Internal Rotation",
+   "Cable Y Raise"
+  ],
+  "Machine": [
+   "Machine Shoulder Press",
+   "Hammer Strength Shoulder Press",
+   "Smith Machine Shoulder Press",
+   "Smith Machine Upright Row",
+   "Machine Lateral Raise",
+   "Reverse Pec Deck (Rear Delt Machine)",
+   "Machine Reverse Fly",
+   "Machine Shrug"
+  ]
+ }
+};
+
+  var lib = [];
+  (function () {
+    var m, e, i;
+    for (m in LIB) { if (!LIB.hasOwnProperty(m)) continue;
+      for (e in LIB[m]) { if (!LIB[m].hasOwnProperty(e)) continue;
+        for (i = 0; i < LIB[m][e].length; i++) lib.push({ n: LIB[m][e][i], m: m, e: e, img: '' });
+      }
     }
-    return out;
   })();
 
   function plans() {
@@ -13151,7 +13296,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function fresh() {
     return {
       mode: 'home', sheet: false, day: 0,
-      wiz: { name: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], lv: 'int', per: 4 },
+      wiz: { name: '', client: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], names: [] },
       plan: null
     };
   }
@@ -13205,50 +13350,33 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var w = cur.wiz, h, i, j;
     h = '<div class="mk-hd"><button class="mk-back" data-act="home">&#8250; ' + L('رجوع', 'Back') + '</button>' +
       '<h2 style="font-size:16px">' + L('أسئلة سريعة', 'Quick setup') + '</h2></div>' +
+      (cur.client ? '<div class="mk-q"><label>' + L('اسم العميل', 'Client name') + '</label>' +
+        '<input class="mk-in" id="mk-client" type="text" value="' + esc(w.client || '') + '" placeholder="' + L('اسم العميل', 'Client name') + '"></div>' : '') +
       '<div class="mk-q"><label>' + L('اسم الجدول', 'Plan name') + '</label>' +
       '<input class="mk-in" id="mk-name" type="text" value="' + esc(w.name) + '" placeholder="' + L('جدولي', 'My plan') + '"></div>' +
       '<div class="mk-q"><label>' + L('كم يوم في الأسبوع؟', 'How many days a week?') + '</label><div class="mk-opts">';
     for (i = 2; i <= 6; i++) h += '<button data-act="days" data-v="' + i + '"' + (w.days === i ? ' class="on"' : '') + '>' + i + '</button>';
     h += '</div></div>';
     for (i = 0; i < w.days; i++) {
-      h += '<div class="mk-q"><label>' + L('اليوم ', 'Day ') + (i + 1) + L(' — عضلاته', ' - muscles') + '</label><div class="mk-opts">';
+      h += '<div class="mk-q"><label>' + L('اليوم ', 'Day ') + (i + 1) + '</label>' +
+        '<input class="mk-in mk-dayname" data-d="' + i + '" type="text" value="' + esc(w.names[i] || '') + '" placeholder="' + L('اسم اليوم', 'Day name') + '">' +
+        '<div class="mk-opts" style="margin-top:8px">';
       for (j = 0; j < MUS.length; j++) {
         var on = w.mus[i].indexOf(MUS[j][0]) >= 0;
         h += '<button data-act="mus" data-d="' + i + '" data-m="' + MUS[j][0] + '"' + (on ? ' class="on"' : '') + '>' + L(MUS[j][1], MUS[j][2]) + '</button>';
       }
       h += '</div></div>';
     }
-    h += '<div class="mk-q"><label>' + L('المستوى', 'Level') + '</label><div class="mk-opts">' +
-      '<button data-act="lv" data-v="beg"' + (w.lv === 'beg' ? ' class="on"' : '') + '>' + L('مبتدئ', 'Beginner') + '</button>' +
-      '<button data-act="lv" data-v="int"' + (w.lv === 'int' ? ' class="on"' : '') + '>' + L('متوسط', 'Intermediate') + '</button>' +
-      '<button data-act="lv" data-v="adv"' + (w.lv === 'adv' ? ' class="on"' : '') + '>' + L('متقدم', 'Advanced') + '</button></div></div>' +
-      '<div class="mk-q"><label>' + L('عدد التمارين في اليوم', 'Exercises per day') + '</label><div class="mk-opts">';
-    for (i = 3; i <= 5; i++) h += '<button data-act="per" data-v="' + i + '"' + (w.per === i ? ' class="on"' : '') + '>' + i + '</button>';
-    h += '</div></div>' +
-      '<button class="mk-save" data-act="build">' + L('اعمل الجدول', 'Build the plan') + '</button>';
+    h += '<button class="mk-save" data-act="build">' + L('اعمل الجدول', 'Build the plan') + '</button>';
     return h;
   }
 
   function gen() {
-    var w = cur.wiz, lv = LV[w.lv], days = [], used, i, j, m, pool, k, d, n;
+    var w = cur.wiz, days = [], i;
     for (i = 0; i < w.days; i++) {
-      used = {};
-      d = { label: (L('اليوم ', 'Day ')) + (i + 1), items: [] };
-      m = w.mus[i].length ? w.mus[i] : ['Chest'];
-      k = 0;
-      while (d.items.length < w.per && k < 40) {
-        var mm = m[k % m.length];
-        pool = lib.filter(function (x) { return x.m === mm && !used[x.n]; });
-        if (pool.length) {
-          n = pool[d.items.length % pool.length];
-          used[n.n] = 1;
-          d.items.push({ n: n.n, s: lv[0], r: lv[1] });
-        }
-        k++;
-      }
-      days.push(d);
+      days.push({ label: (w.names[i] || (L('اليوم ', 'Day ') + (i + 1))), mus: w.mus[i].slice(), items: [] });
     }
-    cur.plan = { name: (w.name || L('جدولي', 'My plan')), days: days };
+    cur.plan = { name: (w.name || L('جدولي', 'My plan')), client: w.client || '', days: days };
     cur.mode = 'edit';
   }
 
@@ -13275,14 +13403,16 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       h += '<button data-act="mus2" data-m="' + MUS[i][0] + '"' + (cur.m === MUS[i][0] ? ' class="on"' : '') + '>' + L(MUS[i][1], MUS[i][2]) + '</button>';
     }
     h += '</div>';
-    var rows = lib.filter(function (x) { return x.m === cur.m; }), j, on, k;
+    var rows = lib.filter(function (x) { return x.m === cur.m; }), j, on, k, lastEq = '';
+    if (!rows.length) h += '<div class="mk-empty">' + L('القايمة دي جاية منك — لسه مبعتهاش.', 'This list comes from you - not sent yet.') + '</div>';
     for (j = 0; j < rows.length; j++) {
+      if (rows[j].e !== lastEq) { lastEq = rows[j].e; h += '<div class="mk-eq">' + esc(lastEq) + '</div>'; }
       on = false;
       var items = cur.plan.days[cur.day].items;
       for (k = 0; k < items.length; k++) if (items[k].n === rows[j].n) on = true;
-      h += '<div class="mk-row"><img src="' + rows[j].img + '" alt="" loading="lazy"><div class="nm"><b>' + esc(rows[j].n) +
-        '</b><span>' + esc(rows[j].m) + '</span></div><button class="mk-add' + (on ? ' on' : '') + '" data-act="add" data-n="' +
-        esc(rows[j].n) + '">' + (on ? '&#10003;' : '+') + '</button></div>';
+      h += '<div class="mk-row"><div class="nm"><b>' + esc(rows[j].n) + '</b></div>' +
+        '<button class="mk-add' + (on ? ' on' : '') + '" data-act="add" data-n="' + esc(rows[j].n) +
+        '">' + (on ? '&#10003;' : '+') + '</button></div>';
     }
     return h;
   }
@@ -13319,7 +13449,11 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   }
 
   function onInput(e) {
-    if (e.target && e.target.id === 'mk-name') cur.wiz.name = e.target.value;
+    var t = e.target;
+    if (!t || !t.id && !t.getAttribute) return;
+    if (t.id === 'mk-name') cur.wiz.name = t.value;
+    else if (t.id === 'mk-client') cur.wiz.client = t.value;
+    else if (t.getAttribute('data-d') !== null && t.className.indexOf('mk-dayname') >= 0) cur.wiz.names[parseInt(t.getAttribute('data-d'), 10)] = t.value;
   }
 
   function onClick(e) {
@@ -13329,8 +13463,8 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var act = t.getAttribute('data-act'), i = parseInt(t.getAttribute('data-i'), 10),
         d = parseInt(t.getAttribute('data-d'), 10), v = t.getAttribute('data-v'), m = t.getAttribute('data-m');
 
-    if (act === 'self') { cur.mode = 'wiz'; }
-    else if (act === 'coach') { cur.mode = 'coach'; }
+    if (act === 'self') { cur.client = false; cur.mode = 'wiz'; }
+    else if (act === 'coach') { cur.client = true; cur.mode = 'wiz'; }
     else if (act === 'home') { cur.mode = 'home'; cur.plan = null; cur.sheet = false; }
     else if (act === 'wiz') { cur.mode = 'wiz'; }
     else if (act === 'days') { cur.wiz.days = parseInt(v, 10); fixMus(); }
@@ -13348,7 +13482,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       var items = cur.plan.days[cur.day].items, found = -1, k;
       for (k = 0; k < items.length; k++) if (items[k].n === m || items[k].n === t.getAttribute('data-n')) found = k;
       if (found >= 0) items.splice(found, 1);
-      else { var lv = LV[cur.wiz.lv]; items.push({ n: t.getAttribute('data-n'), s: lv[0], r: lv[1] }); }
+      else items.push({ n: t.getAttribute('data-n'), s: 3, r: 10 });
     }
     else if (act === 'edititem') { cur.sel = cur.plan.days[d].items[i]; cur.sheet = true; }
     else if (act === 'closesheet') { cur.sheet = false; cur.sel = null; }
