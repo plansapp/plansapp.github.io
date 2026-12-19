@@ -1814,7 +1814,61 @@ body.vid-lock{overflow:hidden}
 .wcell .wim{flex:none;width:28px;height:28px;border-radius:8px;object-fit:cover;background:rgba(215,255,63,.1)}
 .wgrid .wcell:last-child:nth-child(odd){grid-column:span 2}
 </style>
-</head>
+<style id="simp-120">
+.tabs button[data-view="diet"]{display:none!important}
+#view-mkplan{padding:0 0 96px}
+.mk-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 6px}
+.mk-hd h2{margin:0;font-size:21px;font-weight:800;color:#F2F5F1}
+.mk-sub{color:#8A9691;font-size:12.5px;padding:0 16px 14px}
+.mk-choice{display:flex;align-items:center;gap:12px;background:#12171A;border:1px solid rgba(215,255,63,.28);border-radius:18px;margin:0 14px 11px;padding:16px 14px;cursor:pointer}
+.mk-choice.alt{border-color:rgba(255,255,255,.09)}
+.mk-choice .ic{width:46px;height:46px;border-radius:14px;background:#D7FF3F;color:#0A0C0D;display:flex;align-items:center;justify-content:center;font-size:24px;font-weight:900;flex:none}
+.mk-choice.alt .ic{background:#1B2320;color:#D7FF3F;border:1px solid rgba(215,255,63,.4)}
+.mk-choice .tx{flex:1;min-width:0;text-align:start}
+.mk-choice b{display:block;font-size:15.5px;font-weight:800;color:#F2F5F1}
+.mk-choice span{display:block;font-size:11.5px;color:#8A9691;margin-top:3px;line-height:1.5}
+.mk-chips{display:flex;gap:6px;overflow-x:auto;padding:2px 14px 12px}
+.mk-chips button{font-family:inherit;font-size:12px;font-weight:700;color:#C9D2CE;background:#12171A;border:1px solid #26302B;border-radius:999px;padding:7px 13px;white-space:nowrap;flex:none}
+.mk-chips button.on{background:#D7FF3F;color:#0A0C0D;border-color:#D7FF3F}
+.mk-q{padding:0 16px 14px}
+.mk-q label{display:block;font-size:12.5px;font-weight:800;color:#C9D2CE;margin-bottom:8px}
+.mk-opts{display:flex;gap:6px;flex-wrap:wrap}
+.mk-opts button{font-family:inherit;font-size:12px;font-weight:700;color:#C9D2CE;background:#12171A;border:1px solid #26302B;border-radius:10px;padding:8px 13px}
+.mk-opts button.on{background:#D7FF3F;color:#0A0C0D;border-color:#D7FF3F}
+.mk-in{width:100%;font-family:inherit;font-size:14px;color:#F2F5F1;background:#12171A;border:1px solid #26302B;border-radius:12px;padding:11px 12px}
+.mk-in:focus{outline:none;border-color:#D7FF3F}
+.mk-dayh{display:flex;align-items:center;gap:9px;padding:14px 16px 8px}
+.mk-dayh b{flex:1;font-size:13.5px;font-weight:800;color:#F2F5F1}
+.mk-dayh span{font-size:11px;color:#8A9691}
+.mk-dayh button{font-family:inherit;font-size:11.5px;font-weight:800;color:#0A0C0D;background:#D7FF3F;border:0;border-radius:9px;padding:6px 10px}
+.mk-row{display:flex;align-items:center;gap:10px;background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:8px 10px;margin:0 14px 8px}
+.mk-row img{width:44px;height:44px;border-radius:11px;object-fit:cover;flex:none;background:#0E1315}
+.mk-row .nm{flex:1;min-width:0}
+.mk-row .nm b{display:block;font-size:13px;font-weight:800;color:#F2F5F1;direction:ltr;text-align:start;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.mk-row .nm span{display:block;font-size:10.5px;color:#8A9691;margin-top:2px;direction:ltr;text-align:start}
+.mk-add{flex:none;width:30px;height:30px;border-radius:9px;background:#D7FF3F;color:#0A0C0D;border:0;display:flex;align-items:center;justify-content:center;font-size:17px;font-weight:900;font-family:inherit}
+.mk-add.on{background:#1B2320;color:#D7FF3F;border:1px solid rgba(215,255,63,.5)}
+.mk-back{background:none;border:0;color:#D7FF3F;font-family:inherit;font-size:13px;font-weight:800;padding:6px 0}
+.mk-sheet{position:fixed;left:0;right:0;bottom:0;background:#0E1315;border-top:1px solid #26302B;border-radius:18px 18px 0 0;padding:16px 16px 20px;z-index:60}
+.mk-sheet h3{margin:0 0 12px;font-size:15px;color:#F2F5F1;font-weight:800;direction:ltr;text-align:start}
+.mk-stp{display:flex;gap:8px}
+.mk-stp label{flex:1;display:flex;align-items:center;justify-content:space-between;background:#12171A;border:1px solid #26302B;border-radius:11px;padding:7px 10px}
+.mk-stp label i{font-style:normal;font-size:10px;color:#8A9691;font-weight:700}
+.mk-stp .ctl{display:flex;align-items:center;gap:6px}
+.mk-stp .ctl button{width:24px;height:24px;border-radius:7px;background:#1B2320;color:#C9D2CE;border:0;font-size:14px;font-weight:800;font-family:inherit;line-height:1}
+.mk-stp .ctl u{text-decoration:none;font-size:14px;font-weight:800;color:#D7FF3F;min-width:26px;text-align:center;direction:ltr}
+.mk-save{display:block;width:calc(100% - 32px);margin:16px auto 0;background:#D7FF3F;color:#0A0C0D;border:0;border-radius:13px;padding:14px;font-family:inherit;font-size:14.5px;font-weight:900}
+.mk-cancel{display:block;width:calc(100% - 32px);margin:8px auto 0;background:none;border:1px solid #26302B;color:#C9D2CE;border-radius:13px;padding:12px;font-family:inherit;font-size:13px;font-weight:700}
+.mk-sheet .mk-save,.mk-sheet .mk-cancel{width:100%;margin:10px 0 0}
+.mk-plan{background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:12px 14px;margin:0 14px 9px;display:flex;align-items:center;gap:10px}
+.mk-plan .tx{flex:1;text-align:start}
+.mk-plan b{display:block;font-size:14px;color:#F2F5F1;font-weight:800}
+.mk-plan span{display:block;font-size:11px;color:#8A9691;margin-top:2px}
+.mk-plan .del{background:none;border:0;color:#7C8783;font-size:17px;font-family:inherit}
+.mk-empty{color:#8A9691;font-size:12.5px;padding:6px 16px 14px;line-height:1.7}
+.mk-scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:55}
+.mk-soon{background:rgba(215,255,63,.07);border:1px dashed rgba(215,255,63,.45);border-radius:16px;margin:0 14px;padding:16px;text-align:center;color:#C9D2CE;font-size:13px;line-height:1.8}
+</style></head>
 <body>
 <div class="wrap">
 <div id="storage-note" class="note" hidden>Storage is blocked in this browser, so your numbers will not be saved.</div>
@@ -13043,6 +13097,322 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   document.addEventListener('DOMContentLoaded',soon);
   setTimeout(run,400); setTimeout(run,1500); setTimeout(run,3200);
 })();
+</script>
+<script id="simp-120-js">
+(function () {
+  if (window.__MKPLAN) return;
+  window.__MKPLAN = 1;
+  var PH = window.__EXIMG || {};
+  var PKEY = 'yasin-myplans-v1';
+
+  function lang() {
+    var t = document.querySelector('.tabs button');
+    if (t && /[A-Za-z]/.test(t.textContent || '')) return 'en';
+    return 'ar';
+  }
+  function L(a, b) { return lang() === 'en' ? b : a; }
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var MUS = [['Chest', 'صدر', 'Chest'], ['Back', 'ظهر', 'Back'], ['Legs', 'رجل', 'Legs'],
+             ['Shoulders', 'كتف', 'Shoulders'], ['Arms', 'سواعد', 'Arms'], ['Core', 'كور', 'Core']];
+
+  function muscle(n) {
+    var s = String(n).toLowerCase();
+    if (/rear delt|reverse fly|reverse pec|face pull/.test(s)) return 'Shoulders';
+    if (/lateral raise|lateral raises|shoulder press|y raises/.test(s)) return 'Shoulders';
+    if (/leg curl|leg extension|leg press|calf|squat|rdl|hip abduct|abduction|adduction/.test(s)) return 'Legs';
+    if (/triceps|pushdown|overhead extension|skull/.test(s)) return 'Arms';
+    if (/curl|preacher|hammer|wrist/.test(s)) return 'Arms';
+    if (/chest|pec|bench|fly|press machine/.test(s)) return 'Chest';
+    if (/row|pulldown|pullover|shrug|kelso|back extension|lat /.test(s)) return 'Back';
+    if (/crunch|leg raise|pallof|plank|abs|core/.test(s)) return 'Core';
+    return 'Other';
+  }
+
+  var lib = (function () {
+    var seen = {}, out = [], k, key;
+    for (k in PH) {
+      if (!PH.hasOwnProperty(k)) continue;
+      key = String(PH[k]).toLowerCase() + '|' + muscle(k);
+      if (seen[key]) continue;
+      seen[key] = 1;
+      out.push({ n: k, img: PH[k], m: muscle(k) });
+    }
+    return out;
+  })();
+
+  function plans() {
+    try { var v = JSON.parse(localStorage.getItem(PKEY) || '[]'); return v instanceof Array ? v : []; } catch (e) { return []; }
+  }
+  function savePlans(v) { try { localStorage.setItem(PKEY, JSON.stringify(v)); } catch (e) {} }
+
+  var LV = { beg: [3, 12], int: [4, 10], adv: [4, 8] };
+  var cur = null;
+  function fresh() {
+    return {
+      mode: 'home', sheet: false, day: 0,
+      wiz: { name: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], lv: 'int', per: 4 },
+      plan: null
+    };
+  }
+
+  var root = null;
+  function view() {
+    if (root && document.body.contains(root)) return root;
+    var nav = document.querySelector('nav.tabs');
+    if (!nav || !nav.parentNode) return null;
+    root = document.createElement('section');
+    root.className = 'view';
+    root.id = 'view-mkplan';
+    root.hidden = true;
+    nav.parentNode.insertBefore(root, nav);
+    root.addEventListener('click', onClick, false);
+    root.addEventListener('input', onInput, false);
+    return root;
+  }
+
+  function hideOthers() {
+    var vs = document.querySelectorAll('.view'), i;
+    for (i = 0; i < vs.length; i++) if (vs[i].id !== 'view-mkplan') vs[i].hidden = true;
+    var tabs = document.querySelectorAll('.tabs button'), j;
+    for (j = 0; j < tabs.length; j++) tabs[j].className = tabs[j].getAttribute('data-view') === 'mkplan' ? 'on' : '';
+  }
+
+  /* ---------- screens ---------- */
+  function home() {
+    var h = '<div class="mk-hd"><h2>' + L('إنشاء جدول', 'New plan') + '</h2></div>' +
+      '<div class="mk-sub">' + L('اختار انت عايز تعمل جدول لمين', 'Choose who the plan is for') + '</div>' +
+      '<div class="mk-choice" data-act="self"><span class="ic">+</span><div class="tx"><b>' + L('جدول لنفسي', 'Plan for me') +
+      '</b><span>' + L('أسئلة سريعة وأنا أجهزلك الجدول من مكتبة التمارين', 'A few quick questions, then the plan is built for you') +
+      '</span></div></div>' +
+      '<div class="mk-choice alt" data-act="coach"><span class="ic">&#8962;</span><div class="tx"><b>' + L('جدول لعميل', 'Plan for a client') +
+      '</b><span>' + L('للكوتش — تعمل جدول لعميلك وتطلع كود تديله له', 'For the coach: build a plan and generate a code') +
+      '</span></div></div>';
+    var p = plans(), i;
+    h += '<div class="mk-sub" style="padding-top:14px">' + L('جداولي', 'My plans') + '</div>';
+    if (!p.length) h += '<div class="mk-empty">' + L('مفيش جداول محفوظة لسه.', 'No saved plans yet.') + '</div>';
+    for (i = 0; i < p.length; i++) {
+      h += '<div class="mk-plan"><div class="tx"><b>' + esc(p[i].name) + '</b><span>' + p[i].days.length +
+        L(' يوم', ' days') + ' · ' + count(p[i]) + L(' تمرين', ' exercises') + '</span></div>' +
+        '<button class="del" data-act="del" data-i="' + i + '" aria-label="del">&#10005;</button></div>';
+    }
+    return h;
+  }
+
+  function count(p) { var n = 0, i; for (i = 0; i < p.days.length; i++) n += p.days[i].items.length; return n; }
+
+  function wizScreen() {
+    var w = cur.wiz, h, i, j;
+    h = '<div class="mk-hd"><button class="mk-back" data-act="home">&#8250; ' + L('رجوع', 'Back') + '</button>' +
+      '<h2 style="font-size:16px">' + L('أسئلة سريعة', 'Quick setup') + '</h2></div>' +
+      '<div class="mk-q"><label>' + L('اسم الجدول', 'Plan name') + '</label>' +
+      '<input class="mk-in" id="mk-name" type="text" value="' + esc(w.name) + '" placeholder="' + L('جدولي', 'My plan') + '"></div>' +
+      '<div class="mk-q"><label>' + L('كم يوم في الأسبوع؟', 'How many days a week?') + '</label><div class="mk-opts">';
+    for (i = 2; i <= 6; i++) h += '<button data-act="days" data-v="' + i + '"' + (w.days === i ? ' class="on"' : '') + '>' + i + '</button>';
+    h += '</div></div>';
+    for (i = 0; i < w.days; i++) {
+      h += '<div class="mk-q"><label>' + L('اليوم ', 'Day ') + (i + 1) + L(' — عضلاته', ' - muscles') + '</label><div class="mk-opts">';
+      for (j = 0; j < MUS.length; j++) {
+        var on = w.mus[i].indexOf(MUS[j][0]) >= 0;
+        h += '<button data-act="mus" data-d="' + i + '" data-m="' + MUS[j][0] + '"' + (on ? ' class="on"' : '') + '>' + L(MUS[j][1], MUS[j][2]) + '</button>';
+      }
+      h += '</div></div>';
+    }
+    h += '<div class="mk-q"><label>' + L('المستوى', 'Level') + '</label><div class="mk-opts">' +
+      '<button data-act="lv" data-v="beg"' + (w.lv === 'beg' ? ' class="on"' : '') + '>' + L('مبتدئ', 'Beginner') + '</button>' +
+      '<button data-act="lv" data-v="int"' + (w.lv === 'int' ? ' class="on"' : '') + '>' + L('متوسط', 'Intermediate') + '</button>' +
+      '<button data-act="lv" data-v="adv"' + (w.lv === 'adv' ? ' class="on"' : '') + '>' + L('متقدم', 'Advanced') + '</button></div></div>' +
+      '<div class="mk-q"><label>' + L('عدد التمارين في اليوم', 'Exercises per day') + '</label><div class="mk-opts">';
+    for (i = 3; i <= 5; i++) h += '<button data-act="per" data-v="' + i + '"' + (w.per === i ? ' class="on"' : '') + '>' + i + '</button>';
+    h += '</div></div>' +
+      '<button class="mk-save" data-act="build">' + L('اعمل الجدول', 'Build the plan') + '</button>';
+    return h;
+  }
+
+  function gen() {
+    var w = cur.wiz, lv = LV[w.lv], days = [], used, i, j, m, pool, k, d, n;
+    for (i = 0; i < w.days; i++) {
+      used = {};
+      d = { label: (L('اليوم ', 'Day ')) + (i + 1), items: [] };
+      m = w.mus[i].length ? w.mus[i] : ['Chest'];
+      k = 0;
+      while (d.items.length < w.per && k < 40) {
+        var mm = m[k % m.length];
+        pool = lib.filter(function (x) { return x.m === mm && !used[x.n]; });
+        if (pool.length) {
+          n = pool[d.items.length % pool.length];
+          used[n.n] = 1;
+          d.items.push({ n: n.n, s: lv[0], r: lv[1] });
+        }
+        k++;
+      }
+      days.push(d);
+    }
+    cur.plan = { name: (w.name || L('جدولي', 'My plan')), days: days };
+    cur.mode = 'edit';
+  }
+
+  function editScreen() {
+    var p = cur.plan, h = '<div class="mk-hd"><button class="mk-back" data-act="wiz">&#8250; ' + L('تعديل الأسئلة', 'Edit answers') +
+      '</button><h2 style="font-size:16px">' + esc(p.name) + '</h2></div>', i, j;
+    for (i = 0; i < p.days.length; i++) {
+      h += '<div class="mk-dayh"><b>' + esc(p.days[i].label) + '</b><span>' + p.days[i].items.length + L(' تمرين', ' exercises') +
+        '</span><button data-act="addlib" data-d="' + i + '">+ ' + L('تمرين', 'Exercise') + '</button></div>';
+      for (j = 0; j < p.days[i].items.length; j++) {
+        var it = p.days[i].items[j];
+        h += '<div class="mk-row"><div class="nm"><b>' + esc(it.n) + '</b><span>' + it.s + ' × ' + it.r + '</span></div>' +
+          '<button class="mk-add on" data-act="edititem" data-d="' + i + '" data-i="' + j + '">&#9998;</button></div>';
+      }
+    }
+    h += '<button class="mk-save" data-act="save">' + L('حفظ الجدول', 'Save plan') + '</button>';
+    return h;
+  }
+
+  function libScreen() {
+    var h = '<div class="mk-hd"><button class="mk-back" data-act="back">&#8250; ' + L('رجوع', 'Back') + '</button>' +
+      '<h2 style="font-size:16px">' + L('مكتبة التمارين', 'Exercise library') + '</h2></div><div class="mk-chips">', i;
+    for (i = 0; i < MUS.length; i++) {
+      h += '<button data-act="mus2" data-m="' + MUS[i][0] + '"' + (cur.m === MUS[i][0] ? ' class="on"' : '') + '>' + L(MUS[i][1], MUS[i][2]) + '</button>';
+    }
+    h += '</div>';
+    var rows = lib.filter(function (x) { return x.m === cur.m; }), j, on, k;
+    for (j = 0; j < rows.length; j++) {
+      on = false;
+      var items = cur.plan.days[cur.day].items;
+      for (k = 0; k < items.length; k++) if (items[k].n === rows[j].n) on = true;
+      h += '<div class="mk-row"><img src="' + rows[j].img + '" alt="" loading="lazy"><div class="nm"><b>' + esc(rows[j].n) +
+        '</b><span>' + esc(rows[j].m) + '</span></div><button class="mk-add' + (on ? ' on' : '') + '" data-act="add" data-n="' +
+        esc(rows[j].n) + '">' + (on ? '&#10003;' : '+') + '</button></div>';
+    }
+    return h;
+  }
+
+  function sheet() {
+    var it = cur.sel, h = '<div class="mk-scrim" data-act="closesheet"></div><div class="mk-sheet"><h3>' + esc(it.n) + '</h3>' +
+      '<div class="mk-stp"><label><i>' + L('مجموعات', 'Sets') + '</i><span class="ctl">' +
+      '<button data-act="s-" >-</button><u>' + it.s + '</u><button data-act="s+">+</button></span></label>' +
+      '<label><i>' + L('تكرارات', 'Reps') + '</i><span class="ctl">' +
+      '<button data-act="r-">-</button><u>' + it.r + '</u><button data-act="r+">+</button></span></label></div>' +
+      '<button class="mk-save" data-act="closesheet">' + L('تمام', 'Done') + '</button>' +
+      '<button class="mk-cancel" data-act="rmitem">' + L('امسح التمرين', 'Remove exercise') + '</button></div>';
+    return h;
+  }
+
+  function coach() {
+    return '<div class="mk-hd"><button class="mk-back" data-act="home">&#8250; ' + L('رجوع', 'Back') + '</button>' +
+      '<h2 style="font-size:16px">' + L('جدول لعميل', 'Plan for a client') + '</h2></div><div class="mk-soon">' +
+      L('بناء الجدول للعميل وكود التبادل بيتولد على السيرفر — ده هييجي في النسخة اللي بعدها.',
+        'The coach builder and its server-generated code arrive in the next version.') + '</div>';
+  }
+
+  function render() {
+    var v = view();
+    if (!v) return;
+    var h = cur.mode === 'wiz' ? wizScreen() : cur.mode === 'edit' ? editScreen() :
+      cur.mode === 'lib' ? libScreen() : cur.mode === 'coach' ? coach() : home();
+    if (cur.sheet && cur.sel) h += sheet();
+    v.innerHTML = h;
+    if (cur.mode === 'wiz') {
+      var inp = document.getElementById('mk-name');
+      if (inp) inp.value = cur.wiz.name;
+    }
+  }
+
+  function onInput(e) {
+    if (e.target && e.target.id === 'mk-name') cur.wiz.name = e.target.value;
+  }
+
+  function onClick(e) {
+    var t = e.target;
+    while (t && t !== this && !t.getAttribute('data-act')) t = t.parentNode;
+    if (!t || t === this) return;
+    var act = t.getAttribute('data-act'), i = parseInt(t.getAttribute('data-i'), 10),
+        d = parseInt(t.getAttribute('data-d'), 10), v = t.getAttribute('data-v'), m = t.getAttribute('data-m');
+
+    if (act === 'self') { cur.mode = 'wiz'; }
+    else if (act === 'coach') { cur.mode = 'coach'; }
+    else if (act === 'home') { cur.mode = 'home'; cur.plan = null; cur.sheet = false; }
+    else if (act === 'wiz') { cur.mode = 'wiz'; }
+    else if (act === 'days') { cur.wiz.days = parseInt(v, 10); fixMus(); }
+    else if (act === 'mus') {
+      var arr = cur.wiz.mus[d], ix = arr.indexOf(m);
+      if (ix >= 0) { if (arr.length > 1) arr.splice(ix, 1); } else arr.push(m);
+    }
+    else if (act === 'lv') { cur.wiz.lv = v; }
+    else if (act === 'per') { cur.wiz.per = parseInt(v, 10); }
+    else if (act === 'build') { gen(); }
+    else if (act === 'back') { cur.mode = 'edit'; }
+    else if (act === 'addlib') { cur.day = d; cur.m = 'Chest'; cur.mode = 'lib'; }
+    else if (act === 'mus2') { cur.m = m; }
+    else if (act === 'add') {
+      var items = cur.plan.days[cur.day].items, found = -1, k;
+      for (k = 0; k < items.length; k++) if (items[k].n === m || items[k].n === t.getAttribute('data-n')) found = k;
+      if (found >= 0) items.splice(found, 1);
+      else { var lv = LV[cur.wiz.lv]; items.push({ n: t.getAttribute('data-n'), s: lv[0], r: lv[1] }); }
+    }
+    else if (act === 'edititem') { cur.sel = cur.plan.days[d].items[i]; cur.sheet = true; }
+    else if (act === 'closesheet') { cur.sheet = false; cur.sel = null; }
+    else if (act === 'rmitem') {
+      var it2 = cur.plan.days[cur.day].items, z;
+      for (z = 0; z < cur.plan.days.length; z++) {
+        var idx = cur.plan.days[z].items.indexOf(cur.sel);
+        if (idx >= 0) cur.plan.days[z].items.splice(idx, 1);
+      }
+      cur.sheet = false; cur.sel = null;
+    }
+    else if (act === 's+' || act === 's-') { cur.sel.s = Math.max(1, Math.min(12, cur.sel.s + (act === 's+' ? 1 : -1))); }
+    else if (act === 'r+' || act === 'r-') { cur.sel.r = Math.max(1, Math.min(40, cur.sel.r + (act === 'r+' ? 1 : -1))); }
+    else if (act === 'save') {
+      var p = plans();
+      p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, days: cur.plan.days, at: new Date().toISOString() });
+      savePlans(p);
+      cur.mode = 'home'; cur.plan = null;
+      render();
+      try { if (window.toast) window.toast(L('اتحفظ الجدول', 'Plan saved')); } catch (err) {}
+      return;
+    }
+    else if (act === 'del') { var pp = plans(); pp.splice(i, 1); savePlans(pp); }
+    render();
+  }
+
+  function fixMus() {
+    while (cur.wiz.mus.length < cur.wiz.days) cur.wiz.mus.push(['Chest']);
+    cur.wiz.mus.length = cur.wiz.days;
+    var i;
+    for (i = 0; i < cur.wiz.mus.length; i++) if (!cur.wiz.mus[i].length) cur.wiz.mus[i] = ['Chest'];
+  }
+
+  function boot() {
+    var nav = document.querySelector('nav.tabs');
+    if (!nav) return;
+    cur = fresh();
+    var old = nav.querySelector('[data-view="diet"]');
+    var btn = document.createElement('button');
+    btn.type = 'button';
+    btn.setAttribute('data-view', 'mkplan');
+    btn.textContent = L('إنشاء جدول', 'New plan');
+    if (old && old.parentNode) old.parentNode.insertBefore(btn, old.nextSibling);
+    else nav.appendChild(btn);
+    btn.addEventListener('click', function (e) {
+      e.preventDefault(); e.stopPropagation();
+      hideOthers();
+      var v = view();
+      if (v) v.hidden = false;
+      render();
+      try { window.scrollTo(0, 0); } catch (err) {}
+    }, false);
+    var tabs = document.querySelectorAll('.tabs button'), j;
+    for (j = 0; j < tabs.length; j++) {
+      if (tabs[j] === btn) continue;
+      tabs[j].addEventListener('click', function () { var v = view(); if (v) v.hidden = true; }, false);
+    }
+    view();
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+})();
+
 </script>
 </body>
 </html>
