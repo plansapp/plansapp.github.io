@@ -13655,6 +13655,16 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   }
 
   function sheet() {
+    if (cur.sheet === 'add' && cur.pending) {
+      var pd = cur.pending;
+      return '<div class="mk-scrim" data-act="closesheet"></div><div class="mk-sheet"><h3>' + esc(pd.n) + '</h3>' +
+        '<div class="mk-stp"><label><i>' + L('مجموعات', 'Sets') + '</i><span class="ctl">' +
+        '<button data-act="ps-">-</button><u>' + pd.s + '</u><button data-act="ps+">+</button></span></label>' +
+        '<label><i>' + L('تكرارات', 'Reps') + '</i><span class="ctl">' +
+        '<button data-act="pr-">-</button><u>' + pd.r + '</u><button data-act="pr+">+</button></span></label></div>' +
+        '<button class="mk-save" data-act="confirmadd">' + L('أضف للجدول', 'Add to plan') + '</button>' +
+        '<button class="mk-cancel" data-act="closesheet">' + L('رجوع', 'Back') + '</button></div>';
+    }
     var it = cur.sel, h = '<div class="mk-scrim" data-act="closesheet"></div><div class="mk-sheet"><h3>' + esc(it.n) + '</h3>' +
       '<div class="mk-stp"><label><i>' + L('مجموعات', 'Sets') + '</i><span class="ctl">' +
       '<button data-act="s-" >-</button><u>' + it.s + '</u><button data-act="s+">+</button></span></label>' +
@@ -13695,7 +13705,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     if (!v) return;
     var h = cur.mode === 'wiz' ? wizScreen() : cur.mode === 'edit' ? editScreen() :
       cur.mode === 'lib' ? libScreen() : cur.mode === 'coach' ? coach() : home();
-    if (cur.sheet && cur.sel) h += sheet();
+    if (cur.sheet && (cur.sel || cur.pending)) h += sheet();
     v.innerHTML = h;
     if (cur.mode === 'wiz') {
       var inp = document.getElementById('mk-name');
@@ -13742,13 +13752,19 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     else if (act === 'addlib') { cur.day = d; cur.m = 'Chest'; cur.q = ''; cur.mode = 'lib'; }
     else if (act === 'mus2') { cur.m = m; }
     else if (act === 'add') {
-      var items = cur.plan.days[cur.day].items, found = -1, k;
-      for (k = 0; k < items.length; k++) if (items[k].n === m || items[k].n === t.getAttribute('data-n')) found = k;
+      var nm = t.getAttribute('data-n'), items = cur.plan.days[cur.day].items, found = -1, k;
+      for (k = 0; k < items.length; k++) if (items[k].n === nm) found = k;
       if (found >= 0) items.splice(found, 1);
-      else items.push({ n: t.getAttribute('data-n'), s: 3, r: 10 });
+      else { cur.pending = { n: nm, s: 3, r: 10 }; cur.sheet = 'add'; }
     }
+    else if (act === 'confirmadd') {
+      if (cur.pending) { cur.plan.days[cur.day].items.push({ n: cur.pending.n, s: cur.pending.s, r: cur.pending.r }); }
+      cur.pending = null; cur.sheet = false;
+    }
+    else if (act === 'ps+' || act === 'ps-') { cur.pending.s = Math.max(1, Math.min(12, cur.pending.s + (act === 'ps+' ? 1 : -1))); }
+    else if (act === 'pr+' || act === 'pr-') { cur.pending.r = Math.max(1, Math.min(40, cur.pending.r + (act === 'pr+' ? 1 : -1))); }
     else if (act === 'edititem') { cur.sel = cur.plan.days[d].items[i]; cur.sheet = true; }
-    else if (act === 'closesheet') { cur.sheet = false; cur.sel = null; }
+    else if (act === 'closesheet') { cur.sheet = false; cur.sel = null; cur.pending = null; }
     else if (act === 'rmitem') {
       var it2 = cur.plan.days[cur.day].items, z;
       for (z = 0; z < cur.plan.days.length; z++) {
