@@ -1866,6 +1866,10 @@ body.vid-lock{overflow:hidden}
 .mk-plan span{display:block;font-size:11px;color:#8A9691;margin-top:2px}
 .mk-plan .del{background:none;border:0;color:#7C8783;font-size:17px;font-family:inherit}
 .mk-eq{font-size:11px;font-weight:800;color:#8A9691;letter-spacing:.4px;padding:12px 16px 6px;direction:ltr;text-align:start}
+.mk-hintline{font-size:10.5px;color:#8A9691;margin:6px 0 0}
+.mk-err{color:#FF6B6B;font-size:12.5px;font-weight:700;padding:10px 16px 0;text-align:start}
+.mk-bad{border-color:#FF6B6B!important}
+.mk-abbr{color:#D7FF3F;font-size:11px;font-weight:800;letter-spacing:.5px;direction:ltr;margin-inline-start:6px}
 .mk-empty{color:#8A9691;font-size:12.5px;padding:6px 16px 14px;line-height:1.7}
 .mk-scrim{position:fixed;inset:0;background:rgba(0,0,0,.62);z-index:55}
 .mk-soon{background:rgba(215,255,63,.07);border:1px dashed rgba(215,255,63,.45);border-radius:16px;margin:0 14px;padding:16px;text-align:center;color:#C9D2CE;font-size:13px;line-height:1.8}
@@ -13114,8 +13118,9 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function L(a, b) { return lang() === 'en' ? b : a; }
   function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
 
-  var MUS = [['Chest', 'صدر', 'Chest'], ['Back', 'ظهر', 'Back'], ['Legs', 'رجل', 'Legs'],
-             ['Shoulders', 'كتف', 'Shoulders'], ['Arms', 'سواعد', 'Arms'], ['Core', 'كور', 'Core']];
+  var MUS = [['Chest', 'صدر', 'Chest'], ['Back', 'ضهر', 'Back'], ['Legs', 'رجل', 'Legs'],
+             ['Shoulders', 'كتف', 'Shoulders'], ['Forearms', 'سواعد', 'Forearms'],
+             ['Biceps', 'باي', 'Biceps'], ['Triceps', 'تراي', 'Triceps'], ['Core', 'كور', 'Core']];
 
   function muscle(n) {
     var s = String(n).toLowerCase();
@@ -13221,180 +13226,6 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
    "Smith Machine Shrug"
   ]
  },
- "Shoulders": {
-  "Barbell": [
-   "Overhead Press (Standing Barbell Press)",
-   "Seated Barbell Shoulder Press",
-   "Push Press",
-   "Behind-the-Neck Press",
-   "Barbell Front Raise",
-   "Barbell Upright Row",
-   "Barbell Shrug",
-   "Z Press",
-   "Barbell Rear Delt Row"
-  ],
-  "Dumbbell": [
-   "Seated Dumbbell Shoulder Press",
-   "Standing Dumbbell Shoulder Press",
-   "Arnold Press",
-   "Single-Arm Dumbbell Press",
-   "Dumbbell Lateral Raise",
-   "Seated Dumbbell Lateral Raise",
-   "Leaning Single-Arm Lateral Raise",
-   "Dumbbell Front Raise",
-   "Dumbbell Rear Delt Fly (Bent-Over)",
-   "Incline Bench Rear Delt Fly",
-   "Dumbbell Upright Row",
-   "Dumbbell Shrug",
-   "Dumbbell Scaption (Y Raise)",
-   "Lying Side Lateral Raise",
-   "Dumbbell Cuban Press"
-  ],
-  "Cable": [
-   "Cable Lateral Raise",
-   "Single-Arm Cable Lateral Raise",
-   "Cable Front Raise",
-   "Cable Rear Delt Fly",
-   "Reverse Cable Crossover",
-   "Cable Face Pull",
-   "Cable Upright Row",
-   "Cable Shoulder Press",
-   "Cable External Rotation",
-   "Cable Internal Rotation",
-   "Cable Y Raise"
-  ],
-  "Machine": [
-   "Machine Shoulder Press",
-   "Hammer Strength Shoulder Press",
-   "Smith Machine Shoulder Press",
-   "Smith Machine Upright Row",
-   "Machine Lateral Raise",
-   "Reverse Pec Deck (Rear Delt Machine)",
-   "Machine Reverse Fly",
-   "Machine Shrug"
-  ]
- },
- "Arms": {
-  "Barbell": [
-   "Barbell Curl",
-   "EZ-Bar Curl",
-   "Wide-Grip Barbell Curl",
-   "Close-Grip Barbell Curl",
-   "EZ-Bar Preacher Curl",
-   "Barbell Preacher Curl",
-   "Drag Curl",
-   "Spider Curl (Barbell)",
-   "21s",
-   "Close-Grip Bench Press",
-   "Skull Crusher (EZ Bar)",
-   "Barbell Skull Crusher",
-   "Barbell Overhead Triceps Extension",
-   "JM Press",
-   "Decline Skull Crusher",
-   "Barbell Floor Press (Close Grip)",
-   "Tate Press"
-  ],
-  "Dumbbell": [
-   "Dumbbell Curl (Standing)",
-   "Seated Dumbbell Curl",
-   "Alternating Dumbbell Curl",
-   "Cross-Body Hammer Curl",
-   "Incline Dumbbell Curl",
-   "Concentration Curl",
-   "Dumbbell Preacher Curl",
-   "Zottman Curl",
-   "Spider Curl (Dumbbell)",
-   "Dumbbell Drag Curl",
-   "Reverse Dumbbell Curl",
-   "Lying Dumbbell Curl",
-   "Waiter Curl",
-   "Dumbbell Overhead Triceps Extension",
-   "Single-Arm Overhead Dumbbell Extension",
-   "Dumbbell Skull Crusher",
-   "Dumbbell Kickback",
-   "Dumbbell Tate Press",
-   "Lying Dumbbell Triceps Extension",
-   "Close-Grip Dumbbell Press",
-   "Dumbbell Floor Press (Neutral Grip)",
-   "Incline Dumbbell Skull Crusher"
-  ],
-  "Cable": [
-   "Cable Curl (Straight Bar)",
-   "Cable Curl (EZ Bar)",
-   "Single-Arm Cable Curl",
-   "Cable Rope Hammer Curl",
-   "High Cable Curl (Double Biceps)",
-   "Overhead Cable Curl",
-   "Cable Preacher Curl",
-   "Lying Cable Curl",
-   "Reverse Cable Curl",
-   "Bayesian Curl (Cable Curl Behind Body)",
-   "Triceps Pushdown (Straight Bar)",
-   "Triceps Rope Pushdown",
-   "V-Bar Pushdown",
-   "Reverse-Grip Pushdown",
-   "Single-Arm Cable Pushdown",
-   "Single-Arm Reverse-Grip Pushdown",
-   "Overhead Cable Triceps Extension (Rope)",
-   "Single-Arm Overhead Cable Extension",
-   "Cable Skull Crusher",
-   "Cable Kickback",
-   "Cable Crossover Pushdown"
-  ],
-  "Machine": [
-   "Machine Preacher Curl",
-   "Machine Bicep Curl",
-   "Hammer Strength Curl",
-   "Assisted Chin-Up Machine",
-   "Machine Triceps Extension",
-   "Machine Triceps Dip",
-   "Seated Dip Machine",
-   "Smith Machine Close-Grip Bench Press"
-  ],
-  "Forearms": [
-   "Wrist Curl (Barbell)",
-   "Reverse Wrist Curl",
-   "Dumbbell Wrist Curl",
-   "Reverse Barbell Curl",
-   "Hammer Curl",
-   "Farmer's Walk",
-   "Plate Pinch",
-   "Dead Hang",
-   "Behind-the-Back Wrist Curl",
-   "Wrist Roller"
-  ]
- },
- "Core": {
-  "Bodyweight": [
-   "Crunch",
-   "Sit-Up",
-   "Plank",
-   "Side Plank",
-   "Bicycle Crunch",
-   "Reverse Crunch",
-   "Russian Twist",
-   "Mountain Climber",
-   "Leg Raise",
-   "Hanging Leg Raise",
-   "Hanging Knee Raise",
-   "V-Up",
-   "Flutter Kicks",
-   "Dead Bug",
-   "Bird Dog",
-   "Hollow Body Hold",
-   "Ab Wheel Rollout"
-  ],
-  "Cable": [
-   "Cable Crunch (Kneeling)",
-   "Cable Woodchopper",
-   "Pallof Press"
-  ],
-  "Machine": [
-   "Ab Crunch Machine",
-   "Captain's Chair Leg Raise",
-   "Rotary Torso Machine"
-  ]
- },
  "Legs": {
   "Barbell": [
    "Barbell Back Squat",
@@ -13462,6 +13293,192 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
    "Donkey Calf Raise",
    "Single-Leg Calf Raise"
   ]
+ },
+ "Shoulders": {
+  "Barbell": [
+   "Overhead Press (Standing Barbell Press)",
+   "Seated Barbell Shoulder Press",
+   "Push Press",
+   "Behind-the-Neck Press",
+   "Barbell Front Raise",
+   "Barbell Upright Row",
+   "Barbell Shrug",
+   "Z Press",
+   "Barbell Rear Delt Row"
+  ],
+  "Dumbbell": [
+   "Seated Dumbbell Shoulder Press",
+   "Standing Dumbbell Shoulder Press",
+   "Arnold Press",
+   "Single-Arm Dumbbell Press",
+   "Dumbbell Lateral Raise",
+   "Seated Dumbbell Lateral Raise",
+   "Leaning Single-Arm Lateral Raise",
+   "Dumbbell Front Raise",
+   "Dumbbell Rear Delt Fly (Bent-Over)",
+   "Incline Bench Rear Delt Fly",
+   "Dumbbell Upright Row",
+   "Dumbbell Shrug",
+   "Dumbbell Scaption (Y Raise)",
+   "Lying Side Lateral Raise",
+   "Dumbbell Cuban Press"
+  ],
+  "Cable": [
+   "Cable Lateral Raise",
+   "Single-Arm Cable Lateral Raise",
+   "Cable Front Raise",
+   "Cable Rear Delt Fly",
+   "Reverse Cable Crossover",
+   "Cable Face Pull",
+   "Cable Upright Row",
+   "Cable Shoulder Press",
+   "Cable External Rotation",
+   "Cable Internal Rotation",
+   "Cable Y Raise"
+  ],
+  "Machine": [
+   "Machine Shoulder Press",
+   "Hammer Strength Shoulder Press",
+   "Smith Machine Shoulder Press",
+   "Smith Machine Upright Row",
+   "Machine Lateral Raise",
+   "Reverse Pec Deck (Rear Delt Machine)",
+   "Machine Reverse Fly",
+   "Machine Shrug"
+  ]
+ },
+ "Forearms": {
+  "All": [
+   "Wrist Curl (Barbell)",
+   "Reverse Wrist Curl",
+   "Dumbbell Wrist Curl",
+   "Reverse Barbell Curl",
+   "Hammer Curl",
+   "Farmer's Walk",
+   "Plate Pinch",
+   "Dead Hang",
+   "Behind-the-Back Wrist Curl",
+   "Wrist Roller"
+  ]
+ },
+ "Biceps": {
+  "Barbell": [
+   "Barbell Curl",
+   "EZ-Bar Curl",
+   "Wide-Grip Barbell Curl",
+   "Close-Grip Barbell Curl",
+   "EZ-Bar Preacher Curl",
+   "Barbell Preacher Curl",
+   "Drag Curl",
+   "Spider Curl (Barbell)",
+   "21s"
+  ],
+  "Dumbbell": [
+   "Dumbbell Curl (Standing)",
+   "Seated Dumbbell Curl",
+   "Alternating Dumbbell Curl",
+   "Cross-Body Hammer Curl",
+   "Incline Dumbbell Curl",
+   "Concentration Curl",
+   "Dumbbell Preacher Curl",
+   "Zottman Curl",
+   "Spider Curl (Dumbbell)",
+   "Dumbbell Drag Curl",
+   "Reverse Dumbbell Curl",
+   "Lying Dumbbell Curl",
+   "Waiter Curl"
+  ],
+  "Cable": [
+   "Cable Curl (Straight Bar)",
+   "Cable Curl (EZ Bar)",
+   "Single-Arm Cable Curl",
+   "Cable Rope Hammer Curl",
+   "High Cable Curl (Double Biceps)",
+   "Overhead Cable Curl",
+   "Cable Preacher Curl",
+   "Lying Cable Curl",
+   "Reverse Cable Curl",
+   "Bayesian Curl (Cable Curl Behind Body)"
+  ],
+  "Machine": [
+   "Machine Preacher Curl",
+   "Machine Bicep Curl",
+   "Hammer Strength Curl",
+   "Assisted Chin-Up Machine"
+  ]
+ },
+ "Triceps": {
+  "Barbell": [
+   "Close-Grip Bench Press",
+   "Skull Crusher (EZ Bar)",
+   "Barbell Skull Crusher",
+   "Barbell Overhead Triceps Extension",
+   "JM Press",
+   "Decline Skull Crusher",
+   "Barbell Floor Press (Close Grip)",
+   "Tate Press"
+  ],
+  "Dumbbell": [
+   "Dumbbell Overhead Triceps Extension",
+   "Single-Arm Overhead Dumbbell Extension",
+   "Dumbbell Skull Crusher",
+   "Dumbbell Kickback",
+   "Dumbbell Tate Press",
+   "Lying Dumbbell Triceps Extension",
+   "Close-Grip Dumbbell Press",
+   "Dumbbell Floor Press (Neutral Grip)",
+   "Incline Dumbbell Skull Crusher"
+  ],
+  "Cable": [
+   "Triceps Pushdown (Straight Bar)",
+   "Triceps Rope Pushdown",
+   "V-Bar Pushdown",
+   "Reverse-Grip Pushdown",
+   "Single-Arm Cable Pushdown",
+   "Single-Arm Reverse-Grip Pushdown",
+   "Overhead Cable Triceps Extension (Rope)",
+   "Single-Arm Overhead Cable Extension",
+   "Cable Skull Crusher",
+   "Cable Kickback",
+   "Cable Crossover Pushdown"
+  ],
+  "Machine": [
+   "Machine Triceps Extension",
+   "Machine Triceps Dip",
+   "Seated Dip Machine",
+   "Smith Machine Close-Grip Bench Press"
+  ]
+ },
+ "Core": {
+  "Bodyweight": [
+   "Crunch",
+   "Sit-Up",
+   "Plank",
+   "Side Plank",
+   "Bicycle Crunch",
+   "Reverse Crunch",
+   "Russian Twist",
+   "Mountain Climber",
+   "Leg Raise",
+   "Hanging Leg Raise",
+   "Hanging Knee Raise",
+   "V-Up",
+   "Flutter Kicks",
+   "Dead Bug",
+   "Bird Dog",
+   "Hollow Body Hold",
+   "Ab Wheel Rollout"
+  ],
+  "Cable": [
+   "Cable Crunch (Kneeling)",
+   "Cable Woodchopper",
+   "Pallof Press"
+  ],
+  "Machine": [
+   "Ab Crunch Machine",
+   "Captain's Chair Leg Raise",
+   "Rotary Torso Machine"
+  ]
  }
 };
 
@@ -13485,7 +13502,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function fresh() {
     return {
       mode: 'home', sheet: false, day: 0,
-      wiz: { name: '', client: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], names: [] },
+      wiz: { name: '', abbr: '', client: '', days: 3, mus: [['Chest'], ['Back'], ['Legs']], names: [], err: '' },
       plan: null
     };
   }
@@ -13526,8 +13543,8 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     h += '<div class="mk-sub" style="padding-top:14px">' + L('جداولي', 'My plans') + '</div>';
     if (!p.length) h += '<div class="mk-empty">' + L('مفيش جداول محفوظة لسه.', 'No saved plans yet.') + '</div>';
     for (i = 0; i < p.length; i++) {
-      h += '<div class="mk-plan"><div class="tx"><b>' + esc(p[i].name) + '</b><span>' + p[i].days.length +
-        L(' يوم', ' days') + ' · ' + count(p[i]) + L(' تمرين', ' exercises') + '</span></div>' +
+      h += '<div class="mk-plan"><div class="tx"><b>' + esc(p[i].name) + (p[i].abbr ? ' <span class="mk-abbr">' + esc(p[i].abbr) + '</span>' : '') + '</b><span>' + p[i].days.length +
+        L(' يوم', p[i].days.length === 1 ? ' day' : ' days') + ' · ' + count(p[i]) + L(' تمرين', count(p[i]) === 1 ? ' exercise' : ' exercises') + '</span></div>' +
         '<button class="del" data-act="del" data-i="' + i + '" aria-label="del">&#10005;</button></div>';
     }
     return h;
@@ -13539,16 +13556,19 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var w = cur.wiz, h, i, j;
     h = '<div class="mk-hd"><button class="mk-back" data-act="home">&#8250; ' + L('رجوع', 'Back') + '</button>' +
       '<h2 style="font-size:16px">' + L('أسئلة سريعة', 'Quick setup') + '</h2></div>' +
-      (cur.client ? '<div class="mk-q"><label>' + L('اسم العميل', 'Client name') + '</label>' +
-        '<input class="mk-in" id="mk-client" type="text" value="' + esc(w.client || '') + '" placeholder="' + L('اسم العميل', 'Client name') + '"></div>' : '') +
+      (cur.client ? '<div class="mk-q"><label>' + L('الاسم الثلاثي للعميل', 'Client full name') + '</label>' +
+        '<input class="mk-in" id="mk-client" type="text" value="' + esc(w.client || '') + '" placeholder="' + L('الاسم الثلاثي', 'Full three-part name') + '"></div>' : '') +
       '<div class="mk-q"><label>' + L('اسم الجدول', 'Plan name') + '</label>' +
       '<input class="mk-in" id="mk-name" type="text" value="' + esc(w.name) + '" placeholder="' + L('جدولي', 'My plan') + '"></div>' +
+      '<div class="mk-q"><label>' + L('الاسم المختصر', 'Short name') + '</label>' +
+      '<input class="mk-in" id="mk-abbr" type="text" value="' + esc(w.abbr || '') + '" placeholder="' + L('مثال: PPL أو PPL R TL', 'e.g. PPL or PPL R TL') + '"></div>' +
       '<div class="mk-q"><label>' + L('كم يوم في الأسبوع؟', 'How many days a week?') + '</label><div class="mk-opts">';
     for (i = 2; i <= 6; i++) h += '<button data-act="days" data-v="' + i + '"' + (w.days === i ? ' class="on"' : '') + '>' + i + '</button>';
     h += '</div></div>';
     for (i = 0; i < w.days; i++) {
       h += '<div class="mk-q"><label>' + L('اليوم ', 'Day ') + (i + 1) + '</label>' +
         '<input class="mk-in mk-dayname" data-d="' + i + '" type="text" value="' + esc(w.names[i] || '') + '" placeholder="' + L('اسم اليوم', 'Day name') + '">' +
+        '<div class="mk-hintline">' + L('اختار العضلات الموجودة في اليوم', 'Pick the muscles trained that day') + '</div>' +
         '<div class="mk-opts" style="margin-top:8px">';
       for (j = 0; j < MUS.length; j++) {
         var on = w.mus[i].indexOf(MUS[j][0]) >= 0;
@@ -13556,8 +13576,27 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       }
       h += '</div></div>';
     }
+    if (w.err) h += '<div class="mk-err">' + esc(w.err) + '</div>';
     h += '<button class="mk-save" data-act="build">' + L('اعمل الجدول', 'Build the plan') + '</button>';
     return h;
+  }
+
+  function validate() {
+    var w = cur.wiz, i, msg = '', id = '';
+    if (cur.client && !String(w.client || '').trim()) { msg = L('اكتب الاسم الثلاثي للعميل', 'Enter the client full name'); id = 'mk-client'; }
+    else if (!String(w.name || '').trim()) { msg = L('اكتب اسم الجدول', 'Enter the plan name'); id = 'mk-name'; }
+    else {
+      for (i = 0; i < w.days; i++) {
+        if (!w.mus[i] || !w.mus[i].length) { msg = L('اختار عضلة لكل يوم', 'Pick a muscle for every day'); break; }
+      }
+    }
+    if (!msg) { w.err = ''; return true; }
+    w.err = msg;
+    render();
+    var el = document.getElementById(id);
+    if (el) { el.classList.add('mk-bad'); try { el.scrollIntoView({ block: 'center' }); el.focus(); } catch (e) {} }
+    else { var d = document.querySelector('.mk-dayh, .mk-q'); }
+    return false;
   }
 
   function gen() {
@@ -13565,7 +13604,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     for (i = 0; i < w.days; i++) {
       days.push({ label: (w.names[i] || (L('اليوم ', 'Day ') + (i + 1))), mus: w.mus[i].slice(), items: [] });
     }
-    cur.plan = { name: (w.name || L('جدولي', 'My plan')), client: w.client || '', days: days };
+    cur.plan = { name: (w.name || L('جدولي', 'My plan')), abbr: (w.abbr || ''), client: w.client || '', days: days };
     cur.mode = 'edit';
   }
 
@@ -13581,6 +13620,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
           '<button class="mk-add on" data-act="edititem" data-d="' + i + '" data-i="' + j + '">&#9998;</button></div>';
       }
     }
+    if (p.err) h += '<div class="mk-err">' + esc(p.err) + '</div>';
     h += '<button class="mk-save" data-act="save">' + L('حفظ الجدول', 'Save plan') + '</button>';
     return h;
   }
@@ -13602,7 +13642,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var lastEq = null;
     for (j = 0; j < rows.length; j++) {
       var key = (q ? rows[j].m + ' · ' : '') + rows[j].e;
-      if (key !== lastEq) { lastEq = key; h += '<div class="mk-eq">' + esc(key) + '</div>'; }
+      if (key !== lastEq) { lastEq = key; if (rows[j].e !== 'All') h += '<div class="mk-eq">' + esc(key) + '</div>'; }
       on = false;
       var items = cur.plan.days[cur.day].items;
       for (k = 0; k < items.length; k++) if (items[k].n === rows[j].n) on = true;
@@ -13674,6 +13714,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       return;
     }
     if (t.id === 'mk-name') cur.wiz.name = t.value;
+    else if (t.id === 'mk-abbr') cur.wiz.abbr = t.value;
     else if (t.id === 'mk-client') cur.wiz.client = t.value;
     else if (t.getAttribute('data-d') !== null && t.className.indexOf('mk-dayname') >= 0) cur.wiz.names[parseInt(t.getAttribute('data-d'), 10)] = t.value;
   }
@@ -13696,7 +13737,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     }
     else if (act === 'lv') { cur.wiz.lv = v; }
     else if (act === 'per') { cur.wiz.per = parseInt(v, 10); }
-    else if (act === 'build') { gen(); }
+    else if (act === 'build') { if (!validate()) return; gen(); }
     else if (act === 'back') { cur.mode = 'edit'; }
     else if (act === 'addlib') { cur.day = d; cur.m = 'Chest'; cur.q = ''; cur.mode = 'lib'; }
     else if (act === 'mus2') { cur.m = m; }
@@ -13719,8 +13760,11 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     else if (act === 's+' || act === 's-') { cur.sel.s = Math.max(1, Math.min(12, cur.sel.s + (act === 's+' ? 1 : -1))); }
     else if (act === 'r+' || act === 'r-') { cur.sel.r = Math.max(1, Math.min(40, cur.sel.r + (act === 'r+' ? 1 : -1))); }
     else if (act === 'save') {
+      var total = 0, zz;
+      for (zz = 0; zz < cur.plan.days.length; zz++) total += cur.plan.days[zz].items.length;
+      if (!total) { cur.plan.err = L('ضيف تمرين واحد على الأقل قبل الحفظ', 'Add at least one exercise before saving'); render(); return; }
       var p = plans();
-      p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, days: cur.plan.days, at: new Date().toISOString() });
+      p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, abbr: cur.plan.abbr || '', days: cur.plan.days, at: new Date().toISOString() });
       savePlans(p);
       cur.mode = 'home'; cur.plan = null;
       render();
