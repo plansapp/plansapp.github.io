@@ -14208,6 +14208,13 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     catch (e) { return []; }
   }
   function userKey() {
+    /* the app keeps the session per profile: ask it, not localStorage */
+    try {
+      if (window.__ACC && typeof window.__ACC.session === 'function') {
+        var s0 = window.__ACC.session();
+        if (s0 && s0.user_id) return 'u:' + s0.user_id;
+      }
+    } catch (e) {}
     try {
       var s = JSON.parse(localStorage.getItem('yasin-acct-v1') || 'null');
       if (s && s.user_id) return 'u:' + s.user_id;
