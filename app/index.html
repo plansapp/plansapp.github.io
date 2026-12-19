@@ -1,6 +1,9 @@
 <!doctype html>
 <html lang="en">
 <head>
+<meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate">
+<meta http-equiv="Pragma" content="no-cache">
+<meta http-equiv="Expires" content="0">
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <meta name="theme-color" content="#0A0C0D">
@@ -6915,8 +6918,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = 119;
-window.__VNAME = '1.52.15';
+window.__VCODE = 132;
+window.__VNAME = '1.52.28';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -6971,6 +6974,7 @@ window.__VNAME = '1.52.15';
 
   /* on-demand check for the dashboard button */
   window.__CHECKUPDATE = function (done) {
+    if (!inApp()) { done({ available: false }); return; }
     var cur = parseInt(window.__VCODE, 10) || 0;
     if (!window.fetch) { done({ available: false, offline: true }); return; }
     fetch(URL + '?t=' + Date.now(), { cache: 'no-store' })
@@ -6986,7 +6990,10 @@ window.__VNAME = '1.52.15';
   /* exposed so the notice can be shown on demand (dashboard, tests) */
   window.__UPD_SHOW = show;
 
-  function boot() { wire(); window.setTimeout(check, 1200); }
+  /* the update prompt belongs to the Android app only: the web build always
+     loads the newest file from the site, so it must never ask to update */
+  function inApp() { try { return !!window.YasinApp || location.protocol === 'file:'; } catch (e) { return false; } }
+  function boot() { if (!inApp()) { var u = byId('upd'); if (u) u.hidden = true; return; } wire(); window.setTimeout(check, 1200); }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, false);
   } else { boot(); }
@@ -13710,7 +13717,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     rpc('coach_plan_code_check', { p_entered: code }).then(function (ok) {
       cur.busy = false;
       var good = (ok === true || String(ok) === 'true');
-      if (good) { cur.gate = code; cur.gated = true; cur.sheet = false; cur.gateErr = ''; }
+      if (good) { cur.gate = code; cur.gated = true; cur.sheet = false; cur.gateErr = ''; if (cur.pendingAct) { cur.client = (cur.pendingAct === 'coach'); cur.mode = 'wiz'; cur.pendingAct = null; } }
       else { cur.gateErr = L('الكود غلط أو قديم — الكود بيجي من الكوتش', 'Wrong or old code - the code comes from the coach'); }
       render();
     }).catch(function () {
@@ -13949,7 +13956,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function onInput(e) {
     var t = e.target;
     if (!t || !t.id && !t.getAttribute) return;
-    if (t.id === 'mk-code') { cur.codeVal = t.value; return; }
+    if (t.id === 'mk-code') { cur.gate = t.value; cur.codeVal = t.value; return; }
     if (t.id === 'mk-newcode') { cur.setVal = t.value; return; }
     if (t.id === 'mk-q') {
       var was = (cur.q || '') !== '', now = t.value !== '';
@@ -13972,8 +13979,12 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var act = t.getAttribute('data-act'), i = parseInt(t.getAttribute('data-i'), 10),
         d = parseInt(t.getAttribute('data-d'), 10), v = t.getAttribute('data-v'), m = t.getAttribute('data-m');
 
-    if (act === 'self') { cur.client = false; cur.mode = 'wiz'; }
-    else if (act === 'coach') { cur.client = true; cur.mode = 'wiz'; }
+    if (act === 'self' || act === 'coach') {
+      /* the coach-code gate sits in front of both choices, not just the tab:
+         tapping «جدول لعميل» must never slip past it for a non-owner */
+      if (!isOwner() && !cur.gated) { cur.pendingAct = act; cur.mode = 'home'; cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
+      cur.client = (act === 'coach'); cur.mode = 'wiz';
+    }
     else if (act === 'home') { cur.mode = 'home'; cur.plan = null; cur.sheet = false; }
     else if (act === 'wiz') { cur.mode = 'wiz'; }
     else if (act === 'days') { cur.wiz.days = parseInt(v, 10); fixMus(); }
