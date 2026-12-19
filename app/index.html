@@ -13801,6 +13801,11 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       render();
       try { window.scrollTo(0, 0); } catch (err) {}
     }, false);
+    setInterval(function () {
+      var want = L('إنشاء جدول', 'New plan');
+      if (btn.textContent !== want) { btn.textContent = want; }
+      if (cur) render();
+    }, 900);
     var tabs = document.querySelectorAll('.tabs button'), j;
     for (j = 0; j < tabs.length; j++) {
       if (tabs[j] === btn) continue;
