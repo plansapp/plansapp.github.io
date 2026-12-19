@@ -13141,11 +13141,15 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function wRead(){ try{ var v=JSON.parse(localStorage.getItem(WKEY)||'{}'); return (v&&typeof v==='object')?v:{}; }catch(e){ return {}; } }
   function wSave(v){ try{ localStorage.setItem(WKEY,JSON.stringify(v)); }catch(e){} }
   function wDayKey(title){ return (new Date()).toISOString().slice(0,10)+'|'+title; }
+  /* the warm-up moves show the same animation art as the rest of the app:
+     only a movement we really have art for, otherwise nothing at all */
+  var WMAP={'y raises':'Cable Y Raise','pallof press':'Pallof Press'};
   function wImg(name){
-    var m=(window.__EXIMG||{})[name];
+    var key=String(name||'').toLowerCase();
+    var m=window.__EXMED?window.__EXMED(WMAP[key]||name):null;
     if(!m) return '';
-    if(window.__ASSET) m=window.__ASSET(m);
-    return '<img class="wim" src="'+m+'" alt="" width="28" height="28" loading="lazy">';
+    var src=(window.__ASSET?window.__ASSET(m.p):m.p);
+    return '<img class="wim" src="'+src+'" alt="" width="28" height="28" loading="lazy">';
   }
   function warmHtml(title){
     var st=wRead()[wDayKey(title)]||{}, h='';
