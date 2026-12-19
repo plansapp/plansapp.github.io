@@ -13586,16 +13586,23 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   }
 
   function libScreen() {
-    var h = '<div class="mk-hd"><button class="mk-back" data-act="back">&#8250; ' + L('رجوع', 'Back') + '</button>' +
-      '<h2 style="font-size:16px">' + L('مكتبة التمارين', 'Exercise library') + '</h2></div><div class="mk-chips">', i;
-    for (i = 0; i < MUS.length; i++) {
-      h += '<button data-act="mus2" data-m="' + MUS[i][0] + '"' + (cur.m === MUS[i][0] ? ' class="on"' : '') + '>' + L(MUS[i][1], MUS[i][2]) + '</button>';
+    var q = (cur.q || '').toLowerCase(), h, i, j, on, k;
+    h = '<div class="mk-hd"><button class="mk-back" data-act="back">&#8250; ' + L('رجوع', 'Back') + '</button>' +
+      '<h2 style="font-size:16px">' + L('مكتبة التمارين', 'Exercise library') + '</h2></div>' +
+      '<div class="mk-q"><input class="mk-in" id="mk-q" type="text" value="' + esc(cur.q || '') + '" placeholder="' +
+      L('ابحث عن تمرين', 'Search an exercise') + '"></div>';
+    if (!q) {
+      h += '<div class="mk-chips">';
+      for (i = 0; i < MUS.length; i++) {
+        h += '<button data-act="mus2" data-m="' + MUS[i][0] + '"' + (cur.m === MUS[i][0] ? ' class="on"' : '') + '>' + L(MUS[i][1], MUS[i][2]) + '</button>';
+      }
+      h += '</div>';
     }
-    h += '</div>';
-    var rows = lib.filter(function (x) { return x.m === cur.m; }), j, on, k, lastEq = '';
-    if (!rows.length) h += '<div class="mk-empty">' + L('القايمة دي جاية منك — لسه مبعتهاش.', 'This list comes from you - not sent yet.') + '</div>';
+    var rows = lib.filter(function (x) { return q ? true : x.m === cur.m; });
+    var lastEq = null;
     for (j = 0; j < rows.length; j++) {
-      if (rows[j].e !== lastEq) { lastEq = rows[j].e; h += '<div class="mk-eq">' + esc(lastEq) + '</div>'; }
+      var key = (q ? rows[j].m + ' · ' : '') + rows[j].e;
+      if (key !== lastEq) { lastEq = key; h += '<div class="mk-eq">' + esc(key) + '</div>'; }
       on = false;
       var items = cur.plan.days[cur.day].items;
       for (k = 0; k < items.length; k++) if (items[k].n === rows[j].n) on = true;
@@ -13603,6 +13610,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
         '<button class="mk-add' + (on ? ' on' : '') + '" data-act="add" data-n="' + esc(rows[j].n) +
         '">' + (on ? '&#10003;' : '+') + '</button></div>';
     }
+    if (!rows.length) h += '<div class="mk-empty">' + (q ? L('مفيش تمرين بالاسم ده.', 'No exercise with that name.') : L('القايمة دي جاية منك — لسه مبعتهاش.', 'This list comes from you - not sent yet.')) + '</div>';
     return h;
   }
 
@@ -13624,6 +13632,24 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
         'The coach builder and its server-generated code arrive in the next version.') + '</div>';
   }
 
+  function filterRows(q) {
+    var v = view(); if (!v) return;
+    q = (q || '').toLowerCase();
+    var rows = v.querySelectorAll('.mk-row'), i, eq = v.querySelectorAll('.mk-eq'), j;
+    for (i = 0; i < rows.length; i++) {
+      var nm = (rows[i].textContent || '').toLowerCase();
+      rows[i].style.display = (q && nm.indexOf(q) < 0) ? 'none' : '';
+    }
+    for (j = 0; j < eq.length; j++) {
+      var n = eq[j].nextElementSibling, any = false;
+      while (n && !n.classList.contains('mk-eq')) {
+        if (n.classList.contains('mk-row') && n.style.display !== 'none') { any = true; break; }
+        n = n.nextElementSibling;
+      }
+      eq[j].style.display = any ? '' : 'none';
+    }
+  }
+
   function render() {
     var v = view();
     if (!v) return;
@@ -13640,6 +13666,13 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function onInput(e) {
     var t = e.target;
     if (!t || !t.id && !t.getAttribute) return;
+    if (t.id === 'mk-q') {
+      var was = (cur.q || '') !== '', now = t.value !== '';
+      cur.q = t.value;
+      if (was !== now) { render(); var q2 = document.getElementById('mk-q'); if (q2) { q2.focus(); q2.value = cur.q; try { q2.setSelectionRange(q2.value.length, q2.value.length); } catch (err) {} } filterRows(cur.q); }
+      else filterRows(cur.q);
+      return;
+    }
     if (t.id === 'mk-name') cur.wiz.name = t.value;
     else if (t.id === 'mk-client') cur.wiz.client = t.value;
     else if (t.getAttribute('data-d') !== null && t.className.indexOf('mk-dayname') >= 0) cur.wiz.names[parseInt(t.getAttribute('data-d'), 10)] = t.value;
@@ -13665,7 +13698,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     else if (act === 'per') { cur.wiz.per = parseInt(v, 10); }
     else if (act === 'build') { gen(); }
     else if (act === 'back') { cur.mode = 'edit'; }
-    else if (act === 'addlib') { cur.day = d; cur.m = 'Chest'; cur.mode = 'lib'; }
+    else if (act === 'addlib') { cur.day = d; cur.m = 'Chest'; cur.q = ''; cur.mode = 'lib'; }
     else if (act === 'mus2') { cur.m = m; }
     else if (act === 'add') {
       var items = cur.plan.days[cur.day].items, found = -1, k;
