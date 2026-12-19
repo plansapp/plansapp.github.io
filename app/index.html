@@ -529,6 +529,10 @@ html[dir="rtl"] .skchip{margin:2px 14px 12px}
 .tcard{margin:0 12px 14px;background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:20px;
   padding:12px 13px 6px}
 .tcard .th{font-size:11.5px;font-weight:800;color:#8A9691;letter-spacing:.02em;margin:0 2px 6px}
+.tbig{display:flex;align-items:center;justify-content:center;gap:8px;width:100%;box-sizing:border-box;
+  margin:0 0 10px;padding:14px 12px;border:0;border-radius:14px;background:#D7FF3F;color:#0A0C0D;
+  font-weight:800;font-size:14px;letter-spacing:.01em}
+.tbig:active{opacity:.86}
 .trow{display:flex;align-items:center;gap:11px;width:100%;background:transparent;border:0;
   border-top:1px solid rgba(255,255,255,.06);padding:11px 2px;font-family:inherit;text-align:start;color:#F2F5F3}
 .trow:first-of-type{border-top:0}
@@ -1808,7 +1812,14 @@ body.vid-lock{overflow:hidden}
 .warmb{background:#12171A;border:1px solid rgba(215,255,63,.28);border-radius:16px;padding:11px 11px 10px}
 .warmb h4{margin:0 0 8px;font-size:11.5px;font-weight:800;color:#D7FF3F;display:flex;align-items:center;gap:7px}
 .warmb h4 em{font-style:normal;font-family:'Barlow Condensed',sans-serif;font-size:10.5px;color:#6E7975;letter-spacing:.04em}
-.wgrid{display:grid;grid-template-columns:1fr 1fr;gap:7px}
+.warmb .whd{display:flex;align-items:center;gap:8px;width:100%;background:none;border:0;padding:0;
+  margin:0;cursor:pointer;text-align:start;font:inherit;color:inherit}
+.warmb .whd h4{margin:0}
+.warmb .whd .wchev{margin-inline-start:auto;flex:none;color:#6E7975;transition:transform .18s ease}
+.warmb.open .whd .wchev{transform:rotate(180deg)}
+.warmb .wgrid{display:none}
+.warmb.open .wgrid{display:grid}
+.wgrid{grid-template-columns:1fr 1fr;gap:7px}
 .wcell{display:flex;align-items:center;gap:8px;background:#0E1315;border:1px solid rgba(255,255,255,.09);
   border-radius:12px;padding:8px 9px;text-align:start;font-family:inherit;color:#E8EFEA;min-height:46px}
 .wcell:active{opacity:.85}
@@ -12773,12 +12784,12 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
 (function () {
   var WK = 'yasin-water-v1', WG = 'yasin-water-goal-v1';
   var D = {
-    en: { h: 'Today', rest: 'Rest day', exs: 'exercises', ex1: 'exercise', start: 'Start',
+    en: { h: 'Today', rest: 'Rest day', exs: 'exercises', ex1: 'exercise', start: 'Start', startToday: 'Start today\u2019s workout',
           left: 'left of', meals: '{a} of {b} meals', nodiet: 'Set up your diet',
           water: 'Water', glass: 'glasses', nowater: 'not logged yet', done: 'done',
           tagtoday: 'Today', wkh: 'Today\u2019s workout',
           lockh: 'Your plan is locked', locksub: 'Unlock it with a code or pay on WhatsApp', lockgo: 'Open' },
-    ar: { h: 'النهاردة', rest: 'يوم راحة', exs: 'تمرين', ex1: 'تمرين', start: 'ابدأ',
+    ar: { h: 'النهاردة', rest: 'يوم راحة', exs: 'تمرين', ex1: 'تمرين', start: 'ابدأ', startToday: 'ابدأ تمرين النهاردة',
           left: 'فاضل من', meals: '{a} من {b} وجبات', nodiet: 'ظبط الدايت',
           water: 'المية', glass: 'كوب', nowater: 'لسه مسجلتش', done: 'خلصت',
           tagtoday: 'النهاردة', wkh: 'تمرين النهاردة',
@@ -12863,7 +12874,13 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     h += row('d', T('water') + ' <bdi dir="ltr">' + wt.cups + '/' + wt.goal + '</bdi>',
       wt.cups ? T('glass') : T('nowater'), right);
 
-    var html = '<div class="th">' + T('h') + '</div>' + h;
+    var big = '';
+    if (w && !w.rest && !w.locked) {
+      big = '<button type="button" class="tbig" data-tgo="w">' +
+        '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
+        '<span>' + T('startToday') + '</span></button>';
+    }
+    var html = '<div class="th">' + T('h') + '</div>' + big + h;
     if (box.getAttribute('data-h') !== html) { box.innerHTML = html; box.setAttribute('data-h', html); }
     try { renderCard(); } catch (e) {}
   }
@@ -13151,6 +13168,11 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var src=(window.__ASSET?window.__ASSET(m.p):m.p);
     return '<img class="wim" src="'+src+'" alt="" width="28" height="28" loading="lazy">';
   }
+  /* the warm-up starts folded: one slim row, «تسخين ٥», that opens on tap */
+  var WOPEN='yasin-warm-open-v1';
+  function wOpenRead(){ try{ var v=JSON.parse(localStorage.getItem(WOPEN)||'{}'); return (v&&typeof v==='object')?v:{}; }catch(e){ return {}; } }
+  function wIsOpen(title){ return !!wOpenRead()[title]; }
+  function wSetOpen(title,on){ var v=wOpenRead(); if(on) v[title]=1; else delete v[title]; try{ localStorage.setItem(WOPEN,JSON.stringify(v)); }catch(e){} }
   function warmHtml(title){
     var st=wRead()[wDayKey(title)]||{}, h='';
     for(var i=0;i<WARM.length;i++){
@@ -13158,9 +13180,18 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
          '<span class="wtk"></span><span class="wtx"><b>'+WARM[i][0]+'</b><span class="wrp">'+WARM[i][1]+'</span></span>'+
          wImg(WARM[i][0])+'</button>';
     }
-    return '<div class="warmb"><h4>'+esc(T('warm')||'\u062a\u0633\u062e\u064a\u0646')+'<em>5</em></h4><div class="wgrid">'+h+'</div></div>';
+    return '<div class="warmb'+(wIsOpen(title)?' open':'')+'"><button type="button" class="whd" data-wtoggle="1">'+
+      '<h4>'+esc(T('warm')||'\u062a\u0633\u062e\u064a\u0646')+'<em>5</em></h4>'+
+      '<svg class="wchev" viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="2">'+
+      '<path d="M6 9l6 6 6-6"/></svg></button><div class="wgrid">'+h+'</div></div>';
   }
   function wWire(li,title){
+    var hd=li.querySelector('.whd'), box=li.querySelector('.warmb');
+    if(hd&&box) hd.addEventListener('click',function(){
+      var on=!box.classList.contains('open');
+      if(on) box.classList.add('open'); else box.classList.remove('open');
+      wSetOpen(title,on);
+    },false);
     var cells=li.querySelectorAll('.wcell');
     for(var i=0;i<cells.length;i++) cells[i].addEventListener('click',function(){
       var k=this.getAttribute('data-wk'), st=wRead(), dk=wDayKey(title);
