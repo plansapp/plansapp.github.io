@@ -1952,6 +1952,12 @@ body.vid-lock{overflow:hidden}
 <span class="clab" data-i18n="code.program">كود البرنامج</span>
 <div class="crow"><input class="cin" id="pl-codein" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" id="pl-codego">تأكيد</button></div>
 </div>
+
+<div class="cblock cblock-plan" id="pl-cpblock">
+<span class="clab" id="pl-cplab">كود جدول المدرب</span>
+<div class="crow"><input class="cin" id="pl-cpin" type="text" autocomplete="off" dir="ltr" maxlength="14" placeholder="CP-XXX-XXX"><button type="button" class="cgo" id="pl-cpgo">تأكيد</button></div>
+<p class="cerr" id="pl-cperr" hidden></p>
+</div>
 <a class="pay" id="pl-pay" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a>
 <p class="codeerr" id="pl-err" hidden>الكود غلط، جرب تاني</p>
 </div>
@@ -14019,12 +14025,11 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var act = t.getAttribute('data-act'), i = parseInt(t.getAttribute('data-i'), 10),
         d = parseInt(t.getAttribute('data-d'), 10), v = t.getAttribute('data-v'), m = t.getAttribute('data-m');
 
-    if (act === 'self') { cur.client = false; cur.mode = 'wiz'; }
-    else if (act === 'coach') {
-      /* only a client plan needs the coach code: «جدول لنفسي» is the app's
-         basic feature and stays open for every account */
-      if (!isOwner() && !cur.gated) { cur.pendingAct = 'coach'; cur.mode = 'home'; cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
-      cur.client = true; cur.mode = 'wiz';
+    if (act === 'self' || act === 'coach') {
+      /* the coach-code gate sits in front of both choices, not just the tab:
+         tapping «جدول لعميل» must never slip past it for a non-owner */
+      if (!isOwner() && !cur.gated) { cur.pendingAct = act; cur.mode = 'home'; cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
+      cur.client = (act === 'coach'); cur.mode = 'wiz';
     }
     else if (act === 'home') { cur.mode = 'home'; cur.plan = null; cur.sheet = false; }
     else if (act === 'wiz') { cur.mode = 'wiz'; }
@@ -14090,8 +14095,8 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       var total = 0, zz;
       for (zz = 0; zz < cur.plan.days.length; zz++) total += cur.plan.days[zz].items.length;
       if (!total) { cur.plan.err = L('ضيف تمرين واحد على الأقل قبل الحفظ', 'Add at least one exercise before saving'); render(); return; }
-      if (cur.client && !isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
-      if (!cur.client || isOwner()) { doSave(); return; }
+      if (!isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
+      if (isOwner()) { doSave(); return; }
       cur.busy = true; render();
       rpc('coach_plan_save', { p_plan: payload(), p_coach: cur.plan.coach || '', p_coach_phone: (window.__MYPHONE || ''), p_entered: cur.gate }).then(function (res) {
         cur.busy = false;
@@ -14140,7 +14145,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       hideOthers();
       var v = view();
       if (v) v.hidden = false;
-      /* the tab itself is open to everyone: only a client plan needs the code */
+      if (!isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; }
       render();
       try { window.scrollTo(0, 0); } catch (err) {}
     }, false);
@@ -14181,6 +14186,138 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     }
   }, true);
   window.__VIDOPEN = open;
+})();
+</script>
+<script id="cp-redeem-151">
+/* A client opens the plan his coach built for him with the CP-XXX-XXX code.
+   The plan lands in the same private-program store the coach codes use, so it
+   shows up under his name, works offline afterwards, and is his alone: the
+   server binds the code to the first account that opens it. */
+(function () {
+  var PRIV = 'yasin-private-v1';
+  var PID = 'pvt-';
+
+  function lang() {
+    var t = document.querySelector('.tabs button');
+    return (t && /[A-Za-z]/.test(t.textContent || '')) ? 'en' : 'ar';
+  }
+  function L(a, b) { return lang() === 'en' ? b : a; }
+  function byId(id) { return document.getElementById(id); }
+  function privList() {
+    try { var v = JSON.parse(localStorage.getItem(PRIV) || '[]'); return (v instanceof Array) ? v : []; }
+    catch (e) { return []; }
+  }
+  function userKey() {
+    try {
+      var s = JSON.parse(localStorage.getItem('yasin-acct-v1') || 'null');
+      if (s && s.user_id) return 'u:' + s.user_id;
+    } catch (e) {}
+    try {
+      var d = localStorage.getItem('yasin-device-v1');
+      if (d) return 'd:' + String(d).replace(/"/g, '');
+    } catch (e) {}
+    return '';
+  }
+  function err(msg) {
+    var e = byId('pl-cperr');
+    if (!e) return;
+    if (!msg) { e.hidden = true; e.textContent = ''; return; }
+    e.hidden = false; e.textContent = msg;
+  }
+
+  /* the coach plan's days become the app's own program days, video included */
+  function toDays(plan) {
+    var d = (plan && plan.days) || [], days = [], i, j, items, ex, it;
+    for (i = 0; i < d.length; i++) {
+      items = d[i].items || []; ex = [];
+      for (j = 0; j < items.length; j++) {
+        it = items[j];
+        ex.push([it.n, String(it.r || ''), String(it.s || ''), '', it.v || '']);
+      }
+      days.push({ n: i + 1, en: d[i].label || ('Day ' + (i + 1)),
+                  mus: (d[i].mus || []).join(' · '), ex: ex });
+    }
+    return days;
+  }
+
+  function redeem() {
+    var inp = byId('pl-cpin'), go = byId('pl-cpgo');
+    var code = String((inp && inp.value) || '').toUpperCase().replace(/\s/g, '');
+    if (!/^CP-[A-Z0-9]{3}-[A-Z0-9]{3}$/.test(code)) {
+      err(L('الكود مش صح — شكله CP-XXX-XXX', 'That code is not right - it looks like CP-XXX-XXX')); return;
+    }
+    var u = userKey();
+    if (!u) { err(L('سجّل حسابك الأول عشان الكود يتحفظ باسمك', 'Sign in first so the code is saved to your account')); return; }
+    err('');
+    if (go) { go.disabled = true; go.textContent = L('بيتحقق…', 'Checking…'); }
+    window.__RPC('coach_plan_get', { p_code: code, p_user: u }).then(function (res) {
+      if (go) { go.disabled = false; go.textContent = L('تأكيد', 'Confirm'); }
+      var o = res;
+      if (typeof o === 'string') { try { o = JSON.parse(o); } catch (e) { o = null; } }
+      if (!o || !o.ok) {
+        var e2 = (o && o.err) || '';
+        if (e2 === 'used') err(L('الكود ده مستخدم على حساب تاني', 'This code is already used on another account'));
+        else if (e2 === 'not_found') err(L('الكود مش موجود', 'That code does not exist'));
+        else err(L('مش قادر أوصل للسيرفر، جرب تاني', 'Cannot reach the server, try again'));
+        return;
+      }
+      var plan = o.plan || {}, days = toDays(plan), i;
+      if (!days.length) { err(L('الجدول فاضي — كلم المدرب', 'That plan is empty - ask your coach')); return; }
+      var list = privList(), found = -1;
+      for (i = 0; i < list.length; i++) if (list[i] && list[i].code === code) found = i;
+      var rec = { code: code, client: plan.client || '', name: plan.name || code,
+                  coach: plan.coach || '', days: days, at: new Date().toISOString() };
+      if (found >= 0) list[found] = rec; else list.push(rec);
+      try { localStorage.setItem(PRIV, JSON.stringify(list)); } catch (e) {}
+      try { localStorage.setItem('yasin-active-v1', JSON.stringify({ id: PID + code, at: new Date().toISOString() })); } catch (e) {}
+      /* let the app's own private-program path take over from here */
+      try { if (window.__PVTBOOT) window.__PVTBOOT(); } catch (e) {}
+      try { if (window.__PVTPAINT) window.__PVTPAINT(); } catch (e) {}
+      try { if (window.__PAYPAINT) window.__PAYPAINT(); } catch (e) {}
+      try { if (window.__TOAST) window.__TOAST(L('الجدول اتفتح', 'Your plan is open')); } catch (e) {}
+      try { var t = document.querySelector('[data-view="plan"]'); if (t) t.click(); } catch (e) {}
+      try { if (window.__PROGPAINT) window.__PROGPAINT(); } catch (e) {}
+      paint();
+    }).catch(function () {
+      if (go) { go.disabled = false; go.textContent = L('تأكيد', 'Confirm'); }
+      err(L('مش قادر أوصل للسيرفر، جرب تاني', 'Cannot reach the server, try again'));
+    });
+  }
+
+  /* coach and client names ride with the plan, above the week */
+  function paint() {
+    var id = '';
+    try { id = (JSON.parse(localStorage.getItem('yasin-active-v1') || 'null') || {}).id || ''; } catch (e) {}
+    var host = document.getElementById('view-plan');
+    if (!host) return;
+    var box = document.getElementById('cp-names');
+    if (String(id).indexOf(PID) !== 0) { if (box) box.remove(); return; }
+    var code = String(id).replace(PID, ''), list = privList(), rec = null, i;
+    for (i = 0; i < list.length; i++) if (list[i] && list[i].code === code) rec = list[i];
+    if (!rec) { if (box) box.remove(); return; }
+    var who = [];
+    if (rec.coach) who.push(L('المدرب: ', 'Coach: ') + rec.coach);
+    if (rec.client) who.push(L('العميل: ', 'Client: ') + rec.client);
+    if (!who.length) { if (box) box.remove(); return; }
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'cp-names';
+      box.style.cssText = 'margin:10px 14px 0;padding:9px 12px;border:1px solid #2E3A36;border-radius:12px;color:#9FB0A8;font-size:12.5px';
+      host.insertBefore(box, host.firstChild);
+    }
+    box.textContent = who.join('  ·  ');
+  }
+  window.__CP_PAINT = paint;
+
+  function boot() {
+    var go = byId('pl-cpgo'), inp = byId('pl-cpin');
+    if (go) go.addEventListener('click', redeem, false);
+    if (inp) inp.addEventListener('keydown', function (e) { if (e.key === 'Enter') redeem(); }, false);
+    document.addEventListener('click', function () { setTimeout(paint, 80); }, true);
+    setTimeout(paint, 600);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
 })();
 </script>
 </body>
