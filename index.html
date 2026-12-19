@@ -131,7 +131,7 @@
       </svg>
       حمّل التطبيق للأندرويد
     </a>
-    <p class="meta">أندرويد · 398 كيلو · النسخة <bdi dir="ltr">1.52.9</bdi></p>
+    <p class="meta">أندرويد · 402 كيلو · النسخة <bdi dir="ltr">1.52.10</bdi></p>
     <p class="hint">بعد التحميل افتح الملف واختار تثبيت. لو ظهرلك تحذير، اسمح بالتثبيت من مصادر غير معروفة.</p>
   </div>
 
@@ -186,5 +186,34 @@
   <footer dir="ltr">S Plans</footer>
 
 </div>
+
+<script>
+/* Two counters for the trainer dashboard: how many people opened this page and
+   how many tapped the download. A random id kept in this browser only - no
+   name, no phone, no IP - and nothing is shown on the page. */
+(function () {
+  var URL = 'https://cutyfwtyeyyrzoawoofg.supabase.co/rest/v1/rpc/hit';
+  var KEY = 'eyJhbGciOiJIUzI1NiIsInR5cCI6IkpXVCJ9.eyJpc3MiOiJzdXBhYmFzZSIsInJlZiI6ImN1dHlmd3R5ZXl5cnpvYXdvb2ZnIiwicm9sZSI6ImFub24iLCJpYXQiOjE3OTcwNTE0MjIsImV4cCI6MjExMjYyNzQyMn0.Zv9hxuQ3R59lrXSiMXf3F7UqvGFYPQCmZIShKQaPccM';
+  var K = 'splans-dev-v1', id = null;
+  try { id = localStorage.getItem(K); } catch (e) {}
+  if (!id) {
+    id = 'd' + Date.now().toString(36) + Math.random().toString(36).slice(2, 10);
+    try { localStorage.setItem(K, id); } catch (e) {}
+  }
+  function send(kind) {
+    try {
+      fetch(URL, { method: 'POST', keepalive: true,
+        headers: { 'Content-Type': 'application/json', apikey: KEY, Authorization: 'Bearer ' + KEY },
+        body: JSON.stringify({ p_kind: kind, p_device: id, p_ua: String(navigator.userAgent || '').slice(0, 180) })
+      }).catch(function () {});
+    } catch (e) {}
+  }
+  send('page');
+  document.addEventListener('click', function (e) {
+    var t = e.target, a = (t && t.closest) ? t.closest('a[href$="plan-s.apk"]') : null;
+    if (a) send('apk');
+  }, true);
+})();
+</script>
 </body>
 </html>
