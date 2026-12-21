@@ -1903,6 +1903,12 @@ body.vid-lock{overflow:hidden}
 .mk-err{color:#FF6B6B;font-size:12.5px;font-weight:700;padding:10px 16px 0;text-align:start}
 .mk-bad{border-color:#FF6B6B!important}
 .mk-abbr{color:#D7FF3F;font-size:11px;font-weight:800;letter-spacing:.5px;direction:ltr;margin-inline-start:6px}
+.mk-plan.act{border-color:rgba(215,255,63,.5)}
+.mk-use{display:block;margin-top:9px;background:#D7FF3F;color:#0A0C0D;border:0;border-radius:10px;padding:8px 14px;font-family:inherit;font-size:12.5px;font-weight:900}
+.mk-use.on{background:transparent;color:#D7FF3F;border:1px solid rgba(215,255,63,.55)}
+.mk-just{display:flex;align-items:center;gap:10px;margin:0 14px 12px;background:rgba(215,255,63,.09);border:1px solid rgba(215,255,63,.35);border-radius:14px;padding:12px 14px}
+.mk-just span{flex:1;font-size:13px;font-weight:800;color:#D7FF3F}
+.mk-just .mk-use{margin:0}
 .mk-wa{display:block;text-align:center;margin-top:9px;background:#25D366;color:#062B15;border-radius:13px;padding:12px;font-size:13.5px;font-weight:900;text-decoration:none}
 .codebox{margin:6px 0 0;background:rgba(215,255,63,.08);border:1.5px dashed rgba(215,255,63,.55);border-radius:16px;padding:14px;text-align:center}
 .codebox .lb{font-size:11px;color:#9FB0A9;font-weight:700}
@@ -4251,6 +4257,41 @@ installEnhancer();
 
 </script>
 <script>
+/* ---- his own saved tables: the active plan can be one of them, not only a ready program ---- */
+(function () {
+  var PKEY = 'yasin-myplans-v1';
+  function plans() {
+    try { var v = JSON.parse(localStorage.getItem(PKEY) || '[]'); return v instanceof Array ? v : []; } catch (e) { return []; }
+  }
+  function toProg(p) {
+    var days = [], i, j, d, items, ex;
+    for (i = 0; i < (p.days || []).length; i++) {
+      d = p.days[i] || {}; items = d.items || []; ex = [];
+      for (j = 0; j < items.length; j++) {
+        var it = items[j] || {};
+        if (!it.n) continue;
+        ex.push([String(it.n), String(it.r || '8~12'), parseInt(it.s, 10) || 3]);
+      }
+      days.push({ n: i + 1, en: String(d.label || ('Day ' + (i + 1))),
+                  mus: (d.mus instanceof Array ? d.mus.join(' \u00b7 ') : String(d.mus || '')), ex: ex });
+    }
+    return { id: 'my-' + p.id, name: String(p.name || 'My plan'), days: days, warm: 0, mine: 1 };
+  }
+  window.__MYPLANS = plans;
+  window.__MYPROG_OF = toProg;
+  window.__MYPROG = function (id) {
+    var m = /^my-(.+)$/.exec(String(id || '')), l, i;
+    if (!m) return null;
+    l = plans();
+    for (i = 0; i < l.length; i++) if (l[i] && String(l[i].id) === m[1]) return toProg(l[i]);
+    return null;
+  };
+  window.__MYACTIVE = function () {
+    try { var v = JSON.parse(localStorage.getItem('yasin-active-v1') || 'null'); return (v && v.id) || ''; } catch (e) { return ''; }
+  };
+})();
+</script>
+<script>
 window.__PROGRAMS = [{"id": "ulr4", "name": "Upper Lower", "days": [{"n": 1, "en": "Upper 1", "mus": "Chest · Back · Shoulders · Arms", "warm": "push", "ex": [["Flat chest press machine", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 1], ["Close grip shoulder press", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["Table row", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 1], ["Preacher curl", "8~12", 1], ["Reverse pec deck fly", "8~12", 2]]}, {"n": 2, "en": "Lower 1", "mus": "Legs · Delts · Forearms · Abs", "warm": "none", "ex": [["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Leg press", "6~12", 2], ["Leg extension", "8~12", 2], ["Leg curl", "8~12", 3], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 2], ["Cable wrist curl", "8~12", 2], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}, {"n": 3, "en": "Upper 2", "mus": "Chest · Back · Shoulders · Arms", "warm": "push", "ex": [["Incline DB press", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["Table row", "8~12", 1], ["Pec Dec fly", "8~12", 2], ["Wide grip lat pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 1], ["Close grip shoulder press", "8~12", 1], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Triceps cable overhead extension", "8~12", 1], ["Seated DB curl", "8~12", 1], ["Cable shrugs", "8~12", 2], ["Reverse pec deck fly", "8~12", 2]]}, {"n": 4, "en": "Lower 2", "mus": "Legs · Delts · Forearms · Abs", "warm": "none", "ex": [["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["RDL", "6~12", 2], ["Leg extension", "8~12", 3], ["Cable wrist curl", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 2], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}], "warm": 1}, {"id": "ul4", "name": "Upper Lower", "days": [{"n": 1, "en": "Upper Power", "mus": "Chest · Back · Shoulders · Arms", "ex": [["Barbell Bench Press", "3-5", 3], ["Incline Dumbbell Bench Press", "6-10", 3], ["Bent Over Row", "3-5", 3], ["Lat Pulldown", "6-10", 3], ["Overhead Press", "5-8", 3], ["Barbell Curl", "6-10", 3], ["Skullcrusher", "6-10", 3]]}, {"n": 2, "en": "Lower Power", "mus": "Legs", "ex": [["Squat", "3-5", 3], ["Deadlift", "3-5", 3], ["Leg Press", "10-15", 4], ["Leg Curl", "6-10", 4], ["Standing Calf Raise", "6-10", 4]]}, {"n": 3, "en": "Upper Hypertrophy", "mus": "Chest · Back · Shoulders · Arms", "ex": [["Incline Barbell Bench Press", "8-12", 3], ["Flat Bench Dumbbell Flye", "8-12", 3], ["Seated Cable Row", "8-12", 3], ["One Arm Dumbbell Row", "8-12", 3], ["Dumbbell Lateral Raise", "8-12", 3], ["Seated Incline Dumbbell Curl", "8-12", 3], ["Cable Triceps Extension", "8-12", 3]]}, {"n": 4, "en": "Lower Hypertrophy", "mus": "Legs", "ex": [["Front Squat", "8-12", 3], ["Barbell Lunge", "8-12", 3], ["Leg Extension", "10-15", 3], ["Leg Curl", "10-15", 3], ["Seated Calf Raise", "8-12", 3], ["Calf Press", "8-12", 3]]}], "warm": 1}, {"id": "fb2", "name": "Full Body 2", "days": [{"n": 1, "en": "Full Body A", "mus": "Legs · Chest · Back", "ex": [["Squat", "5-10", 3], ["Bench Press", "5-10", 3], ["Romanian Deadlift", "5-10", 3], ["Barbell Row", "5-10", 3]]}, {"n": 2, "en": "Full Body B", "mus": "Legs · Shoulders · Back", "ex": [["Deadlift", "5-10", 3], ["Overhead Press", "5-10", 3], ["Front Squat", "5-10", 3], ["Lat Pulldown", "5-10", 3]]}], "warm": 1}, {"id": "fb1", "name": "Full Body 1", "days": [{"n": 1, "en": "Full Body", "mus": "Legs · Chest · Back · Arms · Abs", "ex": [["Leg Press", "8-12", 3], ["Machine Chest Press", "8-12", 3], ["Lat Pulldown", "8-12", 3], ["Seated Leg Curl", "8-12", 3], ["Dumbbell Lateral Raise", "12-15", 3], ["Cable Curl", "10-12", 3], ["Triceps Pushdown", "10-12", 3], ["Cable Crunch", "10-15", 3]]}], "warm": 1}, {"id": "arnold5", "name": "Arnold Split", "days": [{"n": 1, "en": "Chest & Back", "mus": "Chest · Back", "warm": "push", "ex": [["Pec Dec fly", "8~12", 3], ["Wide grip lat Pulldown", "8~12", 2], ["Incline chest press machine", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["Tbar row", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 2, "en": "Shoulders & Arms", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Reverse pec deck fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist curl", "8~12", 2]]}, {"n": 3, "en": "Leg", "mus": "Legs", "warm": "none", "ex": [["Leg press", "6~12", 2], ["Leg extension", "8~12", 2], ["RDL", "8~12", 2], ["Leg curl", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 2], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 1]]}, {"n": 4, "en": "Rest", "mus": "", "warm": "none", "ex": []}, {"n": 5, "en": "Chest & Back (2)", "mus": "Chest · Back", "warm": "push", "ex": [["Incline chest press machine", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Pec Dec fly", "8~12", 3], ["Wide grip lat Pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 6, "en": "Shoulders & Arms (2)", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Seated DB overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Cable Reverse fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist flexion", "8~12", 2]]}], "warm": 1}, {"id": "arnold6", "name": "Arnold Split 6 Days", "days": [{"n": 1, "en": "Chest & Back", "mus": "Chest · Back", "warm": "push", "ex": [["Pec Dec fly", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["Incline chest press machine", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 2, "en": "Shoulders & Arms", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["Triceps cable overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Reverse pec deck fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist curl", "8~12", 2]]}, {"n": 3, "en": "Legs (1)", "mus": "Legs · Core", "warm": "none", "ex": [["Dead bug", "10~12", 2], ["Air squat", "10~12", 2], ["Leg press", "6~12", 2], ["Leg curl", "8~12", 3], ["Leg extension", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}, {"n": 4, "en": "Chest & Back (2)", "mus": "Chest · Back", "warm": "push", "ex": [["Incline chest press machine", "8~12", 2], ["Kelso shrugs", "8~12", 1], ["T-bar row", "8~12", 2], ["Pec Dec fly", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["SA cable lat pullover", "8~12", 2], ["Cable shrugs", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 5, "en": "Shoulders & Arms (2)", "mus": "Shoulders · Arms", "warm": "push", "ex": [["Wide grip shoulder press", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Preacher curl", "8~12", 2], ["Seated DB overhead extension", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Cable reverse fly", "8~12", 2], ["Reverse curl", "8~12", 2], ["Cable wrist flexion", "8~12", 2]]}, {"n": 6, "en": "Legs (2)", "mus": "Legs · Core", "warm": "none", "ex": [["Dead bug", "10~12", 2], ["Air squat", "10~12", 2], ["Barbell RDL", "6~12", 2], ["Leg extension", "8~12", 3], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}], "warm": 1}, {"id": "d3", "name": "Full Body", "days": [{"n": 1, "en": "Full Body 1", "mus": "Chest · Back · Shoulders · Arms · Legs · Lower back", "ex": [["Flat chest press machine", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["Close grip shoulder press", "8~12", 2], ["T-bar row", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Triceps cable rope pushdown", "8~12", 2], ["Seated DB curl", "8~12", 2], ["Leg press", "6~12", 2], ["Leg curl", "8~12", 2], ["Back extension", "8~12", 2]]}, {"n": 2, "en": "Full Body 2", "mus": "Chest · Back · Shoulders · Arms · Legs · Abs", "ex": [["Incline DB press", "8~12", 2], ["Pec Dec fly", "8~12", 1], ["Close grip lat pulldown", "8~12", 2], ["Cable lateral raises", "8~12", 2], ["DB lateral raises", "8~12", 1], ["Triceps cable overhead extension", "8~12", 2], ["Preacher curl", "8~12", 2], ["Reverse pec deck fly", "8~12", 2], ["Cable wrist curl", "8~12", 2], ["RDL", "6~12", 2], ["Leg extension", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Crunches", "10~12", 2]]}, {"n": 3, "en": "Full Body 3", "mus": "Chest · Back · Shoulders · Arms · Adductors · Calves · Abs", "ex": [["Flat chest press machine", "8~12", 3], ["Wide grip lat pulldown", "8~12", 2], ["T-bar row", "8~12", 2], ["DB lateral raises", "8~12", 2], ["Cable lateral raises", "8~12", 1], ["Triceps cable rope pushdown", "8~12", 2], ["Reverse curl", "8~12", 2], ["Adduction", "8~12", 2], ["Calf raises", "8~12", 3], ["Hanging leg raises", "10~12", 1], ["Back extension", "10~12", 1]]}], "warm": 1}, {"id": "home", "name": "Home Workout", "days": [{"n": 1, "en": "Full Body A", "mus": "Chest · Legs · Core", "ex": [["Push Up", "8-12", 3], ["Squat", "12-15", 3], ["Lunge", "10 each leg", 3], ["Plank", "30-45 sec", 3], ["Glute Bridge", "12-15", 3]], "warm": "none"}, {"n": 2, "en": "Full Body B", "mus": "Chest · Legs · Core", "ex": [["Push Up", "10-15", 4], ["Squat", "15-20", 3], ["Lunge", "12 each leg", 3], ["Plank", "40-60 sec", 3], ["Glute Bridge", "15-20", 3]], "warm": "none"}, {"n": 3, "en": "Full Body C", "mus": "Chest · Legs · Core", "ex": [["Push Up", "6-10 slow", 3], ["Squat", "20", 3], ["Lunge", "12 each leg", 3], ["Plank", "60 sec", 2], ["Glute Bridge", "20", 3]], "warm": "none"}], "warm": 1}, {"id": "ppl6", "name": "Push Pull Legs", "days": [{"n": 1, "en": "Push 1", "mus": "Chest · Shoulders · Triceps · Forearms", "ex": [["Pec Dec fly", "8~12", 3, "بيك ديك"], ["Incline chest press machine", "8~12", 2, "مكنة انكلاين"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]], "warm": "push"}, {"n": 2, "en": "Pull 1", "mus": "Back · Rear Delts · Biceps · Traps", "ex": [["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]], "warm": "pull"}, {"n": 3, "en": "Leg 1", "mus": "Legs · Core · Shoulders", "ex": [["Dead bug", "10~12", 2, "ديد باج"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"], ["Air squat", "10~12", 2, "سكوات هواء"], ["Leg press", "6~12", 2, "مكبس"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Leg curl", "8~12", 3, "ليج كيرل"], ["Leg extension", "8~12", 2, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]], "warm": "none"}, {"n": 4, "en": "Push 2", "mus": "Chest · Shoulders · Triceps · Forearms", "ex": [["Incline DB press", "8~12", 2, "بنش مايل دامبل"], ["Pec Dec", "8~12", 3, "بيك ديك"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]], "warm": "push"}, {"n": 5, "en": "Pull 2", "mus": "Back · Rear Delts · Biceps · Traps", "ex": [["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]], "warm": "pull"}, {"n": 6, "en": "Leg 2", "mus": "Legs · Core · Shoulders · Forearms", "ex": [["Dead bug", "10~12", 2, "ديد باج"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"], ["Air squat", "10~12", 2, "سكوات هواء"], ["Barbell RDL", "6~12", 2, "ار دي ال بار"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Leg extension", "8~12", 3, "ليج اكستنشن"], ["Reverse curl", "8~12", 2, "بايسبس عكسي"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]], "warm": "none"}], "warm": 1}, {"id": "ppl5tl", "name": "PPL Torso Limbs", "days": [{"n": 1, "en": "Push", "mus": "Chest · Shoulders · Triceps · Forearms", "warm": "push", "ex": [["Incline DB press", "8~12", 2, "بنش مايل دامبل"], ["Pec Dec", "8~12", 3, "بيك ديك"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable lateral raises", "8~12", 2, "رفرفة كابل"], ["DB lateral raises", "8~12", 1, "رفرفة دمبل"], ["Triceps cable rope pushdown", "8~12", 2, "ترايسبس حبل"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]]}, {"n": 2, "en": "Pull", "mus": "Back · Rear Delts · Biceps · Traps", "warm": "pull", "ex": [["Kelso shrugs", "8~12", 1, "شراغز كيلسو"], ["Tbar row", "8~12", 2, "تي بار"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Wide grip lat Pulldown", "8~12", 2, "سحب عالي واسع"], ["Preacher curl", "8~12", 2, "بريتشر"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable shrugs", "8~12", 2, "شراغز كابل"], ["Back extension", "8~12", 2, "باك اكستنشن"]]}, {"n": 3, "en": "Leg", "mus": "Legs · Shoulders", "warm": "none", "ex": [["Leg press", "6~12", 2, "مكبس"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Leg curl", "8~12", 3, "ليج كيرل"], ["Leg extension", "8~12", 2, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"]]}, {"n": 4, "en": "Torso", "mus": "Chest · Back · Shoulders · Forearms", "warm": "push", "ex": [["Low incline DB press", "8~12", 2, "بنش مايل منخفض دامبل"], ["Wide grip lat pulldown", "8~12", 2, "سحب عالي واسع"], ["Pec Dec", "8~12", 2, "بيك ديك"], ["SA cable lat pullover", "8~12", 2, "بول أوفر كابل دراع واحد"], ["Tbar row", "8~12", 2, "تي بار"], ["Wide grip shoulder press", "8~12", 2, "كتف برس واسع"], ["Cable Reverse fly", "8~12", 2, "كتف خلفي كابل"], ["Cable wrist flexion", "8~12", 2, "رسغ كابل"]]}, {"n": 5, "en": "Limbs", "mus": "Arms · Legs · Core", "warm": "push", "ex": [["Barbell RDL", "6~12", 2, "ار دي ال بار"], ["DB lateral raises", "8~12", 2, "رفرفة دمبل"], ["Cable lateral raises", "8~12", 1, "رفرفة كابل"], ["Seated DB curl", "8~12", 2, "بايسبس دامبل قاعد"], ["Triceps cable overhead extension", "8~12", 2, "ترايسبس كابل فوق الراس"], ["DB Preacher Curl", "8~12", 1, "بريتشر دامبل"], ["Triceps cable rope pushdown", "8~12", 1, "ترايسبس حبل"], ["Leg extension", "8~12", 3, "ليج اكستنشن"], ["Adduction", "8~12", 2, "ضمة"], ["Calf raises", "8~12", 3, "سمانة"], ["Hanging leg raises", "10~12", 2, "رفع رجل معلق"], ["Crunches", "10~12", 2, "كرانش"]]}], "warm": 1}];
 window.__MYDAYS = [{"n": 1, "en": "Push 1", "mus": "Chest · Shoulders · Triceps"}, {"n": 2, "en": "Pull 1", "mus": "Back · Biceps · Rear delts"}, {"n": 3, "en": "Leg 1", "mus": "Quads · Hams · Calves · Core"}, {"n": 4, "en": "Rest", "mus": ""}, {"n": 5, "en": "Push 2", "mus": "Chest · Shoulders · Triceps"}, {"n": 6, "en": "Pull 2", "mus": "Back · Biceps · Rear delts"}];
 window.__MYDAYS_TD = 5;   /* training days in his own week: the rest row does not count */
@@ -4462,7 +4503,7 @@ window.__WARMCFG = {};
   function findProg(id) {
     var p = progs();
     for (var i = 0; i < p.length; i++) if (p[i].id === id) return p[i];
-    return null;
+    return window.__MYPROG ? window.__MYPROG(id) : null;   /* one of his own saved tables */
   }
   function activeId() {
     var v = readJSON(ACTIVE_KEY, null);
@@ -5057,9 +5098,9 @@ window.__WARMCFG = {};
   function findProg(id) {
     var l = window.__PROGRAMS || [], i;
     for (i = 0; i < l.length; i++) if (l[i] && l[i].id === id) return l[i];
-    return null;
+    return window.__MYPROG ? window.__MYPROG(id) : null;   /* one of his own saved tables */
   }
-  function isUnlocked(id) { return isOwner() || isPriv(id) || !!unlocks()[id]; }
+  function isUnlocked(id) { return isOwner() || isPriv(id) || String(id || '').indexOf('my-') === 0 || !!unlocks()[id]; }
   window.__ALLPROGS = Object.keys(NAMES);
   window.__ISOWNER = isOwner;
 
@@ -5087,7 +5128,7 @@ window.__WARMCFG = {};
     try {
       var v = JSON.parse(localStorage.getItem('yasin-active-v1') || 'null');
       var id = (v && typeof v === 'object' && typeof v.id === 'string') ? v.id : 'mine';
-      if (id !== 'mine' && !NAMES[id] && !isPriv(id)) id = 'mine';
+      if (id !== 'mine' && !NAMES[id] && !isPriv(id) && !findProg(id)) id = 'mine';
       return id;
     } catch (e) { return 'mine'; }
   }
@@ -5167,6 +5208,7 @@ window.__WARMCFG = {};
     }
   }
   window.__PAINTPRICES = paintPrices;
+  window.__PLANLOCK = paintPlanLock;   /* his own table must never show the lock screen */
 
 
   /* ---------- ready programs: day-count tabs at the top ---------- */
@@ -5276,7 +5318,8 @@ window.__WARMCFG = {};
     if (vp) vp.className = locked ? 'plan-locked' : '';
     var nm = byId('pl-name');
     var pp = isPriv(id) ? findProg(id) : null;
-    if (nm) nm.textContent = (pp && pp.name) || NAMES[id] || 'Push Pull Legs';
+    var mp = findProg(id);
+    if (nm) nm.textContent = (pp && pp.name) || (mp && mp.name) || NAMES[id] || 'Push Pull Legs';
     var pay = byId('pl-pay');
     if (pay) pay.href = payUrl(NAMES[id] || 'Push Pull Legs', priceNow(), coach());
     var err = byId('pl-err');
@@ -7015,8 +7058,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '145';
-window.__VNAME = '1.52.41';
+window.__VCODE = '146';
+window.__VNAME = '1.52.42';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -9786,10 +9829,12 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   }
   function trainDays() {
     var act = readJSON('yasin-active-v1', null) || {};
-    var id = act && act.id, i, j, p;
-    if (id && id !== 'mine' && window.__PROGRAMS) {
-      for (i = 0; i < window.__PROGRAMS.length; i++) {
-        p = window.__PROGRAMS[i];
+    var id = act && act.id, i, j, p, list;
+    if (id && id !== 'mine') {
+      list = (window.__PROGRAMS || []).slice();
+      if (window.__MYPROG) { p = window.__MYPROG(id); if (p) list.push(p); }
+      for (i = 0; i < list.length; i++) {
+        p = list[i];
         if (p && p.id === id && p.days) {
           var n = 0;
           for (j = 0; j < p.days.length; j++) {
@@ -10125,10 +10170,12 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
      where his numbers put it, the training day goes up and the rest day down */
   function trainFlags() {
     var act = readJSON('yasin-active-v1', null) || {};
-    var id = act && act.id, i, j, p, out, n;
-    if (id && id !== 'mine' && window.__PROGRAMS) {
-      for (i = 0; i < window.__PROGRAMS.length; i++) {
-        p = window.__PROGRAMS[i];
+    var id = act && act.id, i, j, p, out, n, list;
+    if (id && id !== 'mine') {
+      list = (window.__PROGRAMS || []).slice();
+      if (window.__MYPROG) { p = window.__MYPROG(id); if (p) list.push(p); }
+      for (i = 0; i < list.length; i++) {
+        p = list[i];
         if (!p || p.id !== id || !p.days || !p.days.length) continue;
         out = []; n = p.days.length;
         for (j = 0; j < 7; j++) {
@@ -11205,7 +11252,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var id = v && v.id, list = window.__PROGRAMS || [], i;
     if (!id || id === 'mine') return null;
     for (i = 0; i < list.length; i++) if (list[i].id === id) return list[i];
-    return null;
+    return window.__MYPROG ? window.__MYPROG(id) : null;
   }
   function sessions() {
     try { return (window.__SESSLOG && window.__SESSLOG.read) ? window.__SESSLOG.read() : []; } catch (e) { return []; }
@@ -13893,9 +13940,17 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var p = plans(), i;
     h += '<div class="mk-sub" style="padding-top:14px">' + L('جداولي', 'My plans') + '</div>';
     if (!p.length) h += '<div class="mk-empty">' + L('مفيش جداول محفوظة لسه.', 'No saved plans yet.') + '</div>';
+    var act = window.__MYACTIVE ? window.__MYACTIVE() : '';
+    if (cur.justSaved) {
+      h += '<div class="mk-just"><span>' + L('اتحفظ الجدول', 'Plan saved') + '</span>' +
+        '<button class="mk-use" data-act="use" data-id="' + esc(cur.justSaved.id) + '">' + L('خليه خطتي', 'Make it my plan') + '</button></div>';
+    }
     for (i = 0; i < p.length; i++) {
-      h += '<div class="mk-plan"><div class="tx"><b>' + esc(p[i].name) + (p[i].abbr ? ' <span class="mk-abbr">' + esc(p[i].abbr) + '</span>' : '') + '</b><span>' + (p[i].coach ? esc(p[i].coach) + ' · ' : '') + (p[i].client ? esc(p[i].client) + ' · ' : '') + p[i].days.length +
-        L(' يوم', p[i].days.length === 1 ? ' day' : ' days') + ' · ' + count(p[i]) + L(' تمرين', count(p[i]) === 1 ? ' exercise' : ' exercises') + '</span></div>' +
+      var on = act === ('my-' + p[i].id);
+      h += '<div class="mk-plan' + (on ? ' act' : '') + '"><div class="tx"><b>' + esc(p[i].name) + (p[i].abbr ? ' <span class="mk-abbr">' + esc(p[i].abbr) + '</span>' : '') + '</b><span>' + (p[i].coach ? esc(p[i].coach) + ' · ' : '') + (p[i].client ? esc(p[i].client) + ' · ' : '') + p[i].days.length +
+        L(' يوم', p[i].days.length === 1 ? ' day' : ' days') + ' · ' + count(p[i]) + L(' تمرين', count(p[i]) === 1 ? ' exercise' : ' exercises') + '</span>' +
+        '<button class="mk-use' + (on ? ' on' : '') + '" data-act="use" data-id="' + esc(p[i].id) + '">' +
+        (on ? L('خطتي الحالية', 'Current plan') : L('خليه خطتي', 'Make it my plan')) + '</button></div>' +
         '<button class="del" data-act="del" data-i="' + i + '" aria-label="del">&#10005;</button></div>';
     }
     return h;
@@ -14016,11 +14071,30 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     return h;
   }
 
+  /* make one of his own saved tables the plan he trains on */
+  function usePlan(id) {
+    var l = plans(), i, found = null;
+    for (i = 0; i < l.length; i++) if (String(l[i].id) === String(id)) found = l[i];
+    if (!found) return;
+    var key = 'my-' + found.id;
+    try { localStorage.setItem('yasin-active-v1', JSON.stringify({ id: key, at: new Date().toISOString() })); } catch (e) {}
+    cur.justSaved = null;
+    cur.mode = 'home';
+    try { if (window.toast) window.toast(L('بقى خطتك — افتح «الخطة»', 'It is your plan now - open Plan')); } catch (e) {}
+    render();
+    try { if (window.__PLANLOCK) window.__PLANLOCK(); } catch (e) {}
+    try { if (window.__PROGPAINT) window.__PROGPAINT(); } catch (e) {}
+    try { if (window.__CARDPAINT) window.__CARDPAINT(); } catch (e) {}
+    var tab = document.querySelector('nav.tabs [data-view="plan"]');
+    if (tab) { try { tab.click(); } catch (e2) {} }
+  }
+
   function doSave() {
     var p = plans();
     p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, abbr: cur.plan.abbr || '', coach: cur.plan.coach || '', client: cur.plan.client || '', days: cur.plan.days, at: new Date().toISOString() });
     savePlans(p);
     cur.mode = 'home'; cur.plan = null; cur.sheet = false;
+    cur.justSaved = { id: p[0].id, name: p[0].name };
     dropDraft();
     render();
     try { if (window.toast) window.toast(L('اتحفظ الجدول', 'Plan saved')); } catch (err) {}
@@ -14418,6 +14492,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       }).catch(function () { cur.busy = false; render(); });
       return;
     }
+    else if (act === 'use') { usePlan(t.getAttribute('data-id')); return; }
     else if (act === 'del') { var pp = plans(); pp.splice(i, 1); savePlans(pp); }
     render();
   }
