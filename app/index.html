@@ -1496,6 +1496,7 @@ body.dv-page .day.dv-open::before{top:0;bottom:0}
 /* rest day: no exercises, nothing to log, nothing to start */
 .day.rest .day-head{cursor:default}
 .day.rest .rn{font-size:12.5px;line-height:1.65;color:#9FB0A8;padding:2px 2px 2px}
+.exlist .exnone{list-style:none;font-size:12.5px;line-height:1.6;color:#8A9691;padding:10px 4px 2px}
 .day.rest .rn::before{content:'';display:inline-block;width:6px;height:6px;border-radius:50%;background:#9FB0A8;margin-inline-end:7px;vertical-align:middle;opacity:.8}
 
 
@@ -3359,6 +3360,7 @@ installEnhancer();
       'warm': 'Warm-up',
       'rest.day': 'Rest',
       'rest.note': 'Rest day \u2014 no training today. A light walk or some stretching if you like.',
+      'noex.note': 'No exercises in this day yet \u2014 add them from New plan.',
       'six.title': 'Six-day program',
       'six.hint': 'Goes here as soon as it is ready',
       'save': 'Save sets',
@@ -3700,6 +3702,7 @@ installEnhancer();
       'warm': '\u062a\u0633\u062e\u064a\u0646',
       'rest.day': '\u0631\u0627\u062d\u0629',
       'rest.note': '\u064a\u0648\u0645 \u0631\u0627\u062d\u0629 \u2014 \u0645\u0641\u064a\u0634 \u062a\u0645\u0627\u0631\u064a\u0646 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629. \u0645\u0634\u064a \u062e\u0641\u064a\u0641 \u0623\u0648 \u0625\u0637\u0627\u0644\u0629 \u0644\u0648 \u062d\u0627\u0628\u0628.',
+      'noex.note': '\u0644\u0633\u0647 \u0645\u0641\u064a\u0634 \u062a\u0645\u0627\u0631\u064a\u0646 \u0641\u064a \u0627\u0644\u064a\u0648\u0645 \u062f\u0647 \u2014 \u0636\u064a\u0641\u0647\u0627 \u0645\u0646 \u00ab\u0625\u0646\u0634\u0627\u0621 \u062c\u062f\u0648\u0644\u00bb.',
       'six.title': '\u062c\u062f\u0648\u0644 6 \u0623\u064a\u0627\u0645',
       'six.hint': '\u0647\u064a\u062a\u0636\u0627\u0641 \u0647\u0646\u0627 \u0623\u0648\u0644 \u0645\u0627 \u064a\u062c\u0647\u0632',
       'save': '\u062d\u0641\u0638 \u0627\u0644\u0645\u062c\u0645\u0648\u0639\u0627\u062a',
@@ -4266,11 +4269,17 @@ installEnhancer();
   function toProg(p) {
     var days = [], i, j, d, items, ex;
     for (i = 0; i < (p.days || []).length; i++) {
-      d = p.days[i] || {}; items = d.items || []; ex = [];
+      d = p.days[i] || {};
+      items = d.items || d.ex || d.exercises || [];
+      if (!(items instanceof Array)) { var tmp = [], kk; for (kk in items) if (items.hasOwnProperty(kk)) tmp.push(items[kk]); items = tmp; }
+      ex = [];
       for (j = 0; j < items.length; j++) {
-        var it = items[j] || {};
-        if (!it.n) continue;
-        ex.push([String(it.n), String(it.r || '8~12'), parseInt(it.s, 10) || 3]);
+        var it = items[j];
+        if (it instanceof Array) { ex.push([String(it[0] || ''), String(it[1] || '8~12'), parseInt(it[2], 10) || 3]); continue; }
+        it = it || {};
+        var nm = it.n || it.name || it.ex || '';
+        if (!nm) continue;
+        ex.push([String(nm), String(it.r || it.reps || '8~12'), parseInt(it.s || it.sets, 10) || 3]);
       }
       days.push({ n: i + 1, en: String(d.label || ('Day ' + (i + 1))),
                   mus: (d.mus instanceof Array ? d.mus.join(' \u00b7 ') : String(d.mus || '')), ex: ex });
@@ -4556,9 +4565,20 @@ window.__WARMCFG = {};
   }
 
   /* training days only: a rest row in the week is not a training day */
+  /* a day is a rest day only when it carries neither exercises nor muscles.
+     A day with muscles chosen for it is a training day even before he adds
+     the exercises, and it must never be labelled a rest day. */
+  function dayMus(d) {
+    var m = d && d.mus;
+    if (m instanceof Array) m = m.join(' \u00b7 ');
+    return String(m || '').replace(/[\s\u00b7,]/g, '');
+  }
+  function dayIsRest(d) { return !(d && d.ex && d.ex.length) && !dayMus(d); }
+  window.__DAYREST = dayIsRest;
+
   function tdays(days) {
     var n = 0, i, d;
-    if (days) for (i = 0; i < days.length; i++) { d = days[i]; if (d && d.ex && d.ex.length) n++; }
+    if (days) for (i = 0; i < days.length; i++) { d = days[i]; if (d && !dayIsRest(d)) n++; }
     return n;
   }
   window.__TDAYS = tdays;
@@ -4567,7 +4587,7 @@ window.__WARMCFG = {};
     var out = '', i, e, d, rows;
     for (i = 0; i < prog.days.length; i++) {
       d = prog.days[i];
-      if (!d.ex || !d.ex.length) {                 /* rest day: nothing to open or log */
+      if (dayIsRest(d)) {                          /* rest day: nothing to open or log */
         out += '<section class="day rest" style="--dc:#9FB0A8" data-warm="none">' +
           '<div class="day-head"><div class="daybadge" dir="ltr">DAY ' + d.n + '</div>' +
           '<div class="dt"><h3>' + d.en + '</h3><div class="mus">' + (d.mus || '') + '</div></div></div>' +
@@ -4575,11 +4595,15 @@ window.__WARMCFG = {};
         continue;
       }
       rows = '';
-      for (e = 0; e < d.ex.length; e++) rows += exHtml(prog.id, i, e, d.ex[e]);
+      if (d.ex && d.ex.length) {
+        for (e = 0; e < d.ex.length; e++) rows += exHtml(prog.id, i, e, d.ex[e]);
+      } else {
+        rows = '<li class="exnone">' + T('noex.note') + '</li>';
+      }
       out += '<section class="day" style="--dc:' + DAYC[i % DAYC.length] + '"' +
         (d.warm ? ' data-warm="' + d.warm + '"' : '') + '>' +
         '<div class="day-head"><div class="daybadge" dir="ltr">DAY ' + d.n + '</div>' +
-        '<div class="dt"><h3>' + d.en + '</h3><div class="mus">' + d.mus + '</div></div></div>' +
+        '<div class="dt"><h3>' + d.en + '</h3><div class="mus">' + (d.mus || '') + '</div></div></div>' +
         '<ul class="exlist">' + rows + '</ul></section>';
     }
     return out;
@@ -7058,8 +7082,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '146';
-window.__VNAME = '1.52.42';
+window.__VCODE = '147';
+window.__VNAME = '1.52.43';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
