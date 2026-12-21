@@ -4337,6 +4337,7 @@ window.__WARMCFG = {};
   function ticks() { var t = readJSON(TICK_KEY, {}); return (t && typeof t === 'object') ? t : {}; }
 
   function paintTicks() {
+    if (window.__TYPING && window.__TYPING()) return;
     var all = ticks(), d = today(), ids = [], els = document.querySelectorAll('[data-tick]'), i, k;
     for (i = 0; i < els.length; i++) {
       var id = els[i].getAttribute('data-tick');
@@ -7014,8 +7015,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '144';
-window.__VNAME = '1.52.40';
+window.__VCODE = '145';
+window.__VNAME = '1.52.41';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -12922,7 +12923,17 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     } catch (e) {}
   }
 
+  /* true while a field has the keyboard up: no repaint may pull the DOM from
+     under the user, or Android closes the keyboard and the text is lost */
+  function typingAnywhere() {
+    var ae = document.activeElement;
+    if (!ae || ae === document.body) return false;
+    return /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName) || ae.isContentEditable === true;
+  }
+  window.__TYPING = typingAnywhere;
+
   function render() {
+    if (typingAnywhere()) return;
     if (_obs) { try { _obs.disconnect(); } catch (e) {} }
     try { renderNow(); } finally { watchToday(); }
   }
@@ -13803,6 +13814,41 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
 
   var LV = { beg: [3, 12], int: [4, 10], adv: [4, 8] };
   var cur = null;
+  /* The draft of a table being built lives on the phone too, so a refresh or a
+     reopen comes back to the same screen with the same work in it. */
+  var DKEY = 'yasin-mkdraft-v1';
+  var _dt = null;
+  function saveDraft() {
+    if (_dt) { clearTimeout(_dt); _dt = null; }
+    try {
+      if (!cur || cur.mode === 'home' || cur.mode === 'coach') { localStorage.removeItem(DKEY); return; }
+      var d = { mode: cur.mode, client: !!cur.client, day: cur.day, m: cur.m, q: cur.q || '',
+                wiz: cur.wiz, plan: cur.plan, sel: null, sheet: false, gate: '', gateErr: '',
+                at: new Date().toISOString() };
+      localStorage.setItem(DKEY, JSON.stringify(d));
+    } catch (e) {}
+  }
+  function queueDraft() {
+    if (_dt) clearTimeout(_dt);
+    _dt = setTimeout(saveDraft, 350);
+  }
+  function dropDraft() {
+    if (_dt) { clearTimeout(_dt); _dt = null; }
+    try { localStorage.removeItem(DKEY); } catch (e) {}
+  }
+  function loadDraft() {
+    try {
+      var d = JSON.parse(localStorage.getItem(DKEY) || 'null');
+      if (!d || typeof d !== 'object' || !d.wiz) return null;
+      if (!d.mode || d.mode === 'home' || d.mode === 'coach') return null;
+      var f = fresh(), k;
+      for (k in d) { if (d.hasOwnProperty(k)) f[k] = d[k]; }
+      if (!f.wiz || !(f.wiz.mus instanceof Array) || !f.wiz.days) return null;
+      f.sheet = false; f.gate = ''; f.gateErr = '';
+      return f;
+    } catch (e) { return null; }
+  }
+
   function fresh() {
     return {
       mode: 'home', sheet: false, day: 0,
@@ -13975,6 +14021,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     p.unshift({ id: 'p' + Date.now(), name: cur.plan.name, abbr: cur.plan.abbr || '', coach: cur.plan.coach || '', client: cur.plan.client || '', days: cur.plan.days, at: new Date().toISOString() });
     savePlans(p);
     cur.mode = 'home'; cur.plan = null; cur.sheet = false;
+    dropDraft();
     render();
     try { if (window.toast) window.toast(L('اتحفظ الجدول', 'Plan saved')); } catch (err) {}
   }
@@ -14255,6 +14302,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       var inp = document.getElementById('mk-name');
       if (inp) inp.value = cur.wiz.name;
     }
+    queueDraft();
   }
 
   function onInput(e) {
@@ -14275,6 +14323,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     else if (t.id === 'mk-client') cur.wiz.client = t.value;
     else if (t.id === 'mk-coach') cur.wiz.coach = t.value;
     else if (t.getAttribute('data-d') !== null && t.className.indexOf('mk-dayname') >= 0) cur.wiz.names[parseInt(t.getAttribute('data-d'), 10)] = t.value;
+    queueDraft();
   }
 
   function onClick(e) {
@@ -14293,7 +14342,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       if (!isOwner() && !cur.gated) { cur.pendingAct = act; cur.mode = 'home'; cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
       cur.client = true; cur.mode = 'wiz';
     }
-    else if (act === 'home') { cur.mode = 'home'; cur.plan = null; cur.sheet = false; }
+    else if (act === 'home') { cur.mode = 'home'; cur.plan = null; cur.sheet = false; dropDraft(); }
     else if (act === 'wiz') { cur.mode = 'wiz'; }
     else if (act === 'days') { cur.wiz.days = parseInt(v, 10); fixMus(); }
     else if (act === 'mus') {
@@ -14395,7 +14444,8 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function boot() {
     var nav = document.querySelector('nav.tabs');
     if (!nav) return;
-    cur = fresh();
+    var draft = loadDraft();
+    cur = draft || fresh();
     var old = nav.querySelector('[data-view="diet"]');
     var btn = document.createElement('button');
     btn.type = 'button';
@@ -14425,6 +14475,15 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       if (cur.mode !== 'lib' && !typingIn(root)) render();
       adminSync();
     }, 1500);
+    if (draft) {
+      /* came back to a table that was still being built: reopen that screen */
+      setTimeout(function () {
+        hideOthers();
+        var dv = view();
+        if (dv) dv.hidden = false;
+        render();
+      }, 60);
+    }
     var tabs = document.querySelectorAll('.tabs button'), j;
     for (j = 0; j < tabs.length; j++) {
       if (tabs[j] === btn) continue;
