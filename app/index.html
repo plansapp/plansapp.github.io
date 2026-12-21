@@ -868,6 +868,14 @@ html[dir="rtl"] .adm-back{text-align:right}
 
 /* the numbers tab: two counters, three windows */
 .adm-num-card{margin-bottom:10px}
+.mk-ar{display:block;font-size:11.5px;color:#8C9793;margin-top:1px}
+.adm-dlhero{margin-bottom:10px;text-align:center;background:linear-gradient(180deg,rgba(215,255,63,.10),rgba(215,255,63,.02));border:1px solid rgba(215,255,63,.35)}
+.adm-dl-k{font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:700;color:#D7FF3F;margin-bottom:2px}
+.adm-dl-v{display:block;font-family:'Cairo',sans-serif;font-size:44px;line-height:1.05;font-weight:800;color:#fff;font-variant-numeric:tabular-nums}
+.adm-dl-chips{display:flex;gap:8px;margin-top:8px}
+.adm-dl-chip{flex:1 1 0;min-width:0;background:#0E1214;border:1px solid rgba(255,255,255,.07);border-radius:11px;padding:6px 8px}
+.adm-dl-chip i{display:block;font-style:normal;font-size:10.5px;color:#7C8783}
+.adm-dl-chip b{display:block;font-family:'Cairo',sans-serif;font-size:16px;color:#D7FF3F;font-variant-numeric:tabular-nums}
 .adm-num-h{display:flex;align-items:center;gap:8px;font-family:'Cairo',sans-serif;font-size:13px;font-weight:700;color:#fff;margin-bottom:10px}
 .adm-num-ic{display:inline-flex;align-items:center;justify-content:center;width:26px;height:26px;border-radius:9px;
   background:rgba(215,255,63,.12);color:#D7FF3F;flex:0 0 auto}
@@ -3502,7 +3510,8 @@ installEnhancer();
       'pvt.title': 'Open your program',
       'pvt.hint': 'Type your full three-word name or the code your coach sent you. The code opens on one phone only.',
       'pvt.search': 'Type the full name (three words) or the code',
-      'pvt.type2': 'Type the full three-word name, or the whole code.',
+      'pvt.type2': 'Type a name or a code - it searches as you type.',
+      'pvt.net': 'Could not reach the server. Your search box is still here, try again.',
       'pvt.opened': 'This plan was written for you by {coach} and opens in the Plan tab',
       'anim.btn': 'Watch the movement',
       'anim.title': 'Exercise movement',
@@ -3555,6 +3564,7 @@ installEnhancer();
       'adm.tab.private': 'Client programs',
       'adm.tab.numbers': 'Numbers',
       'adm.num.apk': 'Downloaded the app',
+      'adm.dl.k': 'Devices that downloaded the app',
       'adm.num.page': 'Opened the download page',
       'adm.num.today': 'Today',
       'adm.num.month': 'This month',
@@ -3838,7 +3848,8 @@ installEnhancer();
       'pvt.title': '\u0627\u0641\u062a\u062d \u0628\u0631\u0646\u0627\u0645\u062c\u0643',
       'pvt.hint': '\u0627\u0643\u062a\u0628 \u0627\u0633\u0645\u0643 \u0627\u0644\u062b\u0644\u0627\u062b\u064a \u0643\u0627\u0645\u0644 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f \u0627\u0644\u0644\u064a \u0628\u0639\u062a\u0647\u0648\u0644\u0643 \u0627\u0644\u0643\u0648\u062a\u0634. \u0627\u0644\u0643\u0648\u062f \u0628\u064a\u0641\u062a\u062d \u0639\u0644\u0649 \u062a\u0644\u064a\u0641\u0648\u0646 \u0648\u0627\u062d\u062f \u0628\u0633.',
       'pvt.search': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u062b\u0644\u0627\u062b\u064a \u0643\u0627\u0645\u0644 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f',
-      'pvt.type2': '\u0627\u0643\u062a\u0628 \u0627\u0644\u0627\u0633\u0645 \u0627\u0644\u062b\u0644\u0627\u062b\u064a \u0643\u0627\u0645\u0644 \u0623\u0648 \u0627\u0644\u0643\u0648\u062f.',
+      'pvt.type2': '\u0627\u0643\u062a\u0628 \u0627\u0633\u0645 \u0623\u0648 \u0643\u0648\u062f \u2014 \u0627\u0644\u0628\u062d\u062b \u0628\u064a\u0634\u062a\u063a\u0644 \u0648\u0627\u0646\u062a \u0628\u062a\u0643\u062a\u0628.',
+      'pvt.net': '\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u0648\u0635\u0644 \u0644\u0644\u0633\u064a\u0631\u0641\u0631 \u2014 \u0627\u0644\u0628\u062d\u062b \u0644\u0633\u0647 \u0645\u0648\u062c\u0648\u062f\u060c \u062c\u0631\u0628 \u062a\u0627\u0646\u064a.',
       'pvt.opened': '\u0627\u0644\u062e\u0637\u0629 \u062f\u064a \u0643\u0627\u062a\u0628\u0647\u0627 \u0644\u0643 {coach} \u2014 \u0647\u062a\u0641\u062a\u062d\u0644\u0643 \u0641\u064a \u062a\u0627\u0628 \u0627\u0644\u062e\u0637\u0629',
       'anim.btn': '\u0634\u0648\u0641 \u0627\u0644\u062d\u0631\u0643\u0629',
       'anim.title': '\u062d\u0631\u0643\u0629 \u0627\u0644\u062a\u0645\u0631\u064a\u0646',
@@ -3891,6 +3902,7 @@ installEnhancer();
       'adm.tab.private': '\u0628\u0631\u0627\u0645\u062c \u0627\u0644\u0639\u0645\u0644\u0627\u0621',
       'adm.tab.numbers': '\u0627\u0644\u0623\u0631\u0642\u0627\u0645',
       'adm.num.apk': '\u0646\u0632\u0651\u0644\u0648\u0627 \u0627\u0644\u062a\u0637\u0628\u064a\u0642',
+      'adm.dl.k': '\u0623\u062c\u0647\u0632\u0629 \u0646\u0632\u0651\u0644\u062a \u0627\u0644\u062a\u0637\u0628\u064a\u0642',
       'adm.num.page': '\u0641\u062a\u062d\u0648\u0627 \u0635\u0641\u062d\u0629 \u0627\u0644\u062a\u062d\u0645\u064a\u0644',
       'adm.num.today': '\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629',
       'adm.num.month': '\u0627\u0644\u0634\u0647\u0631',
@@ -6987,8 +6999,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = 132;
-window.__VNAME = '1.52.28';
+window.__VCODE = '142';
+window.__VNAME = '1.52.38';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -7681,7 +7693,15 @@ window.__VNAME = '1.52.28';
     if (!hits) return '';
     var dl = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3v12M7 11l5 5 5-5M4 21h16"/></svg>';
     var eye = '<svg viewBox="0 0 24 24" width="16" height="16" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round"><path d="M2 12s3.5-7 10-7 10 7 10 7-3.5 7-10 7-10-7-10-7z"/><circle cx="12" cy="12" r="3"/></svg>';
-    var h = numCard(T('adm.num.apk'), hits.apk, dl) + numCard(T('adm.num.page'), hits.page, eye);
+    var a = hits.apk || {}, pg = hits.page || {};
+    var h = '<div class="adm-card adm-dlhero">' +
+      '<div class="adm-dl-k">' + esc(T('adm.dl.k')) + '</div>' +
+      '<b class="adm-dl-v" dir="ltr">' + esc(String(a.all == null ? 0 : a.all)) + '</b>' +
+      '<div class="adm-dl-chips">' +
+        '<span class="adm-dl-chip"><i>' + esc(T('adm.num.today')) + '</i><b dir="ltr">' + esc(String(a.today == null ? 0 : a.today)) + '</b></span>' +
+        '<span class="adm-dl-chip"><i>' + esc(T('adm.num.month')) + '</i><b dir="ltr">' + esc(String(a.month == null ? 0 : a.month)) + '</b></span>' +
+        '<span class="adm-dl-chip"><i>' + esc(T('adm.num.page')) + '</i><b dir="ltr">' + esc(String(pg.all == null ? 0 : pg.all)) + '</b></span>' +
+      '</div></div>';
     if (hits.since) {
       h += '<p class="hint">' + esc(T('adm.num.since', { d: fmtDay(String(hits.since)) })) + '</p>';
     }
@@ -11675,41 +11695,59 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var inp = byId('pvt-code');
     if (inp) setTimeout(function () { try { inp.focus(); } catch (e) {} }, 120);
   }
-  /* a code on its own (3 to 5 digits), or a name of three words or more */
-  function fullQuery(q) {
-    if (!q) return false;
-    if (/^[0-9]+$/.test(q)) return q.length >= 3 && q.length <= 5;
-    return q.split(/\s+/).filter(function (w) { return w.length > 0; }).length >= 3;
+  /* one normalised string for both sides of a search: lower case, no
+     diacritics, alef/teh-marbuta/yeh variants folded, spaces collapsed */
+  function nq(v) {
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\s+/g, ' ').trim();
   }
-  /* search: nothing is shown until the whole name or the whole code is typed */
-  var qSeq = 0, qTimer = null;
+  /* the last list the server gave us: typing narrows it without a new call */
+  var qSeq = 0, qTimer = null, qCache = null, qCacheKey = '';
+
+  function drawResults(list, q) {
+    var host = byId('pvt-res');
+    if (!host) return;
+    var h = '', i, r, nm, ab, n = nq(q), code;
+    for (i = 0; i < (list || []).length; i++) {
+      r = list[i] || {};
+      nm = r.client || r.name || '';
+      if (!nm) continue;
+      code = String(r.code || '');
+      /* narrow what we already have: name or code, from the first letter */
+      if (n && nq(nm).indexOf(n) < 0 && nq(code).indexOf(n) < 0 && nq(r.abbr || '').indexOf(n) < 0) continue;
+      ab = String(r.abbr || '').trim();
+      h += '<button type="button" class="pvt-res" data-pvtres="' + esc(code) + '">' +
+           '<span class="pvt-cn">' + esc(nm) + '</span>' +
+           (ab ? '<span class="pvt-ab" dir="ltr">' + esc(ab) + '</span>' : '') +
+           '</button>';
+    }
+    host.innerHTML = h || '<p class="pvt-wait">' + T('pvt.nores') + '</p>';
+  }
+
+  /* search: every letter counts. The box never closes, never loses what was
+     typed, and a failed call keeps the list it already had. */
   function search() {
     var inp = byId('pvt-q'), host = byId('pvt-res');
     if (!inp || !host) return;
     var q = String(inp.value || '').trim();
-    /* the sheet never shows a client from a fragment: only the whole code,
-       or the full three-part name, is allowed to ask the server */
-    if (!fullQuery(q)) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.type2') + '</p>'; return; }
+    if (!q) { qCache = null; host.innerHTML = '<p class="pvt-wait">' + T('pvt.type2') + '</p>'; return; }
     if (!window.__PVT_SEARCH) { host.innerHTML = '<p class="pvt-wait">' + T('pvt.soon') + '</p>'; return; }
+    /* a cached list narrows instantly; the server is asked in parallel */
+    if (qCache && qCacheKey === curCoach) drawResults(qCache, q);
+    else host.innerHTML = '<p class="pvt-wait">' + T('pvt.loading') + '</p>';
     var mine = ++qSeq;
-    host.innerHTML = '<p class="pvt-wait">' + T('pvt.loading') + '</p>';
     window.__PVT_SEARCH(curCoach, q).then(function (list) {
       if (mine !== qSeq) return;
-      var h = '', i, r, nm, ab;
-      for (i = 0; i < (list || []).length; i++) {
-        r = list[i] || {};
-        nm = r.client || r.name || '';
-        if (!nm) continue;
-        ab = String(r.abbr || '').trim();
-        h += '<button type="button" class="pvt-res" data-pvtres="' + esc(r.code) + '">' +
-             '<span class="pvt-cn">' + esc(nm) + '</span>' +
-             (ab ? '<span class="pvt-ab" dir="ltr">' + esc(ab) + '</span>' : '') +
-             '</button>';
-      }
-      host.innerHTML = h || '<p class="pvt-wait">' + T('pvt.nores') + '</p>';
+      if (list && list.length) { qCache = list; qCacheKey = curCoach; }
+      drawResults(list || [], q);
     }).catch(function () {
       if (mine !== qSeq) return;
-      codeBox();
+      if (qCache && qCacheKey === curCoach) { drawResults(qCache, q); return; }
+      host.innerHTML = '<p class="pvt-wait">' + T('pvt.net') + '</p>';
     });
   }
   function err(k) {
@@ -13632,6 +13670,76 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     }
   })();
 
+  /* one normalised form for searching: lower case, no diacritics, alef /
+     teh-marbuta / yeh folded, spaces collapsed. Works for Arabic and English. */
+  function nqm(v) {
+    return String(v == null ? '' : v).toLowerCase()
+      .replace(/[\u064B-\u0652\u0670\u0640]/g, '')
+      .replace(/[\u0623\u0625\u0622]/g, '\u0627')
+      .replace(/\u0629/g, '\u0647')
+      .replace(/\u0649/g, '\u064A')
+      .replace(/\s+/g, ' ').trim();
+  }
+
+  /* the Arabic name an exercise already carries in a program, so the library
+     search answers Arabic typing as well as English */
+  var EXAR = null;
+  function arAlias(name) {
+    if (!EXAR) {
+      EXAR = {};
+      try {
+        var P = window.__PROGRAMS || [], i, j, k, d, ex, e2, kk;
+        for (i = 0; i < P.length; i++) {
+          d = P[i].days || [];
+          for (j = 0; j < d.length; j++) {
+            ex = d[j].ex || [];
+            for (k = 0; k < ex.length; k++) {
+              e2 = ex[k];
+              if (e2 && e2[0] && e2[3]) {
+                kk = nqm(e2[0]);
+                if (!EXAR[kk]) EXAR[kk] = e2[3];
+              }
+            }
+          }
+        }
+      } catch (e) {}
+    }
+    return EXAR[nqm(name)] || '';
+  }
+
+  /* Arabic words people actually type for a muscle or a tool, mapped to the
+     English words the library uses, so Arabic finds the same exercises */
+  var ARW = {
+    '\u0635\u062f\u0631': 'chest', '\u0636\u0647\u0631': 'back', '\u0638\u0647\u0631': 'back',
+    '\u0631\u062c\u0644': 'legs', '\u0627\u0631\u062c\u0644': 'legs',
+    '\u0643\u062a\u0641': 'shoulders', '\u0643\u062a\u0627\u0641': 'shoulders',
+    '\u0628\u0627\u064a': 'biceps', '\u0628\u0627\u064a\u0633\u0628\u0633': 'biceps',
+    '\u062a\u0631\u0627\u064a': 'triceps', '\u062a\u0631\u0627\u064a\u0633\u0628\u0633': 'triceps',
+    '\u0633\u0645\u0627\u0646\u0647': 'calves', '\u0628\u0637\u0646': 'abs',
+    '\u0633\u0648\u0627\u0639\u062f': 'forearms',
+    '\u062f\u0645\u0628\u0644': 'dumbbell', '\u0628\u0627\u0631': 'barbell',
+    '\u0643\u0627\u0628\u0644': 'cable', '\u0645\u0643\u0646\u0647': 'machine',
+    '\u0645\u0627\u0643\u064a\u0646\u0647': 'machine', '\u0633\u0645\u064a\u062b': 'smith',
+    '\u0642\u0627\u0639\u062f': 'seated', '\u0648\u0627\u0642\u0641': 'standing',
+    '\u0645\u0627\u064a\u0644': 'incline',
+    '\u0628\u064a\u0643': 'pec', '\u0628\u0646\u0634': 'bench', '\u0633\u0643\u0648\u0627\u062a': 'squat',
+    '\u062f\u064a\u062f\u0644\u064a\u0641\u062a': 'deadlift', '\u0631\u0641\u0631\u0641\u0647': 'lateral raise',
+    '\u0639\u0642\u0644\u0647': 'row', '\u0633\u062d\u0628': 'pulldown', '\u062f\u0641\u0639': 'press'
+  };
+  function arHints(qn) {
+    var out = [], w, k;
+    var words = qn.split(' ');
+    for (w = 0; w < words.length; w++) {
+      var wd = words[w];
+      if (ARW[wd]) { out.push(ARW[wd]); continue; }
+      for (k in ARW) {
+        if (!ARW.hasOwnProperty(k)) continue;
+        if (wd.length > 1 && (wd.indexOf(k) === 0 || k.indexOf(wd) === 0)) { out.push(ARW[k]); break; }
+      }
+    }
+    return out;
+  }
+
   function isOwner() {
     try { return localStorage.getItem('yasin-owner-v1') === '1'; } catch (e) { return false; }
   }
@@ -13797,7 +13905,9 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       }
       h += '</div>';
     }
-    var rows = lib.filter(function (x) { return q ? true : x.m === cur.m; });
+    /* every exercise of this muscle stays in the page; the search box only
+       hides rows, so changing the query never loses the list */
+    var rows = lib.filter(function (x) { return x.m === cur.m; });
     var lastEq = null;
     for (j = 0; j < rows.length; j++) {
       var key = (q ? rows[j].m + ' · ' : '') + rows[j].e;
@@ -13805,11 +13915,14 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       on = false;
       var items = cur.plan.days[cur.day].items;
       for (k = 0; k < items.length; k++) if (items[k].n === rows[j].n) on = true;
-      h += '<div class="mk-row"><div class="nm"><b>' + esc(rows[j].n) + '</b></div>' +
+      var arn = arAlias(rows[j].n);
+      h += '<div class="mk-row" data-m="' + esc(rows[j].m) + '" data-e="' + esc(rows[j].e) + '" data-ar="' + esc(arAlias(rows[j].n)) + '"><div class="nm"><b>' + esc(rows[j].n) + '</b>' +
+        (arn ? '<span class="mk-ar" dir="rtl">' + esc(arn) + '</span>' : '') + '</div>' +
         '<button class="mk-add' + (on ? ' on' : '') + '" data-act="add" data-n="' + esc(rows[j].n) +
         '">' + (on ? '&#10003;' : '+') + '</button></div>';
     }
-    if (!rows.length) h += '<div class="mk-empty">' + (q ? L('مفيش تمرين بالاسم ده.', 'No exercise with that name.') : L('القايمة دي جاية منك — لسه مبعتهاش.', 'This list comes from you - not sent yet.')) + '</div>';
+    h += '<div class="mk-empty" id="mk-nores" hidden>' + L('مفيش تمرين بالاسم ده.', 'No exercise with that name.') + '</div>';
+    if (!rows.length) h += '<div class="mk-empty">' + L('القايمة دي جاية منك — لسه مبعتهاش.', 'This list comes from you - not sent yet.') + '</div>';
     return h;
   }
 
@@ -13928,11 +14041,17 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
 
   function filterRows(q) {
     var v = view(); if (!v) return;
-    q = (q || '').toLowerCase();
+    var qn = nqm(q), hints = arHints(qn);
     var rows = v.querySelectorAll('.mk-row'), i, eq = v.querySelectorAll('.mk-eq'), j;
     for (i = 0; i < rows.length; i++) {
-      var nm = (rows[i].textContent || '').toLowerCase();
-      rows[i].style.display = (q && nm.indexOf(q) < 0) ? 'none' : '';
+      var row = rows[i];
+      var hay = nqm((row.textContent || '') + ' ' + (row.getAttribute('data-m') || '') + ' ' + (row.getAttribute('data-e') || ''));
+      var hit = !qn;
+      if (qn) {
+        hit = hay.indexOf(qn) >= 0 || nqm(row.getAttribute('data-ar') || '').indexOf(qn) >= 0;
+        if (!hit) { for (var z = 0; z < hints.length; z++) { if (hay.indexOf(hints[z]) >= 0) { hit = true; break; } } }
+      }
+      row.style.display = hit ? '' : 'none';
     }
     for (j = 0; j < eq.length; j++) {
       var n = eq[j].nextElementSibling, any = false;
@@ -13942,6 +14061,10 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       }
       eq[j].style.display = any ? '' : 'none';
     }
+    var shown = 0;
+    for (i = 0; i < rows.length; i++) if (rows[i].style.display !== 'none') shown++;
+    var empty = document.getElementById('mk-nores');
+    if (empty) empty.hidden = !(qn && shown === 0);
   }
 
   function adminCard() {
@@ -14072,6 +14195,9 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       cur.mode === 'lib' ? libScreen() : cur.mode === 'coach' ? coach() : home();
     if (cur.sheet) h += sheet();
     v.innerHTML = h;
+    /* the screen repaints on a timer: put the search filter back on top of it,
+       otherwise the whole library reappears a second after typing */
+    if (cur.mode === 'lib' && cur.q) filterRows(cur.q);
     if (cur.mode === 'home') loadCode();
     if (cur.mode === 'wiz') {
       var inp = document.getElementById('mk-name');
@@ -14106,11 +14232,14 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var act = t.getAttribute('data-act'), i = parseInt(t.getAttribute('data-i'), 10),
         d = parseInt(t.getAttribute('data-d'), 10), v = t.getAttribute('data-v'), m = t.getAttribute('data-m');
 
-    if (act === 'self' || act === 'coach') {
-      /* the coach-code gate sits in front of both choices, not just the tab:
-         tapping «جدول لعميل» must never slip past it for a non-owner */
+    if (act === 'self') {
+      /* a plan for yourself is free: no code, no price, no gate on this path */
+      cur.client = false; cur.mode = 'wiz'; cur.sheet = false; cur.gateErr = '';
+    }
+    else if (act === 'coach') {
+      /* only the coach path asks for a coach code */
       if (!isOwner() && !cur.gated) { cur.pendingAct = act; cur.mode = 'home'; cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
-      cur.client = (act === 'coach'); cur.mode = 'wiz';
+      cur.client = true; cur.mode = 'wiz';
     }
     else if (act === 'home') { cur.mode = 'home'; cur.plan = null; cur.sheet = false; }
     else if (act === 'wiz') { cur.mode = 'wiz'; }
@@ -14176,6 +14305,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       var total = 0, zz;
       for (zz = 0; zz < cur.plan.days.length; zz++) total += cur.plan.days[zz].items.length;
       if (!total) { cur.plan.err = L('ضيف تمرين واحد على الأقل قبل الحفظ', 'Add at least one exercise before saving'); render(); return; }
+      if (!cur.client) { doSave(); return; }        /* my own plan: kept on this phone, free */
       if (!isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; render(); return; }
       if (isOwner()) { doSave(); return; }
       cur.busy = true; render();
@@ -14226,7 +14356,6 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       hideOthers();
       var v = view();
       if (v) v.hidden = false;
-      if (!isOwner() && !cur.gated) { cur.sheet = 'gate'; cur.gateErr = ''; }
       render();
       try { window.scrollTo(0, 0); } catch (err) {}
     }, false);
