@@ -7014,8 +7014,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '143';
-window.__VNAME = '1.52.39';
+window.__VCODE = '144';
+window.__VNAME = '1.52.40';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -12910,7 +12910,24 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       '<span class="tgo">' + right + '</span></button>';
   }
 
+  var _obs = null, _obsNode = null;
+  function watchToday() {
+    try {
+      if (!window.MutationObserver) return;
+      var list = _obsNode || document.querySelector('#view-today, #view-plan .days, #view-plan');
+      if (!list) return;
+      _obsNode = list;
+      if (!_obs) _obs = new MutationObserver(function () { render(); });
+      _obs.observe(list, { childList: true, subtree: true });
+    } catch (e) {}
+  }
+
   function render() {
+    if (_obs) { try { _obs.disconnect(); } catch (e) {} }
+    try { renderNow(); } finally { watchToday(); }
+  }
+
+  function renderNow() {
     var box = byId('today-card');
     if (!box) return;
     if (document.hidden) return;          /* no work while the app is in the background */
@@ -13067,10 +13084,12 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     }, false);
     document.addEventListener('visibilitychange', function () { if (!document.hidden) render(); }, false);
     window.addEventListener('storage', render, false);
-    try {
-      var list = document.querySelector('#view-today, #view-plan .days, #view-plan');
-      if (list && window.MutationObserver) new MutationObserver(function () { render(); }).observe(list, { childList: true, subtree: true });
-    } catch (e) {}
+    /* The card repaints itself when the plan changes. This observer used to
+       fire on the app's OWN writes and call render() again, which wrote again:
+       an endless repaint loop that ate the main thread and made the app hang
+       as soon as the keyboard forced a relayout. The observer is now paused
+       while render() does its work, so only real outside changes wake it. */
+    watchToday();
     window.setInterval(render, 4000);
     render();
   }
@@ -14213,9 +14232,17 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     }).catch(function () {});
   }
 
+  /* is the keyboard up inside this box? then leave the DOM alone */
+  function typingIn(box) {
+    var ae = document.activeElement;
+    if (!ae || !box || !box.contains(ae)) return false;
+    return /^(INPUT|TEXTAREA|SELECT)$/.test(ae.tagName);
+  }
+
   function render() {
     var v = view();
     if (!v) return;
+    if (typingIn(v)) return;   /* the user is typing: do not pull the screen from under them */
     var h = cur.mode === 'wiz' ? wizScreen() : cur.mode === 'edit' ? editScreen() :
       cur.mode === 'lib' ? libScreen() : cur.mode === 'coach' ? coach() : home();
     if (cur.sheet) h += sheet();
@@ -14384,12 +14411,20 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
       render();
       try { window.scrollTo(0, 0); } catch (err) {}
     }, false);
+    /* This used to repaint the whole «إنشاء جدول» screen every 900ms, even
+       while it was hidden and even while the library list (300+ rows) was on
+       screen. On a phone that is constant layout work, and the moment the
+       keyboard opens the relayout hangs the app. Repaint only what is visible,
+       never while the user is typing, and never the static library list. */
     setInterval(function () {
       var want = L('إنشاء جدول', 'New plan');
       if (btn.textContent !== want) { btn.textContent = want; }
-      if (cur) render();
+      if (!cur || document.hidden) return;
+      var v = view();
+      if (!v || v.hidden || !v.offsetHeight) return;
+      if (cur.mode !== 'lib' && !typingIn(root)) render();
       adminSync();
-    }, 900);
+    }, 1500);
     var tabs = document.querySelectorAll('.tabs button'), j;
     for (j = 0; j < tabs.length; j++) {
       if (tabs[j] === btn) continue;
