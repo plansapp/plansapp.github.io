@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 150;
+    var WEBV = 151;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -523,6 +523,7 @@ html[dir="rtl"] .unote{text-align:right}
 .cblock .cin:focus{outline:none;border-color:#D7FF3F}
 .cblock .cgo{flex:0 0 auto;background:#D7FF3F;color:#0A0C0D;border:0;border-radius:10px;padding:9px 14px;
   font-family:'Cairo',sans-serif;font-weight:700;font-size:13px;letter-spacing:0}
+.cblock .capp{margin:6px 0 0;font-family:'Cairo',sans-serif;font-size:11.5px;color:#D7FF3F;text-align:center;letter-spacing:0}
 .cblock .cerr,.cblock .codeerr{margin:6px 0 0;font-family:'Cairo',sans-serif;font-size:11.5px;color:#FF8A4C;text-align:center;letter-spacing:0}
 .cblock-plan{max-width:320px;margin:0 auto 12px;text-align:start}
 
@@ -2024,7 +2025,7 @@ body.vid-lock{overflow:hidden}
 <div class="cblock cblock-plan">
 <span class="clab" data-i18n="code.discount">كود الخصم</span>
 <div class="crow"><input class="cin" id="pl-cci" type="text" autocomplete="off" maxlength="24" placeholder="اكتب كود الخصم"><button type="button" class="cgo" id="pl-ccgo">تطبيق</button></div>
-<p class="cerr" id="pl-ccerr" hidden>الكود مش صح</p></div>
+<p class="cerr" id="pl-ccerr" hidden>الكود مش صح</p><p class="capp" id="pl-capp" hidden></p></div>
 
 <div class="cblock cblock-plan" id="pl-progblock">
 <span class="clab" data-i18n="code.program">كود البرنامج</span>
@@ -3598,6 +3599,7 @@ installEnhancer();
       'coach.apply': 'Apply',
       'coach.bad': 'That code is not valid',
       'coach.ok': 'Code applied',
+      'coach.applied': 'Applied: {code} · {n}% off',
       'coach.offline': 'Needs a connection',
       'coach.fail': 'Could not check the code \u2014 try again',
       'coach.errst': 'Could not check the code (error {n})',
@@ -3942,6 +3944,7 @@ installEnhancer();
       'coach.apply': '\u062a\u0637\u0628\u064a\u0642',
       'coach.bad': '\u0627\u0644\u0643\u0648\u062f \u0645\u0634 \u0635\u062d',
       'coach.ok': '\u0627\u0644\u0643\u0648\u062f \u0627\u062a\u0637\u0628\u0642',
+      'coach.applied': '\u0645\u0637\u0628\u0642: {code} \u00b7 \u062e\u0635\u0645 {n}%',
       'coach.offline': '\u0645\u062d\u062a\u0627\u062c \u0646\u062a',
       'coach.fail': '\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0643\u0648\u062f \u2014 \u062c\u0631\u0651\u0628 \u062a\u0627\u0646\u064a',
       'coach.errst': '\u0645\u0634 \u0642\u0627\u062f\u0631 \u0623\u062a\u062d\u0642\u0642 \u0645\u0646 \u0627\u0644\u0643\u0648\u062f (\u062e\u0637\u0623 {n})',
@@ -5239,7 +5242,11 @@ window.__WARMCFG = {};
 
   function applyCoach(code, errEl) {
     var v = String(code || '').trim();
-    if (!v) return;
+    /* an empty field on a card that already carries a code means: take it off */
+    if (!v) {
+      if (coach()) { setCoach(null); paintPrices(); paintPlanLock(); }
+      return;
+    }
     if (errEl) errEl.hidden = true;
     var call = window.__RPCPUB || window.__RPC;
     if (!call) { if (errEl) { errEl.textContent = T('coach.offline'); errEl.hidden = false; } return; }
@@ -5247,7 +5254,7 @@ window.__WARMCFG = {};
       var r = res;
       if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = null; } }
       if (r && r.ok) {
-        setCoach({ code: v.toUpperCase(), coach: r.coach || '', pct: (typeof r.pct === 'number') ? r.pct : 30 });
+        setCoach({ code: v.toUpperCase(), coach: r.coach || '', pct: (typeof r.pct === 'number') ? r.pct : 30, stamp: Date.now() });
         paintPrices(); paintPlanLock(); toast(T('coach.ok'));
         var f = document.querySelectorAll('.coachform'), i;
         for (i = 0; i < f.length; i++) f[i].hidden = true;
@@ -5266,6 +5273,21 @@ window.__WARMCFG = {};
 
   function paintPrices() {
     var p = priceNow(), co = coach(), i;
+    /* the applied code is never invisible: it sits in the field and on a chip,
+       so a discounted price can only ever mean a code really is on */
+    var act = document.activeElement;
+    var ins = document.querySelectorAll('[data-coachin],#pl-cci');
+    for (i = 0; i < ins.length; i++) {
+      if (ins[i] === act) continue;
+      ins[i].value = co ? co.code : '';
+    }
+    var chips = document.querySelectorAll('.capp');
+    for (i = 0; i < chips.length; i++) {
+      if (co) {
+        chips[i].textContent = T('coach.applied', { code: co.code, n: (typeof co.pct === 'number' ? co.pct : 30) });
+        chips[i].hidden = false;
+      } else { chips[i].textContent = ''; chips[i].hidden = true; }
+    }
     var pv = document.querySelectorAll('.ptag .pv');
     for (i = 0; i < pv.length; i++) pv[i].textContent = p;
     var labs = document.querySelectorAll('.paylbl');
@@ -5283,7 +5305,27 @@ window.__WARMCFG = {};
     }
   }
   window.__PAINTPRICES = paintPrices;
-  window.__PLANLOCK = paintPlanLock;   /* his own table must never show the lock screen */
+  window.__PLANLOCK = paintPlanLock;
+
+  /* a code saved on an older visit is checked again: if it is stopped or
+     expired the price goes back to 100 and the field goes empty */
+  function revalidate() {
+    var co = coach();
+    if (!co) return;
+    var call = window.__RPCPUB || window.__RPC;
+    if (!call) return;
+    call('coach_check', { p_code: co.code }).then(function (res) {
+      var r = res;
+      if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = null; } }
+      if (r && r.ok) {
+        setCoach({ code: String(r.code || co.code).toUpperCase(), coach: r.coach || co.coach || '',
+          pct: (typeof r.pct === 'number') ? r.pct : co.pct, stamp: co.stamp || Date.now() });
+      } else { setCoach(null); }
+      paintPrices(); paintPlanLock();
+    }).catch(function () { /* no network: the saved code stays, and stays visible */ });
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', revalidate, false);
+  else revalidate();   /* his own table must never show the lock screen */
 
 
   /* ---------- ready programs: day-count tabs at the top ---------- */
@@ -5695,7 +5737,7 @@ window.__PROGSV = 1;
       + '<div class="cblock"><span class="clab" data-i18n="code.discount">كود الخصم</span><div class="crow">'
       + '<input class="cin" id="cci-' + id + '" data-coachin="' + id + '" type="text" autocomplete="off" maxlength="24" data-i18n-ph="ph.discount" placeholder="اكتب كود الخصم">'
       + '<button type="button" class="cgo" data-coachgo="' + id + '" data-i18n="btn.apply">تطبيق</button>'
-      + '</div><p class="cerr" id="ccerr-' + id + '" hidden>الكود مش صح</p></div>'
+      + '</div><p class="cerr" id="ccerr-' + id + '" hidden>الكود مش صح</p><p class="capp" id="capp-' + id + '" hidden></p></div>'
       + '<div class="cblock" id="code-' + id + '"><span class="clab" data-i18n="code.program">كود البرنامج</span><div class="crow">'
       + '<input class="cin" id="codein-' + id + '" data-codein="' + id + '" type="text" inputmode="numeric" autocomplete="off" maxlength="12" data-i18n-ph="ph.program" placeholder="اكتب كود البرنامج">'
       + '<button type="button" class="cgo" data-codego="' + id + '" data-i18n="btn.confirm">تأكيد</button>'
@@ -7141,8 +7183,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '150';
-window.__VNAME = '1.52.46';
+window.__VCODE = '151';
+window.__VNAME = '1.52.47';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
