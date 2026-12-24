@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 153;
+    var WEBV = 155;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -5249,7 +5249,7 @@ window.__WARMCFG = {};
       var r = res;
       if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = null; } }
       if (r && r.ok) {
-        setCoach({ code: v.toUpperCase(), coach: r.coach || '', pct: (typeof r.pct === 'number') ? r.pct : 30, stamp: Date.now() });
+        setCoach({ code: (r && r.code) ? String(r.code) : v, coach: r.coach || '', pct: (typeof r.pct === 'number') ? r.pct : 30, stamp: Date.now() });
         paintPrices(); paintPlanLock(); toast(T('coach.ok'));
         var f = document.querySelectorAll('.coachform'), i;
         for (i = 0; i < f.length; i++) f[i].hidden = true;
@@ -5313,7 +5313,7 @@ window.__WARMCFG = {};
       var r = res;
       if (typeof r === 'string') { try { r = JSON.parse(r); } catch (e) { r = null; } }
       if (r && r.ok) {
-        setCoach({ code: String(r.code || co.code).toUpperCase(), coach: r.coach || co.coach || '',
+        setCoach({ code: String(r.code || co.code), coach: r.coach || co.coach || '',
           pct: (typeof r.pct === 'number') ? r.pct : co.pct, stamp: co.stamp || Date.now() });
       } else { setCoach(null); }
       paintPrices(); paintPlanLock();
@@ -7178,8 +7178,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '153';
-window.__VNAME = '1.52.49';
+window.__VCODE = '155';
+window.__VNAME = '1.52.51';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -14849,6 +14849,217 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   }
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
   else boot();
+})();
+</script>
+<script>
+/* ---------- «حسابي»: one account page behind the header pill ---------- */
+(function () {
+  var PKEY = 'yasin-profiles-v1', PTR = 'yasin-profile-current', AKEY = 'yasin-acct-v1',
+      UKEY = 'yasin-unlocks-v1', ACT = 'yasin-active-v1';
+  function rd(k, f) { try { var v = JSON.parse(localStorage.getItem(k) || 'null'); return v == null ? f : v; } catch (e) { return f; } }
+  function esc(s) { return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function isAr() { try { return localStorage.getItem('yasin-lang-v1') !== 'en'; } catch (e) { return true; } }
+  function L(ar, en) { return isAr() ? ar : en; }
+  function profiles() { var r = rd(PKEY, { list: [] }); return (r && r.list instanceof Array) ? r.list : []; }
+  function curId() { try { return localStorage.getItem(PTR) || ''; } catch (e) { return ''; } }
+  function sess() { var s = rd(AKEY, null); return (s && s.access_token) ? s : null; }
+  function phoneOf(s) {
+    if (!s) return '';
+    var u = s.user || {};
+    return String(u.phone || s.phone || u.email || '').replace(/@splans\.app$/, '');
+  }
+  function progName(id) {
+    if (!id || id === 'mine') return 'Push Pull Legs';
+    var l = window.__PROGRAMS || [], i;
+    for (i = 0; i < l.length; i++) if (l[i] && l[i].id === id) return l[i].name || id;
+    if (window.__MYPROG) { var p = window.__MYPROG(id); if (p) return p.name; }
+    return id;
+  }
+  function activeId() { var v = rd(ACT, null); return (v && v.id) ? v.id : 'mine'; }
+  function unlocked() {
+    var v = rd(UKEY, []), out = [], i, id;
+    if (v instanceof Array) for (i = 0; i < v.length; i++) { id = v[i]; if (id && id !== 'mine') out.push(id); }
+    else for (id in v) if (v[id]) out.push(id);
+    return out;
+  }
+
+  var box = null, styleDone = false;
+  function css() {
+    if (styleDone) return; styleDone = true;
+    var st = document.createElement('style');
+    st.textContent = [
+      '#acctpage{position:fixed;inset:0;z-index:90;background:#0A0C0D;overflow:auto;padding:0 0 40px;display:none}',
+      '#acctpage.on{display:block}',
+      '#acctpage .ap-h{display:flex;align-items:center;gap:10px;padding:18px 16px 6px}',
+      '#acctpage .ap-h h2{flex:1;font-size:19px;margin:0;color:#F2F5F1;font-weight:800}',
+      '#acctpage .ap-x{width:34px;height:34px;border-radius:50%;background:rgba(255,255,255,.07);border:1px solid rgba(255,255,255,.1);color:#C9D2CE;font-size:16px;font-family:inherit}',
+      '#acctpage .ap-s{margin:14px 14px 0;background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:14px}',
+      '#acctpage .ap-s h3{margin:0 0 10px;font-size:13px;color:#8A9691;font-weight:700}',
+      '#acctpage .ap-who{display:flex;align-items:center;gap:10px}',
+      '#acctpage .ap-av{width:44px;height:44px;border-radius:50%;background:#1C2327;border:1px solid rgba(215,255,63,.35);display:flex;align-items:center;justify-content:center;color:#D7FF3F;font-weight:800;font-size:15px}',
+      '#acctpage .ap-who b{display:block;font-size:15px;color:#F2F5F1}',
+      '#acctpage .ap-who small{display:block;font-size:11.5px;color:#8A9691;margin-top:2px;direction:ltr;text-align:start}',
+      '#acctpage .ap-b{display:block;width:100%;margin-top:12px;background:#D7FF3F;color:#0A0C0D;border:0;border-radius:12px;padding:12px;font-family:inherit;font-size:13.5px;font-weight:900}',
+      '#acctpage .ap-b.ghost{background:transparent;color:#C9D2CE;border:1px solid rgba(255,255,255,.14)}',
+      '#acctpage .ap-in{width:100%;box-sizing:border-box;margin-top:8px;background:#0E1214;border:1px solid rgba(255,255,255,.12);border-radius:11px;padding:12px;color:#F2F5F1;font-family:inherit;font-size:14px}',
+      '#acctpage .ap-row{display:flex;align-items:center;gap:10px;padding:10px 0;border-top:1px solid rgba(255,255,255,.06)}',
+      '#acctpage .ap-row:first-of-type{border-top:0}',
+      '#acctpage .ap-row .ap-av{width:36px;height:36px;font-size:12px;border-color:rgba(255,255,255,.12);color:#C9D2CE}',
+      '#acctpage .ap-row .tx{flex:1;text-align:start}',
+      '#acctpage .ap-row b{display:block;font-size:13.5px;color:#F2F5F1}',
+      '#acctpage .ap-row small{display:block;font-size:11px;color:#8A9691;direction:ltr;margin-top:2px;text-align:start}',
+      '#acctpage .ap-tag{font-size:10.5px;font-weight:800;padding:4px 8px;border-radius:8px}',
+      '#acctpage .ap-tag.on{background:rgba(215,255,63,.15);color:#D7FF3F;border:1px solid rgba(215,255,63,.4)}',
+      '#acctpage .ap-tag.sw{background:rgba(255,255,255,.06);color:#C9D2CE;border:1px solid rgba(255,255,255,.12);font-family:inherit}',
+      '#acctpage .ap-cur{background:rgba(215,255,63,.08);border:1px solid rgba(215,255,63,.35);border-radius:12px;padding:11px 12px;display:flex;align-items:center;gap:10px}',
+      '#acctpage .ap-cur b{display:block;font-size:14px;color:#F2F5F1}',
+      '#acctpage .ap-cur small{display:block;font-size:11px;color:#9FB0A8;margin-top:2px}',
+      '#acctpage .ap-ic{width:34px;height:34px;border-radius:10px;background:rgba(215,255,63,.12);border:1px solid rgba(215,255,63,.3);display:flex;align-items:center;justify-content:center;color:#D7FF3F;font-size:14px}',
+      '#acctpage .ap-op{font-size:10.5px;color:#D7FF3F;font-weight:800}',
+      '#acctpage ~ #acctpill, .acctpill{display:flex;align-items:center;gap:7px;background:rgba(255,255,255,.06);border:1px solid rgba(255,255,255,.12);border-radius:999px;padding:5px 11px 5px 6px;color:#F2F5F1;font-family:inherit;margin-inline-start:8px}',
+      '.acctpill .av{width:26px;height:26px;border-radius:50%;background:#1C2327;border:1px solid rgba(215,255,63,.4);display:flex;align-items:center;justify-content:center;color:#D7FF3F;font-size:11px;font-weight:800}',
+      '.acctpill span{font-size:12px;font-weight:800}'
+    ].join('\n');
+    document.head.appendChild(st);
+  }
+
+  function initials(name) {
+    var w = String(name || '').trim().split(/\s+/), out = '';
+    for (var i = 0; i < w.length && out.length < 1; i++) if (w[i]) out += w[i].charAt(0);
+    return out || '؟';
+  }
+
+  function render() {
+    if (!box) return;
+    var s = sess(), list = profiles(), cid = curId(), i, p, h = '';
+    var me = null;
+    for (i = 0; i < list.length; i++) if (list[i].id === cid) me = list[i];
+
+    h += '<div class="ap-h"><button class="ap-x" data-ap="close">&#10005;</button><h2>' + L('حسابي', 'My account') + '</h2></div>';
+
+    /* 1 - sign in / out */
+    h += '<div class="ap-s"><h3>' + L('تسجيل الدخول', 'Sign in') + '</h3>';
+    if (s) {
+      var nm = (me && me.name) || L('حسابي', 'My account');
+      h += '<div class="ap-who"><div class="ap-av">' + esc(initials(nm)) + '</div><div><b>' + esc(nm) + '</b><small>' + esc(phoneOf(s)) + '</small></div></div>' +
+           '<button class="ap-b ghost" data-ap="out">' + L('تسجيل الخروج', 'Sign out') + '</button>';
+    } else {
+      h += '<div class="ap-who"><div class="ap-av">؟</div><div><b>' + L('مش مسجل دخول', 'Not signed in') + '</b><small>' + L('سجل دخولك عشان جداولك تفضل معاك', 'Sign in so your plans follow you') + '</small></div></div>' +
+           '<input class="ap-in" id="ap-phone" type="tel" inputmode="tel" autocomplete="tel" placeholder="' + L('رقم الموبايل', 'Mobile number') + '">' +
+           '<input class="ap-in" id="ap-pass" type="password" autocomplete="current-password" placeholder="' + L('الباسورد', 'Password') + '">' +
+           '<button class="ap-b" data-ap="in">' + L('تسجيل الدخول', 'Sign in') + '</button>' +
+           '<button class="ap-b ghost" data-ap="signup">' + L('إنشاء حساب', 'Create account') + '</button>';
+    }
+    h += '</div>';
+
+    /* 2 - the accounts saved on this phone */
+    h += '<div class="ap-s"><h3>' + L('الحسابات اللي عندي', 'My accounts') + '</h3>';
+    if (!list.length) {
+      h += '<div class="ap-row"><div class="ap-av">+</div><div class="tx"><b>' + L('ضيف حساب', 'Add an account') + '</b><small>' + L('مفيش حسابات محفوظة لسه', 'No saved accounts yet') + '</small></div></div>';
+    }
+    for (i = 0; i < list.length; i++) {
+      p = list[i];
+      var on = p.id === cid;
+      h += '<div class="ap-row"><div class="ap-av">' + esc(initials(p.name)) + '</div>' +
+        '<div class="tx"><b>' + esc(p.name || L('بدون اسم', 'No name')) + '</b><small>' + esc(p.phone || '') + '</small></div>' +
+        (on ? '<span class="ap-tag on">' + L('الحالي', 'Active') + '</span>'
+            : '<button class="ap-tag sw" data-ap="sw" data-id="' + esc(p.id) + '">' + L('تبديل', 'Switch') + '</button>') + '</div>';
+    }
+    h += '<button class="ap-b ghost" data-ap="add">+ ' + L('ضيف حساب تاني', 'Add another account') + '</button></div>';
+
+    /* 3 - his plans */
+    var act = activeId(), ul = unlocked();
+    h += '<div class="ap-s"><h3>' + L('الجداول بتاعتك', 'Your plans') + '</h3>' +
+      '<div class="ap-cur"><div class="ap-ic">&#10003;</div><div><b>' + esc(progName(act)) + '</b><small>' +
+      L('خطتك الحالية', 'Your current plan') + '</small></div></div>';
+    if (!ul.length) {
+      h += '<div class="ap-row"><div class="tx"><b>' + L('مفيش برامج مفتوحة', 'No programs unlocked yet') + '</b><small>' +
+        L('افتح برنامج بكود من تاب الجداول', 'Unlock a program with its code from the Programs tab') + '</small></div></div>';
+    }
+    for (i = 0; i < ul.length; i++) {
+      h += '<div class="ap-row"><div class="ap-ic">&#9733;</div><div class="tx"><b>' + esc(progName(ul[i])) + '</b><small>' +
+        L('مفتوح على حسابك', 'Unlocked on your account') + '</small></div><span class="ap-op">' + L('مفتوح', 'Open') + '</span></div>';
+    }
+    h += '</div>';
+
+    box.innerHTML = h;
+  }
+
+  function open() {
+    css();
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'acctpage';
+      document.body.appendChild(box);
+      box.addEventListener('click', onClick, false);
+    }
+    render();
+    box.classList.add('on');
+    try { window.scrollTo(0, 0); } catch (e) {}
+  }
+  function close() { if (box) box.classList.remove('on'); }
+
+  function onClick(e) {
+    var t = e.target;
+    while (t && t !== box && !(t.getAttribute && t.getAttribute('data-ap'))) t = t.parentNode;
+    if (!t || t === box) return;
+    var act = t.getAttribute('data-ap');
+    if (act === 'close') { close(); return; }
+    if (act === 'out') {
+      try { localStorage.removeItem(AKEY); } catch (err) {}
+      location.reload();
+      return;
+    }
+    if (act === 'sw') {
+      var id = t.getAttribute('data-id');
+      if (id) { try { localStorage.setItem(PTR, id); } catch (err) {} location.reload(); }
+      return;
+    }
+    if (act === 'add') {
+      close();
+      var prof = document.getElementById('prof');
+      if (prof) { prof.hidden = false; return; }
+      var strip = document.getElementById('pstrip');
+      if (strip) strip.click();
+      return;
+    }
+    if (act === 'in' || act === 'signup') {
+      close();
+      var a = document.getElementById('acct');
+      if (a) { a.hidden = false; }
+      return;
+    }
+  }
+
+  function makePill() {
+    var nm = '';
+    var list = profiles(), cid = curId(), i;
+    for (i = 0; i < list.length; i++) if (list[i].id === cid) nm = list[i].name || '';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.className = 'acctpill';
+    b.innerHTML = '<span class="av">' + esc(initials(nm)) + '</span><span>' + L('حسابي', 'Account') + '</span>';
+    b.addEventListener('click', function (e) { e.preventDefault(); e.stopPropagation(); open(); }, false);
+    return b;
+  }
+
+  /* the pill sits in every header that is on screen: the Today hero and each
+     view's own header row */
+  function pill() {
+    var hosts = document.querySelectorAll('.hero-right, .vh-r'), i;
+    var old = document.getElementById('pstrip');
+    if (old) old.hidden = true;
+    for (i = 0; i < hosts.length; i++) {
+      if (hosts[i].querySelector('.acctpill')) continue;
+      hosts[i].insertBefore(makePill(), hosts[i].firstChild);
+    }
+  }
+
+  function boot() { try { css(); pill(); } catch (e) {} }
+  document.addEventListener('click', function () { window.setTimeout(function () { try { pill(); } catch (e) {} }, 60); }, false);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+  window.__ACCTPAGE = { open: open, close: close, render: render };
 })();
 </script>
 </body>
