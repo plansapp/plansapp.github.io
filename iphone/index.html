@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 10;
+    var WEBV = 11;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -7164,8 +7164,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '157';
-window.__VNAME = '1.52.53';
+window.__VCODE = '158';
+window.__VNAME = '1.52.54';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -14838,7 +14838,23 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function L(ar, en) { return isAr() ? ar : en; }
   function profiles() { var r = rd(PKEY, { list: [] }); return (r && r.list instanceof Array) ? r.list : []; }
   function curId() { try { return localStorage.getItem(PTR) || ''; } catch (e) { return ''; } }
-  function sess() { var s = rd(AKEY, null); return (s && s.access_token) ? s : null; }
+  /* The sync layer keeps the session in the raw store, not under the
+     per-profile prefix every other read on this page goes through. Reading it
+     with the prefixed getter made a signed-in account read as "not signed in",
+     and clearing it that way left the session behind. Use the raw store for
+     this one key, and fall back to the prefixed copy for older builds. */
+  function rawGet(k) {
+    try { return window.__RAWSTORE ? window.__RAWSTORE.get(k) : localStorage.getItem(k); } catch (e) { return null; }
+  }
+  function rawDel(k) {
+    try { if (window.__RAWSTORE) window.__RAWSTORE.del(k); else localStorage.removeItem(k); } catch (e) {}
+  }
+  function sess() {
+    var s = null;
+    try { s = JSON.parse(rawGet(AKEY) || 'null'); } catch (e) { s = null; }
+    if (!s || !s.access_token) { var f = rd(AKEY, null); if (f && f.access_token) s = f; }
+    return (s && s.access_token) ? s : null;
+  }
   function phoneOf(s) {
     if (!s) return '';
     var u = s.user || {};
@@ -14982,6 +14998,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var act = t.getAttribute('data-ap');
     if (act === 'close') { close(); return; }
     if (act === 'out') {
+      rawDel(AKEY);
       try { localStorage.removeItem(AKEY); } catch (err) {}
       location.reload();
       return;
