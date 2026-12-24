@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 156;
+    var WEBV = 157;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -5155,7 +5155,9 @@ window.__WARMCFG = {};
     if (v instanceof Array) { for (i = 0; i < v.length; i++) o[v[i]] = true; return o; }
     return v;
   }
-  /* the owner's own account is never locked, whatever the phone remembers */
+  /* The owner role: the coach panel, the money statement and the admin screens.
+     It opens no program by itself - the owner unlocks a program with its code
+     exactly like every other account. */
   function isOwner() {
     try { return window.localStorage.getItem('yasin-owner-v1') === '1'; } catch (e) { return false; }
   }
@@ -5167,7 +5169,7 @@ window.__WARMCFG = {};
     for (i = 0; i < l.length; i++) if (l[i] && l[i].id === id) return l[i];
     return window.__MYPROG ? window.__MYPROG(id) : null;   /* one of his own saved tables */
   }
-  function isUnlocked(id) { return isOwner() || isPriv(id) || String(id || '').indexOf('my-') === 0 || !!unlocks()[id]; }
+  function isUnlocked(id) { return isPriv(id) || String(id || '').indexOf('my-') === 0 || !!unlocks()[id]; }
   window.__ALLPROGS = Object.keys(NAMES);
   window.__ISOWNER = isOwner;
 
@@ -6527,30 +6529,11 @@ window.__PROGSV = 1;
       .catch(function () { return 'offline'; });
   }
 
-  /* The owner account is never locked: every program is opened on this phone
-     right away, and the server record is filled in once so a fresh install that
-     signs in as the owner comes back fully unlocked. */
-  function ownerUnlockAll(serverList) {
-    var all = window.__ALLPROGS || [], i;
-    try { window.localStorage.setItem('yasin-unlocks-v1', JSON.stringify(all)); } catch (e) {}
-    var have = {}, me = '';
-    try { var sn = sess(); me = (sn && sn.phone) || ''; } catch (e) {}
-    for (i = 0; i < (serverList || []).length; i++) have[serverList[i]] = true;
-    for (i = 0; i < all.length && me; i++) {
-      (function (id) {
-        if (have[id]) return;
-        try { rpc('admin_set_access', { p_user: me, p_program: id, p_on: true }); } catch (e) {}
-      })(all[i]);
-    }
-    try { if (window.__PAYPAINT) window.__PAYPAINT(); } catch (e) {}
-    try { if (window.__CARDPAINT) window.__CARDPAINT(); } catch (e) {}
-    try { if (window.__PROGPAINT) window.__PROGPAINT(); } catch (e) {}
-  }
-
   function refreshEntitlements(userId) {
-    /* The owner is never told a program was stopped: his phone unlocks every
-       program on purpose, so comparing that list with the server's real
-       grants would read as a hundred revocations. Ask who he is first. */
+    /* Programs work the same for the owner as for anyone else: the phone takes
+       the server's list as it is. Only the "program stopped" notice is skipped
+       for the owner, so the build that stopped opening every program on his
+       account does not greet him with a hundred of them. */
     var prev = [];
     try {
       var p = JSON.parse(window.localStorage.getItem('yasin-unlocks-v1') || '[]');
@@ -6571,7 +6554,6 @@ window.__PROGSV = 1;
           if (gone.length && window.__REVOKED) { try { window.__REVOKED(gone); } catch (e) {} }
         }
       }
-      if (isOwner) ownerUnlockAll(serverList);
     }).catch(function () {});
   }
 
@@ -7178,8 +7160,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '155';
-window.__VNAME = '1.52.51';
+window.__VCODE = '157';
+window.__VNAME = '1.52.53';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -12044,17 +12026,26 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function byId(i) { return document.getElementById(i); }
   function T(k) { return window.__T ? window.__T(k) : k; }
 
+  /* the clip ships inside the app: a site URL turns back into the bundled
+     path (anim/oei/...) so it plays with no internet, and stays the site URL
+     in the browser, where the same file is served */
+  function srcOf(url) {
+    var m = String(url || '').match(/^https?:\/\/plansapp\.github\.io\/(.+)$/i);
+    if (m && window.__ASSET) { try { return window.__ASSET(m[1]); } catch (e) {} }
+    return url;
+  }
   function open(url) {
     var box = byId('vid-modal'), el = byId('vid-el'), msg = byId('vid-msg');
     if (!box || !el) return;
-    if (navigator.onLine === false) {
+    var src = srcOf(url);
+    if (navigator.onLine === false && /^https?:/i.test(src)) {
       if (msg) { msg.textContent = T('vid.off'); msg.hidden = false; }
       box.hidden = false;
       document.body.classList.add('vid-lock');
       return;
     }
     if (msg) msg.hidden = true;
-    el.src = url;
+    el.src = src;
     box.hidden = false;
     document.body.classList.add('vid-lock');
     try { el.play().catch(function () {}); } catch (e) {}
@@ -14692,26 +14683,7 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
 })();
 
 </script>
-<script id="vid-open-145">
-(function () {
-  function open(u) {
-    if (!u) return;
-    try { if (window.YasinApp && typeof window.YasinApp.openUrl === 'function') { window.YasinApp.openUrl(u); return; } } catch (e) {}
-    try { window.open(u, '_blank'); } catch (e) { try { location.href = u; } catch (e2) {} }
-  }
-  document.addEventListener('click', function (ev) {
-    var t = ev.target;
-    while (t && t !== document) {
-      if (t.getAttribute && t.getAttribute('data-vid')) {
-        ev.preventDefault(); ev.stopPropagation();
-        open(t.getAttribute('data-vid')); return;
-      }
-      t = t.parentNode;
-    }
-  }, true);
-  window.__VIDOPEN = open;
-})();
-</script>
+
 <script id="cp-redeem-151">
 /* A client opens the plan his coach built for him with the CP-XXX-XXX code.
    The plan lands in the same private-program store the coach codes use, so it
