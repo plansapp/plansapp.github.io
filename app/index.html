@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 158;
+    var WEBV = 159;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -7160,8 +7160,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '158';
-window.__VNAME = '1.52.54';
+window.__VCODE = '159';
+window.__VNAME = '1.52.55';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -15051,5 +15051,149 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   window.__ACCTPAGE = { open: open, close: close, render: render };
 })();
 </script>
+<style>
+.wu{margin:6px 0 10px;padding:9px 11px 10px;border:1px dashed rgba(215,255,63,.42);background:rgba(215,255,63,.055);border-radius:13px}
+.wu-t{font-size:11.5px;font-weight:800;color:#D7FF3F;letter-spacing:.4px;margin-bottom:7px}
+.wu-r{display:flex;gap:6px;flex-wrap:wrap}
+.wu-c{display:flex;align-items:center;gap:5px;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.10);border-radius:999px;padding:5px 10px;font-size:12.5px;color:#F2F5F1;font-weight:800;line-height:1.4}
+.wu-c small{font-size:10px;color:#9FB0A8;font-weight:800}
+.wu-c i{font-style:normal;color:#6E7975;font-size:11px}
+.wu-n{font-size:10.5px;color:#7C8783;margin-top:7px;font-weight:700}
+</style>
+
+<script>
+/* ---------- warm-up sets before the first exercise of a muscle ----------
+   Three ramp-up sets written above the first working set of an exercise:
+   50% x 8, 70% x 4, 90% x 3 of that exercise's own first working weight.
+   Chest and back always get one; shoulders, biceps and triceps only when
+   the day holds a single exercise for them. Once a muscle has had its
+   warm-up in the session, its later exercises get none. */
+(function () {
+  var MUS = [
+    [/wrist|reverse curl|forearm|hand grip/, 'forearms'],
+    [/reverse pec|reverse fly|rear delt|face pull/, 'shoulders'],
+    [/pec|chest|bench|push-?up|fly|(flat|incline|decline|low incline).*press|^db press|dumbbell press/, 'chest'],
+    [/squat|leg press|leg extension|leg curl|rdl|romanian|deadlift|calf|adduction|abduction|lunge|hip thrust/, 'legs'],
+    [/row|pulldown|pull-down|pullover|shrug|kelso|lat |back extension|pull-?up|chin-?up/, 'back'],
+    [/shoulder press|lateral raise|front raise|overhead press|upright row|arnold press/, 'shoulders'],
+    [/pushdown|triceps|skull|close grip bench|overhead extension|dip/, 'triceps'],
+    [/preacher|curl/, 'biceps'],
+    [/crunch|leg raise|dead bug|plank|ab |abs|hanging/, 'core']
+  ];
+  var ALWAYS = { chest: 1, back: 1 }, SOMETIMES = { shoulders: 1, biceps: 1, triceps: 1 };
+
+  function isAr() { try { return !window.__LANG || window.__LANG() !== 'en'; } catch (e) { return true; } }
+  function L(ar, en) { return isAr() ? ar : en; }
+  function mus(name) {
+    var n = String(name || '').toLowerCase(), i;
+    for (i = 0; i < MUS.length; i++) if (MUS[i][0].test(n)) return MUS[i][1];
+    return 'other';
+  }
+  function nameOf(li) {
+    var e = li.querySelector('.e');
+    return e ? (e.textContent || '').trim() : '';
+  }
+  /* 50% and 70% land on the nearest half kilo below, 90% on the nearest whole
+     kilo below: 45 -> 22.5 / 31.5 / 40, the numbers he wrote. */
+  function cut(v, step) {
+    if (!(v > 0)) return 0;
+    var r = Math.floor((v + 1e-9) / step) * step;
+    return Math.round(r * 10) / 10;
+  }
+  function fmt(v) { return String(Math.round(v * 10) / 10).replace(/\.0$/, ''); }
+
+  function weightOf(li) {
+    var inp = li.querySelector('input[id^="w-"]');
+    var v = inp ? parseFloat(inp.value) : NaN;
+    if (v > 0) return v;
+    var last = li.querySelector('.last');
+    var t = last ? (last.textContent || '') : '';
+    var m = t.match(/(\d+(?:[.,]\d+)?)/);
+    return m ? parseFloat(String(m[1]).replace(',', '.')) : 0;
+  }
+
+  function chip(pct, reps, w) {
+    var s = document.createElement('span');
+    s.className = 'wu-c';
+    if (w > 0) {
+      s.innerHTML = '<bdi dir="ltr">' + fmt(pct === 90 ? cut(w * 0.9, 1) : cut(w * pct / 100, 0.5)) + '</bdi>' +
+        '<small>kg</small><i>\u00d7</i><bdi dir="ltr">' + reps + '</bdi>';
+    } else {
+      s.innerHTML = '<bdi dir="ltr">' + pct + '%</bdi><i>\u00d7</i><bdi dir="ltr">' + reps + '</bdi>';
+    }
+    return s;
+  }
+
+  function paint(li) {
+    var box = li.querySelector('.wu');
+    if (!box) return;
+    var w = weightOf(li), row = box.querySelector('.wu-r'), note = box.querySelector('.wu-n');
+    if (!row) return;
+    row.innerHTML = '';
+    row.appendChild(chip(50, 8, w));
+    row.appendChild(chip(70, 4, w));
+    row.appendChild(chip(90, 3, w));
+    if (note) {
+      note.innerHTML = L('\u0665\u0660\u066a \u00b7 \u0667\u0660\u066a \u00b7 \u0669\u0660\u066a \u0645\u0646 \u0648\u0632\u0646 \u0623\u0648\u0644 \u0645\u062c\u0645\u0648\u0639\u0629',
+        '50% \u00b7 70% \u00b7 90% of the first working set') +
+        (w > 0 ? ' (<bdi dir="ltr">' + fmt(w) + ' kg</bdi>)' : '');
+    }
+  }
+
+  function insert(li) {
+    var sets = li.querySelector('.sets'), first = li.querySelector('.set');
+    if (!sets || !first) return;
+    var box = document.createElement('div');
+    box.className = 'wu';
+    box.innerHTML = '<div class="wu-t">' + L('\u0633\u062e\u0651\u0646 \u0642\u0628\u0644 \u0623\u0648\u0644 \u0645\u062c\u0645\u0648\u0639\u0629 \u0634\u063a\u0644', 'Warm up before the first working set') + '</div>' +
+      '<div class="wu-r"></div><div class="wu-n"></div>';
+    sets.insertBefore(box, first);
+    paint(li);
+  }
+
+  function fill(list) {
+    var items = [].slice.call(list.querySelectorAll('li.ex')), i, m, counts = {}, seen = {}, want = {};
+    for (i = 0; i < items.length; i++) { m = mus(nameOf(items[i])); counts[m] = (counts[m] || 0) + 1; }
+    for (i = 0; i < items.length; i++) {
+      m = mus(nameOf(items[i]));
+      var need = ALWAYS[m] || (SOMETIMES[m] && counts[m] === 1);
+      if (need && !seen[m]) { want[i] = 1; seen[m] = 1; }
+    }
+    for (i = 0; i < items.length; i++) {
+      var li = items[i], has = li.querySelector('.wu');
+      if (want[i]) { if (has) paint(li); else insert(li); }
+      else if (has && has.parentNode) has.parentNode.removeChild(has);
+    }
+  }
+
+  function sweep() {
+    if (window.__TYPING && window.__TYPING()) return;
+    var lists = document.querySelectorAll('ul.exlist'), i;
+    for (i = 0; i < lists.length; i++) {
+      if (!lists[i].querySelector('li.ex')) continue;
+      if (!lists[i].offsetParent && !lists[i].getClientRects().length) continue;
+      fill(lists[i]);
+    }
+  }
+
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.id || t.id.indexOf('w-') !== 0) return;
+    var li = t.closest ? t.closest('li.ex') : null;
+    if (li) paint(li);
+  }, true);
+  document.addEventListener('change', function (e) {
+    var t = e.target;
+    if (!t || !t.id || t.id.indexOf('w-') !== 0) return;
+    var li = t.closest ? t.closest('li.ex') : null;
+    if (li) paint(li);
+  }, true);
+  document.addEventListener('click', function () { window.setTimeout(sweep, 120); }, true);
+  window.setInterval(sweep, 900);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep, false);
+  else sweep();
+})();
+</script>
+
 </body>
 </html>
