@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 14;
+    var WEBV = 15;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -2034,7 +2034,7 @@ body.vid-lock{overflow:hidden}
 <div class="lockcard">
 <div class="lk"><svg viewBox="0 0 24 24" width="22" height="22" fill="none" stroke="currentColor" stroke-width="2"><rect x="4" y="10" width="16" height="10" rx="2"/><path d="M8 10V7a4 4 0 0 1 8 0v3"/></svg></div>
 <h2 id="pl-name">Push Pull Legs</h2>
-<p class="pl-note" id="pl-note">الجدول ده مقفول. ادفع على واتساب وتستلم الكود، أو اكتب الكود اللي معاك ويفتح على طول.</p>
+<p class="pl-note" id="pl-note">الجدول ده مقفول. حوّل على المحفظة وابعت سكرين التحويل على واتساب، والكود يوصلك والجدول يفتح في خلال ٤٥ دقيقة — أو اكتب الكود اللي معاك ويفتح على طول.</p>
 <div class="pl-price"><b id="pl-pv">100</b><s>250</s><span>جنيه</span><em class="offbadge" data-i18n="offer.badge">عرض لفترة محدودة</em></div>
 <div class="cblock cblock-plan">
 <span class="clab" data-i18n="code.discount">كود الخصم</span>
@@ -7176,8 +7176,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '161';
-window.__VNAME = '1.52.57';
+window.__VCODE = '162';
+window.__VNAME = '1.52.58';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -15225,13 +15225,27 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
 <script>
 /* ---------- the wallet the customer transfers to ----------
    The number lives here, in one place: change this string and it changes
-   everywhere it is shown. */
+   everywhere it is shown. The same block is built on the program page and on
+   every program card in the list, so both always read the same way. */
 window.__WALLET = '01213356488';
 /* 1 = the WhatsApp button opens with the ready message written for him,
    0 = it opens his chat with nothing written. One line decides both the
    button and every link built from payUrl(). */
 window.__WA_MSG = 1;
 (function () {
+  var LABEL_AR = '\u0627\u0628\u0639\u062a \u0633\u0643\u0631\u064a\u0646 \u0627\u0644\u062a\u062d\u0648\u064a\u0644 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628';
+  var LABEL_EN = 'Send the transfer screenshot on WhatsApp';
+  var WAIT_AR = '\u0647\u064a\u0648\u0635\u0644\u0643 \u0627\u0644\u0643\u0648\u062f \u0648\u0627\u0644\u062c\u062f\u0648\u0644 \u064a\u0641\u062a\u062d \u0641\u064a \u062e\u0644\u0627\u0644 \u0664\u0665 \u062f\u0642\u064a\u0642\u0629 \u0645\u0646 \u0627\u0644\u062a\u062d\u0648\u064a\u0644';
+  var WAIT_EN = 'The code reaches you and the plan opens within 45 minutes of the transfer';
+  var HINT_AR = '\u062d\u0648\u0651\u0644 <b class="wamt">\u2014</b> \u062c\u0646\u064a\u0647 \u0639\u0644\u0649 \u0627\u0644\u0631\u0642\u0645 \u062f\u0647\u060c \u0648\u062e\u062f \u0633\u0643\u0631\u064a\u0646 \u0634\u0648\u062a \u0627\u0644\u062a\u062d\u0648\u064a\u0644 \u0648\u0627\u0628\u0639\u062a\u0647 \u0639\u0644\u0649 \u0648\u0627\u062a\u0633\u0627\u0628.';
+  var HINT_EN = 'Transfer <b class="wamt">\u2014</b> EGP to this number, take a screenshot of the transfer and send it on WhatsApp.';
+  var WALLET_LBL_AR = '\u062d\u0648\u0651\u0644 \u0639\u0644\u0649 \u0627\u0644\u0645\u062d\u0641\u0638\u0629';
+  var WALLET_LBL_EN = 'Transfer to the wallet';
+  var COPY_AR = '\u0627\u0646\u0633\u062e', COPY_EN = 'Copy';
+  var COPIED_AR = '\u0627\u062a\u0646\u0633\u062e \u0627\u0644\u0631\u0642\u0645', COPIED_EN = 'Number copied';
+
+  function isAr() { try { return !window.__LANG || window.__LANG() !== 'en'; } catch (e) { return true; } }
+  function L(ar, en) { return isAr() ? ar : en; }
   function byId(id) { return document.getElementById(id); }
   function toast(m) {
     var t = byId('x-toast');
@@ -15245,39 +15259,93 @@ window.__WA_MSG = 1;
     if (d.length === 11) return d.slice(0, 3) + ' ' + d.slice(3, 7) + ' ' + d.slice(7);
     return window.__WALLET;
   }
-  function paint() {
-    var el = byId('pl-wallet');
-    if (el) el.textContent = shown();
-  }
   function copy() {
-    var v = window.__WALLET;
+    var v = String(window.__WALLET || '');
+    function done() { toast(L(COPIED_AR, COPIED_EN)); }
+    function fallback() {
+      try {
+        var ta = document.createElement('textarea');
+        ta.value = v; ta.setAttribute('readonly', '');
+        ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+        document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, v.length);
+        document.execCommand('copy'); document.body.removeChild(ta); done();
+      } catch (e) { toast(v); }
+    }
     try {
       if (navigator.clipboard && navigator.clipboard.writeText) {
-        navigator.clipboard.writeText(v).then(function () { toast('اتنسخ الرقم'); }, function () { fallback(v); });
+        navigator.clipboard.writeText(v).then(done, fallback);
         return;
       }
     } catch (e) {}
-    fallback(v);
+    fallback();
   }
-  function fallback(v) {
-    try {
-      var ta = document.createElement('textarea');
-      ta.value = v; ta.setAttribute('readonly', '');
-      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
-      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, v.length);
-      document.execCommand('copy'); document.body.removeChild(ta);
-      toast('اتنسخ الرقم');
-    } catch (e) { toast('انسخ الرقم من فوق'); }
+  /* the price that card is selling at, read from the card's own price tag */
+  function priceIn(host) {
+    var pv = host ? host.querySelector('.ptag .pv') : null;
+    var v = pv ? String(pv.textContent || '').trim() : '';
+    return v;
   }
-  function boot() {
-    paint();
-    var b = byId('pl-wcopy');
-    if (b) b.addEventListener('click', function (e) { e.preventDefault(); copy(); }, false);
-    document.addEventListener('click', function () { window.setTimeout(paint, 60); }, true);
-    window.setInterval(paint, 1200);
+  function build(box) {
+    var pay = box.querySelector('a.pay');
+    if (!pay || box.querySelector('.payrow')) return;
+    var host = box.closest ? box.closest('section.prog') : null;
+    var row = document.createElement('div');
+    row.className = 'payrow';
+    row.innerHTML = '<span class="wpl">' + L(WALLET_LBL_AR, WALLET_LBL_EN) + '</span>' +
+      '<bdi class="paynum" dir="ltr">' + shown() + '</bdi>' +
+      '<button type="button" class="paycpy">' + L(COPY_AR, COPY_EN) + '</button>';
+    var hint = document.createElement('p');
+    hint.className = 'payhint';
+    hint.innerHTML = L(HINT_AR, HINT_EN);
+    var wait = document.createElement('p');
+    wait.className = 'paywait';
+    wait.textContent = L(WAIT_AR, WAIT_EN);
+    pay.parentNode.insertBefore(row, pay);
+    pay.parentNode.insertBefore(hint, pay);
+    if (pay.nextSibling) pay.parentNode.insertBefore(wait, pay.nextSibling);
+    else pay.parentNode.appendChild(wait);
+    var sp = pay.querySelector('span');
+    if (sp) { sp.className = 'wpay'; sp.textContent = L(LABEL_AR, LABEL_EN); }
+    box._wamt = hint.querySelector('.wamt');
+    box._whost = host;
+    paintAmounts();
   }
-  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
-  else boot();
+  function paintAmounts() {
+    var boxes = document.querySelectorAll('.lockbox, .lockcard'), i;
+    for (i = 0; i < boxes.length; i++) {
+      var amt = boxes[i].querySelector('.wamt');
+      if (!amt) continue;
+      var v = '';
+      if (boxes[i].closest && boxes[i].closest('#pp-body')) {
+        var pp = byId('pp-price'), pv1 = pp ? pp.querySelector('.ptag .pv') : null;
+        v = pv1 ? String(pv1.textContent || '').trim() : '';
+      } else if (boxes[i].closest && boxes[i].closest('#plan-locked')) {
+        var pl = byId('pl-pv');
+        v = pl ? String(pl.textContent || '').trim() : '';
+      } else {
+        v = priceIn(boxes[i].closest ? boxes[i].closest('section.prog') : null);
+      }
+      if (v && amt.textContent !== v) amt.textContent = v;
+    }
+  }
+  function sweep() {
+    var boxes = document.querySelectorAll('.lockbox, .lockcard'), i;
+    for (i = 0; i < boxes.length; i++) {
+      if (!boxes[i].offsetParent && !boxes[i].getClientRects().length) continue;
+      build(boxes[i]);
+    }
+    paintAmounts();
+    var num = document.querySelectorAll('.paynum'), j;
+    for (j = 0; j < num.length; j++) if (num[j].textContent !== shown()) num[j].textContent = shown();
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (t && t.closest && t.closest('.paycpy')) { e.preventDefault(); copy(); return; }
+    window.setTimeout(sweep, 120);
+  }, true);
+  window.setInterval(sweep, 1000);
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep, false);
+  else sweep();
 })();
 </script>
 </body>
