@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 13;
+    var WEBV = 14;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -1985,6 +1985,16 @@ body.vid-lock{overflow:hidden}
 .mk-vidbtn.on{border-color:#D7FF3F;color:#D7FF3F}
 .mk-play{display:inline-flex;align-items:center;justify-content:center;width:28px;height:28px;border-radius:50%;background:#D7FF3F;color:#0B0F0E;border:0;font-size:11px;cursor:pointer;margin-inline-end:6px}
 </style>
+<style>
+.paybox{margin-top:14px}
+.payrow{display:flex;align-items:center;gap:8px;background:#0C1113;border:1px solid rgba(255,255,255,.12);border-radius:12px;padding:9px 11px}
+.wpl{font-size:11px;font-weight:800;color:#9FB0A8;white-space:nowrap}
+.paynum{flex:1 1 auto;text-align:left;font-size:15px;font-weight:800;color:#F2F5F1;letter-spacing:.5px}
+.paycpy{background:rgba(215,255,63,.14);border:1px solid rgba(215,255,63,.45);color:#D7FF3F;font-family:inherit;font-size:11.5px;font-weight:800;border-radius:9px;padding:6px 12px}
+.payhint{font-size:11.5px;color:#9FB0A8;line-height:1.7;margin:9px 2px 10px}
+.payhint b{color:#D7FF3F;font-weight:800}
+.paywait{font-size:11.5px;font-weight:800;color:#C8D0CE;text-align:center;margin-top:9px;line-height:1.6}
+</style>
 </head>
 <body>
 <div class="wrap">
@@ -2036,7 +2046,7 @@ body.vid-lock{overflow:hidden}
 <div class="crow"><input class="cin" id="pl-codein" type="text" inputmode="numeric" autocomplete="off" maxlength="12" placeholder="اكتب كود البرنامج"><button type="button" class="cgo" id="pl-codego">تأكيد</button></div>
 </div>
 
-<a class="pay" id="pl-pay" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="paylbl">ادفع 100 جنيه</span></a>
+<div class="paybox"><div class="payrow"><span class="wpl">حوّل على المحفظة</span><bdi class="paynum" id="pl-wallet" dir="ltr">—</bdi><button type="button" class="paycpy" id="pl-wcopy">انسخ</button></div><p class="payhint">حوّل <b id="pl-wamt">100</b> جنيه على الرقم ده، وخد سكرين شوت التحويل وابعته على واتساب.</p><a class="pay" id="pl-pay" href="#" target="_blank" rel="noopener"><svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor" aria-hidden="true"><path d="M12.04 2C6.58 2 2.13 6.45 2.13 11.91c0 1.75.46 3.45 1.32 4.95L2 22l5.25-1.38a9.9 9.9 0 0 0 4.79 1.22h.01c5.46 0 9.91-4.45 9.91-9.91S17.5 2 12.04 2zm0 18.15c-1.5 0-2.97-.4-4.25-1.16l-.3-.18-3.12.82.83-3.04-.2-.31a8.2 8.2 0 0 1-1.26-4.37c0-4.54 3.7-8.23 8.24-8.23 2.2 0 4.26.86 5.81 2.41a8.16 8.16 0 0 1 2.41 5.82c0 4.54-3.7 8.24-8.24 8.24zm4.52-6.16c-.25-.12-1.47-.72-1.69-.81-.23-.08-.39-.12-.56.13-.16.25-.64.81-.79.97-.14.17-.29.19-.54.06-.25-.12-1.05-.39-2-1.23-.74-.66-1.24-1.47-1.38-1.72-.15-.25-.02-.38.11-.51.11-.11.25-.29.37-.43.13-.15.17-.25.25-.41.08-.17.04-.31-.02-.44-.06-.12-.56-1.35-.77-1.85-.2-.48-.41-.42-.56-.43h-.48c-.17 0-.44.06-.67.31-.23.25-.87.85-.87 2.07s.89 2.4 1.02 2.57c.12.17 1.75 2.67 4.24 3.74.59.26 1.05.41 1.41.52.59.19 1.13.16 1.56.1.48-.07 1.47-.6 1.68-1.18.21-.58.21-1.08.14-1.18-.06-.11-.22-.17-.47-.29z"/></svg><span dir="rtl" class="wpay">ابعت سكرين التحويل على واتساب</span></a><p class="paywait">هيوصلك الكود والجدول يفتح في خلال ٤٥ دقيقة من التحويل</p></div>
 <p class="codeerr" id="pl-err" hidden>الكود غلط، جرب تاني</p>
 </div>
 </div>
@@ -5224,13 +5234,13 @@ window.__WARMCFG = {};
   }
 
   function payUrl(name, price, co) {
-    var msg = '\u0623\u0646\u0627 \u0639\u0627\u064a\u0632 \u0623\u0634\u062a\u0631\u064a \u062c\u062f\u0648\u0644 ' + name +
-      ' \u0628\u0633\u0639\u0631 ' + price + ' \u062c\u0646\u064a\u0647';
+    if (window.__WA_MSG === 0) return 'https://wa.me/201223597815';
+    var msg = '\u0623\u0646\u0627 \u062d\u0648\u0651\u0644\u062a ' + price + ' \u062c\u0646\u064a\u0647 \u0644\u062c\u062f\u0648\u0644 ' + name;
     if (co && co.code) {
       msg += ' \u0628\u0643\u0648\u062f \u0627\u0644\u0645\u062f\u0631\u0628 ' + co.code +
         (co.coach ? ' (' + co.coach + ')' : '');
     }
-    msg += '\u060c \u0648\u0639\u0627\u064a\u0632 \u0631\u0642\u0645 \u0641\u0648\u062f\u0627\u0641\u0648\u0646 \u0643\u0627\u0634';
+    msg += ' - \u062f\u0647 \u0633\u0643\u0631\u064a\u0646 \u0627\u0644\u062a\u062d\u0648\u064a\u0644';
     return 'https://wa.me/201223597815?text=' + encodeURIComponent(msg);
   }
 
@@ -5440,6 +5450,8 @@ window.__WARMCFG = {};
     if (nm) nm.textContent = (pp && pp.name) || (mp && mp.name) || NAMES[id] || 'Push Pull Legs';
     var pay = byId('pl-pay');
     if (pay) pay.href = payUrl(NAMES[id] || 'Push Pull Legs', priceNow(), coach());
+    var amt = byId('pl-wamt');
+    if (amt) amt.textContent = priceNow();
     var err = byId('pl-err');
     if (err && locked) err.hidden = true;
   }
@@ -7164,8 +7176,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '160';
-window.__VNAME = '1.52.56';
+window.__VCODE = '161';
+window.__VNAME = '1.52.57';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -15210,5 +15222,63 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
 })();
 </script>
 
+<script>
+/* ---------- the wallet the customer transfers to ----------
+   The number lives here, in one place: change this string and it changes
+   everywhere it is shown. */
+window.__WALLET = '01213356488';
+/* 1 = the WhatsApp button opens with the ready message written for him,
+   0 = it opens his chat with nothing written. One line decides both the
+   button and every link built from payUrl(). */
+window.__WA_MSG = 1;
+(function () {
+  function byId(id) { return document.getElementById(id); }
+  function toast(m) {
+    var t = byId('x-toast');
+    if (!t) { t = document.createElement('div'); t.id = 'x-toast'; t.className = 'toast'; document.body.appendChild(t); }
+    t.textContent = m; t.className = 'toast show';
+    window.clearTimeout(t._t); t._t = window.setTimeout(function () { t.className = 'toast'; }, 2200);
+  }
+  /* shown grouped so it reads easily, copied exactly as typed */
+  function shown() {
+    var d = String(window.__WALLET || '').replace(/\D/g, '');
+    if (d.length === 11) return d.slice(0, 3) + ' ' + d.slice(3, 7) + ' ' + d.slice(7);
+    return window.__WALLET;
+  }
+  function paint() {
+    var el = byId('pl-wallet');
+    if (el) el.textContent = shown();
+  }
+  function copy() {
+    var v = window.__WALLET;
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(v).then(function () { toast('اتنسخ الرقم'); }, function () { fallback(v); });
+        return;
+      }
+    } catch (e) {}
+    fallback(v);
+  }
+  function fallback(v) {
+    try {
+      var ta = document.createElement('textarea');
+      ta.value = v; ta.setAttribute('readonly', '');
+      ta.style.cssText = 'position:fixed;top:-1000px;opacity:0';
+      document.body.appendChild(ta); ta.select(); ta.setSelectionRange(0, v.length);
+      document.execCommand('copy'); document.body.removeChild(ta);
+      toast('اتنسخ الرقم');
+    } catch (e) { toast('انسخ الرقم من فوق'); }
+  }
+  function boot() {
+    paint();
+    var b = byId('pl-wcopy');
+    if (b) b.addEventListener('click', function (e) { e.preventDefault(); copy(); }, false);
+    document.addEventListener('click', function () { window.setTimeout(paint, 60); }, true);
+    window.setInterval(paint, 1200);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+})();
+</script>
 </body>
 </html>
