@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 19;
+    var WEBV = 20;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -7365,13 +7365,47 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '166';
-window.__VNAME = '1.52.62';
+window.__VCODE = '167';
+window.__VNAME = '1.52.63';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
   var SEEN = 'yasin-upd-seen';
   var pending = null;
+  var LAST = 'yasin-upd-last';
+  function logUpd(o) { try { localStorage.setItem(LAST, JSON.stringify(o)); } catch (e) {} }
+  function parseJSON(s) { try { return JSON.parse(s); } catch (e) { return null; } }
+  /* ask the Android side first: a plain HTTP GET from Java, so no origin rule
+     and no CORS can stop it. Then fetch, then XHR. */
+  function fetchVersion(cb) {
+    var done = false;
+    var timer = setTimeout(function () { if (!done) { done = true; cb(null, 'timeout'); } }, 9000);
+    function finish(j, err) { if (done) return; done = true; clearTimeout(timer); cb(j, err || null); }
+    try {
+      if (window.YasinApp && typeof window.YasinApp.versionJson === 'function') {
+        var raw = window.YasinApp.versionJson();
+        var j0 = parseJSON(raw);
+        if (j0 && j0.versionCode) { finish(j0); return; }
+      }
+    } catch (e) {}
+    function viaXHR() {
+      try {
+        var x = new XMLHttpRequest();
+        x.open('GET', URL + '?t=' + Date.now(), true);
+        x.onload = function () { finish(parseJSON(x.responseText), x.status === 200 ? null : 'xhr' + x.status); };
+        x.onerror = function () { finish(null, 'xhr'); };
+        x.send();
+      } catch (e) { finish(null, 'xhr-ex'); }
+    }
+    if (window.fetch) {
+      fetch(URL + '?t=' + Date.now(), { cache: 'no-store' })
+        .then(function (r) { if (!r.ok) throw new Error('http' + r.status); return r.json(); })
+        .then(function (j) { finish(j); })
+        .catch(function (e) { viaXHR(); });
+      return;
+    }
+    viaXHR();
+  }
 
   function byId(id) { return document.getElementById(id); }
 
@@ -7406,32 +7440,29 @@ window.__VNAME = '1.52.62';
     }, false);
   }
 
-  function check() {
+  function check(force) {
     var cur = parseInt(window.__VCODE, 10) || 0;
-    if (!cur || !window.fetch) return;
-    fetch(URL + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
-      .then(function (v) {
-        if (!v) return;
-        var code = parseInt(v.versionCode, 10);
-        if (code && code > cur) show(v);
-      })
-      .catch(function () { /* offline or no file: stay quiet */ });
+    if (!cur) return;
+    var last = null;
+    try { last = JSON.parse(localStorage.getItem(LAST) || 'null'); } catch (e) {}
+    if (!force && last && last.ok && (Date.now() - (last.at || 0)) < 600000) return;
+    fetchVersion(function (v, err) {
+      var code = v ? (parseInt(v.versionCode, 10) || 0) : 0;
+      logUpd({ at: Date.now(), ok: !!code, code: code, err: err || '', vcode: cur });
+      if (code && code > cur) show(v);
+    });
   }
 
   /* on-demand check for the dashboard button */
   window.__CHECKUPDATE = function (done) {
     if (!inApp()) { done({ available: false }); return; }
     var cur = parseInt(window.__VCODE, 10) || 0;
-    if (!window.fetch) { done({ available: false, offline: true }); return; }
-    fetch(URL + '?t=' + Date.now(), { cache: 'no-store' })
-      .then(function (r) { if (!r.ok) throw new Error('http'); return r.json(); })
-      .then(function (v) {
-        var code = v ? parseInt(v.versionCode, 10) : 0;
-        if (code && code > cur) { show(v); done({ available: true, version: v.versionName || '' }); }
-        else { done({ available: false }); }
-      })
-      .catch(function () { done({ available: false, offline: true }); });
+    fetchVersion(function (v, err) {
+      var code = v ? (parseInt(v.versionCode, 10) || 0) : 0;
+      logUpd({ at: Date.now(), ok: !!code, code: code, err: err || '', vcode: cur, manual: 1 });
+      if (code && code > cur) { show(v); done({ available: true, version: v.versionName || '' }); }
+      else { done({ available: false, offline: !code, error: err || '' }); }
+    });
   };
 
   /* exposed so the notice can be shown on demand (dashboard, tests) */
@@ -7440,7 +7471,16 @@ window.__VNAME = '1.52.62';
   /* the update prompt belongs to the Android app only: the web build always
      loads the newest file from the site, so it must never ask to update */
   function inApp() { try { return !!window.YasinApp || location.protocol === 'file:'; } catch (e) { return false; } }
-  function boot() { if (!inApp()) { var u = byId('upd'); if (u) u.hidden = true; return; } wire(); window.setTimeout(check, 1200); }
+  function boot() {
+    if (!inApp()) { var u = byId('upd'); if (u) u.hidden = true; return; }
+    wire();
+    window.setTimeout(function () { check(false); }, 1200);
+    /* the app is often left open in the background: check again on return */
+    document.addEventListener('visibilitychange', function () {
+      if (!document.hidden) window.setTimeout(function () { check(false); }, 500);
+    }, false);
+    window.addEventListener('pageshow', function () { window.setTimeout(function () { check(false); }, 700); }, false);
+  }
   if (document.readyState === 'loading') {
     document.addEventListener('DOMContentLoaded', boot, false);
   } else { boot(); }
