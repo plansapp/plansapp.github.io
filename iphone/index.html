@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 16;
+    var WEBV = 17;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -6313,6 +6313,7 @@ window.__PROGSV = 1;
     'yasin-water-rem-v1', 'yasin-sessions-log-v1', 'yasin-hist-v1', 'yasin-done-v1',
     /* the diet profile: age and goal; weight and height come from the tracking keys */
     'yasin-diet-prof-v1', 'yasin-diet-funnel-v1', 'yasin-diet-eaten-v1',
+    'yasin-diet-over-v1', 'yasin-diet-day-v1',
     /* the profile picture, small enough to ride in the row */
     'yasin-pav-v1',
     TS_KEY
@@ -7364,8 +7365,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '162';
-window.__VNAME = '1.52.58';
+window.__VCODE = '164';
+window.__VNAME = '1.52.60';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -10174,7 +10175,11 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       for (var q = 0; q < old.length; q++) (D.ing[old[q]] ? disI : disD).push(old[q]);
     }
     var kk = num(p.k); kk = (kk === null || kk < 1200 || kk > 6000) ? null : r0(kk);
-    return { a: r0(a), g: g, act: act, td: td, sl: sl, tm: tm, disD: disD, disI: disI, alg: alg, bad: bad, k: kk };
+    /* the answers he typed are kept with the rest of the profile, so the
+       numbers survive a restart instead of falling back to 75 / 175 */
+    var ww = num(p.w); ww = (ww === null || ww < 30 || ww > 250) ? null : r1(ww);
+    var hh = num(p.h); hh = (hh === null || hh < 120 || hh > 230) ? null : r1(hh);
+    return { a: r0(a), g: g, act: act, td: td, sl: sl, tm: tm, disD: disD, disI: disI, alg: alg, bad: bad, k: kk, w: ww, h: hh };
   }
 
   /* ---------- the numbers ---------- */
@@ -10610,7 +10615,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
 /* ---------- the screen ---------- */
 (function () {
   var E = window.__DIET;
-  var PROF = 'yasin-diet-prof-v1', DAY_KEY = 'yasin-diet-day-v1';
+  var PROF = 'yasin-diet-prof-v1', DAY_KEY = 'yasin-diet-day-v1', OVER_KEY = 'yasin-diet-over-v1';
   var st = { day: 1, step: 0, swap: null, over: {}, days: null, daysKey: '', draft: { w: null, h: null, a: null, g: 'cut', sl: 60, tm: 'night', init: 0 } };
   var ICON = {
     breakfast: '<svg viewBox="0 0 24 24" width="21" height="21" fill="none" stroke="currentColor" stroke-width="1.8" stroke-linecap="round"><circle cx="12" cy="12" r="4.2"/><path d="M12 3v2.2M12 18.8V21M3 12h2.2M18.8 12H21M5.6 5.6l1.6 1.6M16.8 16.8l1.6 1.6M18.4 5.6l-1.6 1.6M7.2 16.8l-1.6 1.6"/></svg>',
@@ -10795,7 +10800,10 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         if (a === null || a < 12 || a > 90) { inp.focus(); return; }
         d.a = r0(a);
       } else if (st.step === 9) {
+        st.over = {};
+        try { localStorage.removeItem(OVER_KEY); } catch (e) {}
         writeJSON(PROF, { a: d.a, g: d.g, act: d.act, td: d.td, sl: d.sl, tm: d.tm,
+                          w: d.w, h: d.h,
                           disD: d.disD, disI: d.disI, alg: d.alg,
                           s: new Date().toISOString().slice(0, 10) });
         funDone();
@@ -10863,8 +10871,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var view = byId('view-diet'), pr = E.prof();
     if (!view) return;
     if (!pr) { paint(); return; }
-    var w = (E.latestWeight && E.latestWeight()) || st.draft.w || 75;
-    var hgt = (E.storedHeight && E.storedHeight()) || st.draft.h || 175;
+    var w = (E.latestWeight && E.latestWeight()) || pr.w || st.draft.w || 75;
+    var hgt = (E.storedHeight && E.storedHeight()) || pr.h || st.draft.h || 175;
     E.setFilter(pr.disD, pr.disI, pr.alg);
     if (E.setDayMode) E.setDayMode(pr.tm);
     var t = E.target(w, hgt, pr.a, pr.g, pr.td, pr.act);
@@ -11118,8 +11126,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       return;
     }
     var pr = E.prof();
-    var w = (E.latestWeight && E.latestWeight()) || st.draft.w || 75;
-    var hgt = (E.storedHeight && E.storedHeight()) || st.draft.h || 175;
+    var w = (E.latestWeight && E.latestWeight()) || pr.w || st.draft.w || 75;
+    var hgt = (E.storedHeight && E.storedHeight()) || pr.h || st.draft.h || 175;
     /* fail closed: an allergy answer this build cannot read blocks the plan
        instead of quietly building one as if there were no allergy */
     if (pr.bad && pr.bad.length) {
@@ -11159,6 +11167,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (ed2) ed2.addEventListener('click', function () {
       st.draft = { w: null, h: null, a: null, g: 'cut', init: 0 };
       try { localStorage.removeItem(PROF); } catch (e) {}
+      try { localStorage.removeItem(OVER_KEY); } catch (e) {}
+      st.over = {};
       st.step = 0;
       paint();
     }, false);
@@ -11166,6 +11176,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     if (ed) ed.addEventListener('click', function () {
       st.draft = { w: null, h: null, a: null, g: 'cut', init: 0 };
       try { localStorage.removeItem(PROF); } catch (e) {}
+      try { localStorage.removeItem(OVER_KEY); } catch (e) {}
+      st.over = {};
       st.step = 0;
       paint();
     }, false);
@@ -11178,7 +11190,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         at = disI.indexOf(ks[q]);
         if (at >= 0) disI.splice(at, 1);
       }
-      writeJSON(PROF, { a: pr.a, g: pr.g, act: pr.act, td: pr.td, disD: pr.disD, disI: disI, alg: pr.alg,
+      writeJSON(PROF, { a: pr.a, g: pr.g, act: pr.act, td: pr.td, sl: pr.sl, tm: pr.tm, w: pr.w, h: pr.h,
+                        disD: pr.disD, disI: disI, alg: pr.alg,
                         s: new Date().toISOString().slice(0, 10) });
       st.days = null; st.daysKey = '';
       paint();
@@ -11232,6 +11245,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
         var id = this.getAttribute('data-pick');
         st.over[st.day] = st.over[st.day] || {};
         st.over[st.day][m.slot] = id;
+        writeJSON(OVER_KEY, st.over);
         closeSwap(); paint();
       }, false);
     }
@@ -11450,6 +11464,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   function boot() {
     st.day = parseInt(readJSON(DAY_KEY, 1), 10) || 1;
     if (st.day < 1 || st.day > 7) st.day = 1;
+    var ov0 = readJSON(OVER_KEY, null);
+    st.over = (ov0 && typeof ov0 === 'object' && !(ov0 instanceof Array)) ? ov0 : {};
     paint();
     var lb = document.querySelectorAll('.lang');
     for (var i = 0; i < lb.length; i++) {
