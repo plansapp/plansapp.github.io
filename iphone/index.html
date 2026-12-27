@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 20;
+    var WEBV = 21;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -7365,8 +7365,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '167';
-window.__VNAME = '1.52.63';
+window.__VCODE = '168';
+window.__VNAME = '1.52.64';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -16302,6 +16302,7 @@ window.__WA_MSG = 1;
         '<span class="egy-fit' + (left < 0 ? ' over' : '') + '">' + esc(T('fitLbl')) + ' <b>' + bdi(r0(left)) + '</b></span>' +
       '</div></div>';
   }
+  var lightFirst = false;
   function renderFit() {
     var box = byId('egy-fit');
     if (!box) return;
@@ -16316,6 +16317,7 @@ window.__WA_MSG = 1;
       list.push({ it: it, k: m.k, p: m.p });
     }
     list.sort(function (a, b2) {
+      if (lightFirst && chip === 'all') return a.k - b2.k || b2.p - a.p;
       if (chip === 'protein') return b2.p - a.p || b2.k - a.k;
       return b2.k - a.k;
     });
@@ -16411,7 +16413,7 @@ window.__WA_MSG = 1;
   function open() {
     var sh = byId('egy-sheet');
     if (!sh) return;
-    q = ''; chip = 'all'; budgetTouched = false; budget = null;
+    q = ''; chip = 'all'; budgetTouched = false; budget = null; lightFirst = false;
     var qi = byId('egy-q');
     if (qi) qi.value = '';
     paintChrome();
@@ -16421,6 +16423,18 @@ window.__WA_MSG = 1;
     document.body.style.overflow = 'hidden';
     try { sh.querySelector('.egy-in').scrollTop = 0; } catch (e) {}
   }
+  /* «شبعان»: the same screen, on light food - lightest first, and only what
+     still fits in what is left of the day */
+  function openLight() {
+    open();
+    var left = planLeft();
+    budgetTouched = true;
+    budget = left ? Math.max(0, r0(left.k)) : 0;
+    lightFirst = true;
+    paintBudget();
+    renderFit();
+  }
+
   function close() {
     var sh = byId('egy-sheet');
     if (sh) sh.hidden = true;
@@ -16582,7 +16596,7 @@ window.__WA_MSG = 1;
       return out;
     };
   }
-  window.__EGY = { open: open, close: close, items: EGY.items, calc: CALC, ing: ING,
+  window.__EGY = { open: open, openLight: openLight, close: close, items: EGY.items, calc: CALC, ing: ING,
                    added: function () { return readAdd(); }, totals: addedTotals,
                    left: planLeft, budget: budgetNow, tab: setTab };
 })();
@@ -16903,6 +16917,160 @@ window.__WA_MSG = 1;
   var _set = window.__SETLANG, _app = window.__APPLYLANG;
   if (_set) window.__SETLANG = function (l) { _set(l); try { relabel(); } catch (e) {} };
   if (_app) window.__APPLYLANG = function () { _app(); try { relabel(); } catch (e) {} };
+})();
+</script>
+<style>
+/* ---------- «جعان / شبعان»: the way into the Egyptian food screen ---------- */
+#d-hcard{display:flex;align-items:center;gap:12px;width:calc(100% - 24px);margin:0 12px 12px;
+  text-align:start;border-radius:20px;padding:14px 15px;border:1px solid rgba(215,255,63,.35);
+  background:radial-gradient(120% 140% at 0% 0%, rgba(215,255,63,.16), transparent 62%), #12171A;
+  font-family:inherit;-webkit-tap-highlight-color:transparent}
+#d-hcard:active{transform:scale(.995)}
+#d-hcard .d-hic{flex:0 0 auto;width:40px;height:40px;border-radius:13px;display:flex;align-items:center;
+  justify-content:center;background:rgba(215,255,63,.14);border:1px solid rgba(215,255,63,.3)}
+#d-hcard .d-hic svg{width:21px;height:21px;stroke:#D7FF3F;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+#d-hcard .d-htx{flex:1 1 auto;min-width:0}
+#d-hcard .d-hh{display:block;font-size:15px;font-weight:800;color:#fff;line-height:1.35}
+#d-hcard .d-hh bdi{color:#D7FF3F}
+#d-hcard .d-hs{display:block;margin-top:3px;font-size:11.5px;color:#8A9691;font-weight:700;line-height:1.4}
+#d-hcard .d-hgo{flex:0 0 auto;width:26px;height:26px;display:flex;align-items:center;justify-content:center}
+#d-hcard .d-hgo svg{width:17px;height:17px;stroke:#6E7975;fill:none;stroke-width:2.2;stroke-linecap:round;stroke-linejoin:round}
+html[dir="rtl"] #d-hcard .d-hgo svg{transform:scaleX(-1)}
+/* full: same card, cooler accent */
+#d-hcard[data-state="full"]{border-color:rgba(107,201,240,.38);
+  background:radial-gradient(120% 140% at 0% 0%, rgba(107,201,240,.15), transparent 62%), #12171A}
+#d-hcard[data-state="full"] .d-hic{background:rgba(107,201,240,.13);border-color:rgba(107,201,240,.32)}
+#d-hcard[data-state="full"] .d-hic svg{stroke:#6BC9F0}
+#d-hcard[data-state="full"] .d-hh bdi{color:#6BC9F0}
+</style>
+<script>
+(function () {
+  var D = {
+    en: { hungry: 'Hungry \u2014 <bdi dir="ltr">{n}</bdi> kcal left', full: 'Full \u2014 <bdi dir="ltr">{n}</bdi> kcal left',
+      subH: 'Tap for Egyptian food that fits what is left', subF: 'Tap for light Egyptian food that fits the rest',
+      kcal: 'kcal left' },
+    ar: { hungry: '\u062c\u0639\u0627\u0646 \u2014 \u0628\u0627\u0642\u064a \u0644\u0643 <bdi dir="ltr">{n}</bdi> \u0633\u0639\u0631\u0629',
+      full: '\u0634\u0628\u0639\u0627\u0646 \u2014 \u0628\u0627\u0642\u064a \u0644\u0643 <bdi dir="ltr">{n}</bdi> \u0633\u0639\u0631\u0629',
+      subH: '\u062f\u0648\u0633 \u062a\u0634\u0648\u0641 \u0623\u0643\u0644 \u0645\u0635\u0631\u064a \u064a\u0646\u0627\u0633\u0628 \u0627\u0644\u0644\u064a \u0641\u0627\u0636\u0644',
+      subF: '\u062f\u0648\u0633 \u062a\u0634\u0648\u0641 \u0623\u0643\u0644 \u062e\u0641\u064a\u0641 \u0639\u0644\u0649 \u0627\u0644\u0628\u0627\u0642\u064a',
+      kcal: '\u0633\u0639\u0631\u0629 \u0641\u0627\u0636\u0644\u0629' }
+  };
+  function lang() { try { return window.__LANG ? window.__LANG() : 'en'; } catch (e) { return 'en'; } }
+  function T(k, v) {
+    var d = D[lang()] || D.en, s = (d[k] !== undefined) ? d[k] : D.en[k];
+    if (v) for (var p in v) if (v.hasOwnProperty(p)) s = s.split('{' + p + '}').join(v[p]);
+    return s;
+  }
+  function byId(id) { return document.getElementById(id); }
+  function num(n) { return String(Math.round(n)); }
+
+  /* what is left today, straight from the food module (it already takes away
+     everything ticked as eaten and every dish added from the food screen) */
+  function state() {
+    /* the same number the ring right above the card shows as «فاضل» */
+    var now = null, tgt = 0, k = 0;
+    try { now = window.__DIET_NOW ? window.__DIET_NOW() : null; } catch (e) {}
+    if (now && now.t) {
+      tgt = now.t.k || 0;
+      k = Math.max(0, Math.round(tgt - ((now.e && now.e.k) || 0)));
+    } else {
+      var E = window.__EGY;
+      if (!E || !E.left) return null;
+      var left = null;
+      try { left = E.left(); } catch (e) { return null; }
+      if (!left) return null;
+      k = Math.max(0, Math.round(left.k || 0));
+      try { tgt = k + (E.budget ? (E.budget() || 0) : 0); } catch (e) {}
+    }
+    if (!tgt) return null;
+    var full = k < tgt * 0.4;
+    return { k: k, t: tgt, full: full };
+  }
+
+  function paint(card) {
+    var s = state();
+    if (!s) { card.hidden = true; return; }
+    card.hidden = false;
+    card.setAttribute('data-state', s.full ? 'full' : 'hungry');
+    var h = card.querySelector('.d-hh'), sub = card.querySelector('.d-hs');
+    if (h) h.innerHTML = s.full ? T('full', { n: num(s.k) }) : T('hungry', { n: num(s.k) });
+    if (sub) sub.textContent = s.full ? T('subF') : T('subH');
+    card.setAttribute('aria-label', (s.full ? T('full', { n: num(s.k) }) : T('hungry', { n: num(s.k) })).replace(/<[^>]+>/g, ''));
+  }
+
+  function make() {
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'd-hcard';
+    b.innerHTML = '<span class="d-hic"><svg viewBox="0 0 24 24"><path d="M7 3v8a2.5 2.5 0 0 0 5 0V3"/>' +
+      '<path d="M9.5 11v10"/><path d="M17 3c-1.5 2-2 4-2 6.5 0 1.5 1 2.5 2 2.5s2-1 2-2.5C19 7 18.5 5 17 3z"/>' +
+      '<path d="M17 12v9"/></svg></span>' +
+      '<span class="d-htx"><b class="d-hh"></b><small class="d-hs"></small></span>' +
+      '<span class="d-hgo"><svg viewBox="0 0 24 24"><path d="M15 6l-6 6 6 6"/></svg></span>';
+    b.addEventListener('click', function (e) {
+      e.preventDefault();
+      var s = state();
+      try {
+        if (!window.__EGY) return;
+        if (s && s.full && window.__EGY.openLight) window.__EGY.openLight();
+        else window.__EGY.open();
+      } catch (err) {}
+    }, false);
+    return b;
+  }
+
+  var tick = null;
+  function place() {
+    var v = byId('view-diet');
+    if (!v) return;
+    var card = byId('d-hcard');
+    var row = v.querySelector('.d-row2');       /* «ليه الرقم ده؟» + «قايمة السوق» */
+    if (!row) return;                            /* the diet view is still building */
+    if (!card) {
+      card = make();
+      row.parentNode.insertBefore(card, row);    /* under the ring, above the buttons */
+    } else if (card.nextSibling !== row) {
+      row.parentNode.insertBefore(card, row);
+    }
+    paint(card);
+  }
+
+  function loop() {
+    if (tick) return;
+    tick = setInterval(function () {
+      var v = byId('view-diet');
+      if (!v || v.hidden) return;
+      var card = byId('d-hcard');
+      if (card) paint(card); else place();
+    }, 1200);
+  }
+
+  function boot() {
+    place();
+    loop();
+    if (window.MutationObserver) {
+      var v = byId('view-diet');
+      if (v) {
+        var busy = false;
+        new MutationObserver(function () {
+          if (busy) return;
+          busy = true;
+          setTimeout(function () { busy = false; place(); }, 90);
+        }).observe(v, { childList: true });
+      }
+    }
+    var set = window.__SETLANG;
+    if (set) window.__SETLANG = function () { var o = set.apply(null, arguments); try { place(); } catch (e) {} return o; };
+    var ren = window.__dietRender;
+    if (ren && !ren.__wrapped) {
+      var w = function () { var o = ren.apply(null, arguments); try { setTimeout(place, 0); } catch (e) {} return o; };
+      w.__wrapped = 1;
+      window.__dietRender = w;
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { setTimeout(boot, 300); }, false);
+  else setTimeout(boot, 300);
 })();
 </script>
 </body>
