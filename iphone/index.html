@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 18;
+    var WEBV = 19;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -7365,8 +7365,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '165';
-window.__VNAME = '1.52.61';
+window.__VCODE = '166';
+window.__VNAME = '1.52.62';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -16548,5 +16548,322 @@ window.__WA_MSG = 1;
 })();
 </script>
 
+<style>
+/* ---------- «بديل»: alternatives for one exercise ---------- */
+.alt-line{display:flex;justify-content:flex-start;padding:0 2px 9px;margin-top:-2px}
+.alt-btn{display:inline-flex;align-items:center;gap:5px;background:rgba(215,255,63,.09);
+  border:1px solid rgba(215,255,63,.34);color:#D7FF3F;border-radius:9px;padding:4px 10px 4px 8px;
+  font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:700;line-height:1.2;
+  -webkit-tap-highlight-color:transparent}
+.alt-btn:active{background:rgba(215,255,63,.2)}
+.alt-btn svg{flex:0 0 auto}
+#altwrap{position:fixed;inset:0;z-index:220;display:none}
+#altwrap.on{display:block}
+#altwrap .alt-mask{position:absolute;inset:0;background:rgba(3,5,6,.74);
+  -webkit-backdrop-filter:blur(3px);backdrop-filter:blur(3px)}
+.alt-sheet{position:absolute;left:0;right:0;bottom:0;background:#121617;
+  border-top:1px solid rgba(255,255,255,.09);border-radius:20px 20px 0 0;
+  padding:14px 14px calc(18px + env(safe-area-inset-bottom,0px));
+  max-height:84vh;overflow:auto;box-shadow:0 -18px 44px rgba(0,0,0,.55);
+  animation:altup .18s ease-out}
+@keyframes altup{from{transform:translateY(18px);opacity:.4}to{transform:none;opacity:1}}
+.alt-grab{width:38px;height:4px;border-radius:2px;background:rgba(255,255,255,.18);margin:0 auto 12px}
+.alt-hd{display:flex;align-items:flex-start;gap:10px}
+.alt-hd h3{flex:1;margin:0;font-family:'Cairo',sans-serif;font-size:15px;font-weight:800;
+  color:#fff;line-height:1.4}
+.alt-x{flex:0 0 auto;width:30px;height:30px;border-radius:9px;background:rgba(255,255,255,.06);
+  border:1px solid rgba(255,255,255,.1);color:#C9D2CE;font-size:14px;line-height:1;
+  display:flex;align-items:center;justify-content:center}
+.alt-sub{margin:3px 0 13px;font-family:'Cairo',sans-serif;font-size:11.5px;color:#8A9691;line-height:1.5}
+.alt-card{display:flex;align-items:center;gap:12px;background:rgba(255,255,255,.045);
+  border:1px solid rgba(255,255,255,.08);border-radius:14px;padding:10px;margin-bottom:9px}
+.alt-card:active{background:rgba(255,255,255,.08)}
+.alt-th{flex:0 0 auto;width:58px;height:58px;border-radius:11px;overflow:hidden;background:#0A0C0D;
+  display:flex;align-items:center;justify-content:center;border:1px solid rgba(255,255,255,.06)}
+.alt-th img{width:100%;height:100%;object-fit:cover;display:block}
+.alt-th.alt-ph svg{width:24px;height:24px;stroke:#3E4846}
+.alt-nm{flex:1;min-width:0;font-family:'Barlow Condensed',sans-serif;font-weight:700;
+  font-size:15px;color:#fff;line-height:1.25;text-align:start}
+.alt-cta{flex:0 0 auto;background:#D7FF3F;color:#0A0C0D;border-radius:10px;padding:9px 15px;
+  font-family:'Cairo',sans-serif;font-size:12.5px;font-weight:800}
+.alt-restore{display:none;width:100%;margin-top:4px;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.12);color:#C9D2CE;border-radius:12px;padding:12px;
+  font-family:'Cairo',sans-serif;font-size:13px;font-weight:700}
+.alt-note{margin:11px 2px 0;font-family:'Cairo',sans-serif;font-size:10.5px;color:#6E7975;
+  line-height:1.6}
+#alttoast{position:fixed;left:50%;bottom:calc(80px + env(safe-area-inset-bottom,0px));transform:translateX(-50%);z-index:230;
+  background:rgba(18,22,23,.97);border:1px solid rgba(215,255,63,.4);color:#D7FF3F;
+  border-radius:12px;padding:9px 16px;font-family:'Cairo',sans-serif;font-size:12.5px;
+  font-weight:700;opacity:0;pointer-events:none;transition:opacity .18s;max-width:86vw;
+  text-align:center}
+#alttoast.on{opacity:1}
+</style>
+
+<div id="altwrap" aria-hidden="true">
+  <div class="alt-mask" data-alt-close="1"></div>
+  <div class="alt-sheet" role="dialog" aria-modal="true">
+    <div class="alt-grab"></div>
+    <div class="alt-hd"><h3 id="alt-h"></h3><button type="button" class="alt-x" data-alt-close="1" aria-label="close">&#10005;</button></div>
+    <p class="alt-sub" id="alt-sub"></p>
+    <div id="alt-cards"></div>
+    <button type="button" class="alt-restore" id="alt-restore"></button>
+    <p class="alt-note" id="alt-note"></p>
+  </div>
+</div>
+<script>window.__ALTDB={"groups":[{"ar":"صدر","rows":[{"n":1,"ex":"Flat chest press machine","alts":["Smith Machine Flat Bench Press","Flat Dumbbell Press"]},{"n":2,"ex":"Incline DB press","alts":["Incline Smith Machine Press","Incline Chest Press Machine"]},{"n":3,"ex":"Pec Dec fly","alts":["Seated Cable Fly","Flat Dumbbell Flye"]},{"n":4,"ex":"Barbell Bench Press","alts":["Smith Machine Flat Bench Press","Flat Dumbbell Press"]},{"n":5,"ex":"Incline Dumbbell Bench Press","alts":["Incline Barbell Bench Press","Incline Smith Machine Press"]},{"n":6,"ex":"Incline Barbell Bench Press","alts":["Incline Dumbbell Press","Incline Smith Machine Press"]},{"n":7,"ex":"Flat Bench Dumbbell Flye","alts":["Pec Dec","Flat Bench Cable Fly"]},{"n":8,"ex":"Machine Chest Press","alts":["Standing Cable Chest Press","Flat Dumbbell Press"]},{"n":9,"ex":"Incline chest press machine","alts":["Incline Smith Machine Press","Incline Dumbbell Press"]},{"n":11,"ex":"Pec Dec","alts":["Cable Crossover (من نص الجسم)","Flat Dumbbell Flye"]},{"n":12,"ex":"Low incline DB press","alts":["Low Incline Smith Machine Press","Low Incline Barbell Press"]}]},{"ar":"ضهر","rows":[{"n":13,"ex":"Wide grip lat pulldown","alts":["Wide Grip Pull-Up (أو Assisted)","Wide Grip Machine Pulldown"]},{"n":14,"ex":"SA cable lat pullover","alts":["Single Arm Dumbbell Pullover","Single Arm Machine Lat Pulldown"]},{"n":15,"ex":"Kelso shrugs","alts":["Chest Supported Dumbbell Kelso Shrug","Seated Cable Kelso Shrug"]},{"n":16,"ex":"Table row","alts":["Smith Machine Inverted Row","TRX Row"]},{"n":17,"ex":"Cable shrugs","alts":["Dumbbell Shrugs","Smith Machine Shrugs"]},{"n":18,"ex":"RDL","alts":["Dumbbell RDL","Smith Machine RDL"]},{"n":19,"ex":"Bent Over Row","alts":["Smith Machine Bent Over Row","Chest Supported Dumbbell Row"]},{"n":20,"ex":"Lat Pulldown","alts":["Assisted Pull-Up","Machine Lat Pulldown"]},{"n":21,"ex":"Deadlift","alts":["Trap Bar Deadlift","Rack Pull"]},{"n":22,"ex":"Seated Cable Row","alts":["Seated Machine Row","Chest Supported Dumbbell Row"]},{"n":23,"ex":"One Arm Dumbbell Row","alts":["Single Arm Cable Row","Single Arm Machine Row"]},{"n":24,"ex":"T-bar row","alts":["Chest Supported T-bar Row","Landmine Row"]},{"n":25,"ex":"Back extension","alts":["Machine Back Extension","Dumbbell Good Morning"]},{"n":26,"ex":"Close grip lat pulldown","alts":["Close Grip Chin-Up (أو Assisted)","Close Grip Machine Pulldown"]},{"n":27,"ex":"Barbell RDL","alts":["Dumbbell RDL","Cable Pull Through"]}]},{"ar":"تراي","rows":[{"n":51,"ex":"Triceps cable overhead extension","alts":["EZ Bar Overhead Extension","Machine Overhead Triceps Extension"]},{"n":52,"ex":"Seated DB overhead extension","alts":["Seated EZ Bar Overhead Extension","Cable Overhead Extension"]},{"n":53,"ex":"Triceps cable rope pushdown","alts":["V-Bar Pushdown","Single Arm Cable Pushdown"]},{"n":54,"ex":"Cable Triceps Extension","alts":["Straight Bar Pushdown","Machine Triceps Extension"]},{"n":55,"ex":"Triceps Pushdown","alts":["Rope Pushdown","Machine Triceps Pushdown"]},{"n":56,"ex":"Skullcrusher","alts":["Dumbbell Skullcrusher","Cable Lying Triceps Extension"]}]},{"ar":"باي","rows":[{"n":57,"ex":"Seated DB curl","alts":["Seated Cable Curl","Seated Machine Curl"]},{"n":58,"ex":"Preacher curl","alts":["Machine Preacher Curl","Cable Preacher Curl"]},{"n":59,"ex":"DB Preacher Curl","alts":["EZ Bar Preacher Curl","Single Arm Cable Preacher Curl"]},{"n":60,"ex":"Barbell Curl","alts":["EZ Bar Curl","Straight Bar Cable Curl"]},{"n":61,"ex":"Cable Curl","alts":["EZ Bar Curl","Standing Dumbbell Curl"]},{"n":62,"ex":"Seated Incline Dumbbell Curl","alts":["Bayesian Cable Curl","Incline Cable Curl"]}]},{"ar":"سواعد","rows":[{"n":63,"ex":"Reverse curl","alts":["Cable Reverse Curl","Dumbbell Reverse Curl"]},{"n":64,"ex":"Cable wrist curl","alts":["Dumbbell Wrist Curl","Barbell Wrist Curl"]},{"n":65,"ex":"Cable wrist flexion","alts":["Seated Dumbbell Wrist Curl","Behind the Back Barbell Wrist Curl"]}]},{"ar":"رجل","rows":[{"n":28,"ex":"Leg press","alts":["Hack Squat","Pendulum Squat"]},{"n":29,"ex":"Leg extension","alts":["Single Leg Extension","Sissy Squat"]},{"n":30,"ex":"Leg curl","alts":["Seated Leg Curl","Nordic Curl"]},{"n":31,"ex":"Seated Leg Curl","alts":["Lying Leg Curl","Standing Single Leg Curl"]},{"n":32,"ex":"Adduction","alts":["Cable Hip Adduction","Copenhagen Plank"]},{"n":33,"ex":"Calf raises","alts":["Smith Machine Calf Raise","Leg Press Calf Raise"]},{"n":34,"ex":"Squat","alts":["Smith Machine Squat","Hack Squat"]},{"n":35,"ex":"Standing Calf Raise","alts":["Smith Machine Calf Raise","Single Leg Dumbbell Calf Raise"]},{"n":36,"ex":"Front Squat","alts":["Goblet Squat","Smith Machine Front Squat"]},{"n":37,"ex":"Barbell Lunge","alts":["Dumbbell Lunge","Smith Machine Split Squat"]},{"n":38,"ex":"Seated Calf Raise","alts":["Seated Dumbbell Calf Raise","Seated Smith Machine Calf Raise"]},{"n":39,"ex":"Calf Press","alts":["Standing Calf Raise","Donkey Calf Raise"]},{"n":40,"ex":"Air squat","alts":["Box Squat بوزن الجسم","Wall Sit (ثبات)"]},{"n":41,"ex":"Lunge","alts":["Split Squat","Step Up"]},{"n":42,"ex":"Glute Bridge","alts":["Hip Thrust","Cable Pull Through"]}]},{"ar":"كتف","rows":[{"n":43,"ex":"Close grip shoulder press","alts":["Neutral Grip Dumbbell Shoulder Press","Neutral Grip Machine Shoulder Press"]},{"n":44,"ex":"Wide grip shoulder press","alts":["Wide Grip Smith Machine Shoulder Press","Wide Grip Machine Shoulder Press"]},{"n":45,"ex":"Overhead Press","alts":["Standing Dumbbell Shoulder Press","Smith Machine Overhead Press"]},{"n":46,"ex":"Reverse pec deck fly","alts":["Bent Over Dumbbell Reverse Fly","Cable Reverse Fly"]},{"n":47,"ex":"DB lateral raises","alts":["Cable Lateral Raise","Machine Lateral Raise"]},{"n":48,"ex":"Cable lateral raises","alts":["Dumbbell Lateral Raise","Machine Lateral Raise"]},{"n":49,"ex":"Dumbbell Lateral Raise","alts":["Cable Lateral Raise","Seated Dumbbell Lateral Raise"]},{"n":50,"ex":"Cable Reverse fly","alts":["Reverse Pec Deck","Bent Over Dumbbell Reverse Fly"]}]}]};</script>
+<script>
+(function () {
+  var DB = window.__ALTDB || { groups: [] };
+  var D = {
+    en: { btn: 'Alt', title: 'Alternatives \u2014 {n}', sub: 'Tap Swap to use it in this workout.',
+      swap: 'Swap', restore: 'Back to {n}', note: 'This swap is for this workout only \u2014 the original exercise comes back next time.',
+      done: 'Swapped to {n}', back: 'Back to {n}', close: 'Close' },
+    ar: { btn: '\u0628\u062f\u064a\u0644', title: '\u0628\u062f\u0627\u0626\u0644 \u2014 {n}',
+      sub: '\u062f\u0648\u0633 \u00ab\u0628\u062f\u0651\u0644\u00bb \u0639\u0634\u0627\u0646 \u062a\u062d\u0637\u0647 \u0641\u064a \u062a\u0645\u0631\u064a\u0646 \u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629.',
+      swap: '\u0628\u062f\u0651\u0644', restore: '\u0631\u062c\u0651\u0639 {n}',
+      note: '\u0627\u0644\u062a\u0628\u062f\u064a\u0644 \u0644\u0644\u0633\u064a\u0634\u0646 \u062f\u064a \u0628\u0633 \u2014 \u0627\u0644\u062a\u0645\u0631\u064a\u0646 \u0627\u0644\u0623\u0635\u0644\u064a \u0628\u064a\u0631\u062c\u0639 \u0632\u064a \u0645\u0627 \u0643\u0627\u0646 \u0641\u064a \u0627\u0644\u0645\u0631\u0629 \u0627\u0644\u062c\u0627\u064a\u0629.',
+      done: '\u0627\u062a\u0628\u062f\u0644 \u0644\u0640 {n}', back: '\u0631\u062c\u0639 {n}', close: '\u0625\u063a\u0644\u0627\u0642' }
+  };
+  function lang() { try { return window.__LANG ? window.__LANG() : 'en'; } catch (e) { return 'en'; } }
+  function T(k, v) {
+    var d = D[lang()] || D.en, s = (d[k] !== undefined) ? d[k] : D.en[k];
+    if (v) for (var p in v) if (v.hasOwnProperty(p)) s = s.split('{' + p + '}').join(v[p]);
+    return s;
+  }
+  function key(x) { return String(x || '').toLowerCase().replace(/[^a-z0-9]+/g, ''); }
+  function esc(x) { return String(x).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;'); }
+
+  var MED = window.__EXMEDIA || {}, IMG = window.__EXIMG || {}, IMGKEY = {}, k;
+  for (k in IMG) if (IMG.hasOwnProperty(k)) IMGKEY[key(k)] = IMG[k];
+
+  var IDX = {};
+  (DB.groups || []).forEach(function (g) {
+    (g.rows || []).forEach(function (r) {
+      IDX[key(r.ex)] = { ex: r.ex, alts: r.alts || [], ar: g.ar };
+    });
+  });
+
+  /* the app's own picture / clip for that exact exercise; nothing borrowed */
+  function media(name) {
+    var kk = key(name);
+    if (MED[kk]) return { p: MED[kk].p || '', v: MED[kk].v || '' };
+    if (IMGKEY[kk]) return { p: IMGKEY[kk], v: '' };
+    var s = kk.replace(/s$/, '');
+    if (s !== kk) {
+      if (MED[s]) return { p: MED[s].p || '', v: MED[s].v || '' };
+      if (IMGKEY[s]) return { p: IMGKEY[s], v: '' };
+    }
+    return null;
+  }
+
+  var SWAP = {}, CUR = null, moT = null, mo = null, BUSY = false;
+
+  function dayKey(li) {
+    var sec = li.closest ? li.closest('.day') : null;
+    if (!sec) return '0';
+    var b = sec.querySelector('.daybadge'), h = sec.querySelector('.day-head h3');
+    return (b ? b.getAttribute('data-day') : '0') + '|' + (h ? h.textContent : '');
+  }
+  function rowId(li) { return dayKey(li) + '|' + (li.getAttribute('data-ex') || ''); }
+
+  function setRow(li, name) {
+    var e = li.querySelector('.ex-sum .e') || li.querySelector('.e');
+    if (!e) return;
+    if (!li.hasAttribute('data-alt-name0')) li.setAttribute('data-alt-name0', e.textContent);
+    e.innerHTML = '<bdi>' + esc(name) + '</bdi>';
+    var img = li.querySelector('.ex-sum .eximg');
+    if (img && !img.hasAttribute('data-alt-src0')) img.setAttribute('data-alt-src0', img.getAttribute('src') || '');
+    var m = media(name);
+    if (img) {
+      if (m && m.p) { img.style.display = ''; img.setAttribute('src', m.p); }
+      else img.style.display = 'none';
+    }
+    var vid = li.querySelector('.sets .exvid'), anim = li.querySelector('.sets .exanim');
+    if (vid && anim) {
+      if (!vid.hasAttribute('data-alt-v0')) vid.setAttribute('data-alt-v0', vid.getAttribute('data-vid') || '');
+      if (m && m.v) {
+        vid.style.display = ''; vid.setAttribute('data-vid', m.v);
+        anim.style.display = ''; if (m.p) anim.setAttribute('data-anim', m.p);
+      } else { vid.style.display = 'none'; anim.style.display = 'none'; }
+    }
+    li.setAttribute('data-alt-on', name);
+  }
+
+  function restoreRow(li) {
+    var n0 = li.getAttribute('data-alt-name0');
+    if (n0 === null) return;
+    var e = li.querySelector('.ex-sum .e') || li.querySelector('.e');
+    if (e) e.innerHTML = '<bdi>' + esc(n0) + '</bdi>';
+    var img = li.querySelector('.ex-sum .eximg');
+    if (img) {
+      var s0 = img.getAttribute('data-alt-src0') || '';
+      img.style.display = ''; if (s0) img.setAttribute('src', s0);
+    }
+    var vid = li.querySelector('.sets .exvid'), anim = li.querySelector('.sets .exanim');
+    if (vid && anim) {
+      var v0 = vid.getAttribute('data-alt-v0') || '';
+      vid.style.display = ''; if (v0) vid.setAttribute('data-vid', v0);
+      anim.style.display = '';
+      vid.removeAttribute('data-alt-v0');
+    }
+    li.removeAttribute('data-alt-name0');
+    li.removeAttribute('data-alt-src0');
+    li.removeAttribute('data-alt-on');
+  }
+
+  function decorate() {
+    if (BUSY) return;
+    BUSY = true;
+    if (mo) mo.disconnect();
+    try {
+      var rows = document.querySelectorAll('#mine-days li.ex, #prog-days li.ex, #view-plan li.ex');
+      for (var i = 0; i < rows.length; i++) {
+        var li = rows[i], sum = li.querySelector('summary');
+        if (!sum) continue;
+        var e = li.querySelector('.ex-sum .e') || li.querySelector('.e');
+        if (!e) continue;
+        if (!li.hasAttribute('data-alt-ex')) {
+          var hit0 = IDX[key(e.textContent)];
+          if (!hit0) continue;
+          li.setAttribute('data-alt-ex', hit0.ex);
+        }
+        var rid = rowId(li), line = li.querySelector('.alt-line');
+        if (!line) {
+          line = document.createElement('div');
+          line.className = 'alt-line';
+          var b = document.createElement('button');
+          b.type = 'button';
+          b.className = 'alt-btn';
+          b.innerHTML = '<svg viewBox="0 0 24 24" width="13" height="13" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M4 8h11l-2.6-2.6M20 16H9l2.6 2.6"/></svg><span></span>';
+          line.appendChild(b);
+          var top = sum.querySelector('.ex-top');
+          if (top && top.parentNode === sum) sum.insertBefore(line, top.nextSibling);
+          else sum.appendChild(line);
+        }
+        var sp = line.querySelector('.alt-btn span');
+        if (sp) sp.textContent = T('btn');
+        if (SWAP[rid]) { if (li.getAttribute('data-alt-on') !== SWAP[rid]) setRow(li, SWAP[rid]); }
+        else if (li.hasAttribute('data-alt-on')) restoreRow(li);
+      }
+    } catch (err) {}
+    BUSY = false;
+    reconnect();
+  }
+
+  function reconnect() {
+    if (!mo) return;
+    ['#mine-days', '#prog-days'].forEach(function (s) {
+      var n = document.querySelector(s);
+      if (n) { try { mo.observe(n, { childList: true, subtree: true, characterData: true }); } catch (e) {} }
+    });
+  }
+
+  function openSheet(li) {
+    var ex = li.getAttribute('data-alt-ex') || '';
+    var hit = IDX[key(ex)];
+    if (!hit) return;
+    CUR = { li: li, hit: hit, rid: rowId(li) };
+    document.getElementById('alt-h').innerHTML = '<bdi>' + esc(T('title', { n: ex })) + '</bdi>';
+    document.getElementById('alt-sub').textContent = T('sub');
+    var html = '';
+    hit.alts.forEach(function (a, i) {
+      var m = media(a);
+      html += '<div class="alt-card" data-alt-i="' + i + '">' +
+        '<span class="alt-th' + (m && m.p ? '' : ' alt-ph') + '">' +
+        (m && m.p ? '<img src="' + m.p + '" alt="" loading="lazy">'
+          : '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7"><rect x="3" y="5" width="18" height="14" rx="3"/><circle cx="12" cy="12" r="3.4"/></svg>') +
+        '</span><span class="alt-nm"><bdi>' + esc(a) + '</bdi></span>' +
+        '<span class="alt-cta">' + T('swap') + '</span></div>';
+    });
+    document.getElementById('alt-cards').innerHTML = html;
+    var res = document.getElementById('alt-restore');
+    if (SWAP[CUR.rid]) { res.style.display = 'block'; res.textContent = T('restore', { n: ex }); }
+    else res.style.display = 'none';
+    document.getElementById('alt-note').textContent = T('note');
+    var w = document.getElementById('altwrap');
+    w.classList.add('on');
+    w.setAttribute('aria-hidden', 'false');
+  }
+
+  function closeSheet() {
+    var w = document.getElementById('altwrap');
+    if (!w) return;
+    w.classList.remove('on');
+    w.setAttribute('aria-hidden', 'true');
+    CUR = null;
+  }
+
+  var tt = null;
+  function toast(msg) {
+    var el = document.getElementById('alttoast');
+    if (!el) { el = document.createElement('div'); el.id = 'alttoast'; document.body.appendChild(el); }
+    el.textContent = msg;
+    el.classList.add('on');
+    if (tt) clearTimeout(tt);
+    tt = setTimeout(function () { el.classList.remove('on'); }, 1800);
+  }
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('.alt-btn');
+    if (b) {
+      e.preventDefault(); e.stopPropagation();
+      var li = b.closest('li.ex');
+      if (li) openSheet(li);
+      return;
+    }
+    var pick = t.closest('[data-alt-i]');
+    if (pick && CUR) {
+      e.preventDefault(); e.stopPropagation();
+      var a = CUR.hit.alts[parseInt(pick.getAttribute('data-alt-i'), 10)];
+      if (a) {
+        SWAP[CUR.rid] = a;
+        setRow(CUR.li, a);
+        toast(T('done', { n: a }));
+        closeSheet();
+      }
+      return;
+    }
+    if (t.closest('#alt-restore') && CUR) {
+      e.preventDefault(); e.stopPropagation();
+      delete SWAP[CUR.rid];
+      restoreRow(CUR.li);
+      toast(T('back', { n: CUR.hit.ex }));
+      closeSheet();
+      return;
+    }
+    if (t.closest('[data-alt-close]')) { e.preventDefault(); e.stopPropagation(); closeSheet(); }
+  }, true);
+
+  window.__ALTDECORATE = decorate;
+  window.__ALTDBG = { idx: IDX, media: media, swap: SWAP, open: openSheet };
+
+  function boot() {
+    if (window.MutationObserver) {
+      mo = new MutationObserver(function () {
+        if (BUSY) return;
+        if (moT) clearTimeout(moT);
+        moT = setTimeout(function () { moT = null; decorate(); }, 140);
+      });
+      reconnect();
+    }
+    decorate();
+    setTimeout(decorate, 500);
+    setTimeout(decorate, 1500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+
+  /* language switch: relabel the buttons, repaint an open sheet */
+  function relabel() {
+    decorate();
+    if (CUR && CUR.li) openSheet(CUR.li);
+  }
+  var _set = window.__SETLANG, _app = window.__APPLYLANG;
+  if (_set) window.__SETLANG = function (l) { _set(l); try { relabel(); } catch (e) {} };
+  if (_app) window.__APPLYLANG = function () { _app(); try { relabel(); } catch (e) {} };
+})();
+</script>
 </body>
 </html>
