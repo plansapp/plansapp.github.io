@@ -1895,7 +1895,7 @@ body.vid-lock{overflow:hidden}
 .wgrid .wcell:last-child:nth-child(odd){grid-column:span 2}
 </style>
 <style id="simp-120">
-.tabs button[data-view="diet"]{display:none!important}
+/* diet tab restored Dec 27: it shares the bar with «إنشاء جدول» */
 #view-mkplan{padding:0 0 96px}
 .mk-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 6px}
 .mk-hd h2{margin:0;font-size:21px;font-weight:800;color:#F2F5F1}
@@ -1994,6 +1994,192 @@ body.vid-lock{overflow:hidden}
 .payhint{font-size:11.5px;color:#9FB0A8;line-height:1.7;margin:9px 2px 10px}
 .payhint b{color:#D7FF3F;font-weight:800}
 .paywait{font-size:11.5px;font-weight:800;color:#C8D0CE;text-align:center;margin-top:9px;line-height:1.6}
+</style>
+
+<style id="diet-tab-back">
+/* the diet tab is back, so the bar carries six items on a 390px phone */
+.tabs{gap:5px;padding:9px 10px calc(9px + env(safe-area-inset-bottom,0px))}
+.tabs button{font-size:11.5px;letter-spacing:.04em;padding:10px 5px;min-width:0;white-space:nowrap;overflow:hidden}
+.tabs button[data-view="mkplan"]{font-size:9.5px;letter-spacing:0}
+@media (max-width:400px){
+  .tabs{gap:4px;padding-inline:8px}
+  .tabs button{font-size:10.5px;padding:10px 4px}
+  .tabs button[data-view="mkplan"]{font-size:9px}
+}
+</style>
+
+<style id="diet-v1">
+/* ============================================================
+   تاب الدايت — «حلقات» (الشكل اللي اختاره، ٢٧ ديسمبر)
+   أسود زي التطبيق، حلقة سعرات وماكروز بشرايط، شريط ٧ أيام،
+   كروت الوجبات بمكوناتها بالجرام.
+   ============================================================ */
+#view-diet{background:#0A0C0D;color:#EDF2E7;padding-bottom:96px}
+
+/* --- رأس الصفحة --- */
+#view-diet .vhead{padding:16px 16px 8px;display:flex;align-items:center;justify-content:space-between}
+#view-diet .vhead h2{font-size:25px;font-weight:800;letter-spacing:-.3px;margin:0;color:#EDF2E7}
+#view-diet .vhead .vh-r span{font-size:11px;font-weight:800;color:#D7FF3F;background:rgba(215,255,63,.12);
+  border:1px solid rgba(215,255,63,.28);border-radius:999px;padding:6px 11px;white-space:nowrap}
+
+/* --- الأسئلة --- */
+#view-diet .d-ask{padding:4px 16px 24px}
+#view-diet .d-ask .hd{padding:6px 0 0}
+#view-diet .d-ask .hd h2{font-size:25px;font-weight:800;letter-spacing:-.3px;margin:0;color:#EDF2E7}
+#view-diet .d-ask .hd p{margin:9px 0 0;font-size:12.5px;line-height:1.75;color:#8C9793;font-weight:600}
+#view-diet .d-steps{display:flex;gap:4px;margin:18px 0 24px}
+#view-diet .d-steps i{flex:1 1 0;height:5px;border-radius:99px;background:rgba(255,255,255,.08)}
+#view-diet .d-steps i.on{background:#D7FF3F}
+#view-diet .d-card{background:none;border:0;border-radius:0;padding:0;margin:0;max-height:none}
+#view-diet .d-card label{display:block;font-size:10.5px;font-weight:800;letter-spacing:.06em;
+  color:#6E7975;margin:0 0 10px;text-transform:none}
+#view-diet .d-field{display:flex;align-items:baseline;gap:10px;background:#101514;
+  border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:14px 18px}
+#view-diet .d-field input{flex:1 1 auto;width:100%;background:none;border:0;outline:0;color:#EDF2E7;
+  font-family:'Barlow Condensed',sans-serif;font-size:38px;font-weight:700;line-height:1.1;padding:0}
+#view-diet .d-field input::placeholder{color:#39423F}
+#view-diet .d-field span{font-size:12px;font-weight:800;color:#6E7975}
+#view-diet .d-goals{display:flex;flex-direction:column;gap:9px}
+#view-diet .d-goal{position:relative;display:flex;flex-direction:column;align-items:flex-start;gap:3px;
+  text-align:start;background:#101514;border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  padding:14px 46px 14px 15px}
+#view-diet .d-goal .dot{display:none}
+#view-diet .d-goal b{font-size:15px;font-weight:800;color:#EDF2E7}
+#view-diet .d-goal em{font-style:normal;font-size:11px;font-weight:600;color:#8C9793}
+#view-diet .d-goal::after{content:'';position:absolute;inset-inline-end:14px;top:50%;
+  transform:translateY(-50%);width:20px;height:20px;border-radius:50%;
+  border:1.5px solid rgba(255,255,255,.18)}
+#view-diet .d-goal.on{background:rgba(215,255,63,.09);border-color:#D7FF3F}
+#view-diet .d-goal.on b{color:#D7FF3F}
+#view-diet .d-goal.on::after{border-color:#D7FF3F;background:#D7FF3F;
+  box-shadow:inset 0 0 0 4px #0E1211}
+#view-diet .d-sub{font-size:10.5px;font-weight:800;letter-spacing:.05em;color:#6E7975;margin:18px 0 9px}
+#view-diet .d-chipsrow{display:flex;flex-wrap:wrap;gap:7px;max-height:none;overflow:visible}
+#view-diet .d-ask .d-chipsrow{max-height:34vh;overflow:auto;padding-bottom:4px;
+  -webkit-overflow-scrolling:touch}
+#view-diet .d-chipbtn{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.09);
+  border-radius:999px;padding:9px 13px;font-size:12px;font-weight:700;color:#C9D2CE}
+#view-diet .d-chipbtn.on{background:rgba(215,255,63,.14);border-color:#D7FF3F;color:#D7FF3F}
+#view-diet .d-nav{display:flex;gap:8px;margin-top:26px}
+#view-diet .d-nav button{min-height:48px;border-radius:14px;font-family:'Cairo',sans-serif;
+  font-size:13px;font-weight:800;background:rgba(255,255,255,.05);
+  border:1px solid rgba(255,255,255,.1);color:#C9D2CE;flex:0 0 96px}
+#view-diet .d-nav button.pri{flex:1 1 auto;background:#D7FF3F;border:0;color:#0A0C0D}
+#view-diet .d-fine{margin:14px 0 0;font-size:10.5px;color:#5C6663;text-align:center;line-height:1.7}
+
+/* --- اللي هو عليه --- */
+#view-diet .d-who{padding:0 16px 12px;font-size:11.5px;font-weight:600;color:#8C9793;
+  display:flex;flex-wrap:wrap;gap:8px;align-items:center}
+#view-diet .d-who span{white-space:normal;overflow:visible;text-overflow:clip}
+#view-diet .d-who button{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  border-radius:999px;padding:6px 11px;font-size:10.5px;font-weight:800;color:#C9D2CE}
+#view-diet .d-exrow{display:flex;flex-wrap:wrap;gap:6px;padding:0 16px 10px}
+#view-diet .d-exc{background:rgba(255,255,255,.045);border-radius:8px;padding:4px 8px;
+  font-size:10px;font-weight:700;color:#8C9793}
+#view-diet .d-exc em{font-style:normal;color:#6E7975;margin-inline-end:4px}
+#view-diet .d-exc.alg{color:#F0B25C}
+
+/* --- شريط السبعة أيام --- */
+#view-diet .d-days{display:flex;gap:6px;margin:0 16px 14px;padding:0 0 2px;overflow-x:auto}
+#view-diet .d-days::-webkit-scrollbar{display:none}
+#view-diet .d-day{flex:1 0 44px;background:#111614;border:1px solid rgba(255,255,255,.07);
+  border-radius:14px;padding:8px 0 7px;display:flex;flex-direction:column;align-items:center;gap:2px;
+  color:#8C9793;font-size:9px;font-weight:700}
+#view-diet .d-day b{font-family:'Barlow Condensed',sans-serif;font-size:16px;line-height:1;color:#DCE4DF;font-weight:700}
+#view-diet .d-day.on{background:#D7FF3F;border-color:#D7FF3F;color:#0A0C0D}
+#view-diet .d-day.on b{color:#0A0C0D}
+#view-diet .d-day .d-tag{width:auto;height:auto;border-radius:0;background:none;padding:0;
+  font-size:8px;font-weight:800;color:#6E7975;margin-top:2px}
+#view-diet .d-day.on .d-tag{color:rgba(10,12,13,.62)}
+
+/* --- كارت اليوم: الحلقة والماكروز --- */
+#view-diet .d-total{margin:0 16px 12px;background:linear-gradient(160deg,#131A17,#0E1211);
+  border:1px solid rgba(255,255,255,.07);border-radius:22px;padding:15px;position:static;
+  display:block}
+#view-diet .d-total .l{display:none}
+#view-diet .d-total .k,#view-diet .d-total .d-macs,#view-diet .d-total .d-bar{display:none}
+.v1-hero{display:flex;align-items:center;gap:14px}
+.v1-ring{width:118px;height:118px;border-radius:50%;flex:0 0 auto;position:relative;
+  background:conic-gradient(#D7FF3F 0 24%,#4FBFA8 24% 69%,#F0B25C 69% 100%)}
+.v1-ring::after{content:'';position:absolute;inset:9px;border-radius:50%;background:#0E1211}
+.v1-ring>div{position:absolute;inset:0;display:flex;flex-direction:column;align-items:center;
+  justify-content:center;z-index:2}
+.v1-ring b{font-family:'Barlow Condensed',sans-serif;font-size:34px;line-height:1;font-weight:700;
+  color:#EDF2E7;letter-spacing:.01em}
+.v1-ring i{font-style:normal;font-size:9.5px;color:#8C9793;font-weight:700;margin-top:4px}
+.v1-mac{flex:1 1 auto;min-width:0;display:flex;flex-direction:column;gap:9px}
+.v1-mac .r{display:flex;align-items:center;gap:7px;font-size:10.5px;font-weight:700;color:#A9B4AF}
+.v1-mac .r .lb{flex:0 0 auto}
+.v1-mac .r b{font-family:'Barlow Condensed',sans-serif;font-size:16px;color:#EDF2E7;
+  min-width:26px;text-align:end;font-weight:700}
+.v1-mac .r i{font-style:normal;font-size:9px;color:#6E7975;font-weight:700;margin-inline-start:-4px}
+.v1-mac .r .bar{flex:1 1 auto;height:5px;border-radius:99px;background:rgba(255,255,255,.08);
+  overflow:hidden;min-width:24px}
+.v1-mac .r .bar span{display:block;height:100%;border-radius:99px}
+.v1-mac .r em{font-style:normal;font-family:'Barlow Condensed',sans-serif;font-size:11px;
+  color:#6E7975;font-weight:700;min-width:26px;text-align:end}
+#view-diet .d-eatrow{display:flex;gap:18px;margin-top:14px;padding-top:12px;
+  border-top:1px solid rgba(255,255,255,.06)}
+#view-diet .d-eatrow div{display:flex;align-items:baseline;gap:6px;background:none;border:0;padding:0}
+#view-diet .d-eatrow div+div::before{content:none}
+#view-diet .d-eatrow span{font-size:10.5px;color:#6E7975;font-weight:700}
+#view-diet .d-eatrow b{font-family:'Barlow Condensed',sans-serif;font-size:15px;color:#EDF2E7;font-weight:700}
+#view-diet .d-eatrow b.lime{color:#D7FF3F}
+#view-diet .d-row2{display:flex;gap:8px;margin:0 16px 14px}
+#view-diet .d-row2 button{flex:1 1 0;min-height:40px;border-radius:13px;font-size:11.5px;font-weight:800;
+  color:#C9D2CE;background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1)}
+
+/* --- كارت الوجبة --- */
+#view-diet .d-meal{margin:0 16px 9px;background:#101514;border:1px solid rgba(255,255,255,.07);
+  border-radius:18px;padding:12px 13px}
+#view-diet .d-meal .top{display:flex;align-items:center;gap:10px}
+#view-diet .d-meal .mt{flex:1 1 auto;min-width:0}
+#view-diet .d-meal .mt .k{font-size:9.5px;color:#6E7975;font-weight:700;margin:0 0 2px}
+#view-diet .d-meal .mt .n{display:block;font-size:14px;font-weight:800;color:#EDF2E7;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#view-diet .d-meal .ico{flex:0 0 auto;width:34px;height:34px;border-radius:11px;
+  background:rgba(215,255,63,.1);color:#D7FF3F}
+#view-diet .d-meal .d-chips{display:inline-flex;gap:6px;margin:6px 0 0;flex-wrap:nowrap}
+#view-diet .d-meal .d-chip{background:none;border:0;padding:0;font-size:10.5px;color:#8C9793;font-weight:700}
+#view-diet .d-meal .d-chip bdi{font-family:'Barlow Condensed',sans-serif;font-size:13px;color:#D7FF3F;
+  font-weight:700;margin-inline-end:2px}
+#view-diet .d-meal .d-chip em{font-style:normal;color:#6E7975}
+#view-diet .d-meal .d-items{display:flex;flex-wrap:wrap;gap:5px;margin:10px 0 0;padding:0;border:0;
+  list-style:none}
+#view-diet .d-meal .d-items li{display:inline-flex;align-items:baseline;gap:0;
+  background:rgba(255,255,255,.045);border-radius:8px;padding:4px 7px;
+  font-size:10.5px;font-weight:600;color:#A9B4AF;border:0}
+#view-diet .d-meal .d-items li i{display:none}
+#view-diet .d-meal .d-items li bdi{font-family:'Barlow Condensed',sans-serif;font-size:11.5px;
+  color:#DCE4DF;font-weight:700;margin:0 3px}
+#view-diet .d-meal .d-acts{display:flex;gap:7px;margin-top:11px}
+#view-diet .d-meal .d-eat,#view-diet .d-meal .d-acts .d-swap{flex:1 1 0;min-height:34px;
+  border-radius:11px;font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:800}
+#view-diet .d-meal .d-eat{background:#D7FF3F;border:0;color:#0A0C0D}
+#view-diet .d-meal .d-eat.on{background:rgba(215,255,63,.13);border:1px solid rgba(215,255,63,.4);
+  color:#D7FF3F}
+#view-diet .d-meal .d-swap{background:rgba(255,255,255,.05);border:1px solid rgba(255,255,255,.1);
+  color:#C9D2CE}
+#view-diet .d-meal.eaten{opacity:1;border-color:rgba(215,255,63,.3)}
+#view-diet .d-meal.eaten .n,#view-diet .d-meal.eaten .d-items,#view-diet .d-meal.eaten .d-chips{opacity:.5}
+#view-diet .d-note{margin:6px 16px 20px;font-size:10px;color:#5C6663;text-align:center;line-height:1.7}
+#view-diet .d-dropc{border-color:rgba(240,178,92,.28)}
+#view-diet .d-dropc .n.alg{color:#F0B25C;font-size:12.5px;font-weight:700;white-space:normal}
+#view-diet .d-dropc .d-swap{margin-top:9px;width:100%}
+
+/* --- شاشة «بنجهز خطتك» --- */
+#view-diet .d-build{padding:70px 24px;text-align:center}
+#view-diet .d-build h2{font-size:20px;font-weight:800;color:#EDF2E7;margin:18px 0 0}
+#view-diet .d-build p{font-size:12px;color:#8C9793;margin:8px 0 0;line-height:1.7}
+#view-diet .d-prog{height:5px;border-radius:99px;background:rgba(255,255,255,.08);overflow:hidden;
+  margin:22px auto 10px;max-width:230px}
+#view-diet .d-prog i{display:block;height:100%;background:#D7FF3F;border-radius:99px}
+#view-diet .d-progt{font-size:10.5px;color:#6E7975;font-weight:700}
+#view-diet .d-ring{width:64px;height:64px;margin:0 auto;border-radius:50%;
+  border:3px solid rgba(215,255,63,.2);border-top-color:#D7FF3F;animation:dv1spin 1s linear infinite;
+  display:flex;align-items:center;justify-content:center}
+#view-diet .d-ring i{display:none}
+@keyframes dv1spin{to{transform:rotate(360deg)}}
 </style>
 </head>
 <body>
@@ -9695,7 +9881,7 @@ window.__VNAME = '1.52.58';
 
 </script>
 <script>
-window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشوية","en":"Grilled chicken breast","fdc":171477,"lo":120,"hi":250,"dn":0,"d":"Chicken, broilers or fryers, breast, meat only, cooked, roasted","com":0,"k":165.0,"p":31.02,"c":0.0,"f":3.57,"fi":0.0},"chicken_thigh_cooked":{"ar":"وراك فراخ مشوية","en":"Roast chicken thigh","fdc":172388,"lo":120,"hi":250,"dn":0,"d":"Chicken, broilers or fryers, thigh, meat only, cooked, roasted","com":0,"k":179.0,"p":24.76,"c":0.0,"f":8.15,"fi":0.0},"turkey_breast_cooked":{"ar":"صدور تركي مشوية","en":"Roast turkey breast","fdc":171496,"lo":120,"hi":250,"dn":0,"d":"Turkey, whole, breast, meat only, cooked, roasted","com":0,"k":147.0,"p":30.13,"c":0.0,"f":2.08,"fi":0.0},"tilapia_cooked":{"ar":"سمك بلطي مشوي","en":"Grilled tilapia","fdc":175177,"lo":120,"hi":250,"dn":0,"d":"Fish, tilapia, cooked, dry heat","com":0,"k":128.0,"p":26.15,"c":0.0,"f":2.65,"fi":0.0},"seabass_cooked":{"ar":"سمك قاروص مشوي","en":"Grilled sea bass","fdc":173694,"lo":120,"hi":250,"dn":0,"d":"Fish, sea bass, mixed species, cooked, dry heat","com":0,"k":124.0,"p":23.63,"c":0.0,"f":2.56,"fi":0.0},"salmon_cooked":{"ar":"سلمون مشوي","en":"Grilled salmon","fdc":175168,"lo":120,"hi":250,"dn":0,"d":"Fish, salmon, Atlantic, farmed, cooked, dry heat","com":0,"k":206.0,"p":22.1,"c":0.0,"f":12.35,"fi":0.0},"tuna_canned_water":{"ar":"تونة في الماء (مصفاة)","en":"Tuna in water","fdc":173709,"lo":80,"hi":180,"dn":0,"d":"Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)","com":0,"k":86.0,"p":19.44,"c":0.0,"f":0.96,"fi":0.0},"shrimp_cooked":{"ar":"جمبري مسلوق","en":"Boiled shrimp","fdc":171971,"lo":120,"hi":250,"dn":0,"d":"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)","com":0,"k":119.0,"p":22.78,"c":1.52,"f":1.7,"fi":0.0},"egg_boiled":{"ar":"بيض مسلوق","en":"Boiled egg","fdc":173424,"lo":50,"hi":200,"dn":0,"d":"Egg, whole, cooked, hard-boiled","com":0,"k":155.0,"p":12.58,"c":1.12,"f":10.61,"fi":0.0},"egg_white_raw":{"ar":"بياض بيض","en":"Egg white","fdc":172183,"lo":30,"hi":150,"dn":0,"d":"Egg, white, raw, fresh","com":0,"k":52.0,"p":10.9,"c":0.73,"f":0.17,"fi":0.0},"cottage_1pct":{"ar":"جبنة قريش (1% دسم)","en":"Cottage cheese (1%)","fdc":173417,"lo":100,"hi":200,"dn":0,"d":"Cheese, cottage, lowfat, 1% milkfat","com":0,"k":72.0,"p":12.39,"c":2.72,"f":1.02,"fi":0.0},"milk_skim":{"ar":"لبن منزوع الدسم","en":"Skimmed milk","fdc":171269,"lo":150,"hi":300,"dn":0,"d":"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)","com":0,"k":34.0,"p":3.37,"c":4.96,"f":0.08,"fi":0.0},"milk_whole":{"ar":"لبن كامل الدسم","en":"Whole milk","fdc":171265,"lo":100,"hi":250,"dn":1,"d":"Milk, whole, 3.25% milkfat, with added vitamin D","com":0,"k":61.0,"p":3.15,"c":4.8,"f":3.25,"fi":0.0},"yogurt_greek_nonfat":{"ar":"زبادي يوناني سادة","en":"Greek yogurt","fdc":170894,"lo":150,"hi":250,"dn":0,"d":"Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)","com":0,"k":59.0,"p":10.19,"c":3.6,"f":0.39,"fi":0.0},"yogurt_plain_lowfat":{"ar":"زبادي سادة قليل الدسم","en":"Low-fat yogurt","fdc":170886,"lo":150,"hi":250,"dn":0,"d":"Yogurt, plain, low fat","com":0,"k":63.0,"p":5.25,"c":7.04,"f":1.55,"fi":0.0},"feta":{"ar":"جبنة فيتا","en":"Feta","fdc":173420,"lo":20,"hi":60,"dn":1,"d":"Cheese, feta","com":0,"k":265.0,"p":14.21,"c":3.88,"f":21.49,"fi":0.0},"mozzarella_partskim":{"ar":"موتزاريلا قليلة الدسم","en":"Mozzarella","fdc":170847,"lo":20,"hi":60,"dn":1,"d":"Cheese, mozzarella, part skim milk","com":0,"k":254.0,"p":24.26,"c":2.77,"f":15.92,"fi":0.0},"rice_white_cooked":{"ar":"رز أبيض مسلوق","en":"White rice","fdc":169753,"lo":150,"hi":300,"dn":0,"d":"Rice, white, long-grain, regular, cooked, enriched, with salt","com":0,"k":130.0,"p":2.69,"c":28.17,"f":0.28,"fi":0.4},"rice_brown_cooked":{"ar":"رز بني مسلوق","en":"Brown rice","fdc":169704,"lo":150,"hi":300,"dn":0,"d":"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)","com":0,"k":123.0,"p":2.74,"c":25.58,"f":0.97,"fi":1.6},"pasta_cooked":{"ar":"مكرونة مسلوقة","en":"Pasta","fdc":169737,"lo":150,"hi":300,"dn":0,"d":"Pasta, cooked, enriched, without added salt","com":0,"k":158.0,"p":5.8,"c":30.86,"f":0.93,"fi":1.8},"sweetpotato_baked":{"ar":"بطاطا مشوية","en":"Baked sweet potato","fdc":168483,"lo":150,"hi":300,"dn":0,"d":"Sweet potato, cooked, baked in skin, flesh, without salt","com":0,"k":90.0,"p":2.01,"c":20.71,"f":0.15,"fi":3.3},"flour_white":{"ar":"دقيق أبيض","en":"White flour","fdc":168894,"lo":0,"hi":10000,"dn":0,"d":"Wheat flour, white, all-purpose, enriched, bleached","com":0,"k":364.0,"p":10.33,"c":76.31,"f":0.98,"fi":2.7},"flour_whole_wheat":{"ar":"دقيق قمح كامل","en":"Whole-grain flour","fdc":168944,"lo":0,"hi":10000,"dn":0,"d":"Wheat flour, whole-grain, soft wheat","com":0,"k":332.0,"p":9.61,"c":74.48,"f":1.95,"fi":13.1},"lentils_cooked":{"ar":"عدس مسلوق","en":"Boiled lentils","fdc":172421,"lo":150,"hi":300,"dn":0,"d":"Lentils, mature seeds, cooked, boiled, without salt","com":0,"k":116.0,"p":9.02,"c":20.13,"f":0.38,"fi":7.9},"fava_cooked":{"ar":"فول مدمس","en":"Fava beans","fdc":173753,"lo":120,"hi":180,"dn":0,"d":"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt","com":0,"k":110.0,"p":7.6,"c":19.65,"f":0.4,"fi":5.4},"chickpeas_cooked":{"ar":"حمص مسلوق","en":"Chickpeas","fdc":173757,"lo":120,"hi":250,"dn":0,"d":"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt","com":0,"k":164.0,"p":8.86,"c":27.42,"f":2.59,"fi":7.6},"whitebeans_cooked":{"ar":"فاصوليا بيضاء مسلوقة","en":"White beans","fdc":175203,"lo":120,"hi":250,"dn":0,"d":"Beans, white, mature seeds, cooked, boiled, without salt","com":0,"k":139.0,"p":9.73,"c":25.09,"f":0.35,"fi":6.3},"olive_oil":{"ar":"زيت زيتون","en":"Olive oil","fdc":171413,"lo":5,"hi":25,"dn":1,"d":"Oil, olive, salad or cooking","com":0,"k":884.0,"p":0.0,"c":0.0,"f":100.0,"fi":0.0},"tahini":{"ar":"طحينة","en":"Tahini","fdc":170189,"lo":5,"hi":30,"dn":1,"d":"Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)","com":0,"k":595.0,"p":17.0,"c":21.19,"f":53.76,"fi":9.3},"almonds":{"ar":"لوز","en":"Almonds","fdc":170567,"lo":5,"hi":25,"dn":1,"d":"Nuts, almonds","com":0,"k":579.0,"p":21.15,"c":21.55,"f":49.93,"fi":12.5},"walnuts":{"ar":"عين جمل","en":"Walnuts","fdc":170187,"lo":5,"hi":20,"dn":1,"d":"Nuts, walnuts, english","com":0,"k":654.0,"p":15.23,"c":13.71,"f":65.21,"fi":6.7},"peanut_butter":{"ar":"زبدة فول سوداني","en":"Peanut butter","fdc":174266,"lo":5,"hi":25,"dn":1,"d":"Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)","com":0,"k":598.0,"p":22.21,"c":22.31,"f":51.36,"fi":5.0},"tomato_raw":{"ar":"طماطم","en":"Tomato","fdc":170457,"lo":0,"hi":10000,"dn":0,"d":"Tomatoes, red, ripe, raw, year round average","com":0,"k":18.0,"p":0.88,"c":3.89,"f":0.2,"fi":1.2},"cucumber_raw":{"ar":"خيار","en":"Cucumber","fdc":168409,"lo":0,"hi":10000,"dn":0,"d":"Cucumber, with peel, raw","com":0,"k":15.0,"p":0.65,"c":3.63,"f":0.11,"fi":0.5},"lettuce_romaine":{"ar":"خس","en":"Lettuce","fdc":169247,"lo":0,"hi":10000,"dn":0,"d":"Lettuce, cos or romaine, raw","com":0,"k":17.0,"p":1.23,"c":3.29,"f":0.3,"fi":2.1},"onion_raw":{"ar":"بصل","en":"Onion","fdc":170000,"lo":0,"hi":10000,"dn":0,"d":"Onions, raw","com":0,"k":40.0,"p":1.1,"c":9.34,"f":0.1,"fi":1.7},"pepper_green_raw":{"ar":"فلفل أخضر","en":"Green pepper","fdc":170427,"lo":0,"hi":10000,"dn":0,"d":"Peppers, sweet, green, raw","com":0,"k":20.0,"p":0.86,"c":4.64,"f":0.17,"fi":1.7},"carrot_raw":{"ar":"جزر","en":"Carrot","fdc":170393,"lo":0,"hi":10000,"dn":0,"d":"Carrots, raw","com":0,"k":41.0,"p":0.93,"c":9.58,"f":0.24,"fi":2.8},"zucchini_raw":{"ar":"كوسة","en":"Zucchini","fdc":169291,"lo":0,"hi":10000,"dn":0,"d":"Squash, summer, zucchini, includes skin, raw","com":0,"k":17.0,"p":1.21,"c":3.11,"f":0.32,"fi":1.0},"greenbeans_cooked":{"ar":"فاصوليا خضراء مسلوقة","en":"Green beans","fdc":169141,"lo":0,"hi":10000,"dn":0,"d":"Beans, snap, green, cooked, boiled, drained, without salt","com":0,"k":35.0,"p":1.89,"c":7.88,"f":0.28,"fi":3.2},"spinach_raw":{"ar":"سبانخ","en":"Spinach","fdc":168462,"lo":0,"hi":10000,"dn":0,"d":"Spinach, raw","com":0,"k":23.0,"p":2.86,"c":3.63,"f":0.39,"fi":2.2},"okra_cooked":{"ar":"بامية مسلوقة","en":"Okra","fdc":169261,"lo":0,"hi":10000,"dn":0,"d":"Okra, cooked, boiled, drained, without salt","com":0,"k":22.0,"p":1.87,"c":4.51,"f":0.21,"fi":2.5},"peas_cooked":{"ar":"بسلة مسلوقة","en":"Peas","fdc":170420,"lo":0,"hi":10000,"dn":0,"d":"Peas, green, cooked, boiled, drained, without salt","com":0,"k":84.0,"p":5.36,"c":15.63,"f":0.22,"fi":5.5},"corn_cooked":{"ar":"ذرة مسلوقة","en":"Corn","fdc":169999,"lo":0,"hi":10000,"dn":0,"d":"Corn, sweet, yellow, cooked, boiled, drained, without salt","com":0,"k":96.0,"p":3.41,"c":20.98,"f":1.5,"fi":2.4},"mushroom_raw":{"ar":"مشروم","en":"Mushroom","fdc":169251,"lo":0,"hi":10000,"dn":0,"d":"Mushrooms, white, raw","com":0,"k":22.0,"p":3.09,"c":3.26,"f":0.34,"fi":1.0},"banana_raw":{"ar":"موز","en":"Banana","fdc":173944,"lo":80,"hi":150,"dn":0,"d":"Bananas, raw","com":0,"k":89.0,"p":1.09,"c":22.84,"f":0.33,"fi":2.6},"apple_raw":{"ar":"تفاح","en":"Apple","fdc":171688,"lo":100,"hi":200,"dn":0,"d":"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)","com":0,"k":52.0,"p":0.26,"c":13.81,"f":0.17,"fi":2.4},"dates":{"ar":"تمر","en":"Dates","fdc":171726,"lo":20,"hi":50,"dn":1,"d":"Dates, deglet noor","com":0,"k":282.0,"p":2.45,"c":75.03,"f":0.39,"fi":8.0},"honey":{"ar":"عسل نحل","en":"Honey","fdc":169640,"lo":5,"hi":25,"dn":1,"d":"Honey","com":0,"k":304.0,"p":0.3,"c":82.4,"f":0.0,"fi":0.2},"butter_salted":{"ar":"زبدة","en":"Butter","fdc":173410,"lo":5,"hi":15,"dn":1,"d":"Butter, salted","com":0,"k":717.0,"p":0.85,"c":0.06,"f":81.11,"fi":0.0},"lemon_juice":{"ar":"ليمون","en":"Lemon","fdc":167747,"lo":0,"hi":10000,"dn":0,"d":"Lemon juice, raw","com":0,"k":22.0,"p":0.35,"c":6.9,"f":0.24,"fi":0.3},"parsley_raw":{"ar":"بقدونس","en":"Parsley","fdc":170416,"lo":0,"hi":10000,"dn":0,"d":"Parsley, fresh","com":0,"k":36.0,"p":2.97,"c":6.33,"f":0.79,"fi":3.3},"garlic_raw":{"ar":"توم","en":"Garlic","fdc":169230,"lo":0,"hi":10000,"dn":0,"d":"Garlic, raw","com":0,"k":149.0,"p":6.36,"c":33.06,"f":0.5,"fi":2.1},"beef_round_cooked":{"ar":"لحمة بتلو (روند) مسلوقة","en":"Braised beef round","fdc":170235,"lo":120,"hi":200,"dn":0,"d":"Beef, round, top round, separable lean only, trimmed to 0\" fat, choice, cooked, braised","com":0,"k":207.0,"p":36.12,"c":0.0,"f":5.8,"fi":0.0},"beef_ground90_cooked":{"ar":"لحمة مفرومة 10% دسم","en":"Lean ground beef","fdc":171793,"lo":120,"hi":200,"dn":0,"d":"Beef, ground, 90% lean meat / 10% fat, patty, cooked, pan-broiled","com":0,"k":204.0,"p":25.21,"c":0.0,"f":10.68,"fi":0.0},"potato_boiled":{"ar":"بطاطس مسلوقة","en":"Boiled potato","fdc":170438,"lo":200,"hi":300,"dn":0,"d":"Potatoes, boiled, cooked in skin, flesh, without salt","com":0,"k":87.0,"p":1.87,"c":20.13,"f":0.1,"fi":1.8},"oats_cooked":{"ar":"شوفان مسلوق في ماء","en":"Cooked oats","fdc":173905,"lo":150,"hi":300,"dn":0,"d":"Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt","com":0,"k":71.0,"p":2.54,"c":12.0,"f":1.52,"fi":1.7},"ghee":{"ar":"سمنة","en":"Ghee","fdc":171314,"lo":5,"hi":15,"dn":1,"d":"Butter, Clarified butter (ghee)","com":0,"k":900.0,"p":0.0,"c":0.0,"f":100.0,"fi":0.0},"rice_flour":{"ar":"دقيق الرز","en":"rice_flour","fdc":169714,"lo":30,"hi":70,"dn":0,"d":"Rice flour, white, unenriched","com":0,"k":366.0,"p":5.95,"c":80.13,"f":1.42,"fi":2.4},"bread_baladi":{"ar":"عيش بلدي","en":"Baladi bread","fdc":0,"lo":60,"hi":120,"dn":0,"d":"Computed baladi flatbread: wheat flour (70% FDC 168894 + 30% FDC 168944), water, yeast, salt; 143 g baked bread per 100 g flour blend","com":1,"k":247.83,"p":7.07,"c":52.98,"f":0.89,"fi":4.07}},"dishes":[{"id":"b1","slot":"breakfast","ar":"فول مدمس بزيت الزيتون","en":"Fava beans with olive oil","items":[["fava_cooked",200,1,"c"],["olive_oil",8,1,"f"],["bread_baladi",90,1,"c"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["lemon_juice",10,0,"v"],["garlic_raw",3,0,"v"]]},{"id":"b2","slot":"breakfast","ar":"بيض مسلوق وجبنة قريش","en":"Boiled eggs with cottage cheese","items":[["egg_boiled",100,1,"p"],["cottage_1pct",150,1,"p"],["bread_baladi",70,1,"c"],["tomato_raw",90,0,"v"],["cucumber_raw",80,0,"v"]]},{"id":"b3","slot":"breakfast","ar":"شوفان باللبن والموز","en":"Oats with milk and banana","items":[["oats_cooked",250,1,"c"],["milk_skim",200,1,"p"],["banana_raw",100,1,"c"],["almonds",12,1,"f"]]},{"id":"b4","slot":"breakfast","ar":"عجة بيض بالخضار","en":"Vegetable omelette","items":[["egg_boiled",100,1,"p"],["egg_white_raw",60,1,"p"],["onion_raw",40,0,"v"],["pepper_green_raw",50,0,"v"],["tomato_raw",60,0,"v"],["olive_oil",8,1,"f"],["bread_baladi",80,1,"c"]]},{"id":"b5","slot":"breakfast","ar":"زبادي يوناني بالموز والعسل","en":"Greek yogurt with banana and honey","items":[["yogurt_greek_nonfat",260,1,"p"],["banana_raw",90,1,"c"],["honey",10,1,"c"],["walnuts",6,1,"f"],["bread_baladi",70,1,"c"]]},{"id":"l1","slot":"lunch","ar":"فراخ مشوية ورز أبيض","en":"Grilled chicken with white rice","items":[["chicken_breast_cooked",180,1,"p"],["rice_white_cooked",220,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",60,0,"v"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"]]},{"id":"l2","slot":"lunch","ar":"لحمة روند وبطاطس مسلوقة","en":"Beef round with boiled potatoes","items":[["beef_round_cooked",170,1,"p"],["potato_boiled",300,1,"c"],["olive_oil",8,1,"f"],["greenbeans_cooked",120,0,"v"],["tomato_raw",70,0,"v"]]},{"id":"l3","slot":"lunch","ar":"سمك بلطي ورز بني","en":"Grilled tilapia with brown rice","items":[["tilapia_cooked",200,1,"p"],["rice_brown_cooked",200,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",60,0,"v"],["tomato_raw",80,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"l4","slot":"lunch","ar":"عدس بجبة مع عيش بلدي","en":"Lentil stew with baladi bread","items":[["lentils_cooked",280,1,"p"],["bread_baladi",100,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"l5","slot":"lunch","ar":"مكرونة بالفراخ والطماطم","en":"Pasta with chicken and tomato","items":[["pasta_cooked",230,1,"c"],["chicken_breast_cooked",150,1,"p"],["olive_oil",10,1,"f"],["tomato_raw",120,0,"v"],["onion_raw",40,0,"v"]]},{"id":"s1","slot":"snack","ar":"زبادي يوناني وعيش","en":"Greek yogurt with bread","items":[["yogurt_greek_nonfat",210,1,"p"],["almonds",8,1,"f"],["bread_baladi",30,1,"c"]]},{"id":"s2","slot":"snack","ar":"موز وزبادي يوناني","en":"Banana with greek yogurt","items":[["banana_raw",70,1,"c"],["yogurt_greek_nonfat",180,1,"p"],["bread_baladi",40,1,"c"],["almonds",3,1,"f"]]},{"id":"s3","slot":"snack","ar":"قريش وخيار وعيش","en":"Cottage cheese with cucumber","items":[["cottage_1pct",200,1,"p"],["bread_baladi",40,1,"c"],["cucumber_raw",100,0,"v"],["tomato_raw",60,0,"v"]]},{"id":"s4","slot":"snack","ar":"تفاح وجبنة قريش","en":"Apple with cottage cheese","items":[["apple_raw",120,1,"c"],["cottage_1pct",190,1,"p"],["bread_baladi",30,1,"c"]]},{"id":"s5","slot":"snack","ar":"تمر ولبن وقريش","en":"Dates, milk and cottage cheese","items":[["dates",20,1,"c"],["milk_skim",250,1,"p"],["cottage_1pct",130,1,"p"],["bread_baladi",25,1,"c"]]},{"id":"s6","slot":"snack","ar":"بيض مسلوق وطماطم","en":"Boiled eggs with tomato","items":[["egg_boiled",100,1,"p"],["tomato_raw",100,0,"v"],["bread_baladi",40,1,"c"]]},{"id":"s7","slot":"snack","ar":"شوفان باللبن والتفاح","en":"Oats with milk and apple","items":[["oats_cooked",150,1,"c"],["milk_skim",150,1,"p"],["apple_raw",100,1,"c"]]},{"id":"d1","slot":"dinner","ar":"جبنة قريش وعيش وسلطة","en":"Cottage cheese plate with bread","items":[["cottage_1pct",250,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",80,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"d2","slot":"dinner","ar":"تونة وعيش بلدي وسلطة","en":"Tuna with baladi bread and salad","items":[["tuna_canned_water",150,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",6,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"d3","slot":"dinner","ar":"بيض مسلوق وبطاطس","en":"Boiled eggs with potatoes","items":[["egg_boiled",150,1,"p"],["potato_boiled",250,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"d4","slot":"dinner","ar":"فراخ مشوية وخضار سوتيه","en":"Grilled chicken with sauteed vegetables","items":[["chicken_breast_cooked",200,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",10,1,"f"],["zucchini_raw",150,0,"v"],["carrot_raw",100,0,"v"],["greenbeans_cooked",100,0,"v"]]},{"id":"d5","slot":"dinner","ar":"جمبري ورز وخضار","en":"Shrimp with rice and vegetables","items":[["shrimp_cooked",200,1,"p"],["rice_white_cooked",100,1,"c"],["olive_oil",8,1,"f"],["pepper_green_raw",80,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"p1","slot":"pre","ar":"تمر وعيش بلدي بالعسل","en":"Dates and baladi bread with honey","items":[["dates",30,1,"c"],["bread_baladi",80,1,"c"],["honey",10,1,"c"]]},{"id":"p2","slot":"pre","ar":"شوفان باللبن والتمر","en":"Oats with milk and dates","items":[["oats_cooked",200,1,"c"],["milk_whole",200,1,"p"],["dates",30,1,"c"]]},{"id":"p3","slot":"pre","ar":"عيش بلدي بالطحينة والعسل","en":"Baladi bread with tahini and honey","items":[["bread_baladi",90,1,"c"],["tahini",15,1,"f"],["honey",12,1,"c"]]},{"id":"p4","slot":"pre","ar":"دقيق الرز باللبن","en":"Rice flour with milk","items":[["rice_flour",50,1,"c"],["milk_whole",250,1,"p"],["honey",10,1,"c"]]},{"id":"p5","slot":"pre","ar":"تمر ولبن كامل الدسم","en":"Dates with whole milk","items":[["dates",25,1,"c"],["milk_whole",250,1,"p"],["bread_baladi",50,1,"c"]]},{"id":"b6","slot":"breakfast","ar":"شكشوكة بالبيض","en":"Shakshuka","items":[["egg_boiled",120,1,"p"],["egg_white_raw",60,1,"p"],["tomato_raw",120,0,"v"],["onion_raw",40,0,"v"],["pepper_green_raw",50,0,"v"],["olive_oil",8,1,"f"],["bread_baladi",80,1,"c"]]},{"id":"b7","slot":"breakfast","ar":"قريش بالعسل والموز","en":"Cottage cheese with honey and banana","items":[["cottage_1pct",200,1,"p"],["banana_raw",90,1,"c"],["honey",10,1,"c"],["bread_baladi",70,1,"c"],["walnuts",6,1,"f"]]},{"id":"b8","slot":"breakfast","ar":"ساندوتش تونة بالعيش البلدي","en":"Tuna baladi sandwich","items":[["tuna_canned_water",120,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",6,1,"f"],["cucumber_raw",80,0,"v"],["tomato_raw",80,0,"v"],["lettuce_romaine",40,0,"v"]]},{"id":"b9","slot":"breakfast","ar":"بطاطا مشوية بزبادي يوناني","en":"Baked sweet potato with greek yogurt","items":[["sweetpotato_baked",250,1,"c"],["yogurt_greek_nonfat",200,1,"p"],["honey",8,1,"c"],["almonds",8,1,"f"]]},{"id":"b10","slot":"breakfast","ar":"فول بالطحينة والليمون","en":"Fava beans with tahini","items":[["fava_cooked",170,1,"p"],["tahini",15,1,"f"],["bread_baladi",80,1,"c"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"],["parsley_raw",5,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"b11","slot":"breakfast","ar":"عدس بالعيش والزيت","en":"Lentils with baladi bread","items":[["lentils_cooked",250,1,"p"],["bread_baladi",80,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"b12","slot":"breakfast","ar":"فراخ مشوية مع بطاطا","en":"Grilled chicken with sweet potato","items":[["chicken_breast_cooked",150,1,"p"],["sweetpotato_baked",220,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"]]},{"id":"b13","slot":"breakfast","ar":"حمص بالليمون والزيت","en":"Chickpeas with lemon and oil","items":[["chickpeas_cooked",200,1,"p"],["olive_oil",8,1,"f"],["bread_baladi",70,1,"c"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"l6","slot":"lunch","ar":"كفتة بالرز","en":"Kofta with white rice","items":[["beef_ground90_cooked",150,1,"p"],["rice_white_cooked",200,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"l7","slot":"lunch","ar":"وراك فراخ بالبطاطس في الفرن","en":"Roast chicken thigh with oven potatoes","items":[["chicken_thigh_cooked",170,1,"p"],["potato_boiled",280,1,"c"],["olive_oil",8,1,"f"],["carrot_raw",80,0,"v"],["greenbeans_cooked",100,0,"v"]]},{"id":"l8","slot":"lunch","ar":"حمص بالرز","en":"Chickpeas with white rice","items":[["chickpeas_cooked",200,1,"p"],["rice_white_cooked",180,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["onion_raw",40,0,"v"]]},{"id":"l9","slot":"lunch","ar":"تونة بالرز والطماطم","en":"Tuna with rice and tomato","items":[["tuna_canned_water",140,1,"p"],["rice_white_cooked",200,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",100,0,"v"],["cucumber_raw",60,0,"v"]]},{"id":"l10","slot":"lunch","ar":"مكرونة باللحمة المفرومة","en":"Pasta with minced beef","items":[["pasta_cooked",220,1,"c"],["beef_ground90_cooked",140,1,"p"],["olive_oil",8,1,"f"],["tomato_raw",100,0,"v"],["onion_raw",40,0,"v"]]},{"id":"l11","slot":"lunch","ar":"عدس ورز","en":"Lentils with rice","items":[["lentils_cooked",220,1,"p"],["rice_white_cooked",180,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"l12","slot":"lunch","ar":"فراخ بالطحينة والرز","en":"Chicken with tahini and rice","items":[["chicken_breast_cooked",170,1,"p"],["tahini",15,1,"f"],["rice_white_cooked",180,1,"c"],["cucumber_raw",60,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"l13","slot":"lunch","ar":"تركي بالرز البني","en":"Roast turkey with brown rice","items":[["turkey_breast_cooked",180,1,"p"],["rice_brown_cooked",190,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",50,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"s8","slot":"snack","ar":"تفاح بزبدة الفول السوداني","en":"Apple with peanut butter","items":[["apple_raw",100,1,"c"],["peanut_butter",14,1,"f"],["bread_baladi",60,1,"c"]]},{"id":"s9","slot":"snack","ar":"حمص بالليمون والخيار","en":"Chickpeas with lemon and cucumber","items":[["chickpeas_cooked",150,1,"p"],["olive_oil",6,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",60,0,"v"]]},{"id":"s10","slot":"snack","ar":"تونة وخيار","en":"Tuna with cucumber","items":[["tuna_canned_water",100,1,"p"],["cucumber_raw",100,0,"v"],["bread_baladi",60,1,"c"],["olive_oil",5,1,"f"]]},{"id":"s11","slot":"snack","ar":"لبن وتمر","en":"Milk with dates","items":[["milk_skim",250,1,"p"],["dates",20,1,"c"],["bread_baladi",60,1,"c"]]},{"id":"s12","slot":"snack","ar":"تركي وخيار","en":"Roast turkey with cucumber","items":[["turkey_breast_cooked",120,1,"p"],["cucumber_raw",120,0,"v"],["tomato_raw",60,0,"v"],["olive_oil",5,1,"f"]]},{"id":"s13","slot":"snack","ar":"بطاطا مشوية بزبادي","en":"Baked sweet potato with yogurt","items":[["sweetpotato_baked",180,1,"c"],["yogurt_greek_nonfat",150,1,"p"]]},{"id":"s14","slot":"snack","ar":"عدس بالليمون","en":"Lentils with lemon","items":[["lentils_cooked",160,1,"p"],["olive_oil",5,1,"f"],["cucumber_raw",100,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"p6","slot":"pre","ar":"موز بزبدة الفول السوداني","en":"Banana with peanut butter","items":[["banana_raw",90,1,"c"],["peanut_butter",12,1,"f"],["bread_baladi",70,1,"c"]]},{"id":"p7","slot":"pre","ar":"عيش بجبنة قريش وخيار","en":"Baladi bread with cottage cheese","items":[["bread_baladi",70,1,"c"],["cottage_1pct",100,1,"p"],["cucumber_raw",60,0,"v"]]},{"id":"p8","slot":"pre","ar":"تمر ومكسرات","en":"Dates with nuts","items":[["dates",28,1,"c"],["almonds",12,1,"f"],["walnuts",5,1,"f"],["bread_baladi",75,1,"c"]]},{"id":"p9","slot":"pre","ar":"بطاطا مشوية بالعسل","en":"Baked sweet potato with honey","items":[["sweetpotato_baked",200,1,"c"],["honey",10,1,"c"]]},{"id":"p10","slot":"pre","ar":"عيش بالعسل والزبدة","en":"Baladi bread with honey and butter","items":[["bread_baladi",80,1,"c"],["honey",12,1,"c"],["butter_salted",8,1,"f"]]},{"id":"p11","slot":"pre","ar":"زبادي بالموز","en":"Yogurt with banana","items":[["yogurt_plain_lowfat",240,1,"p"],["banana_raw",70,1,"c"],["honey",6,1,"c"]]},{"id":"p12","slot":"pre","ar":"رز بالعسل","en":"White rice with honey","items":[["rice_white_cooked",160,1,"c"],["honey",12,1,"c"]]},{"id":"d6","slot":"dinner","ar":"كفتة بالبطاطس","en":"Kofta with potatoes","items":[["beef_ground90_cooked",150,1,"p"],["potato_boiled",250,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["onion_raw",40,0,"v"]]},{"id":"d7","slot":"dinner","ar":"عدس بالعيش والسلطة","en":"Lentils with bread and salad","items":[["lentils_cooked",250,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",80,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"d8","slot":"dinner","ar":"سمك بلطي ببطاطس مسلوقة","en":"Tilapia with boiled potatoes","items":[["tilapia_cooked",180,1,"p"],["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",50,0,"v"],["tomato_raw",80,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"d9","slot":"dinner","ar":"تركي ورز وخضار","en":"Roast turkey with rice and vegetables","items":[["turkey_breast_cooked",180,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["zucchini_raw",120,0,"v"],["carrot_raw",80,0,"v"]]},{"id":"d10","slot":"dinner","ar":"مكرونة بالقريش والطماطم","en":"Pasta with cottage cheese and tomato","items":[["pasta_cooked",200,1,"c"],["cottage_1pct",150,1,"p"],["olive_oil",6,1,"f"],["tomato_raw",100,0,"v"]]},{"id":"b14","slot":"breakfast","ar":"بيض بالطماطم والبطاطا","en":"Eggs with tomato and potato","items":[["egg_boiled",120,1,"p"],["egg_white_raw",50,1,"p"],["potato_boiled",200,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",100,0,"v"]]},{"id":"b15","slot":"breakfast","ar":"عدس بالرز والزيت","en":"Lentils with rice","items":[["lentils_cooked",220,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"b16","slot":"breakfast","ar":"تونة ببطاطس مسلوقة","en":"Tuna with boiled potato","items":[["tuna_canned_water",120,1,"p"],["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"]]},{"id":"b17","slot":"breakfast","ar":"شوفان باللوز","en":"Oats with almonds","items":[["oats_cooked",280,1,"c"],["almonds",14,1,"f"],["honey",6,1,"c"]]},{"id":"b18","slot":"breakfast","ar":"حمص بالزيت والسلطة","en":"Chickpeas with oil and salad","items":[["chickpeas_cooked",200,1,"p"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["parsley_raw",5,0,"v"]]},{"id":"p14","slot":"pre","ar":"بطاطس مسلوقة بالزيت","en":"Boiled potato with olive oil","items":[["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"]]},{"id":"s15","slot":"snack","ar":"فراخ وخيار","en":"Grilled chicken with cucumber","items":[["chicken_breast_cooked",120,1,"p"],["cucumber_raw",120,0,"v"],["olive_oil",5,1,"f"],["tomato_raw",60,0,"v"]]},{"id":"s16","slot":"snack","ar":"بطاطس مسلوقة بزيت الزيتون","en":"Boiled potato with olive oil","items":[["potato_boiled",200,1,"c"],["olive_oil",6,1,"f"],["cucumber_raw",100,0,"v"]]},{"id":"b19","slot":"breakfast","ar":"لحمة مفرومة ببطاطس","en":"Minced beef with potatoes","items":[["beef_ground90_cooked",130,1,"p"],["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"p15","slot":"pre","ar":"شوفان بالعسل","en":"Oats with honey","items":[["oats_cooked",200,1,"c"],["honey",10,1,"c"]]},{"id":"d11","slot":"dinner","ar":"حمص بالزيت والسلطة","en":"Chickpeas with oil and salad","items":[["chickpeas_cooked",200,1,"p"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["parsley_raw",5,0,"v"]]},{"id":"d12","slot":"dinner","ar":"عدس ورز","en":"Lentils with rice","items":[["lentils_cooked",200,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"]]},{"id":"b20","slot":"breakfast","ar":"فراخ مشوية ورز","en":"Grilled chicken with rice","items":[["chicken_breast_cooked",150,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"l14","slot":"lunch","ar":"فراخ مشوية ببطاطس مسلوقة","en":"Grilled chicken with boiled potato","items":[["chicken_breast_cooked",170,1,"p"],["potato_boiled",240,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",80,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"d13","slot":"dinner","ar":"لحمة مفرومة بالرز","en":"Minced beef with rice","items":[["beef_ground90_cooked",140,1,"p"],["rice_white_cooked",170,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"s17","slot":"snack","ar":"تونة ببطاطس مسلوقة","en":"Tuna with boiled potato","items":[["tuna_canned_water",90,1,"p"],["potato_boiled",150,1,"c"],["olive_oil",3,1,"f"],["cucumber_raw",80,0,"v"]]},{"id":"l15","slot":"lunch","ar":"فراخ ورز بالليمون","en":"Chicken and rice with lemon","items":[["chicken_breast_cooked",160,1,"p"],["rice_white_cooked",160,1,"c"],["olive_oil",5,1,"f"],["lemon_juice",10,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"s18","slot":"snack","ar":"بطاطا مشوية بالعسل","en":"Baked sweet potato with honey","items":[["sweetpotato_baked",200,1,"c"],["honey",10,1,"c"]]},{"id":"s19","slot":"snack","ar":"رز بالعسل","en":"White rice with honey","items":[["rice_white_cooked",150,1,"c"],["honey",10,1,"c"]]},{"id":"d14","slot":"dinner","ar":"تونة ورز","en":"Tuna with rice","items":[["tuna_canned_water",140,1,"p"],["rice_white_cooked",180,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"b21","slot":"breakfast","ar":"لحمة مفرومة بالرز","en":"Minced beef with rice","items":[["beef_ground90_cooked",140,1,"p"],["rice_white_cooked",160,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]}]};
+window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشوية","en":"Grilled chicken breast","fdc":171477,"lo":100,"hi":200,"dn":0,"d":"Chicken, broilers or fryers, breast, meat only, cooked, roasted","com":0,"k":165.0,"p":31.02,"c":0.0,"f":3.57,"fi":0.0},"chicken_thigh_cooked":{"ar":"وراك فراخ مشوية","en":"Roast chicken thigh","fdc":172388,"lo":100,"hi":200,"dn":0,"d":"Chicken, broilers or fryers, thigh, meat only, cooked, roasted","com":0,"k":179.0,"p":24.76,"c":0.0,"f":8.15,"fi":0.0},"turkey_breast_cooked":{"ar":"صدور تركي مشوية","en":"Roast turkey breast","fdc":171496,"lo":100,"hi":200,"dn":0,"d":"Turkey, whole, breast, meat only, cooked, roasted","com":0,"k":147.0,"p":30.13,"c":0.0,"f":2.08,"fi":0.0},"tilapia_cooked":{"ar":"سمك بلطي مشوي","en":"Grilled tilapia","fdc":175177,"lo":100,"hi":200,"dn":0,"d":"Fish, tilapia, cooked, dry heat","com":0,"k":128.0,"p":26.15,"c":0.0,"f":2.65,"fi":0.0},"seabass_cooked":{"ar":"سمك قاروص مشوي","en":"Grilled sea bass","fdc":173694,"lo":100,"hi":200,"dn":0,"d":"Fish, sea bass, mixed species, cooked, dry heat","com":0,"k":124.0,"p":23.63,"c":0.0,"f":2.56,"fi":0.0},"salmon_cooked":{"ar":"سلمون مشوي","en":"Grilled salmon","fdc":175168,"lo":100,"hi":200,"dn":0,"d":"Fish, salmon, Atlantic, farmed, cooked, dry heat","com":0,"k":206.0,"p":22.1,"c":0.0,"f":12.35,"fi":0.0},"tuna_canned_water":{"ar":"تونة في الماء (مصفاة)","en":"Tuna in water","fdc":173709,"lo":80,"hi":160,"dn":0,"d":"Fish, tuna, light, canned in water, drained solids (Includes foods for USDA's Food Distribution Program)","com":0,"k":86.0,"p":19.44,"c":0.0,"f":0.96,"fi":0.0,"step":80},"shrimp_cooked":{"ar":"جمبري مسلوق","en":"Boiled shrimp","fdc":171971,"lo":100,"hi":200,"dn":0,"d":"Crustaceans, shrimp, mixed species, cooked, moist heat (may contain additives to retain moisture)","com":0,"k":119.0,"p":22.78,"c":1.52,"f":1.7,"fi":0.0},"egg_boiled":{"ar":"بيض مسلوق","en":"Boiled egg","fdc":173424,"lo":55,"hi":165,"dn":0,"d":"Egg, whole, cooked, hard-boiled","com":0,"k":155.0,"p":12.58,"c":1.12,"f":10.61,"fi":0.0,"step":55},"egg_white_raw":{"ar":"بياض بيض","en":"Egg white","fdc":172183,"lo":30,"hi":120,"dn":0,"d":"Egg, white, raw, fresh","com":0,"k":52.0,"p":10.9,"c":0.73,"f":0.17,"fi":0.0,"step":30},"cottage_1pct":{"ar":"جبنة قريش (1% دسم)","en":"Cottage cheese (1%)","fdc":173417,"lo":100,"hi":200,"dn":0,"d":"Cheese, cottage, lowfat, 1% milkfat","com":0,"k":72.0,"p":12.39,"c":2.72,"f":1.02,"fi":0.0},"milk_skim":{"ar":"لبن منزوع الدسم","en":"Skimmed milk","fdc":171269,"lo":150,"hi":300,"dn":0,"d":"Milk, nonfat, fluid, with added vitamin A and vitamin D (fat free or skim)","com":0,"k":34.0,"p":3.37,"c":4.96,"f":0.08,"fi":0.0},"milk_whole":{"ar":"لبن كامل الدسم","en":"Whole milk","fdc":171265,"lo":100,"hi":250,"dn":1,"d":"Milk, whole, 3.25% milkfat, with added vitamin D","com":0,"k":61.0,"p":3.15,"c":4.8,"f":3.25,"fi":0.0},"yogurt_greek_nonfat":{"ar":"زبادي يوناني سادة","en":"Greek yogurt","fdc":170894,"lo":150,"hi":250,"dn":0,"d":"Yogurt, Greek, plain, nonfat (Includes foods for USDA's Food Distribution Program)","com":0,"k":59.0,"p":10.19,"c":3.6,"f":0.39,"fi":0.0},"yogurt_plain_lowfat":{"ar":"زبادي سادة قليل الدسم","en":"Low-fat yogurt","fdc":170886,"lo":150,"hi":250,"dn":0,"d":"Yogurt, plain, low fat","com":0,"k":63.0,"p":5.25,"c":7.04,"f":1.55,"fi":0.0},"feta":{"ar":"جبنة فيتا","en":"Feta","fdc":173420,"lo":20,"hi":60,"dn":1,"d":"Cheese, feta","com":0,"k":265.0,"p":14.21,"c":3.88,"f":21.49,"fi":0.0},"mozzarella_partskim":{"ar":"موتزاريلا قليلة الدسم","en":"Mozzarella","fdc":170847,"lo":20,"hi":60,"dn":1,"d":"Cheese, mozzarella, part skim milk","com":0,"k":254.0,"p":24.26,"c":2.77,"f":15.92,"fi":0.0},"rice_white_cooked":{"ar":"رز أبيض مسلوق","en":"White rice","fdc":169753,"lo":150,"hi":300,"dn":0,"d":"Rice, white, long-grain, regular, cooked, enriched, with salt","com":0,"k":130.0,"p":2.69,"c":28.17,"f":0.28,"fi":0.4},"rice_brown_cooked":{"ar":"رز بني مسلوق","en":"Brown rice","fdc":169704,"lo":150,"hi":300,"dn":0,"d":"Rice, brown, long-grain, cooked (Includes foods for USDA's Food Distribution Program)","com":0,"k":123.0,"p":2.74,"c":25.58,"f":0.97,"fi":1.6},"pasta_cooked":{"ar":"مكرونة مسلوقة","en":"Pasta","fdc":169737,"lo":150,"hi":300,"dn":0,"d":"Pasta, cooked, enriched, without added salt","com":0,"k":158.0,"p":5.8,"c":30.86,"f":0.93,"fi":1.8},"sweetpotato_baked":{"ar":"بطاطا مشوية","en":"Baked sweet potato","fdc":168483,"lo":150,"hi":300,"dn":0,"d":"Sweet potato, cooked, baked in skin, flesh, without salt","com":0,"k":90.0,"p":2.01,"c":20.71,"f":0.15,"fi":3.3},"flour_white":{"ar":"دقيق أبيض","en":"White flour","fdc":168894,"lo":20,"hi":60,"dn":0,"d":"Wheat flour, white, all-purpose, enriched, bleached","com":0,"k":364.0,"p":10.33,"c":76.31,"f":0.98,"fi":2.7},"flour_whole_wheat":{"ar":"دقيق قمح كامل","en":"Whole-grain flour","fdc":168944,"lo":20,"hi":60,"dn":0,"d":"Wheat flour, whole-grain, soft wheat","com":0,"k":332.0,"p":9.61,"c":74.48,"f":1.95,"fi":13.1},"lentils_cooked":{"ar":"عدس مسلوق","en":"Boiled lentils","fdc":172421,"lo":150,"hi":300,"dn":0,"d":"Lentils, mature seeds, cooked, boiled, without salt","com":0,"k":116.0,"p":9.02,"c":20.13,"f":0.38,"fi":7.9},"fava_cooked":{"ar":"فول مدمس","en":"Fava beans","fdc":173753,"lo":120,"hi":180,"dn":0,"d":"Broadbeans (fava beans), mature seeds, cooked, boiled, without salt","com":0,"k":110.0,"p":7.6,"c":19.65,"f":0.4,"fi":5.4},"chickpeas_cooked":{"ar":"حمص مسلوق","en":"Chickpeas","fdc":173757,"lo":120,"hi":250,"dn":0,"d":"Chickpeas (garbanzo beans, bengal gram), mature seeds, cooked, boiled, without salt","com":0,"k":164.0,"p":8.86,"c":27.42,"f":2.59,"fi":7.6},"whitebeans_cooked":{"ar":"فاصوليا بيضاء مسلوقة","en":"White beans","fdc":175203,"lo":120,"hi":250,"dn":0,"d":"Beans, white, mature seeds, cooked, boiled, without salt","com":0,"k":139.0,"p":9.73,"c":25.09,"f":0.35,"fi":6.3},"olive_oil":{"ar":"زيت زيتون","en":"Olive oil","fdc":171413,"lo":5,"hi":25,"dn":1,"d":"Oil, olive, salad or cooking","com":0,"k":884.0,"p":0.0,"c":0.0,"f":100.0,"fi":0.0},"tahini":{"ar":"طحينة","en":"Tahini","fdc":170189,"lo":5,"hi":30,"dn":1,"d":"Seeds, sesame butter, tahini, from roasted and toasted kernels (most common type)","com":0,"k":595.0,"p":17.0,"c":21.19,"f":53.76,"fi":9.3},"almonds":{"ar":"لوز","en":"Almonds","fdc":170567,"lo":5,"hi":25,"dn":1,"d":"Nuts, almonds","com":0,"k":579.0,"p":21.15,"c":21.55,"f":49.93,"fi":12.5},"walnuts":{"ar":"عين جمل","en":"Walnuts","fdc":170187,"lo":5,"hi":20,"dn":1,"d":"Nuts, walnuts, english","com":0,"k":654.0,"p":15.23,"c":13.71,"f":65.21,"fi":6.7},"peanut_butter":{"ar":"زبدة فول سوداني","en":"Peanut butter","fdc":174266,"lo":5,"hi":25,"dn":1,"d":"Peanut butter, smooth style, with salt (Includes foods for USDA's Food Distribution Program)","com":0,"k":598.0,"p":22.21,"c":22.31,"f":51.36,"fi":5.0},"tomato_raw":{"ar":"طماطم","en":"Tomato","fdc":170457,"lo":60,"hi":180,"dn":0,"d":"Tomatoes, red, ripe, raw, year round average","com":0,"k":18.0,"p":0.88,"c":3.89,"f":0.2,"fi":1.2},"cucumber_raw":{"ar":"خيار","en":"Cucumber","fdc":168409,"lo":60,"hi":180,"dn":0,"d":"Cucumber, with peel, raw","com":0,"k":15.0,"p":0.65,"c":3.63,"f":0.11,"fi":0.5},"lettuce_romaine":{"ar":"خس","en":"Lettuce","fdc":169247,"lo":40,"hi":120,"dn":0,"d":"Lettuce, cos or romaine, raw","com":0,"k":17.0,"p":1.23,"c":3.29,"f":0.3,"fi":2.1},"onion_raw":{"ar":"بصل","en":"Onion","fdc":170000,"lo":30,"hi":80,"dn":0,"d":"Onions, raw","com":0,"k":40.0,"p":1.1,"c":9.34,"f":0.1,"fi":1.7},"pepper_green_raw":{"ar":"فلفل أخضر","en":"Green pepper","fdc":170427,"lo":40,"hi":120,"dn":0,"d":"Peppers, sweet, green, raw","com":0,"k":20.0,"p":0.86,"c":4.64,"f":0.17,"fi":1.7},"carrot_raw":{"ar":"جزر","en":"Carrot","fdc":170393,"lo":50,"hi":150,"dn":0,"d":"Carrots, raw","com":0,"k":41.0,"p":0.93,"c":9.58,"f":0.24,"fi":2.8},"zucchini_raw":{"ar":"كوسة","en":"Zucchini","fdc":169291,"lo":60,"hi":180,"dn":0,"d":"Squash, summer, zucchini, includes skin, raw","com":0,"k":17.0,"p":1.21,"c":3.11,"f":0.32,"fi":1.0},"greenbeans_cooked":{"ar":"فاصوليا خضراء مسلوقة","en":"Green beans","fdc":169141,"lo":60,"hi":180,"dn":0,"d":"Beans, snap, green, cooked, boiled, drained, without salt","com":0,"k":35.0,"p":1.89,"c":7.88,"f":0.28,"fi":3.2},"spinach_raw":{"ar":"سبانخ","en":"Spinach","fdc":168462,"lo":40,"hi":120,"dn":0,"d":"Spinach, raw","com":0,"k":23.0,"p":2.86,"c":3.63,"f":0.39,"fi":2.2},"okra_cooked":{"ar":"بامية مسلوقة","en":"Okra","fdc":169261,"lo":60,"hi":180,"dn":0,"d":"Okra, cooked, boiled, drained, without salt","com":0,"k":22.0,"p":1.87,"c":4.51,"f":0.21,"fi":2.5},"peas_cooked":{"ar":"بسلة مسلوقة","en":"Peas","fdc":170420,"lo":50,"hi":150,"dn":0,"d":"Peas, green, cooked, boiled, drained, without salt","com":0,"k":84.0,"p":5.36,"c":15.63,"f":0.22,"fi":5.5},"corn_cooked":{"ar":"ذرة مسلوقة","en":"Corn","fdc":169999,"lo":50,"hi":150,"dn":0,"d":"Corn, sweet, yellow, cooked, boiled, drained, without salt","com":0,"k":96.0,"p":3.41,"c":20.98,"f":1.5,"fi":2.4},"mushroom_raw":{"ar":"مشروم","en":"Mushroom","fdc":169251,"lo":50,"hi":150,"dn":0,"d":"Mushrooms, white, raw","com":0,"k":22.0,"p":3.09,"c":3.26,"f":0.34,"fi":1.0},"banana_raw":{"ar":"موز","en":"Banana","fdc":173944,"lo":60,"hi":150,"dn":0,"d":"Bananas, raw","com":0,"k":89.0,"p":1.09,"c":22.84,"f":0.33,"fi":2.6,"step":30},"apple_raw":{"ar":"تفاح","en":"Apple","fdc":171688,"lo":100,"hi":200,"dn":0,"d":"Apples, raw, with skin (Includes foods for USDA's Food Distribution Program)","com":0,"k":52.0,"p":0.26,"c":13.81,"f":0.17,"fi":2.4,"step":50},"dates":{"ar":"تمر","en":"Dates","fdc":171726,"lo":16,"hi":40,"dn":1,"d":"Dates, deglet noor","com":0,"k":282.0,"p":2.45,"c":75.03,"f":0.39,"fi":8.0,"step":8},"honey":{"ar":"عسل نحل","en":"Honey","fdc":169640,"lo":4,"hi":25,"dn":1,"d":"Honey","com":0,"k":304.0,"p":0.3,"c":82.4,"f":0.0,"fi":0.2},"butter_salted":{"ar":"زبدة","en":"Butter","fdc":173410,"lo":5,"hi":15,"dn":1,"d":"Butter, salted","com":0,"k":717.0,"p":0.85,"c":0.06,"f":81.11,"fi":0.0},"lemon_juice":{"ar":"ليمون","en":"Lemon","fdc":167747,"lo":5,"hi":15,"dn":0,"d":"Lemon juice, raw","com":0,"k":22.0,"p":0.35,"c":6.9,"f":0.24,"fi":0.3},"parsley_raw":{"ar":"بقدونس","en":"Parsley","fdc":170416,"lo":3,"hi":10,"dn":0,"d":"Parsley, fresh","com":0,"k":36.0,"p":2.97,"c":6.33,"f":0.79,"fi":3.3},"garlic_raw":{"ar":"توم","en":"Garlic","fdc":169230,"lo":2,"hi":8,"dn":0,"d":"Garlic, raw","com":0,"k":149.0,"p":6.36,"c":33.06,"f":0.5,"fi":2.1},"beef_round_cooked":{"ar":"لحمة بتلو (روند) مسلوقة","en":"Braised beef round","fdc":170235,"lo":120,"hi":200,"dn":0,"d":"Beef, round, top round, separable lean only, trimmed to 0\" fat, choice, cooked, braised","com":0,"k":207.0,"p":36.12,"c":0.0,"f":5.8,"fi":0.0},"beef_ground90_cooked":{"ar":"لحمة مفرومة 10% دسم","en":"Lean ground beef","fdc":171793,"lo":120,"hi":200,"dn":0,"d":"Beef, ground, 90% lean meat / 10% fat, patty, cooked, pan-broiled","com":0,"k":204.0,"p":25.21,"c":0.0,"f":10.68,"fi":0.0},"potato_boiled":{"ar":"بطاطس مسلوقة","en":"Boiled potato","fdc":170438,"lo":150,"hi":300,"dn":0,"d":"Potatoes, boiled, cooked in skin, flesh, without salt","com":0,"k":87.0,"p":1.87,"c":20.13,"f":0.1,"fi":1.8},"oats_cooked":{"ar":"شوفان مسلوق في ماء","en":"Cooked oats","fdc":173905,"lo":150,"hi":275,"dn":1,"d":"Cereals, oats, regular and quick, unenriched, cooked with water (includes boiling and microwaving), without salt","com":0,"k":71.0,"p":2.54,"c":12.0,"f":1.52,"fi":1.7},"ghee":{"ar":"سمنة","en":"Ghee","fdc":171314,"lo":5,"hi":15,"dn":1,"d":"Butter, Clarified butter (ghee)","com":0,"k":900.0,"p":0.0,"c":0.0,"f":100.0,"fi":0.0},"rice_flour":{"ar":"دقيق الرز","en":"rice_flour","fdc":169714,"lo":30,"hi":70,"dn":1,"d":"Rice flour, white, unenriched","com":0,"k":366.0,"p":5.95,"c":80.13,"f":1.42,"fi":2.4,"step":10},"bread_baladi":{"ar":"عيش بلدي","en":"Baladi bread","fdc":0,"lo":30,"hi":120,"dn":0,"d":"Computed baladi flatbread: wheat flour (70% FDC 168894 + 30% FDC 168944), water, yeast, salt; 143 g baked bread per 100 g flour blend","com":1,"k":247.83,"p":7.07,"c":52.98,"f":0.89,"fi":4.07,"step":30}},"dishes":[{"id":"b1","slot":"breakfast","ar":"فول مدمس بزيت الزيتون","en":"Fava beans with olive oil","items":[["fava_cooked",200,1,"c"],["olive_oil",8,1,"f"],["bread_baladi",90,1,"c"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["lemon_juice",10,0,"v"],["garlic_raw",3,0,"v"]]},{"id":"b2","slot":"breakfast","ar":"بيض مسلوق وجبنة قريش","en":"Boiled eggs with cottage cheese","items":[["egg_boiled",100,1,"p"],["cottage_1pct",150,1,"p"],["bread_baladi",70,1,"c"],["tomato_raw",90,0,"v"],["cucumber_raw",80,0,"v"]]},{"id":"b3","slot":"breakfast","ar":"شوفان باللبن والموز","en":"Oats with milk and banana","items":[["oats_cooked",250,1,"c"],["milk_skim",200,1,"p"],["banana_raw",100,1,"c"],["almonds",12,1,"f"]]},{"id":"b4","slot":"breakfast","ar":"عجة بيض بالخضار","en":"Vegetable omelette","items":[["egg_boiled",100,1,"p"],["egg_white_raw",60,1,"p"],["onion_raw",40,0,"v"],["pepper_green_raw",50,0,"v"],["tomato_raw",60,0,"v"],["olive_oil",8,1,"f"],["bread_baladi",80,1,"c"]]},{"id":"b5","slot":"breakfast","ar":"زبادي يوناني بالموز والعسل","en":"Greek yogurt with banana and honey","items":[["yogurt_greek_nonfat",260,1,"p"],["banana_raw",90,1,"c"],["honey",10,1,"c"],["walnuts",6,1,"f"],["bread_baladi",70,1,"c"]]},{"id":"l1","slot":"lunch","ar":"فراخ مشوية ورز أبيض","en":"Grilled chicken with white rice","items":[["chicken_breast_cooked",180,1,"p"],["rice_white_cooked",220,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",60,0,"v"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"]]},{"id":"l2","slot":"lunch","ar":"لحمة روند وبطاطس مسلوقة","en":"Beef round with boiled potatoes","items":[["beef_round_cooked",170,1,"p"],["potato_boiled",300,1,"c"],["olive_oil",8,1,"f"],["greenbeans_cooked",120,0,"v"],["tomato_raw",70,0,"v"]]},{"id":"l3","slot":"lunch","ar":"سمك بلطي ورز بني","en":"Grilled tilapia with brown rice","items":[["tilapia_cooked",200,1,"p"],["rice_brown_cooked",200,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",60,0,"v"],["tomato_raw",80,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"l4","slot":"lunch","ar":"عدس بجبة مع عيش بلدي","en":"Lentil stew with baladi bread","items":[["lentils_cooked",280,1,"p"],["bread_baladi",100,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"l5","slot":"lunch","ar":"مكرونة بالفراخ والطماطم","en":"Pasta with chicken and tomato","items":[["pasta_cooked",230,1,"c"],["chicken_breast_cooked",150,1,"p"],["olive_oil",10,1,"f"],["tomato_raw",120,0,"v"],["onion_raw",40,0,"v"]]},{"id":"s1","slot":"snack","ar":"زبادي يوناني وعيش","en":"Greek yogurt with bread","items":[["yogurt_greek_nonfat",210,1,"p"],["almonds",8,1,"f"],["bread_baladi",30,1,"c"]]},{"id":"s2","slot":"snack","ar":"موز وزبادي يوناني","en":"Banana with greek yogurt","items":[["banana_raw",70,1,"c"],["yogurt_greek_nonfat",180,1,"p"],["bread_baladi",40,1,"c"],["almonds",3,1,"f"]]},{"id":"s3","slot":"snack","ar":"قريش وخيار وعيش","en":"Cottage cheese with cucumber","items":[["cottage_1pct",200,1,"p"],["bread_baladi",40,1,"c"],["cucumber_raw",100,0,"v"],["tomato_raw",60,0,"v"]]},{"id":"s4","slot":"snack","ar":"تفاح وجبنة قريش","en":"Apple with cottage cheese","items":[["apple_raw",120,1,"c"],["cottage_1pct",190,1,"p"],["bread_baladi",30,1,"c"]]},{"id":"s5","slot":"snack","ar":"تمر ولبن وقريش","en":"Dates, milk and cottage cheese","items":[["dates",20,1,"c"],["milk_skim",250,1,"p"],["cottage_1pct",130,1,"p"],["bread_baladi",25,1,"c"]]},{"id":"s6","slot":"snack","ar":"بيض مسلوق وطماطم","en":"Boiled eggs with tomato","items":[["egg_boiled",100,1,"p"],["tomato_raw",100,0,"v"],["bread_baladi",40,1,"c"]]},{"id":"s7","slot":"snack","ar":"شوفان باللبن والتفاح","en":"Oats with milk and apple","items":[["oats_cooked",150,1,"c"],["milk_skim",150,1,"p"],["apple_raw",100,1,"c"]]},{"id":"d1","slot":"dinner","ar":"جبنة قريش وعيش وسلطة","en":"Cottage cheese plate with bread","items":[["cottage_1pct",250,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",80,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"d2","slot":"dinner","ar":"تونة وعيش بلدي وسلطة","en":"Tuna with baladi bread and salad","items":[["tuna_canned_water",150,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",6,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"d3","slot":"dinner","ar":"بيض مسلوق وبطاطس","en":"Boiled eggs with potatoes","items":[["egg_boiled",150,1,"p"],["potato_boiled",250,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"d4","slot":"dinner","ar":"فراخ مشوية وخضار سوتيه","en":"Grilled chicken with sauteed vegetables","items":[["chicken_breast_cooked",200,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",10,1,"f"],["zucchini_raw",150,0,"v"],["carrot_raw",100,0,"v"],["greenbeans_cooked",100,0,"v"]]},{"id":"d5","slot":"dinner","ar":"جمبري ورز وخضار","en":"Shrimp with rice and vegetables","items":[["shrimp_cooked",200,1,"p"],["rice_white_cooked",100,1,"c"],["olive_oil",8,1,"f"],["pepper_green_raw",80,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"p1","slot":"pre","ar":"تمر وعيش بلدي بالعسل","en":"Dates and baladi bread with honey","items":[["dates",30,1,"c"],["bread_baladi",80,1,"c"],["honey",10,1,"c"]]},{"id":"p2","slot":"pre","ar":"شوفان باللبن والتمر","en":"Oats with milk and dates","items":[["oats_cooked",200,1,"c"],["milk_whole",200,1,"p"],["dates",30,1,"c"]]},{"id":"p3","slot":"pre","ar":"عيش بلدي بالطحينة والعسل","en":"Baladi bread with tahini and honey","items":[["bread_baladi",90,1,"c"],["tahini",15,1,"f"],["honey",12,1,"c"]]},{"id":"p4","slot":"pre","ar":"دقيق الرز باللبن","en":"Rice flour with milk","items":[["rice_flour",50,1,"c"],["milk_whole",250,1,"p"],["honey",10,1,"c"]]},{"id":"p5","slot":"pre","ar":"تمر ولبن كامل الدسم","en":"Dates with whole milk","items":[["dates",25,1,"c"],["milk_whole",250,1,"p"],["bread_baladi",50,1,"c"]]},{"id":"b6","slot":"breakfast","ar":"شكشوكة بالبيض","en":"Shakshuka","items":[["egg_boiled",120,1,"p"],["egg_white_raw",60,1,"p"],["tomato_raw",120,0,"v"],["onion_raw",40,0,"v"],["pepper_green_raw",50,0,"v"],["olive_oil",8,1,"f"],["bread_baladi",80,1,"c"]]},{"id":"b7","slot":"breakfast","ar":"قريش بالعسل والموز","en":"Cottage cheese with honey and banana","items":[["cottage_1pct",200,1,"p"],["banana_raw",90,1,"c"],["honey",10,1,"c"],["bread_baladi",70,1,"c"],["walnuts",6,1,"f"]]},{"id":"b8","slot":"breakfast","ar":"ساندوتش تونة بالعيش البلدي","en":"Tuna baladi sandwich","items":[["tuna_canned_water",120,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",6,1,"f"],["cucumber_raw",80,0,"v"],["tomato_raw",80,0,"v"],["lettuce_romaine",40,0,"v"]]},{"id":"b9","slot":"breakfast","ar":"بطاطا مشوية بزبادي يوناني","en":"Baked sweet potato with greek yogurt","items":[["sweetpotato_baked",250,1,"c"],["yogurt_greek_nonfat",200,1,"p"],["honey",8,1,"c"],["almonds",8,1,"f"]]},{"id":"b10","slot":"breakfast","ar":"فول بالطحينة والليمون","en":"Fava beans with tahini","items":[["fava_cooked",170,1,"p"],["tahini",15,1,"f"],["bread_baladi",80,1,"c"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"],["parsley_raw",5,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"b11","slot":"breakfast","ar":"عدس بالعيش والزيت","en":"Lentils with baladi bread","items":[["lentils_cooked",250,1,"p"],["bread_baladi",80,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"b12","slot":"breakfast","ar":"فراخ مشوية مع بطاطا","en":"Grilled chicken with sweet potato","items":[["chicken_breast_cooked",150,1,"p"],["sweetpotato_baked",220,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"]]},{"id":"b13","slot":"breakfast","ar":"حمص بالليمون والزيت","en":"Chickpeas with lemon and oil","items":[["chickpeas_cooked",200,1,"p"],["olive_oil",8,1,"f"],["bread_baladi",70,1,"c"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"l6","slot":"lunch","ar":"كفتة بالرز","en":"Kofta with white rice","items":[["beef_ground90_cooked",150,1,"p"],["rice_white_cooked",200,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"l7","slot":"lunch","ar":"وراك فراخ بالبطاطس في الفرن","en":"Roast chicken thigh with oven potatoes","items":[["chicken_thigh_cooked",170,1,"p"],["potato_boiled",280,1,"c"],["olive_oil",8,1,"f"],["carrot_raw",80,0,"v"],["greenbeans_cooked",100,0,"v"]]},{"id":"l8","slot":"lunch","ar":"حمص بالرز","en":"Chickpeas with white rice","items":[["chickpeas_cooked",200,1,"p"],["rice_white_cooked",180,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["onion_raw",40,0,"v"]]},{"id":"l9","slot":"lunch","ar":"تونة بالرز والطماطم","en":"Tuna with rice and tomato","items":[["tuna_canned_water",140,1,"p"],["rice_white_cooked",200,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",100,0,"v"],["cucumber_raw",60,0,"v"]]},{"id":"l10","slot":"lunch","ar":"مكرونة باللحمة المفرومة","en":"Pasta with minced beef","items":[["pasta_cooked",220,1,"c"],["beef_ground90_cooked",140,1,"p"],["olive_oil",8,1,"f"],["tomato_raw",100,0,"v"],["onion_raw",40,0,"v"]]},{"id":"l11","slot":"lunch","ar":"عدس ورز","en":"Lentils with rice","items":[["lentils_cooked",220,1,"p"],["rice_white_cooked",180,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"l12","slot":"lunch","ar":"فراخ بالطحينة والرز","en":"Chicken with tahini and rice","items":[["chicken_breast_cooked",170,1,"p"],["tahini",15,1,"f"],["rice_white_cooked",180,1,"c"],["cucumber_raw",60,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"l13","slot":"lunch","ar":"تركي بالرز البني","en":"Roast turkey with brown rice","items":[["turkey_breast_cooked",180,1,"p"],["rice_brown_cooked",190,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",50,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"s8","slot":"snack","ar":"تفاح بزبدة الفول السوداني","en":"Apple with peanut butter","items":[["apple_raw",100,1,"c"],["peanut_butter",14,1,"f"],["bread_baladi",60,1,"c"]]},{"id":"s9","slot":"snack","ar":"حمص بالليمون والخيار","en":"Chickpeas with lemon and cucumber","items":[["chickpeas_cooked",150,1,"p"],["olive_oil",6,1,"f"],["cucumber_raw",100,0,"v"],["tomato_raw",60,0,"v"]]},{"id":"s10","slot":"snack","ar":"تونة وخيار","en":"Tuna with cucumber","items":[["tuna_canned_water",100,1,"p"],["cucumber_raw",100,0,"v"],["bread_baladi",60,1,"c"],["olive_oil",5,1,"f"]]},{"id":"s11","slot":"snack","ar":"لبن وتمر","en":"Milk with dates","items":[["milk_skim",250,1,"p"],["dates",20,1,"c"],["bread_baladi",60,1,"c"]]},{"id":"s12","slot":"snack","ar":"تركي وخيار","en":"Roast turkey with cucumber","items":[["turkey_breast_cooked",120,1,"p"],["cucumber_raw",120,0,"v"],["tomato_raw",60,0,"v"],["olive_oil",5,1,"f"]]},{"id":"s13","slot":"snack","ar":"بطاطا مشوية بزبادي","en":"Baked sweet potato with yogurt","items":[["sweetpotato_baked",180,1,"c"],["yogurt_greek_nonfat",150,1,"p"]]},{"id":"s14","slot":"snack","ar":"عدس بالليمون","en":"Lentils with lemon","items":[["lentils_cooked",160,1,"p"],["olive_oil",5,1,"f"],["cucumber_raw",100,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"p6","slot":"pre","ar":"موز بزبدة الفول السوداني","en":"Banana with peanut butter","items":[["banana_raw",90,1,"c"],["peanut_butter",12,1,"f"],["bread_baladi",70,1,"c"]]},{"id":"p7","slot":"pre","ar":"عيش بجبنة قريش وخيار","en":"Baladi bread with cottage cheese","items":[["bread_baladi",70,1,"c"],["cottage_1pct",100,1,"p"],["cucumber_raw",60,0,"v"]]},{"id":"p8","slot":"pre","ar":"تمر ومكسرات","en":"Dates with nuts","items":[["dates",28,1,"c"],["almonds",12,1,"f"],["walnuts",5,1,"f"],["bread_baladi",75,1,"c"]]},{"id":"p9","slot":"pre","ar":"بطاطا مشوية بالعسل","en":"Baked sweet potato with honey","items":[["sweetpotato_baked",200,1,"c"],["honey",10,1,"c"]]},{"id":"p10","slot":"pre","ar":"عيش بالعسل والزبدة","en":"Baladi bread with honey and butter","items":[["bread_baladi",80,1,"c"],["honey",12,1,"c"],["butter_salted",8,1,"f"]]},{"id":"p11","slot":"pre","ar":"زبادي بالموز","en":"Yogurt with banana","items":[["yogurt_plain_lowfat",240,1,"p"],["banana_raw",70,1,"c"],["honey",6,1,"c"]]},{"id":"d6","slot":"dinner","ar":"كفتة بالبطاطس","en":"Kofta with potatoes","items":[["beef_ground90_cooked",150,1,"p"],["potato_boiled",250,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["onion_raw",40,0,"v"]]},{"id":"d7","slot":"dinner","ar":"عدس بالعيش والسلطة","en":"Lentils with bread and salad","items":[["lentils_cooked",250,1,"p"],["bread_baladi",90,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",80,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"d8","slot":"dinner","ar":"سمك بلطي ببطاطس مسلوقة","en":"Tilapia with boiled potatoes","items":[["tilapia_cooked",180,1,"p"],["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"],["lettuce_romaine",50,0,"v"],["tomato_raw",80,0,"v"],["lemon_juice",10,0,"v"]]},{"id":"d9","slot":"dinner","ar":"تركي ورز وخضار","en":"Roast turkey with rice and vegetables","items":[["turkey_breast_cooked",180,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["zucchini_raw",120,0,"v"],["carrot_raw",80,0,"v"]]},{"id":"d10","slot":"dinner","ar":"مكرونة بالقريش والطماطم","en":"Pasta with cottage cheese and tomato","items":[["pasta_cooked",200,1,"c"],["cottage_1pct",150,1,"p"],["olive_oil",6,1,"f"],["tomato_raw",100,0,"v"]]},{"id":"b14","slot":"breakfast","ar":"بيض بالطماطم والبطاطا","en":"Eggs with tomato and potato","items":[["egg_boiled",120,1,"p"],["egg_white_raw",50,1,"p"],["potato_boiled",200,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",100,0,"v"]]},{"id":"b15","slot":"breakfast","ar":"عدس بالرز والزيت","en":"Lentils with rice","items":[["lentils_cooked",220,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"b16","slot":"breakfast","ar":"تونة ببطاطس مسلوقة","en":"Tuna with boiled potato","items":[["tuna_canned_water",120,1,"p"],["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",60,0,"v"]]},{"id":"b17","slot":"breakfast","ar":"شوفان باللوز","en":"Oats with almonds","items":[["oats_cooked",280,1,"c"],["almonds",14,1,"f"],["honey",6,1,"c"]]},{"id":"b18","slot":"breakfast","ar":"حمص بالزيت والسلطة","en":"Chickpeas with oil and salad","items":[["chickpeas_cooked",200,1,"p"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["parsley_raw",5,0,"v"]]},{"id":"p14","slot":"pre","ar":"بطاطس مسلوقة بالزيت","en":"Boiled potato with olive oil","items":[["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"]]},{"id":"s15","slot":"snack","ar":"فراخ وخيار","en":"Grilled chicken with cucumber","items":[["chicken_breast_cooked",120,1,"p"],["cucumber_raw",120,0,"v"],["olive_oil",5,1,"f"],["tomato_raw",60,0,"v"]]},{"id":"s16","slot":"snack","ar":"بطاطس مسلوقة بزيت الزيتون","en":"Boiled potato with olive oil","items":[["potato_boiled",200,1,"c"],["olive_oil",6,1,"f"],["cucumber_raw",100,0,"v"]]},{"id":"b19","slot":"breakfast","ar":"لحمة مفرومة ببطاطس","en":"Minced beef with potatoes","items":[["beef_ground90_cooked",130,1,"p"],["potato_boiled",220,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"p15","slot":"pre","ar":"شوفان بالعسل","en":"Oats with honey","items":[["oats_cooked",200,1,"c"],["honey",10,1,"c"]]},{"id":"d11","slot":"dinner","ar":"حمص بالزيت والسلطة","en":"Chickpeas with oil and salad","items":[["chickpeas_cooked",200,1,"p"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"],["cucumber_raw",80,0,"v"],["parsley_raw",5,0,"v"]]},{"id":"d12","slot":"dinner","ar":"عدس ورز","en":"Lentils with rice","items":[["lentils_cooked",200,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["onion_raw",40,0,"v"]]},{"id":"b20","slot":"breakfast","ar":"فراخ مشوية ورز","en":"Grilled chicken with rice","items":[["chicken_breast_cooked",150,1,"p"],["rice_white_cooked",150,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"l14","slot":"lunch","ar":"فراخ مشوية ببطاطس مسلوقة","en":"Grilled chicken with boiled potato","items":[["chicken_breast_cooked",170,1,"p"],["potato_boiled",240,1,"c"],["olive_oil",8,1,"f"],["cucumber_raw",80,0,"v"],["tomato_raw",80,0,"v"]]},{"id":"d13","slot":"dinner","ar":"لحمة مفرومة بالرز","en":"Minced beef with rice","items":[["beef_ground90_cooked",140,1,"p"],["rice_white_cooked",170,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"s17","slot":"snack","ar":"تونة ببطاطس مسلوقة","en":"Tuna with boiled potato","items":[["tuna_canned_water",90,1,"p"],["potato_boiled",150,1,"c"],["olive_oil",3,1,"f"],["cucumber_raw",80,0,"v"]]},{"id":"l15","slot":"lunch","ar":"فراخ ورز بالليمون","en":"Chicken and rice with lemon","items":[["chicken_breast_cooked",160,1,"p"],["rice_white_cooked",160,1,"c"],["olive_oil",5,1,"f"],["lemon_juice",10,0,"v"],["lettuce_romaine",50,0,"v"]]},{"id":"s18","slot":"snack","ar":"بطاطا مشوية بالعسل","en":"Baked sweet potato with honey","items":[["sweetpotato_baked",200,1,"c"],["honey",10,1,"c"]]},{"id":"d14","slot":"dinner","ar":"تونة ورز","en":"Tuna with rice","items":[["tuna_canned_water",140,1,"p"],["rice_white_cooked",180,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"b21","slot":"breakfast","ar":"لحمة مفرومة بالرز","en":"Minced beef with rice","items":[["beef_ground90_cooked",140,1,"p"],["rice_white_cooked",160,1,"c"],["olive_oil",8,1,"f"],["tomato_raw",80,0,"v"]]},{"id":"s20","slot":"snack","ar":"زبادي يوناني بالعسل واللوز","en":"Greek yogurt with honey and almonds","items":[["yogurt_greek_nonfat",200,1,"p"],["honey",10,1,"c"],["almonds",8,1,"f"]]},{"id":"p13","slot":"pre","ar":"موز باللبن","en":"Banana with milk","items":[["banana_raw",120,1,"c"],["milk_skim",250,1,"p"]]}]};
 
 </script>
 <script>
@@ -9770,7 +9956,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       atw: 'محسوبة من مكونات USDA',
       day: 'يوم {n}',
       meal1: 'الوجبة الأولى', meal2: 'الوجبة التانية', meal3: 'الوجبة التالتة',
-      meal4: 'الوجبة الرابعة', meal5: 'الوجبة الخامسة',
+      meal4: 'الوجبة الرابعة', meal5: 'الوجبة الخامسة', meal6: 'الوجبة السادسة',
       more: 'بروتين اليوم {p} جم من {t} جم',
       reset: 'احسب من الأول',
       whyBtn: 'ليه الرقم ده؟',
@@ -9865,7 +10051,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       kcal: 'kcal',
       atw: 'Built from USDA ingredient rows',
       day: 'Day {n}',
-      meal1: 'Meal 1', meal2: 'Meal 2', meal3: 'Meal 3', meal4: 'Meal 4', meal5: 'Meal 5',
+      meal1: 'Meal 1', meal2: 'Meal 2', meal3: 'Meal 3', meal4: 'Meal 4', meal5: 'Meal 5', meal6: 'Meal 6',
       more: 'Protein today {p} g of {t} g',
       reset: 'Start over',
       whyBtn: 'Why this number?',
@@ -10078,8 +10264,11 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     for (var i = 0; i < d.items.length; i++) if (blocked[d.items[i][0]]) return false;
     return true;
   }
+  var EXTRA = false;
+  function setExtra(on) { EXTRA = !!on; FILTER._slots = null; }
   function pool(slot) {
-    var all = D.dishes.filter(function (d) { return d.slot === slot; });
+    var want = slot === 'snack2' ? 'snack' : slot;
+    var all = D.dishes.filter(function (d) { return d.slot === want; });
     var blocked = blockedIng(), ok = [], i;
     for (i = 0; i < all.length; i++) if (dishOk(all[i], blocked)) ok.push(all[i]);
     return ok;
@@ -10095,6 +10284,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       if (p.length) { list.push([s, SO[i][1]]); tot += SO[i][1]; }
       else drop.push(s);
     }
+    /* a day too big for five plates gets a sixth, instead of stretching portions */
+    if (EXTRA && pool('snack2').length) { list.push(['snack2', 12]); tot += 12; }
     for (i = 0; i < list.length; i++) list[i][1] = tot > 0 ? list[i][1] * 100 / tot : 0;
     FILTER.drop = drop; FILTER._slots = list;
     return list;
@@ -10106,7 +10297,6 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
      generator tries another dish in the same slot instead of stretching a portion. */
   function bnd(k) { var x = ing(k); return [x.lo || 0, x.hi || 10000]; }
   function clampG(it) {
-    if (it.grp === 'v') return;
     var b = bnd(it.ing);
     it.g = Math.max(b[0], Math.min(b[1], it.g));
   }
@@ -10199,23 +10389,28 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       for (i = 0; i < meals.length; i++) for (j = 0; j < meals[i].items.length; j++) clampG(meals[i].items[j]);
     }
     for (i = 0; i < meals.length; i++) for (j = 0; j < meals[i].items.length; j++) {
-      if (meals[i].items[j].grp !== 'v') meals[i].items[j].g = Math.round(meals[i].items[j].g);
+      it = meals[i].items[j];
+      b = bnd(it.ing);
+      it.g = Math.round(it.g);
+      var stp = ing(it.ing).step || 0;
+      if (stp > 1) it.g = Math.max(b[0], Math.min(b[1], Math.round(it.g / stp) * stp));
     }
     /* one gram at a time, never past a bound */
-    for (r = 0; r < 60; r++) {
+    for (r = 0; r < 400; r++) {
       T = totals(meals);
       dev = { kcal: (T.k - t.kcal) / t.kcal * 100, p: (T.p - t.p) / t.p * 100,
               c: (T.c - t.c) / t.c * 100, f: (T.f - t.f) / t.f * 100 };
       w = 'kcal';
       var ks = ['p', 'c', 'f'];
       for (i = 0; i < 3; i++) if (Math.abs(dev[ks[i]]) > Math.abs(dev[w])) w = ks[i];
-      if (Math.abs(dev[w]) <= 0.6) break;
+      if (Math.abs(dev[w]) <= 0.12) break;
       grp = w === 'kcal' ? 'c' : w;
       cand = null; roomDir = -1;
       for (i = 0; i < meals.length; i++) {
         for (j = 0; j < meals[i].items.length; j++) {
           it = meals[i].items[j];
           if (it.grp !== grp) continue;
+          if ((ing(it.ing).step || 0) > 1) continue;
           b = bnd(it.ing);
           if (dev[w] > 0 && it.g <= b[0]) continue;
           if (dev[w] < 0 && it.g >= b[1]) continue;
@@ -10248,7 +10443,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
                     Math.abs((d.tot.c - t.c) / t.c * 100), Math.abs((d.tot.f - t.f) / t.f * 100));
   }
   function dayBest(t, idx, used, fixed) {
-    var choice = {}, j, slot, p, i, d, best, bestScore, trial, r, sc, reuse, pass, improved, SL = slots();
+    var choice = {}, j, slot, p, i, d, best, bestScore, trial, r, sc, reuse, pass, improved, ingRep, SL = slots();
     for (j = 0; j < SL.length; j++) {
       slot = SL[j][0];
       p = pool(slot);
@@ -10256,9 +10451,25 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       choice[slot] = (fixed && fixed[slot]) ? dishById(fixed[slot]) : p[idx % p.length];
     }
     function sscore(res, ch) {
-      reuse = 0;
-      for (var s in ch) if (ch.hasOwnProperty(s) && used[s] && used[s][ch[s].id]) reuse++;
-      return dayScore(res, t) + 0.45 * reuse;
+      reuse = 0; ingRep = 0;
+      for (var s in ch) {
+        if (!ch.hasOwnProperty(s)) continue;
+        if (used[s] && used[s][ch[s].id]) reuse += 2.6;
+        var its = ch[s].items, q, k2;
+        for (q = 0; q < its.length; q++) {
+          if (its[q][3] === 'v') continue;
+          k2 = its[q][0];
+          if (used.ing && used.ing[k2]) ingRep += 0.55;
+          /* the same food twice in one day is what makes a plan feel lazy */
+          for (var s3 in ch) {
+            if (!ch.hasOwnProperty(s3) || s3 >= s) continue;
+            for (var q3 = 0; q3 < ch[s3].items.length; q3++) {
+              if (ch[s3].items[q3][3] !== 'v' && ch[s3].items[q3][0] === k2) ingRep += 0.7;
+            }
+          }
+        }
+      }
+      return dayScore(res, t) + reuse + ingRep;
     }
     best = solveMeals(t, mealSet(choice));
     bestScore = sscore(best, choice);
@@ -10320,19 +10531,35 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   }
   function planDay(t, i, used, over) {
     var fixed = (over && over[i + 1]) || null, r = dayBest(t, i, used, fixed), j, slot, SL = slots();
+    used.ing = used.ing || {};
     for (j = 0; j < SL.length; j++) {
       slot = SL[j][0];
       used[slot] = used[slot] || {};
-      if (r.choice[slot]) used[slot][r.choice[slot].id] = true;
+      if (r.choice[slot]) {
+        used[slot][r.choice[slot].id] = true;
+        var ii, its = r.choice[slot].items;
+        for (ii = 0; ii < its.length; ii++) {
+          if (its[ii][3] === 'v') continue;
+          used.ing[its[ii][0]] = (used.ing[its[ii][0]] || 0) + 1;
+        }
+      }
     }
     return { n: i + 1, meals: r.day.meals, k: r0(r.day.tot.k), p: r0(r.day.tot.p),
              c: r0(r.day.tot.c), f: r0(r.day.tot.f), choice: r.choice };
   }
+  function lockTarget(t, lock) {
+    var o = {}, k;
+    for (k in t) if (t.hasOwnProperty(k)) o[k] = t[k];
+    o.kcal = lock.kcal; o.p = lock.p; o.c = lock.c; o.f = lock.f;
+    return o;
+  }
   function plan(t, over) {
-    var days = [], i, used = {}, dt;
+    var days = [], i, used = {}, dt, lock = null;
     for (i = 0; i < 7; i++) {
       dt = dayTarget(t, i);
+      if (lock) dt = lockTarget(t, lock);
       var d = planDay(dt, i, used, over);
+      if (!lock) lock = { kcal: d.k, p: d.p, c: d.c, f: d.f };
       d.kcal = dt.kcal; d.train = dt.train;
       days.push(d);
     }
@@ -10368,9 +10595,10 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     return near.slice(0, 4);
   }
 
-  window.__DIET = { target: target, plan: plan, dayBest: dayBest, dishAt: dishAt, prof: prof, swapsFor: swapsFor, ing: ing, D: D,
+  window.__DIET = { lockTarget: lockTarget, target: target, plan: plan, dayBest: dayBest, dishAt: dishAt, prof: prof, swapsFor: swapsFor, ing: ing, D: D,
                     setFilter: setFilter, slots: slots, slotPct: slotPct, planDay: planDay, ALG: ALG, SPLIT: SPLIT,
                     dayTarget: dayTarget, trainFlags: trainFlags, splitOrder: splitOrder,
+                    setExtra: setExtra,
                     setDayMode: function (m) { DAY_MODE.tm = m; FILTER._slots = null; },
                     trainDays: trainDays, latestWeight: latestWeight, storedHeight: storedHeight };
   window.__DIET_STR = function (l) { return S[l] || S.ar; };
@@ -10638,16 +10866,21 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     E.setFilter(pr.disD, pr.disI, pr.alg);
     if (E.setDayMode) E.setDayMode(pr.tm);
     var t = E.target(w, hgt, pr.a, pr.g, pr.td, pr.act);
-    t.shift = shiftFor(pr.sl);
+    /* نفس السعرات والماكروز في السبع أيام، مفيش زيادة يوم تمرين ونقص يوم راحة */
+    t.shift = 0;
     t.days = E.trainFlags ? E.trainFlags() : null;
+    E.setFilter(pr.disD, pr.disI, pr.alg);
+    if (E.setExtra) E.setExtra(t.kcal > 3300);
     st.pr = pr; st.t = t; st.days = null; st.daysKey = '';
     view.innerHTML = buildHtml();
     var t0 = (window.performance && performance.now) ? performance.now() : +new Date();
-    var days = [], used = {}, i = 0;
+    var days = [], used = {}, i = 0, lock = null;
     function nowMs() { return (window.performance && performance.now) ? performance.now() : +new Date(); }
     function tick() {
       if (i < 7) {
-        days.push(E.planDay(t, i, used, st.over));
+        var dDay = E.planDay(lock ? E.lockTarget(t, lock) : t, i, used, st.over);
+        if (!lock) lock = { kcal: dDay.k, p: dDay.p, c: dDay.c, f: dDay.f };
+        days.push(dDay);
         i++;
         var bar = byId('d-progi'), lab = byId('d-progn');
         if (bar) bar.style.width = Math.round(i / 7 * 100) + '%';
@@ -10721,7 +10954,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       '<div class="n">' + esc(lang() === 'ar' ? d.ar : d.en) + '</div>' +
       '<div class="d-chips"><span class="d-chip"><bdi dir="ltr">' + r0(m.m.k) + '</bdi> <em>' + esc(L('kcal')) + '</em></span>' +
       '<span class="d-chip"><bdi dir="ltr">' + r1(m.m.p) + '</bdi> <em>' + esc(L('p')) + '</em></span></div>' +
-      '</div><div class="ico">' + ICON[m.slot] + '</div></div>' +
+      '</div><div class="ico">' + (ICON[m.slot] || ICON.snack) + '</div></div>' +
       '<ul class="d-items">' + li + '</ul>' +
       '<div class="d-acts">' +
       '<button type="button" class="d-eat' + (on ? ' on' : '') + '" data-eat="' + esc(m.slot) + '">' + CHK +
@@ -10897,8 +11130,9 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     E.setFilter(pr.disD, pr.disI, pr.alg);
     if (E.setDayMode) E.setDayMode(pr.tm);
     var t = E.target(w, hgt, pr.a, pr.g, pr.td, pr.act);
-    t.shift = shiftFor(pr.sl);
+    t.shift = 0;
     t.days = E.trainFlags ? E.trainFlags() : null;
+    if (E.setExtra) E.setExtra(t.kcal > 3300);
     /* a number he typed himself wins over the computed one; carbs take the change */
     if (pr.k) { t.ovr = pr.k; t.kcal = pr.k; t.c = Math.max(0, r0((pr.k - 4 * t.p - 9 * t.f) / 4)); }
     st.t = t;
@@ -15346,6 +15580,58 @@ window.__WA_MSG = 1;
   window.setInterval(sweep, 1000);
   if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', sweep, false);
   else sweep();
+})();
+</script>
+
+<script id="diet-v1-decor">
+/* حلقة السعرات وشرايط الماكروز فوق كارت اليوم — بتتبني من الأرقام اللي الشاشة
+   رسمتها، فمفيش رقم بيتحسب مرتين. */
+(function () {
+  var view = document.getElementById('view-diet');
+  if (!view) return;
+  function num(s) {
+    var m = String(s == null ? '' : s).replace(/,/g, '').match(/-?\d+(\.\d+)?/);
+    return m ? parseFloat(m[0]) : 0;
+  }
+  function decorate() {
+    var tot = view.querySelector('.d-total');
+    if (!tot || tot.getAttribute('data-v1')) return;
+    var kb = tot.querySelector('.k b'), ki = tot.querySelector('.k i');
+    var macs = tot.querySelectorAll('.d-mac'), vals = [], i;
+    for (i = 0; i < macs.length; i++) {
+      var sp = macs[i].querySelector('span'), b = macs[i].querySelector('b');
+      var t = b ? b.textContent : '', parts = t.split('/');
+      vals.push({ lab: sp ? sp.textContent : '', tgt: num(parts.length > 1 ? parts[1] : parts[0]) });
+    }
+    tot.setAttribute('data-v1', '1');
+    var kc = [vals[0] ? vals[0].tgt * 4 : 0, vals[1] ? vals[1].tgt * 4 : 0, vals[2] ? vals[2].tgt * 9 : 0];
+    var sum = kc[0] + kc[1] + kc[2] || 1;
+    var pA = kc[0] / sum * 100, pB = pA + kc[1] / sum * 100;
+    var cols = ['#D7FF3F', '#4FBFA8', '#F0B25C'];
+    var ring = 'conic-gradient(' + cols[0] + ' 0 ' + pA.toFixed(1) + '%,' + cols[1] + ' ' +
+      pA.toFixed(1) + '% ' + pB.toFixed(1) + '%,' + cols[2] + ' ' + pB.toFixed(1) + '% 100%)';
+    var hero = document.createElement('div');
+    hero.className = 'v1-hero';
+    var h = '<div class="v1-ring" style="background:' + ring + '"><div><b>' +
+      (kb ? kb.textContent : '') + '</b><i>' + (ki ? ki.textContent : '') + '</i></div></div>' +
+      '<div class="v1-mac">';
+    for (i = 0; i < vals.length; i++) {
+      var pct = Math.round(kc[i] / sum * 100);
+      h += '<div class="r"><span class="lb">' + vals[i].lab + '</span><b>' + vals[i].tgt + '</b>' +
+        '<i>' + 'جم' + '</i><span class="bar"><span style="width:' + pct + '%;background:' + cols[i] +
+        '"></span></span><em>' + pct + '%</em></div>';
+    }
+    h += '</div>';
+    hero.innerHTML = h;
+    tot.insertBefore(hero, tot.firstChild);
+  }
+  var pending = false;
+  new MutationObserver(function () {
+    if (pending) return;
+    pending = true;
+    window.requestAnimationFrame(function () { pending = false; try { decorate(); } catch (e) {} });
+  }).observe(view, { childList: true, subtree: true });
+  try { decorate(); } catch (e) {}
 })();
 </script>
 </body>
