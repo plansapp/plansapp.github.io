@@ -11,7 +11,7 @@
   try {
     if (!/^https?:$/.test(location.protocol)) return;
     if (/[?&]v=/.test(location.search)) return;   /* already reloaded once for a newer build */
-    var WEBV = 17;
+    var WEBV = 18;
     var KEY = 'yasin-webupd-v1';
     var now = Date.now(), last = null;
     try { last = JSON.parse(localStorage.getItem(KEY) || 'null'); } catch (e) {}
@@ -6313,7 +6313,7 @@ window.__PROGSV = 1;
     'yasin-water-rem-v1', 'yasin-sessions-log-v1', 'yasin-hist-v1', 'yasin-done-v1',
     /* the diet profile: age and goal; weight and height come from the tracking keys */
     'yasin-diet-prof-v1', 'yasin-diet-funnel-v1', 'yasin-diet-eaten-v1',
-    'yasin-diet-over-v1', 'yasin-diet-day-v1',
+    'yasin-diet-over-v1', 'yasin-diet-day-v1', 'yasin-diet-add-v1',
     /* the profile picture, small enough to ride in the row */
     'yasin-pav-v1',
     TS_KEY
@@ -7365,8 +7365,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '164';
-window.__VNAME = '1.52.60';
+window.__VCODE = '165';
+window.__VNAME = '1.52.61';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -11037,6 +11037,10 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
       if (!isEaten(st.day - 1, em.slot)) continue;
       eaten.k += em.m.k; eaten.p += em.m.p; eaten.c += em.m.c; eaten.f += em.m.f;
     }
+    /* the food sheet reads today's target and what is ticked as eaten */
+    st.now = { day: st.day,
+      t: { k: dt.kcal, p: dt.p, c: dt.c, f: dt.f },
+      e: { k: eaten.k, p: eaten.p, c: eaten.c, f: eaten.f } };
     var leftK = r0(dt.kcal - eaten.k);
     if (leftK < 0 && leftK > -25) leftK = 0;   /* the meals round a few kcal, not a real overshoot */
     var pct = Math.min(100, Math.round(eaten.k / dt.kcal * 100));
@@ -11457,6 +11461,8 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   };
 
   window.__dietRender = paint;
+  /* today's numbers for the Egyptian food sheet */
+  window.__DIET_NOW = function () { return st.now || null; };
   window.__DIET_TD = function () {
     try { return E.trainDays ? E.trainDays() : 5; } catch (e) { return 5; }
   };
@@ -15711,5 +15717,836 @@ window.__WA_MSG = 1;
   try { decorate(); } catch (e) {}
 })();
 </script>
+<style id="egy-css">
+/* ---------- Egyptian food + "hungry with calories left" (1.52.61) ---------- */
+#egy-sheet .egy-in{padding-bottom:calc(26px + env(safe-area-inset-bottom,0px))}
+#egy-sheet .egy-sub{margin:-6px 0 10px;font-size:11.5px;line-height:1.7;color:#8A9691;font-weight:600}
+#egy-sheet .egy-tabs{display:flex;gap:7px;margin:0 0 11px}
+#egy-sheet .egy-tabs button{flex:1 1 0;min-height:36px;border-radius:11px;border:1px solid #232C29;
+  background:#0E1315;color:#8A9691;font-family:inherit;font-size:11.5px;font-weight:800}
+#egy-sheet .egy-tabs button.on{background:rgba(215,255,63,.14);border-color:rgba(215,255,63,.45);color:#D7FF3F}
+#egy-sheet .egy-left{position:sticky;top:-16px;z-index:3;margin:0 -16px 12px;padding:11px 16px 12px;
+  background:#12171A;border-bottom:1px solid #1E2724}
+#egy-sheet .egy-left-h{display:flex;align-items:baseline;justify-content:space-between;gap:8px;margin-bottom:8px}
+#egy-sheet .egy-left-h b{font-size:12.5px;color:#EDF2E7;font-weight:800}
+#egy-sheet .egy-left-h span{font-size:10px;color:#6E7975;font-weight:700}
+#egy-sheet .egy-grid{display:grid;grid-template-columns:repeat(4,1fr);gap:6px}
+#egy-sheet .egy-cell{background:#0E1315;border:1px solid #232C29;border-radius:11px;padding:6px 5px;text-align:center}
+#egy-sheet .egy-cell span{display:block;font-size:9px;color:#6E7975;font-weight:800}
+#egy-sheet .egy-cell b{display:block;font-size:16px;color:#D7FF3F;font-weight:800;line-height:1.25;
+  font-family:'Barlow Condensed',sans-serif;letter-spacing:.02em}
+#egy-sheet .egy-cell.over b{color:#FF6B6B}
+#egy-sheet .egy-line{margin:8px 0 0;font-size:10.5px;color:#6E7975;font-weight:700}
+#egy-sheet .egy-line b{color:#C9D2CE}
+#egy-sheet .egy-added{display:flex;flex-wrap:wrap;gap:6px;margin:9px 0 0}
+#egy-sheet .egy-chip{display:inline-flex;align-items:center;gap:6px;background:rgba(215,255,63,.1);
+  border:1px solid rgba(215,255,63,.3);border-radius:999px;padding:4px 9px;font-size:10.5px;color:#D7FF3F;font-weight:800}
+#egy-sheet .egy-chip button{background:none;border:0;color:#D7FF3F;font-size:13px;line-height:1;padding:0 0 0 2px}
+#egy-sheet .egy-clear{background:none;border:0;color:#8A9691;font-size:10px;font-weight:800;text-decoration:underline;padding:4px 2px}
+#egy-sheet .egy-hh{margin:2px 0 3px;font-size:19px;font-weight:800;color:#EDF2E7;letter-spacing:-.2px}
+#egy-sheet .egy-hp{margin:0 0 12px;font-size:11.5px;line-height:1.7;color:#8A9691;font-weight:600}
+#egy-sheet .egy-budget{display:block;margin:0 0 12px}
+#egy-sheet .egy-budget > span{display:block;font-size:11.5px;color:#C9D2CE;font-weight:800;margin-bottom:6px}
+#egy-sheet .egy-bwrap{display:flex;align-items:center;gap:8px;background:#0E1315;border:1px solid rgba(215,255,63,.45);
+  border-radius:14px;padding:10px 12px}
+#egy-sheet .egy-bwrap input{flex:1 1 auto;background:none;border:0;outline:0;color:#EDF2E7;text-align:center;
+  font-family:'Barlow Condensed',sans-serif;font-size:26px;font-weight:800;letter-spacing:.02em}
+#egy-sheet .egy-bwrap span{font-size:11px;color:#6E7975;font-weight:800}
+#egy-sheet .egy-bwrap button{flex:0 0 auto;background:none;border:1px solid #232C29;border-radius:9px;
+  color:#8A9691;font-size:11px;font-weight:800;padding:6px 8px;font-family:inherit}
+#egy-sheet .egy-chips{display:flex;flex-wrap:wrap;gap:7px;margin:0 0 12px}
+#egy-sheet .egy-chips button{background:#0E1315;border:1px solid #232C29;border-radius:999px;
+  padding:8px 13px;color:#8A9691;font-family:inherit;font-size:11.5px;font-weight:800}
+#egy-sheet .egy-chips button.on{background:rgba(215,255,63,.16);border-color:rgba(215,255,63,.5);color:#D7FF3F}
+#egy-sheet .egy-dish{background:#101514;border:1px solid #1E2724;border-radius:14px;padding:11px 12px;margin:0 0 8px;
+  cursor:pointer}
+#egy-sheet .egy-dish.added{border-color:rgba(215,255,63,.5)}
+#egy-sheet .egy-dh{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#egy-sheet .egy-dh b{font-size:14px;color:#EDF2E7;font-weight:800}
+#egy-sheet .egy-dh .egy-dk{flex:0 0 auto;font-size:12px;font-weight:800;color:#D7FF3F;white-space:nowrap}
+#egy-sheet .egy-dm{margin:5px 0 0;font-size:11px;color:#8A9691;font-weight:700}
+#egy-sheet .egy-dm b{color:#C9D2CE}
+#egy-sheet .egy-df{display:flex;align-items:center;justify-content:space-between;gap:8px;margin:9px 0 0;
+  padding-top:8px;border-top:1px solid #1B2320}
+#egy-sheet .egy-df .egy-fit{font-size:11.5px;font-weight:800;color:#8A9691}
+#egy-sheet .egy-df .egy-fit b{color:#D7FF3F;font-size:13px}
+#egy-sheet .egy-df .egy-fit.over b{color:#FF6B6B}
+#egy-sheet .egy-gwrap{display:flex;align-items:center;gap:5px;background:#0B0F10;border:1px solid #232C29;
+  border-radius:10px;padding:5px 8px;flex:0 0 auto}
+#egy-sheet .egy-gwrap input{width:46px;background:none;border:0;outline:0;color:#EDF2E7;
+  font-family:'Barlow Condensed',sans-serif;font-size:15px;font-weight:700;text-align:center}
+#egy-sheet .egy-gwrap span{font-size:10px;color:#6E7975;font-weight:800}
+#egy-sheet .egy-empty{margin:14px 0;font-size:12px;line-height:1.7;color:#8A9691;font-weight:700}
+#egy-sheet .egy-q{display:block;margin:0 0 12px}
+#egy-sheet .egy-q input{width:100%;background:#0E1315;border:1px solid #232C29;border-radius:12px;
+  padding:11px 13px;color:#EDF2E7;font-family:inherit;font-size:13px;outline:none}
+#egy-sheet .egy-q input::placeholder{color:#5C6763}
+#egy-sheet .egy-sec{margin:16px 0 8px;font-size:10.5px;font-weight:800;letter-spacing:.08em;
+  text-transform:uppercase;color:#6E7975}
+#egy-sheet .egy-sec:first-child{margin-top:0}
+#egy-sheet .egy-item{background:#101514;border:1px solid #1E2724;border-radius:14px;padding:11px 12px;margin:0 0 8px}
+#egy-sheet .egy-h{display:flex;align-items:baseline;justify-content:space-between;gap:10px}
+#egy-sheet .egy-h b{font-size:14px;color:#EDF2E7;font-weight:800;line-height:1.3}
+#egy-sheet .egy-h .egy-en{display:block;font-size:10px;color:#6E7975;font-weight:700;margin-top:2px}
+#egy-sheet .egy-per{flex:0 0 auto;font-size:11.5px;font-weight:800;color:#D7FF3F;white-space:nowrap}
+#egy-sheet .egy-macs{margin:6px 0 0;font-size:11px;color:#8A9691;font-weight:700}
+#egy-sheet .egy-calc{display:flex;align-items:center;gap:8px;margin:10px 0 0;padding-top:9px;
+  border-top:1px solid #1B2320}
+#egy-sheet .egy-out{flex:1 1 auto;font-size:11px;color:#8A9691;font-weight:700;line-height:1.45}
+#egy-sheet .egy-out .egy-lbl{display:block;font-size:9px;color:#5C6763;font-weight:800;letter-spacing:.04em}
+#egy-sheet .egy-out b{color:#EDF2E7;font-size:12.5px}
+#egy-sheet .egy-out b.k{color:#D7FF3F;font-size:14px}
+#egy-sheet .egy-add{flex:0 0 auto;min-height:34px;padding:0 11px;border-radius:10px;
+  border:1px solid rgba(215,255,63,.4);background:rgba(215,255,63,.12);color:#D7FF3F;
+  font-family:inherit;font-size:11px;font-weight:800}
+#egy-sheet .egy-note{margin:14px 0 0;font-size:10.5px;line-height:1.7;color:#5C6763;font-weight:600}
+#view-diet .d-row2.egy-row button{background:rgba(215,255,63,.1);border:1px solid rgba(215,255,63,.35);
+  color:#D7FF3F;font-weight:800}
+</style>
+
+<div class="sheet" id="egy-sheet" hidden>
+  <div class="sheet-in egy-in">
+    <div class="sheet-head">
+      <h3 id="egy-title">أكل مصري</h3>
+      <button type="button" id="egy-x" aria-label="close">&#215;</button>
+    </div>
+    <p class="egy-sub" id="egy-sub"></p>
+
+    <div class="egy-tabs">
+      <button type="button" id="egy-tab-h" class="on"></button>
+      <button type="button" id="egy-tab-a"></button>
+    </div>
+
+    <div class="egy-left" id="egy-left">
+      <div class="egy-left-h"><b id="egy-left-t"></b><span id="egy-left-sub"></span></div>
+      <div class="egy-grid" id="egy-grid"></div>
+      <p class="egy-line" id="egy-left-line"></p>
+      <div class="egy-added" id="egy-added"></div>
+    </div>
+
+    <div id="egy-hungry">
+      <h2 class="egy-hh" id="egy-hh"></h2>
+      <p class="egy-hp" id="egy-hp"></p>
+      <label class="egy-budget"><span id="egy-budget-l"></span>
+        <div class="egy-bwrap">
+          <input id="egy-budget" type="number" inputmode="numeric" min="0" max="6000" step="10">
+          <span id="egy-budget-u"></span>
+          <button type="button" id="egy-sync"></button>
+        </div>
+      </label>
+      <div class="egy-chips" id="egy-chips"></div>
+      <div id="egy-fit"></div>
+    </div>
+
+    <div id="egy-allwrap" hidden>
+      <div class="egy-q"><input id="egy-q" type="search" autocomplete="off"></div>
+      <div id="egy-list"></div>
+    </div>
+
+    <p class="egy-note" id="egy-note"></p>
+  </div>
+</div>
+
+<script>
+/* ---------- Egyptian food, portions and "what's left today" ----------
+   Every number is worked out from ingredient rows (USDA per 100 g), the same way
+   the diet plan is built: a dish is [ingredient, grams per 100 g of the dish as
+   served]; whatever is left is water. Add a dish with one line in EGY.items.
+   Left today = the plan's day target minus the meals ticked as eaten minus what
+   he adds here, kept per day so it survives closing the app. */
+(function () {
+  var EGY = {
+    ing: {
+      white_cheese: { ar: 'جبنة بيضاء مملحة', en: 'Brined white cheese', k: 264, p: 14.2, c: 4.1, f: 21.3 },
+      romi:         { ar: 'جبنة رومي', en: 'Romi cheese', k: 387, p: 31.8, c: 3.6, f: 26.9 },
+      liver:        { ar: 'كبدة بقري', en: 'Beef liver', k: 191, p: 29.1, c: 5.1, f: 5.3 },
+      eggplant:     { ar: 'باذنجان', en: 'Eggplant', k: 25, p: 1.0, c: 5.9, f: 0.2 },
+      mallow:       { ar: 'ورق ملوخية', en: 'Jute mallow leaves', k: 34, p: 4.7, c: 5.8, f: 0.3 },
+      sugar:        { ar: 'سكر', en: 'Sugar', k: 387, p: 0, c: 100, f: 0 },
+      semolina:     { ar: 'سميد', en: 'Semolina', k: 360, p: 12.7, c: 73.8, f: 1.1 },
+      chocolate:    { ar: 'شوكولاتة دارك', en: 'Dark chocolate', k: 546, p: 4.9, c: 61.2, f: 31.3 },
+      cream:        { ar: 'قشطة', en: 'Cream', k: 340, p: 2.8, c: 2.8, f: 36.1 },
+      starch:       { ar: 'نشا', en: 'Cornstarch', k: 381, p: 0.3, c: 91.3, f: 0.1 },
+      bulgur:       { ar: 'برغل مسلوق', en: 'Bulgur, cooked', k: 83, p: 3.1, c: 18.6, f: 0.2 }
+    },
+    /* srv: the portion he usually eats · t: protein / nocook / hot / sweet */
+    items: [
+      /* ---------- فطار ---------- */
+      { id: 'foul',      grp: 'breakfast', ar: 'فول مدمس',        en: 'Fava beans (foul)',
+        srv: [200, 'طبق', 'plate'], t: ['protein', 'hot'],
+        parts: [['fava_cooked', 85], ['olive_oil', 5], ['tomato_raw', 5], ['onion_raw', 3], ['lemon_juice', 2]] },
+      { id: 'foul_oil',  grp: 'breakfast', ar: 'فول بالزيت',      en: 'Foul with olive oil',
+        srv: [200, 'طبق', 'plate'], t: ['protein', 'hot'],
+        parts: [['fava_cooked', 80], ['olive_oil', 12], ['tomato_raw', 4], ['onion_raw', 4]] },
+      { id: 'tamia',     grp: 'breakfast', ar: 'طعمية / فلافل',   en: 'Ta\u2019meya (falafel)',
+        srv: [100, '٣ أقراص', '3 pieces'], t: ['protein', 'hot'],
+        parts: [['fava_cooked', 62], ['onion_raw', 8], ['parsley_raw', 5], ['garlic_raw', 2], ['flour_white', 8], ['olive_oil', 15]] },
+      { id: 'egg_boil',  grp: 'breakfast', ar: 'بيض مسلوق',       en: 'Boiled egg',
+        srv: [100, 'بيضتين', '2 eggs'], t: ['protein'],
+        parts: [['egg_boiled', 100]] },
+      { id: 'egg_fry',   grp: 'breakfast', ar: 'بيض مقلي',        en: 'Fried egg',
+        srv: [100, 'بيضتين', '2 eggs'], t: ['protein', 'hot'],
+        parts: [['egg_boiled', 88], ['ghee', 12]] },
+      { id: 'shakshuka', grp: 'breakfast', ar: 'شكشوكة',          en: 'Shakshuka',
+        srv: [250, 'طبق', 'plate'], t: ['protein', 'hot'],
+        parts: [['egg_boiled', 55], ['tomato_raw', 25], ['onion_raw', 8], ['pepper_green_raw', 6], ['olive_oil', 6]] },
+      { id: 'egg_bast',  grp: 'breakfast', ar: 'بيض بالبسطرمة',   en: 'Eggs with pastirma',
+        srv: [150, 'طبق', 'plate'], t: ['protein', 'hot'],
+        parts: [['egg_boiled', 75], ['beef_round_cooked', 20], ['ghee', 5]] },
+      { id: 'cottage',   grp: 'breakfast', ar: 'جبنة قريش',       en: 'Cottage cheese',
+        srv: [150, 'طبق صغير', 'small plate'], t: ['protein', 'nocook'],
+        parts: [['cottage_1pct', 100]] },
+      { id: 'whitech',   grp: 'breakfast', ar: 'جبنة بيضاء',      en: 'White cheese',
+        srv: [50, 'شريحتين', '2 slices'], t: ['protein', 'nocook'],
+        parts: [['white_cheese', 100]] },
+      { id: 'romi',      grp: 'breakfast', ar: 'جبنة رومي',       en: 'Romi cheese',
+        srv: [30, 'شريحة', 'slice'], t: ['protein', 'nocook'],
+        parts: [['romi', 100]] },
+
+      /* ---------- أكل البيت ---------- */
+      { id: 'koshari',   grp: 'home', ar: 'كشري',                en: 'Koshari',
+        srv: [300, 'طبق', 'plate'], t: ['hot'],
+        parts: [['rice_white_cooked', 40], ['lentils_cooked', 25], ['pasta_cooked', 25], ['olive_oil', 3], ['onion_raw', 5], ['tomato_raw', 2]] },
+      { id: 'molokhia',  grp: 'home', ar: 'ملوخية',              en: 'Molokhia',
+        srv: [250, 'طبق', 'plate'], t: ['hot'],
+        parts: [['mallow', 20], ['olive_oil', 4], ['garlic_raw', 2], ['ghee', 1]] },
+      { id: 'mahshi',    grp: 'home', ar: 'محشي',                en: 'Stuffed vegetables (mahshi)',
+        srv: [250, '٤ حبات', '4 pieces'], t: ['hot'],
+        parts: [['rice_white_cooked', 45], ['zucchini_raw', 35], ['tomato_raw', 6], ['onion_raw', 4], ['olive_oil', 8], ['parsley_raw', 2]] },
+      { id: 'bamia',     grp: 'home', ar: 'بامية',               en: 'Okra stew (bamia)',
+        srv: [250, 'طبق', 'plate'], t: ['hot'],
+        parts: [['okra_cooked', 70], ['tomato_raw', 15], ['onion_raw', 5], ['olive_oil', 8], ['garlic_raw', 2]] },
+      { id: 'mesaaa',    grp: 'home', ar: 'مسقعة',               en: 'Mesa\u2019a (aubergine)',
+        srv: [250, 'طبق', 'plate'], t: ['hot'],
+        parts: [['eggplant', 55], ['tomato_raw', 20], ['onion_raw', 8], ['olive_oil', 13], ['garlic_raw', 2], ['chickpeas_cooked', 2]] },
+      { id: 'rice',      grp: 'home', ar: 'رز أبيض مسلوق',       en: 'White rice, cooked',
+        srv: [150, 'كوب', 'cup'], t: ['hot'],
+        parts: [['rice_white_cooked', 100]] },
+      { id: 'rice_verm', grp: 'home', ar: 'رز بالشعرية',         en: 'Rice with vermicelli',
+        srv: [200, 'طبق', 'plate'], t: ['hot'],
+        parts: [['rice_white_cooked', 85], ['pasta_cooked', 10], ['ghee', 5]] },
+      { id: 'pasta',     grp: 'home', ar: 'مكرونة مسلوقة',       en: 'Pasta, cooked',
+        srv: [150, 'كوب', 'cup'], t: ['hot'],
+        parts: [['pasta_cooked', 100]] },
+      { id: 'pasta_sauce', grp: 'home', ar: 'مكرونة بالصلصة',    en: 'Pasta with tomato sauce',
+        srv: [300, 'طبق', 'plate'], t: ['hot'],
+        parts: [['pasta_cooked', 70], ['tomato_raw', 20], ['olive_oil', 5], ['onion_raw', 3], ['garlic_raw', 2]] },
+      { id: 'pasta_bech', grp: 'home', ar: 'مكرونة بالبشاميل',   en: 'Pasta with bechamel',
+        srv: [300, 'طبق', 'plate'], t: ['protein', 'hot'],
+        parts: [['pasta_cooked', 40], ['beef_ground90_cooked', 20], ['milk_whole', 20], ['flour_white', 6], ['ghee', 8], ['onion_raw', 3]] },
+      { id: 'potato',    grp: 'home', ar: 'بطاطس مسلوقة',        en: 'Boiled potato',
+        srv: [150, 'حبة متوسطة', '1 medium'], t: ['hot'],
+        parts: [['potato_boiled', 100]] },
+      { id: 'potato_fry',grp: 'home', ar: 'بطاطس مقلية',         en: 'Fried potato',
+        srv: [100, 'طبق صغير', 'small plate'], t: ['hot'],
+        parts: [['potato_boiled', 78], ['olive_oil', 22]] },
+      { id: 'potato_ovn',grp: 'home', ar: 'بطاطس بالفرن',        en: 'Oven potato',
+        srv: [200, 'طبق', 'plate'], t: ['hot'],
+        parts: [['potato_boiled', 85], ['olive_oil', 10]] },
+      { id: 'mashed',    grp: 'home', ar: 'بيوريه بطاطس',        en: 'Mashed potato',
+        srv: [200, 'طبق', 'plate'], t: ['hot'],
+        parts: [['potato_boiled', 80], ['milk_whole', 12], ['ghee', 6]] },
+      { id: 'chips',     grp: 'home', ar: 'شيبسي',               en: 'Potato chips',
+        srv: [40, 'كيس صغير', 'small bag'], t: ['nocook'],
+        parts: [['potato_boiled', 45], ['olive_oil', 55]] },
+      { id: 'baladi',    grp: 'home', ar: 'عيش بلدي',            en: 'Baladi bread',
+        srv: [90, 'رغيف', 'loaf'], t: ['nocook'],
+        parts: [['bread_baladi', 100]] },
+      { id: 'fino',      grp: 'home', ar: 'عيش فينو',            en: 'Fino bread',
+        srv: [60, 'رغيف', 'loaf'], t: ['nocook'],
+        parts: [['flour_white', 65], ['olive_oil', 3], ['sugar', 2]] },
+      { id: 'feteer',    grp: 'home', ar: 'فطير مشلتت',          en: 'Feteer meshaltet',
+        srv: [150, 'قطعة', 'piece'], t: ['hot'],
+        parts: [['flour_white', 55], ['ghee', 20], ['sugar', 3], ['milk_whole', 15]] },
+      { id: 'hawawshi',  grp: 'home', ar: 'حواوشي',              en: 'Hawawshi',
+        srv: [200, 'قطعة', 'piece'], t: ['protein', 'hot'],
+        parts: [['bread_baladi', 45], ['beef_ground90_cooked', 40], ['onion_raw', 8], ['pepper_green_raw', 5], ['ghee', 2]] },
+      { id: 'chick_pot', grp: 'home', ar: 'صينية فراخ بالبطاطس', en: 'Chicken and potato tray',
+        srv: [300, 'طبق', 'plate'], t: ['protein', 'hot'],
+        parts: [['chicken_breast_cooked', 50], ['potato_boiled', 35], ['olive_oil', 8], ['tomato_raw', 5], ['onion_raw', 2]] },
+      { id: 'sausage',   grp: 'home', ar: 'سجق',                 en: 'Sausage (sogo2)',
+        srv: [120, 'طبق صغير', 'small plate'], t: ['protein', 'hot'],
+        parts: [['beef_ground90_cooked', 85], ['ghee', 8], ['tomato_raw', 4], ['onion_raw', 3]] },
+      { id: 'lentil_sup',grp: 'home', ar: 'شوربة عدس',           en: 'Lentil soup',
+        srv: [250, 'طبق', 'bowl'], t: ['hot'],
+        parts: [['lentils_cooked', 35], ['onion_raw', 8], ['carrot_raw', 8], ['olive_oil', 4], ['tomato_raw', 5]] },
+
+      /* ---------- بروتين ---------- */
+      { id: 'chicken',   grp: 'protein', ar: 'فراخ مشوية',       en: 'Grilled chicken',
+        srv: [150, 'صدر', 'breast'], t: ['protein', 'hot'],
+        parts: [['chicken_breast_cooked', 97], ['olive_oil', 3]] },
+      { id: 'meat',      grp: 'protein', ar: 'لحمة بتلو مسلوقة', en: 'Beef, braised',
+        srv: [150, 'قطعة', 'piece'], t: ['protein', 'hot'],
+        parts: [['beef_round_cooked', 100]] },
+      { id: 'kefta',     grp: 'protein', ar: 'كفتة مشوية',       en: 'Grilled kofta',
+        srv: [150, '٣ أصابع', '3 fingers'], t: ['protein', 'hot'],
+        parts: [['beef_ground90_cooked', 85], ['onion_raw', 8], ['parsley_raw', 5], ['flour_white', 2]] },
+      { id: 'liver',     grp: 'protein', ar: 'كبدة',             en: 'Beef liver, fried',
+        srv: [100, 'طبق صغير', 'small plate'], t: ['protein', 'hot'],
+        parts: [['liver', 88], ['ghee', 12]] },
+      { id: 'fish',      grp: 'protein', ar: 'سمك بلطي مشوي',    en: 'Grilled tilapia',
+        srv: [200, 'سمكة', '1 fish'], t: ['protein', 'hot'],
+        parts: [['tilapia_cooked', 97], ['olive_oil', 3]] },
+      { id: 'salmon',    grp: 'protein', ar: 'سلمون مشوي',       en: 'Grilled salmon',
+        srv: [150, 'قطعة', 'fillet'], t: ['protein', 'hot'],
+        parts: [['salmon_cooked', 98], ['olive_oil', 2]] },
+      { id: 'shrimp',    grp: 'protein', ar: 'جمبري مسلوق',      en: 'Boiled shrimp',
+        srv: [150, 'طبق صغير', 'small plate'], t: ['protein', 'hot'],
+        parts: [['shrimp_cooked', 100]] },
+      { id: 'turkey',    grp: 'protein', ar: 'صدر تركي مشوي',    en: 'Roast turkey breast',
+        srv: [150, 'صدر', 'breast'], t: ['protein', 'hot'],
+        parts: [['turkey_breast_cooked', 98], ['olive_oil', 2]] },
+      { id: 'tuna',      grp: 'protein', ar: 'تونة في الماء',    en: 'Tuna in water',
+        srv: [80, 'علبة مصفاة', 'drained can'], t: ['protein', 'nocook'],
+        parts: [['tuna_canned_water', 100]] },
+      { id: 'shawarma',  grp: 'protein', ar: 'شاورما فراخ',      en: 'Chicken shawarma',
+        srv: [200, 'ساندوتش', 'sandwich'], t: ['protein', 'hot'],
+        parts: [['chicken_thigh_cooked', 58], ['bread_baladi', 24], ['tahini', 5], ['tomato_raw', 7], ['cucumber_raw', 6]] },
+      { id: 'hummus',    grp: 'protein', ar: 'حمص بالطحينة',     en: 'Hummus',
+        srv: [100, 'طبق صغير', 'small plate'], t: ['protein', 'nocook'],
+        parts: [['chickpeas_cooked', 60], ['tahini', 20], ['lemon_juice', 8], ['olive_oil', 6], ['garlic_raw', 2]] },
+      { id: 'lentils',   grp: 'protein', ar: 'عدس مسلوق',        en: 'Boiled lentils',
+        srv: [200, 'طبق', 'plate'], t: ['protein', 'hot'],
+        parts: [['lentils_cooked', 100]] },
+      { id: 'egg_white', grp: 'protein', ar: 'بياض بيض',         en: 'Egg whites',
+        srv: [200, '٦ بياضات', '6 whites'], t: ['protein', 'hot'],
+        parts: [['egg_white_raw', 100]] },
+
+      /* ---------- سلطات وخفيف ---------- */
+      { id: 'salad',     grp: 'light', ar: 'سلطة خضراء',         en: 'Green salad',
+        srv: [200, 'طبق كبير', 'big plate'], t: ['nocook'],
+        parts: [['tomato_raw', 30], ['cucumber_raw', 30], ['lettuce_romaine', 25], ['onion_raw', 5], ['olive_oil', 5], ['lemon_juice', 5]] },
+      { id: 'lettuce',   grp: 'light', ar: 'خس وجرجير بالليمون', en: 'Lettuce and rocket with lemon',
+        srv: [150, 'طبق كبير', 'big plate'], t: ['nocook'],
+        parts: [['lettuce_romaine', 70], ['parsley_raw', 10], ['lemon_juice', 5], ['olive_oil', 2]] },
+      { id: 'tabbouleh', grp: 'light', ar: 'تبولة',              en: 'Tabbouleh',
+        srv: [150, 'طبق', 'plate'], t: ['nocook'],
+        parts: [['parsley_raw', 60], ['tomato_raw', 20], ['bulgur', 15], ['olive_oil', 8], ['lemon_juice', 5]] },
+      { id: 'fattoush',  grp: 'light', ar: 'فتوش',               en: 'Fattoush',
+        srv: [200, 'طبق', 'plate'], t: ['nocook'],
+        parts: [['lettuce_romaine', 40], ['tomato_raw', 20], ['cucumber_raw', 20], ['bread_baladi', 12], ['olive_oil', 8], ['lemon_juice', 4]] },
+      { id: 'baba',      grp: 'light', ar: 'بابا غنوج',          en: 'Baba ghanoush',
+        srv: [100, 'طبق صغير', 'small plate'], t: ['nocook'],
+        parts: [['eggplant', 70], ['tahini', 15], ['lemon_juice', 6], ['olive_oil', 6], ['garlic_raw', 2]] },
+      { id: 'tuna_salad',grp: 'light', ar: 'سلطة تونة',          en: 'Tuna salad',
+        srv: [200, 'طبق', 'plate'], t: ['protein', 'nocook'],
+        parts: [['tuna_canned_water', 50], ['cucumber_raw', 20], ['tomato_raw', 15], ['olive_oil', 6], ['onion_raw', 5]] },
+      { id: 'pot_salad', grp: 'light', ar: 'سلطة بطاطس',         en: 'Potato salad',
+        srv: [200, 'طبق', 'plate'], t: ['nocook'],
+        parts: [['potato_boiled', 75], ['olive_oil', 8], ['onion_raw', 5], ['parsley_raw', 5], ['lemon_juice', 5]] },
+      { id: 'cheese_sal',grp: 'light', ar: 'سلطة قريش',          en: 'Cottage cheese salad',
+        srv: [200, 'طبق', 'plate'], t: ['protein', 'nocook'],
+        parts: [['cottage_1pct', 70], ['cucumber_raw', 15], ['tomato_raw', 10], ['olive_oil', 3]] },
+      { id: 'carrot',    grp: 'light', ar: 'جزر',                en: 'Carrot',
+        srv: [120, '٢ متوسطين', '2 medium'], t: ['nocook'],
+        parts: [['carrot_raw', 100]] },
+      { id: 'cucumber',  grp: 'light', ar: 'خيار',               en: 'Cucumber',
+        srv: [150, 'حبة', '1 piece'], t: ['nocook'],
+        parts: [['cucumber_raw', 100]] },
+      { id: 'tomato',    grp: 'light', ar: 'طماطم',              en: 'Tomato',
+        srv: [150, 'حبة', '1 piece'], t: ['nocook'],
+        parts: [['tomato_raw', 100]] },
+
+      /* ---------- حلويات ---------- */
+      { id: 'basbousa',  grp: 'sweets', ar: 'بسبوسة',            en: 'Basbousa',
+        srv: [60, 'قطعة', 'piece'], t: ['sweet'],
+        parts: [['semolina', 45], ['sugar', 18], ['ghee', 12], ['milk_whole', 20]] },
+      { id: 'konafa',    grp: 'sweets', ar: 'كنافة',             en: 'Konafa',
+        srv: [80, 'قطعة', 'piece'], t: ['sweet'],
+        parts: [['flour_white', 40], ['ghee', 15], ['sugar', 20], ['walnuts', 5], ['milk_whole', 15]] },
+      { id: 'qatayef',   grp: 'sweets', ar: 'قطايف',             en: 'Qatayef',
+        srv: [70, 'قطعة', 'piece'], t: ['sweet'],
+        parts: [['flour_white', 45], ['sugar', 15], ['walnuts', 8], ['ghee', 10]] },
+      { id: 'omali',     grp: 'sweets', ar: 'أم علي',            en: 'Om Ali',
+        srv: [200, 'طبق', 'bowl'], t: ['sweet', 'hot'],
+        parts: [['flour_white', 30], ['ghee', 12], ['milk_whole', 35], ['sugar', 12], ['almonds', 6]] },
+      { id: 'rice_pud',  grp: 'sweets', ar: 'رز بلبن',           en: 'Rice pudding',
+        srv: [150, 'كوب', 'cup'], t: ['sweet'],
+        parts: [['rice_white_cooked', 30], ['milk_whole', 55], ['sugar', 12]] },
+      { id: 'muhallabia',grp: 'sweets', ar: 'مهلبية',            en: 'Muhallabia',
+        srv: [150, 'كوب', 'cup'], t: ['sweet'],
+        parts: [['milk_whole', 80], ['sugar', 12], ['starch', 5]] },
+      { id: 'chocolate', grp: 'sweets', ar: 'شوكولاتة',          en: 'Chocolate',
+        srv: [25, 'قطعة', 'piece'], t: ['sweet', 'nocook'],
+        parts: [['chocolate', 100]] },
+      { id: 'icecream',  grp: 'sweets', ar: 'آيس كريم',          en: 'Ice cream',
+        srv: [100, 'كوب صغير', 'small cup'], t: ['sweet', 'nocook'],
+        parts: [['milk_whole', 55], ['cream', 25], ['sugar', 18]] },
+      { id: 'cookies',   grp: 'sweets', ar: 'بسكويت',            en: 'Cookies',
+        srv: [30, '٢ قطعة', '2 pieces'], t: ['sweet', 'nocook'],
+        parts: [['flour_white', 55], ['sugar', 22], ['ghee', 18]] },
+      { id: 'cake',      grp: 'sweets', ar: 'كيك',               en: 'Cake',
+        srv: [70, 'شريحة', 'slice'], t: ['sweet'],
+        parts: [['flour_white', 40], ['sugar', 22], ['egg_boiled', 15], ['ghee', 12], ['milk_whole', 10]] },
+      { id: 'zalabia',   grp: 'sweets', ar: 'زلابية / لقمة القاضي', en: 'Zalabia',
+        srv: [60, '٣ حبات', '3 pieces'], t: ['sweet'],
+        parts: [['flour_white', 50], ['sugar', 18], ['olive_oil', 18]] },
+      { id: 'halawa',    grp: 'sweets', ar: 'حلاوة طحينية',      en: 'Halva (tahini)',
+        srv: [30, 'قطعة', 'piece'], t: ['sweet', 'nocook'],
+        parts: [['tahini', 60], ['sugar', 38]] },
+
+      /* ---------- ألبان وتمر ---------- */
+      { id: 'dates',     grp: 'dairy', ar: 'تمر',                en: 'Dates',
+        srv: [30, '٣ حبات', '3 pieces'], t: ['sweet', 'nocook'],
+        parts: [['dates', 100]] },
+      { id: 'honey',     grp: 'dairy', ar: 'عسل نحل',            en: 'Honey',
+        srv: [20, 'ملعقة كبيرة', 'tbsp'], t: ['sweet', 'nocook'],
+        parts: [['honey', 100]] },
+      { id: 'milk',      grp: 'dairy', ar: 'لبن كامل الدسم',     en: 'Whole milk',
+        srv: [200, 'كوب', 'glass'], t: ['protein', 'nocook'],
+        parts: [['milk_whole', 100]] },
+      { id: 'yogurt',    grp: 'dairy', ar: 'زبادي',              en: 'Yogurt',
+        srv: [150, 'علبة', 'pot'], t: ['protein', 'nocook'],
+        parts: [['yogurt_plain_lowfat', 100]] }
+    ],
+    grp: { breakfast: ['فطار', 'Breakfast'], home: ['أكل البيت', 'Home food'],
+           protein: ['بروتين', 'Protein'], light: ['سلطات وخفيف', 'Salads & light'],
+           sweets: ['حلويات', 'Sweets'], dairy: ['ألبان وتمر', 'Dairy & dates'] },
+    chips: [['all', 'الكل', 'All'], ['protein', 'بروتين عالي', 'High protein'],
+            ['nocook', 'بدون طبخ', 'No cooking'], ['hot', 'سخن', 'Hot'], ['sweet', 'حلو', 'Sweet']],
+    T: {
+      title: ['أكل مصري', 'Egyptian food'],
+      sub: ['السعرات لكل ١٠٠ جرام، من نفس جداول المكونات اللي الخطة بتتحسب منها.',
+            'Calories per 100 g, from the same ingredient rows the plan is built from.'],
+      tabH: ['جعان وباقي لي سعرات', 'Hungry, few calories left'],
+      tabA: ['كل الأكل بالجرامات', 'All food, by grams'],
+      hungryH: ['جعان وباقي لي سعرات قليلة', 'Hungry with a few calories left'],
+      hungryP: ['قول باقي لك كام سعرة، واختار من اللي ينفع تاكله، والباقي بيقل لوحده.',
+                'Say how many calories you have left, pick something that fits, and the rest goes down by itself.'],
+      budgetL: ['باقي لك كام سعرة؟', 'How many calories are left?'],
+      budgetU: ['سعرة', 'kcal'],
+      sync: ['من الخطة', 'From plan'],
+      fitLbl: ['يفضل لك', 'leaves you'],
+      addLbl: ['ضيف', 'Add'],
+      per: ['لكل ١٠٠ جم', 'per 100 g'],
+      search: ['دوّر على أكلة', 'Search a food'],
+      none: ['مفيش أكلة بالاسم ده', 'No food matches that'],
+      noneFit: ['مفيش حاجة في السعرات دي. كبّر الرقم أو اختار «الكل».', 'Nothing fits that many calories. Raise the number or pick All.'],
+      grams: ['جم', 'g'],
+      note: ['الأرقام محسوبة من مكونات كل أكلة، والزيت المحسوب هو اللي بتتشربه الأكلة في الطهي. القيم لكل ١٠٠ جرام من الأكلة جاهزة للأكل، والباقي مية.',
+             'Each number is worked out from the dish\u2019s ingredients; the oil counted is what the dish soaks up while cooking. Values are per 100 g of the dish as served; the rest is water.'],
+      kcal: ['سعرة', 'kcal'],
+      p: ['بروتين', 'Protein'], c: ['كارب', 'Carbs'], f: ['دهون', 'Fat'],
+      leftT: ['ناقصني كام', 'What\u2019s left today'],
+      leftSub: ['النهاردة', 'today'],
+      portion: ['اللي هتاكله', 'your portion'],
+      line: ['الهدف {t} · من الخطة {e} · ضفت {a}', 'target {t} · from the plan {e} · added {a}'],
+      noPlan: ['افتح خطة الدايت الأول، وبعدها الفاضل يظهر هنا.', 'Open your diet plan first, then what is left shows here.'],
+      clear: ['امسح الكل', 'Clear all'],
+      remove: ['شيل', 'Remove']
+    }
+  };
+
+  var ING = {}, D = window.DIET_DATA || { ing: {} }, k;
+  for (k in D.ing) if (D.ing.hasOwnProperty(k)) ING[k] = D.ing[k];
+  for (k in EGY.ing) if (EGY.ing.hasOwnProperty(k)) ING[k] = EGY.ing[k];
+
+  function lang() { try { return window.__LANG ? window.__LANG() : 'ar'; } catch (e) { return 'ar'; } }
+  function LI(a) { return a[lang() === 'ar' ? 0 : 1]; }
+  function T(key) { var v = EGY.T[key] || ['', '']; return LI(v); }
+  function esc(s) { return String(s).replace(/&/g, '&amp;').replace(/</g, '&lt;').replace(/>/g, '&gt;').replace(/"/g, '&quot;'); }
+  function r0(x) { return Math.round(x); }
+  function r1(x) { return Math.round(x * 10) / 10; }
+  function num(v) { var n = parseFloat(String(v).replace(',', '.')); return isNaN(n) ? null : n; }
+  function bdi(s) { return '<bdi dir="ltr">' + s + '</bdi>'; }
+  function name(it) { return lang() === 'ar' ? it.ar : (it.en || it.ar); }
+  function byId(id) { return document.getElementById(id); }
+  function srvG(it) { return it.srv ? it.srv[0] : 100; }
+  function srvName(it) { return it.srv ? (lang() === 'ar' ? it.srv[1] : it.srv[2]) : ''; }
+
+  function per100(it) {
+    var k2 = 0, p = 0, c = 0, f = 0, i, row, g;
+    for (i = 0; i < it.parts.length; i++) {
+      row = ING[it.parts[i][0]];
+      if (!row) continue;
+      g = it.parts[i][1] / 100;
+      k2 += row.k * g; p += row.p * g; c += row.c * g; f += row.f * g;
+    }
+    return { k: k2, p: p, c: c, f: f };
+  }
+  var CALC = {};
+  (function () { for (var i = 0; i < EGY.items.length; i++) CALC[EGY.items[i].id] = per100(EGY.items[i]); })();
+  function itemById(id) { for (var i = 0; i < EGY.items.length; i++) if (EGY.items[i].id === id) return EGY.items[i]; return null; }
+  function scale(v, g) { var m = g / 100; return { k: v.k * m, p: v.p * m, c: v.c * m, f: v.f * m }; }
+
+  /* ---------- today's added food, kept per day ---------- */
+  var ADD_KEY = 'yasin-diet-add-v1';
+  function today() {
+    var d = new Date();
+    return d.getFullYear() + '-' + ('0' + (d.getMonth() + 1)).slice(-2) + '-' + ('0' + d.getDate()).slice(-2);
+  }
+  function readAdd() {
+    var r = null;
+    try { var raw = localStorage.getItem(ADD_KEY); r = raw ? JSON.parse(raw) : null; } catch (e) { r = null; }
+    if (!r || typeof r !== 'object' || r.d !== today() || !(r.rows instanceof Array)) return { d: today(), rows: [] };
+    return r;
+  }
+  function writeAdd(r) { try { localStorage.setItem(ADD_KEY, JSON.stringify(r)); } catch (e) {} }
+  function addedTotals() {
+    var r = readAdd(), s = { k: 0, p: 0, c: 0, f: 0 }, i, v, m;
+    for (i = 0; i < r.rows.length; i++) {
+      v = CALC[r.rows[i].id];
+      if (!v) continue;
+      m = scale(v, num(r.rows[i].g) || 0);
+      s.k += m.k; s.p += m.p; s.c += m.c; s.f += m.f;
+    }
+    return s;
+  }
+  function planNow() { try { return window.__DIET_NOW ? window.__DIET_NOW() : null; } catch (e) { return null; } }
+  function planLeft() {
+    var n = planNow(), a = addedTotals();
+    if (!n || !n.t) return null;
+    return { k: n.t.k - n.e.k - a.k, p: n.t.p - n.e.p - a.p, c: n.t.c - n.e.c - a.c, f: n.t.f - n.e.f - a.f };
+  }
+
+  /* ---------- the "what's left" panel ---------- */
+  function panelHtml() {
+    var n = planNow(), a = addedTotals(), left = planLeft(), html;
+    if (!left) return '<p class="egy-line">' + esc(T('noPlan')) + '</p>';
+    var cells = [[T('kcal'), left.k, 0], [T('p'), left.p, 1], [T('c'), left.c, 1], [T('f'), left.f, 1]];
+    html = '<div class="egy-grid" id="egy-grid">';
+    for (var i = 0; i < cells.length; i++) {
+      html += '<div class="egy-cell' + (cells[i][1] < 0 ? ' over' : '') + '"><span>' + esc(cells[i][0]) + '</span><b>' +
+        bdi(cells[i][2] ? r1(cells[i][1]) : r0(cells[i][1])) + '</b></div>';
+    }
+    html += '</div>';
+    html += '<p class="egy-line">' + T('line').split('{t}').join('<b>' + bdi(r0(n.t.k)) + '</b>')
+      .split('{e}').join('<b>' + bdi(r0(n.e.k)) + '</b>')
+      .split('{a}').join('<b>' + bdi(r0(a.k)) + '</b>') + '</p>';
+    var r = readAdd();
+    if (r.rows.length) {
+      html += '<div class="egy-added">';
+      for (var j = 0; j < r.rows.length; j++) {
+        var it = itemById(r.rows[j].id);
+        html += '<span class="egy-chip">' + esc(it ? name(it) : r.rows[j].id) + ' ' + bdi(r0(num(r.rows[j].g) || 0)) +
+          ' ' + esc(T('grams')) + '<button type="button" data-unadd="' + j + '" aria-label="' + esc(T('remove')) + '">&#215;</button></span>';
+      }
+      html += '<button type="button" class="egy-clear" id="egy-clear">' + esc(T('clear')) + '</button></div>';
+    }
+    return html;
+  }
+  function paintPanel() {
+    var host = byId('egy-left');
+    if (!host) return;
+    var t = byId('egy-left-t'), s = byId('egy-left-sub');
+    if (t) t.textContent = T('leftT');
+    if (s) s.textContent = T('leftSub');
+    var wrap = document.createElement('div');
+    wrap.innerHTML = panelHtml();
+    var old = host.querySelectorAll('.egy-grid, .egy-line, .egy-added');
+    for (var i = 0; i < old.length; i++) old[i].parentNode.removeChild(old[i]);
+    while (wrap.firstChild) host.appendChild(wrap.firstChild);
+  }
+
+  /* ---------- state ---------- */
+  var q = '', chip = 'all', budget = null, budgetTouched = false, tab = 'hungry';
+
+  function budgetNow() {
+    if (budget === null || !budgetTouched) {
+      var left = planLeft();
+      budget = left ? Math.max(0, r0(left.k)) : 0;
+    }
+    return budget;
+  }
+
+  /* ---------- the hungry screen ---------- */
+  function fitRow(it) {
+    var v = CALC[it.id], g = srvG(it), m = scale(v, g), b = budgetNow();
+    var left = b - m.k;
+    return '<div class="egy-dish" data-add="' + esc(it.id) + '" data-g="' + g + '">' +
+      '<div class="egy-dh"><b>' + esc(name(it)) + '</b>' +
+        '<span class="egy-dk">' + bdi(r0(m.k)) + ' ' + esc(T('kcal')) + '</span></div>' +
+      '<div class="egy-dm">' + esc(srvName(it)) + ' · ' + esc(T('p')) + ' <b>' + bdi(r1(m.p)) + '</b> ' + esc(T('grams')) + '</div>' +
+      '<div class="egy-df">' +
+        '<div class="egy-gwrap"><input class="egy-g2" type="number" inputmode="numeric" min="1" max="2000" step="10" value="' + g + '" aria-label="' + esc(T('grams')) + '"><span>' + esc(T('grams')) + '</span></div>' +
+        '<span class="egy-fit' + (left < 0 ? ' over' : '') + '">' + esc(T('fitLbl')) + ' <b>' + bdi(r0(left)) + '</b></span>' +
+      '</div></div>';
+  }
+  function renderFit() {
+    var box = byId('egy-fit');
+    if (!box) return;
+    var b = budgetNow(), html = '', i, it, v, m, shown = 0;
+    var list = [];
+    for (i = 0; i < EGY.items.length; i++) {
+      it = EGY.items[i];
+      if (chip !== 'all' && (!it.t || it.t.indexOf(chip) < 0)) continue;
+      v = CALC[it.id];
+      m = scale(v, srvG(it));
+      if (m.k > b + 0.5) continue;
+      list.push({ it: it, k: m.k, p: m.p });
+    }
+    list.sort(function (a, b2) {
+      if (chip === 'protein') return b2.p - a.p || b2.k - a.k;
+      return b2.k - a.k;
+    });
+    for (i = 0; i < list.length; i++) { html += fitRow(list[i].it); shown++; }
+    box.innerHTML = shown ? html : '<p class="egy-empty">' + esc(T('noneFit')) + '</p>';
+  }
+
+  /* ---------- the full list, by grams ---------- */
+  function outHtml(v, g) {
+    var s = scale(v, g);
+    return '<span class="egy-lbl">' + esc(T('portion')) + '</span>' +
+      '<b class="k">' + bdi(r0(s.k)) + '</b> ' + esc(T('kcal')) + ' · ' +
+      esc(T('p')) + ' <b>' + bdi(r1(s.p)) + '</b> · ' +
+      esc(T('c')) + ' <b>' + bdi(r1(s.c)) + '</b> · ' +
+      esc(T('f')) + ' <b>' + bdi(r1(s.f)) + '</b>';
+  }
+  function itemHtml(it) {
+    var v = CALC[it.id], g0 = srvG(it);
+    return '<div class="egy-item" data-id="' + esc(it.id) + '">' +
+      '<div class="egy-h"><b>' + esc(name(it)) +
+        (lang() === 'ar' && it.en ? '<span class="egy-en" dir="ltr">' + esc(it.en) + '</span>' : '') +
+      '</b><span class="egy-per">' + bdi(r0(v.k)) + ' ' + esc(T('kcal')) + '</span></div>' +
+      '<p class="egy-macs">' + esc(srvName(it)) + ' ' + bdi(g0) + ' ' + esc(T('grams')) + ' · ' +
+        esc(T('per')) + ' — ' + esc(T('p')) + ' ' + bdi(r1(v.p)) + ' · ' +
+        esc(T('c')) + ' ' + bdi(r1(v.c)) + ' · ' + esc(T('f')) + ' ' + bdi(r1(v.f)) + '</p>' +
+      '<div class="egy-calc">' +
+        '<div class="egy-gwrap"><input class="egy-g" type="number" inputmode="numeric" min="1" max="2000" step="10" value="' + g0 + '" aria-label="' + esc(T('grams')) + '"><span>' + esc(T('grams')) + '</span></div>' +
+        '<div class="egy-out">' + outHtml(v, g0) + '</div>' +
+        '<button type="button" class="egy-add" data-add="' + esc(it.id) + '">' + esc(T('addLbl')) + '</button>' +
+      '</div></div>';
+  }
+  function renderAll() {
+    var list = byId('egy-list');
+    if (!list) return;
+    var html = '', g, i, it, needle = q.toLowerCase();
+    var order = ['breakfast', 'home', 'protein', 'light', 'sweets', 'dairy'];
+    for (g = 0; g < order.length; g++) {
+      var rows = '';
+      for (i = 0; i < EGY.items.length; i++) {
+        it = EGY.items[i];
+        if (it.grp !== order[g]) continue;
+        if (needle && (it.ar + ' ' + it.en).toLowerCase().indexOf(needle) < 0) continue;
+        rows += itemHtml(it);
+      }
+      if (rows) html += '<div class="egy-sec">' + esc(LI(EGY.grp[order[g]])) + '</div>' + rows;
+    }
+    list.innerHTML = html || '<p class="egy-note">' + esc(T('none')) + '</p>';
+  }
+
+  function paintChips() {
+    var box = byId('egy-chips');
+    if (!box) return;
+    var html = '';
+    for (var i = 0; i < EGY.chips.length; i++) {
+      var c = EGY.chips[i];
+      html += '<button type="button" data-chip="' + c[0] + '"' + (chip === c[0] ? ' class="on"' : '') + '>' +
+        esc(lang() === 'ar' ? c[1] : c[2]) + '</button>';
+    }
+    box.innerHTML = html;
+  }
+
+  function paintChrome() {
+    var t = byId('egy-title'), s = byId('egy-sub'), n = byId('egy-note'), qi = byId('egy-q');
+    if (t) t.textContent = T('title');
+    if (s) s.textContent = T('sub');
+    if (n) n.textContent = T('note');
+    if (qi) qi.setAttribute('placeholder', T('search'));
+    var th = byId('egy-tab-h'), ta = byId('egy-tab-a');
+    if (th) th.textContent = T('tabH');
+    if (ta) ta.textContent = T('tabA');
+    if (th) th.className = tab === 'hungry' ? 'on' : '';
+    if (ta) ta.className = tab === 'all' ? 'on' : '';
+    var hh = byId('egy-hh'), hp = byId('egy-hp'), bl = byId('egy-budget-l'), bu = byId('egy-budget-u'), sy = byId('egy-sync');
+    if (hh) hh.textContent = T('hungryH');
+    if (hp) hp.textContent = T('hungryP');
+    if (bl) bl.textContent = T('budgetL');
+    if (bu) bu.textContent = T('budgetU');
+    if (sy) sy.textContent = T('sync');
+  }
+  function paintBudget() {
+    var inp = byId('egy-budget');
+    if (inp && document.activeElement !== inp) inp.value = r0(budgetNow());
+  }
+  function setTab(t) {
+    tab = t;
+    var h = byId('egy-hungry'), a = byId('egy-allwrap');
+    if (h) h.hidden = t !== 'hungry';
+    if (a) a.hidden = t !== 'all';
+    paintChrome();
+    if (t === 'hungry') { paintBudget(); paintChips(); renderFit(); } else renderAll();
+  }
+
+  function open() {
+    var sh = byId('egy-sheet');
+    if (!sh) return;
+    q = ''; chip = 'all'; budgetTouched = false; budget = null;
+    var qi = byId('egy-q');
+    if (qi) qi.value = '';
+    paintChrome();
+    paintPanel();
+    setTab('hungry');
+    sh.hidden = false;
+    document.body.style.overflow = 'hidden';
+    try { sh.querySelector('.egy-in').scrollTop = 0; } catch (e) {}
+  }
+  function close() {
+    var sh = byId('egy-sheet');
+    if (sh) sh.hidden = true;
+    document.body.style.overflow = '';
+  }
+
+  /* ---------- events ---------- */
+  document.addEventListener('input', function (e) {
+    var t = e.target;
+    if (!t || !t.classList) return;
+    if (t.classList.contains('egy-g')) {
+      var card = t.closest ? t.closest('.egy-item') : null;
+      if (!card) return;
+      var v = CALC[card.getAttribute('data-id')];
+      var g = num(t.value);
+      if (!v) return;
+      if (g === null || g <= 0) g = 0;
+      if (g > 2000) g = 2000;
+      var out = card.querySelector('.egy-out');
+      if (out) out.innerHTML = outHtml(v, g);
+      return;
+    }
+    if (t.classList.contains('egy-g2')) {
+      var dish = t.closest ? t.closest('.egy-dish') : null;
+      if (!dish) return;
+      var v2 = CALC[dish.getAttribute('data-add')];
+      var g2 = num(t.value);
+      if (!v2) return;
+      if (g2 === null || g2 <= 0) g2 = 0;
+      if (g2 > 2000) g2 = 2000;
+      var m2 = scale(v2, g2);
+      dish.setAttribute('data-g', g2);
+      var dk = dish.querySelector('.egy-dk');
+      if (dk) dk.innerHTML = bdi(r0(m2.k)) + ' ' + esc(T('kcal'));
+      var fit = dish.querySelector('.egy-fit');
+      if (fit) {
+        var l2 = budgetNow() - m2.k;
+        fit.className = 'egy-fit' + (l2 < 0 ? ' over' : '');
+        fit.innerHTML = esc(T('fitLbl')) + ' <b>' + bdi(r0(l2)) + '</b>';
+      }
+      return;
+    }
+    if (t.id === 'egy-q') { q = String(t.value || '').trim(); renderAll(); return; }
+    if (t.id === 'egy-budget') {
+      var bv = num(t.value);
+      budgetTouched = true;
+      budget = bv === null ? 0 : Math.max(0, Math.min(6000, bv));
+      renderFit();
+      return;
+    }
+  }, false);
+
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    if (t.closest('#d-egy')) { e.preventDefault(); open(); return; }
+    if (t.closest('#egy-x')) { e.preventDefault(); close(); return; }
+    if (t.id === 'egy-sheet') { close(); return; }
+    if (t.closest('#egy-tab-h')) { setTab('hungry'); return; }
+    if (t.closest('#egy-tab-a')) { setTab('all'); return; }
+    if (t.closest('#egy-sync')) {
+      budgetTouched = false; budget = null;
+      paintBudget(); renderFit();
+      return;
+    }
+    var ch = t.closest('[data-chip]');
+    if (ch) { chip = ch.getAttribute('data-chip'); paintChips(); renderFit(); return; }
+    var add = t.closest('[data-add]');
+    if (add) {
+      var dish = add.closest('.egy-dish, .egy-item');
+      if (dish && dish.querySelector('input') && t.closest('input')) return;
+      var g = 100;
+      if (dish) {
+        var gi = dish.querySelector('input');
+        g = dish.getAttribute('data-g') ? num(dish.getAttribute('data-g')) : (gi ? num(gi.value) : 100);
+      }
+      if (g === null || g <= 0) g = 100;
+      if (g > 2000) g = 2000;
+      var v = CALC[add.getAttribute('data-add')];
+      if (!v) return;
+      e.preventDefault();
+      var r = readAdd();
+      r.rows.push({ id: add.getAttribute('data-add'), g: r0(g) });
+      writeAdd(r);
+      var spent = scale(v, g).k;
+      budgetNow();
+      if (tab === 'hungry' && budgetTouched) budget = Math.max(0, r0(budget - spent));
+      paintPanel();
+      if (tab === 'hungry') { paintBudget(); renderFit(); } else renderAll();
+      return;
+    }
+    var un = t.closest('[data-unadd]');
+    if (un) {
+      e.preventDefault();
+      var rr = readAdd();
+      var idx = parseInt(un.getAttribute('data-unadd'), 10), backK = 0;
+      if (idx >= 0 && idx < rr.rows.length) {
+        var rv = CALC[rr.rows[idx].id];
+        if (rv) backK = scale(rv, num(rr.rows[idx].g) || 0).k;
+        rr.rows.splice(idx, 1); writeAdd(rr);
+      }
+      budgetNow();
+      if (tab === 'hungry' && budgetTouched) budget = Math.min(6000, r0(budget + backK));
+      paintPanel();
+      if (tab === 'hungry') { paintBudget(); renderFit(); }
+      return;
+    }
+    if (t.closest('#egy-clear')) {
+      e.preventDefault();
+      writeAdd({ d: today(), rows: [] });
+      budgetTouched = false; budget = null;
+      paintPanel();
+      if (tab === 'hungry') { paintBudget(); renderFit(); }
+      return;
+    }
+  }, false);
+
+  document.addEventListener('keydown', function (e) {
+    if (e.key === 'Escape' || e.keyCode === 27) {
+      var sh = byId('egy-sheet');
+      if (sh && !sh.hidden) close();
+    }
+  }, false);
+
+  /* the diet screen is repainted often; add the button whenever it is missing */
+  function ensureBtn() {
+    var v = byId('view-diet');
+    if (!v) return;
+    var row = v.querySelector('.d-row2');
+    if (!row || byId('d-egy')) return;
+    var wrap = document.createElement('div');
+    wrap.className = 'd-row2 egy-row';
+    var b = document.createElement('button');
+    b.type = 'button';
+    b.id = 'd-egy';
+    b.textContent = lang() === 'ar' ? 'أكل مصري — السعرات لكل ١٠٠ جرام' : 'Egyptian food — calories per 100 g';
+    wrap.appendChild(b);
+    row.parentNode.insertBefore(wrap, row.nextSibling);
+  }
+  var busy = false;
+  function watch() {
+    var v = byId('view-diet');
+    if (!v || !window.MutationObserver) return;
+    new MutationObserver(function () {
+      if (busy) return;
+      busy = true;
+      window.requestAnimationFrame(function () { busy = false; try { ensureBtn(); } catch (e) {} });
+    }).observe(v, { childList: true });
+  }
+  if (document.readyState === 'loading') {
+    document.addEventListener('DOMContentLoaded', function () { ensureBtn(); watch(); }, false);
+  } else { ensureBtn(); watch(); }
+
+  var setLang = window.__SETLANG;
+  if (setLang) {
+    window.__SETLANG = function () {
+      var out = setLang.apply(null, arguments);
+      try { paintChrome(); paintPanel(); setTab(tab); ensureBtn(); } catch (e) {}
+      return out;
+    };
+  }
+  window.__EGY = { open: open, close: close, items: EGY.items, calc: CALC, ing: ING,
+                   added: function () { return readAdd(); }, totals: addedTotals,
+                   left: planLeft, budget: budgetNow, tab: setTab };
+})();
+</script>
+
 </body>
 </html>
