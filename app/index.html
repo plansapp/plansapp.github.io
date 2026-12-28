@@ -5931,6 +5931,10 @@ window.__PROGSV = 1;
   var TIMEOUT = 7000;
 
   function byId(id) { return document.getElementById(id); }
+  /* 173: this block has no T of its own. Calling T here threw a ReferenceError
+     inside apply(), which aborted boot() before the fetch, so the page never
+     asked for programs.json at all. */
+  function T(k, v) { return window.__T ? window.__T(k, v) : k; }
   function esc(s) {
     return String(s == null ? '' : s).replace(/&/g, '&amp;').replace(/</g, '&lt;')
       .replace(/>/g, '&gt;').replace(/"/g, '&quot;');
@@ -6026,7 +6030,9 @@ window.__PROGSV = 1;
     if (cnt) {
       var shown = 0, si;
       for (si = 0; si < list.length; si++) if (!list[si].legacy) shown++;
-      cnt.textContent = T('progs.sub', { n: document.querySelectorAll('.prog').length });
+      var _n = document.querySelectorAll('.prog').length;
+      cnt.textContent = window.__T ? window.__T('progs.sub', { n: _n })
+        : ((document.documentElement.lang === 'en') ? (_n + (_n === 1 ? ' Program' : ' Programs')) : (_n + ' برامج'));
     }
     if (window.__PROGTABS) { try { window.__PROGTABS(); } catch (e) {} }
     if (window.__PAYPAINT) { try { window.__PAYPAINT(); } catch (e) {} }
@@ -6057,8 +6063,8 @@ window.__PROGSV = 1;
 
   function boot() {
     var cached = readCache();
-    if (cached && usable(cached)) apply(cached);   /* newest known list, even offline */
-    fetchIt();
+    try { if (cached && usable(cached)) apply(cached); } catch (e) {}   /* a bad render must not block the fetch */
+    try { fetchIt(); } catch (e) {}
   }
 
   if (document.readyState === 'loading') {
@@ -7388,8 +7394,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '172';
-window.__VNAME = '1.52.68';
+window.__VCODE = '173';
+window.__VNAME = '1.52.69';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
