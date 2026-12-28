@@ -4573,10 +4573,10 @@ window.__EXMEDIA={"abcrunchmachine":{"v":"https://plansapp.github.io/anim/oei/ma
  for (var k in P) if (Object.prototype.hasOwnProperty.call(P, k)) window.__EXMEDIA[k] = P[k];})();
 
 window.__EXNORM=function(n){return String(n||'').toLowerCase().replace(/[^a-z0-9\u0600-\u06FF]+/g,'');};
-window.__EXMED=function(n){var m=window.__EXMEDIA||{};return m[window.__EXNORM(n)]||null;};
+window.__EXMED=function(n){var m=window.__EXMEDIA||{};var e=m[window.__EXNORM(n)]||null;if(e&&e.v&&window.__ASSET){e={v:window.__ASSET(e.v),p:e.p,a:e.a,approx:e.approx};}return e;};
 (function(){var M=window.__EXMEDIA,B='anim/oei/';
-M['singlelegrdl']={v:B+'single-leg-romanian-deadlift.mp4',p:B+'thumbs/single-leg-romanian-deadlift.webp'};
-M['slidinglegcurl']={v:B+'sliding-hamstring-curl.mp4',p:B+'thumbs/sliding-hamstring-curl.webp'};
+M['singlelegrdl']={v:'https://plansapp.github.io/anim/oei/single-leg-romanian-deadlift.mp4',p:B+'thumbs/single-leg-romanian-deadlift.webp'};
+M['slidinglegcurl']={v:'https://plansapp.github.io/anim/oei/sliding-hamstring-curl.mp4',p:B+'thumbs/sliding-hamstring-curl.webp'};
 M['weightedcrunch']=M['crunches']||M['crunch'];
 M['dbglutebridge']=M['glutebridge'];
 })();
@@ -7405,8 +7405,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '175';
-window.__VNAME = '1.52.71';
+window.__VCODE = '176';
+window.__VNAME = '1.52.72';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
