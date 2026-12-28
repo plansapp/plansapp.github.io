@@ -7405,8 +7405,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '174';
-window.__VNAME = '1.52.70';
+window.__VCODE = '175';
+window.__VNAME = '1.52.71';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -17247,5 +17247,55 @@ html[dir="rtl"] #d-hcard .d-hgo svg{transform:scaleX(-1)}
 /* 171: the raw split code under a program name read like an internal id */
 .pcard .pc-sub{display:none !important}
 </style>
+<style id="tabguard-css">
+/* v175: the day tabs must always filter, whatever rebuilds the list */
+#progs-list .ppane[hidden]{display:none !important}
+</style>
+<script>
+(function () {
+  function byId(i) { return document.getElementById(i); }
+  function isFlat(list) {
+    var k = list.children, i;
+    for (i = 0; i < k.length; i++) if (k[i].classList && k[i].classList.contains('prog')) return true;
+    return false;
+  }
+  function repair() {
+    var list = byId('progs-list'), bar = byId('ptabs');
+    if (!list || !bar) return;
+    if (isFlat(list) && window.__PROGTABS) { try { window.__PROGTABS(); } catch (e) {} return; }
+    if (bar.children.length && !bar.querySelector('.ptab.on')) bar.children[0].className = 'ptab on';
+  }
+  function applyTab(want) {
+    var list = byId('progs-list'), bar = byId('ptabs');
+    if (!list || !bar) return;
+    var btns = bar.querySelectorAll('.ptab'), panes = list.querySelectorAll('.ppane'), i;
+    for (i = 0; i < btns.length; i++) btns[i].className = 'ptab' + (btns[i].getAttribute('data-ptab') === want ? ' on' : '');
+    for (i = 0; i < panes.length; i++) panes[i].hidden = (panes[i].getAttribute('data-pane') !== want);
+  }
+  document.addEventListener('click', function (e) {
+    var t = e.target;
+    if (!t || !t.closest) return;
+    var b = t.closest('#ptabs [data-ptab]');
+    if (!b) return;
+    applyTab(b.getAttribute('data-ptab'));
+  }, true);
+  function boot() {
+    repair();
+    var list = byId('progs-list');
+    if (list && window.MutationObserver) {
+      var t = null;
+      new MutationObserver(function () {
+        if (t) return;
+        t = setTimeout(function () { t = null; repair(); }, 60);
+      }).observe(list, { childList: true });
+    }
+    setTimeout(repair, 800);
+    setTimeout(repair, 2500);
+  }
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', boot, false);
+  else boot();
+  window.addEventListener('load', function () { setTimeout(repair, 300); });
+})();
+</script>
 </body>
 </html>
