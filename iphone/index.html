@@ -1903,6 +1903,12 @@ body.vid-lock{overflow:hidden}
 <style id="simp-120">
 /* diet tab restored Dec 27: it shares the bar with «إنشاء جدول» */
 #view-mkplan{padding:0 0 96px}
+.mk-tabs{display:flex;gap:6px;background:#12171A;border:1px solid #26302B;border-radius:14px;padding:5px;margin:2px 0 12px}
+.mk-tabs .mk-tab{flex:1 1 0;background:none;border:0;border-radius:10px;padding:10px 4px;font-family:inherit;font-size:13px;font-weight:800;color:#9AA5A0;white-space:nowrap}
+.mk-tabs .mk-tab.on{background:#D7FF3F;color:#0A0C0D}
+.mk-go{width:100%;margin-top:12px;background:#D7FF3F;color:#0A0C0D;border:0;border-radius:14px;padding:15px;font-size:16px;font-weight:800;font-family:inherit}
+#pvt-code{width:100%;box-sizing:border-box;background:#0A0C0D;border:1px solid #2C3631;border-radius:14px;padding:15px;color:#F2F5F1;font-size:24px;letter-spacing:8px;text-align:center;font-family:inherit;margin-top:8px}
+#pvt-code::placeholder{font-size:14px;letter-spacing:1px;color:#5E686C}
 .mk-hd{display:flex;align-items:center;justify-content:space-between;padding:18px 16px 6px}
 .mk-hd h2{margin:0;font-size:21px;font-weight:800;color:#F2F5F1}
 .mk-sub{color:#8A9691;font-size:12.5px;padding:0 16px 14px}
@@ -2208,7 +2214,6 @@ body.vid-lock{overflow:hidden}
 <span class="sk-week" id="sk-wrow"></span>
 </div>
 
-<div id="pvt-zone"></div>
 <div class="card tcard" id="today-card"></div>
 <div id="tw-card" hidden></div>
 </section>
@@ -2474,14 +2479,6 @@ body.vid-lock{overflow:hidden}
 </div>
 </div>
 
-<div id="pvt-sheet" hidden>
-<span id="pvt-backdrop"></span>
-<div class="pvt-box">
-<div class="pvt-head"><p class="pvt-t" id="pvt-tt">أكواد المدربين</p><button type="button" id="pvt-close" aria-label="close">×</button></div>
-<div id="pvt-body"></div>
-</div>
-</div>
-
 <div id="vid-modal" hidden>
 <span id="vid-back"></span>
 <div class="vid-box">
@@ -2662,6 +2659,8 @@ body.vid-lock{overflow:hidden}
     var p = cur();
     var strip = el('pstrip');
     if (!strip) return;
+    strip.hidden = true;   /* 171: the account pill in the header replaces it */
+    if (!p) return;
     strip.hidden = !p;
     if (!p) return;
     var av = el('pav');
@@ -7376,8 +7375,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '170';
-window.__VNAME = '1.52.66';
+window.__VCODE = '171';
+window.__VNAME = '1.52.67';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -12253,6 +12252,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     err('');
     openCode(code, null);
   }
+  window.__PVTSUBMIT = submit;
   function openCode(code, btn) {
     if (btn) btn.disabled = true;
     ask(curCoach, code).then(function (res) {
@@ -13445,13 +13445,28 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     h += row('d', T('water') + ' <bdi dir="ltr">' + wt.cups + '/' + wt.goal + '</bdi>',
       wt.cups ? T('glass') : T('nowater'), right);
 
+    var EN = (document.documentElement.lang === 'en');
+    var S = function (a, b) { return EN ? b : a; };
     var big = '';
     if (w && !w.rest && !w.locked) {
-      big = '<button type="button" class="tbig" data-tgo="w">' +
-        '<svg viewBox="0 0 24 24" width="17" height="17" fill="currentColor"><path d="M8 5v14l11-7z"/></svg>' +
-        '<span>' + T('startToday') + '</span></button>';
+      big = '<div class="tbc"><span class="tbc-l">' + S('تمرين النهاردة', 'Today\'s workout') + '</span>' +
+        '<div class="tbc-h">' + w.name + '</div>' +
+        '<button type="button" class="tbc-b" data-tgo="w">' + S('ابدأ التمرين', 'Start the workout') + '</button></div>';
+    } else if (w && w.rest) {
+      big = '<div class="tbc rest"><span class="tbc-l">' + S('تمرين النهاردة', 'Today\'s workout') + '</span>' +
+        '<div class="tbc-h">' + T('rest') + '</div>' +
+        '<button type="button" class="tbc-b" data-tgo="w">' + S('شوف الخطة', 'See the plan') + '</button></div>';
+    } else {
+      big = '<div class="tbc"><span class="tbc-l">' + S('تمرين النهاردة', 'Today\'s workout') + '</span>' +
+        '<div class="tbc-h">' + T('lockh') + '</div>' +
+        '<button type="button" class="tbc-b" data-tgo="w">' + S('افتح خطتك', 'Open your plan') + '</button></div>';
     }
-    var html = '<div class="th">' + T('h') + '</div>' + big + h +
+    var wc = '<div class="twc"><span class="twc-n">' + T('water') + ' <bdi dir="ltr">' + wt.cups + '/' + wt.goal + '</bdi></span>' +
+      '<button type="button" class="twc-b" data-tgo="wadd">+ ' + S('كوباية', 'Cup') + '</button></div>';
+    var mz = '<div class="tmz-h">' + S('مزنوق؟', 'In a rush?') + '</div><div class="tmz">' +
+      '<button type="button" class="tmz-c" data-tgo="protein"><b>' + S('محتاج بروتين', 'Need protein') + '</b><span>' + S('أكلات تكمل الناقص', 'Foods that fill the gap') + '</span></button>' +
+      '<button type="button" class="tmz-c alt" data-tgo="hungry"><b>' + S('جعان', 'Hungry') + '</b><span>' + S('وباقي سعرات قليلة', 'Few calories left') + '</span></button></div>';
+    var html = big + wc + mz +
       '<a class="twa" href="' + waHref() + '" target="_blank" rel="noopener">' +
       '<svg viewBox="0 0 24 24" width="15" height="15" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg>' +
       '<span>' + T('wa.today') + '</span></a>';
@@ -13473,6 +13488,7 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
     var box = byId('tw-card');
     if (!box) return;
     if (locked()) {
+      box.hidden = true; box.innerHTML = ''; return;   /* 171: the locked plan shows once, in today */
       var lk = '<div class="day-head"><div class="daybadge" style="--dc:#5E686C">LOCK</div>' +
         '<div class="dt"><h3>' + T('lockh') + '</h3><div class="mus">' + T('locksub') + '</div></div>' +
         '<div class="dvm"><span class="dvtag next">' + T('lockgo') + '</span></div></div>';
@@ -13530,6 +13546,28 @@ window.DIET_DATA={"ing":{"chicken_breast_cooked":{"ar":"صدور فراخ مشو
   }
 
   function go(kind) {
+    if (kind === 'hungry' || kind === 'protein') {
+      try {
+        if (window.__EGY) {
+          window.__EGY.open();
+          if (kind === 'protein' && window.__EGY.chip) window.__EGY.chip('protein');
+        }
+      } catch (e) {}
+      return;
+    }
+    if (kind === 'wadd') {
+      try {
+        var _a = readJSON(WK, {});
+        if (!_a || typeof _a !== 'object' || (_a instanceof Array)) _a = {};
+        var _d = today();
+        _a[_d] = (Number(_a[_d]) || 0) + 1;
+        try { localStorage.setItem(WK, JSON.stringify(_a)); } catch (e2) {}
+        if (typeof writeJSON === 'function') { try { writeJSON(WK, _a); } catch (e3) {} }
+        renderNow();
+        if (window.__TOAST) { try { window.__TOAST(T('glass')); } catch (e4) {} }
+      } catch (e5) {}
+      return;
+    }
     if (kind === 'w') {
       if (locked()) {
         var vp = byId('view-plan');
@@ -14367,12 +14405,23 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
   function home() {
     var h = '<div class="mk-hd"><h2>' + L('إنشاء جدول', 'New plan') + '</h2></div>' +
       '<div class="mk-sub">' + L('اختار انت عايز تعمل جدول لمين', 'Choose who the plan is for') + '</div>' +
-      '<div class="mk-choice" data-act="self"><span class="ic">+</span><div class="tx"><b>' + L('جدول لنفسي', 'Plan for me') +
-      '</b><span>' + L('أسئلة سريعة وأنا أجهزلك الجدول من مكتبة التمارين', 'A few quick questions, then the plan is built for you') +
-      '</span></div></div>' +
-      '<div class="mk-choice alt" data-act="coach"><span class="ic">&#8962;</span><div class="tx"><b>' + L('جدول لعميل', 'Plan for a client') +
-      '</b><span>' + L('للكوتش — تعمل جدول لعميلك وتطلع كود تديله له', 'For the coach: build a plan and generate a code') +
-      '</span></div></div>';
+      '<div class="mk-tabs">' +
+      '<button type="button" class="mk-tab' + ((cur.mktab || 'self') === 'self' ? ' on' : '') + '" data-act="mktab" data-tab="self">' + L('لنفسي', 'For me') + '</button>' +
+      '<button type="button" class="mk-tab' + (cur.mktab === 'client' ? ' on' : '') + '" data-act="mktab" data-tab="client">' + L('لعميل', 'For a client') + '</button>' +
+      '<button type="button" class="mk-tab' + (cur.mktab === 'code' ? ' on' : '') + '" data-act="mktab" data-tab="code">' + L('معايا كود', 'I have a code') + '</button>' +
+      '</div>' +
+      (cur.mktab === 'client'
+        ? '<div class="mk-choice alt" data-act="coach"><span class="ic">&#8962;</span><div class="tx"><b>' + L('جدول لعميل', 'Plan for a client') +
+          '</b><span>' + L('للكوتش — تعمل جدول لعميلك وتطلع كود تديله له', 'For the coach: build a plan and generate a code') +
+          '</span></div></div>'
+        : cur.mktab === 'code'
+        ? '<div class="mk-sub">' + L('اكتب الكود اللي الكابتن بعتهولك', 'Type the code your coach sent you') + '</div>' +
+          '<input id="pvt-code" type="tel" inputmode="numeric" autocomplete="off" maxlength="5" placeholder="' + L('الكود', 'Code') + '">' +
+          '<p id="pvt-err" hidden style="color:#FF8A6B;font-size:13px;margin:8px 2px 0;text-align:center"></p>' +
+          '<button type="button" class="mk-go" data-act="mkopen">' + L('افتح الجدول', 'Open the plan') + '</button>'
+        : '<div class="mk-choice" data-act="self"><span class="ic">+</span><div class="tx"><b>' + L('جدول لنفسي', 'Plan for me') +
+          '</b><span>' + L('أسئلة سريعة وأنا أجهزلك الجدول من مكتبة التمارين', 'A few quick questions, then the plan is built for you') +
+          '</span></div></div>');
     var p = plans(), i;
     h += '<div class="mk-sub" style="padding-top:14px">' + L('جداولي', 'My plans') + '</div>';
     if (!p.length) h += '<div class="mk-empty">' + L('مفيش جداول محفوظة لسه.', 'No saved plans yet.') + '</div>';
@@ -14843,6 +14892,10 @@ function run(){ try{dietMore()}catch(e){} try{fixAcct()}catch(e){} try{warmUp()}
     var act = t.getAttribute('data-act'), i = parseInt(t.getAttribute('data-i'), 10),
         d = parseInt(t.getAttribute('data-d'), 10), v = t.getAttribute('data-v'), m = t.getAttribute('data-m');
 
+    if (act === 'mktab') {
+      cur.mktab = t.getAttribute('data-tab') || 'self'; render(); return;
+    }
+    if (act === 'mkopen') { if (window.__PVTSUBMIT) window.__PVTSUBMIT(); return; }
     if (act === 'self') {
       /* a plan for yourself is free: no code, no price, no gate on this path */
       cur.client = false; cur.mode = 'wiz'; cur.sheet = false; cur.gateErr = '';
@@ -16609,7 +16662,8 @@ window.__WA_MSG = 1;
   }
   window.__EGY = { open: open, openLight: openLight, close: close, items: EGY.items, calc: CALC, ing: ING,
                    added: function () { return readAdd(); }, totals: addedTotals,
-                   left: planLeft, budget: budgetNow, tab: setTab };
+                   left: planLeft, budget: budgetNow, tab: setTab,
+                   chip: function (c) { chip = c; paintChips(); renderFit(); } };
 })();
 </script>
 
@@ -17088,5 +17142,37 @@ html[dir="rtl"] #d-hcard .d-hgo svg{transform:scaleX(-1)}
   else setTimeout(boot, 300);
 })();
 </script>
+
+<style id="cover7">
+.prog{border-color:rgba(215,255,63,.34);background:#0F1412;border-radius:20px}
+.prog.active{border-color:#D7FF3F;background:#131A16}
+.pcard{flex-direction:column;align-items:center;gap:9px;padding:17px 14px 13px;text-align:center}
+.pcard .pc-l{order:-1;flex:none;width:100%;align-items:center;gap:5px}
+.pcard .pc-name{text-align:center;max-width:100%}
+.pcard .pc-days{justify-content:center}
+.pcard .pc-r{order:1;flex:none;width:100%;flex-direction:row;align-items:center;justify-content:center;gap:9px}
+.pcard .chev{display:none}
+.pcard::after{content:"";order:0;width:26px;height:26px;background:no-repeat center/contain url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 24 24' fill='none' stroke='%23D7FF3F' stroke-width='1.8' stroke-linecap='round'%3E%3Cpath d='M4 9v6M7 8v8M17 8v8M20 9v6M7 12h10'/%3E%3C/svg%3E")}
+.pcard .pc-sub{display:none !important}
+</style>
+<style id="today2">
+#today-card{padding:12px 12px 6px}
+.tbc{background:#D7FF3F;border-radius:20px;padding:16px 16px 14px;color:#0A0C0D;margin:2px 0 12px}
+.tbc.rest{background:#1A2024;color:#F2F5F1;border:1px solid rgba(215,255,63,.35)}
+.tbc-l{display:block;font-size:12px;font-weight:800;opacity:.72;letter-spacing:.2px}
+.tbc-h{margin:6px 0 12px;font-size:26px;font-weight:900;letter-spacing:-.4px;line-height:1.15}
+.tbc-b{display:block;width:100%;background:#0A0C0D;color:#D7FF3F;border:0;border-radius:14px;padding:14px;font-family:inherit;font-size:16px;font-weight:800}
+.tbc.rest .tbc-b{background:#D7FF3F;color:#0A0C0D}
+.twc{display:flex;align-items:center;justify-content:space-between;gap:10px;background:#12171A;border:1px solid #26302B;border-radius:18px;padding:14px 14px;margin-bottom:14px}
+.twc-n{font-size:16px;font-weight:800;color:#F2F5F1}
+.twc-b{background:rgba(215,255,63,.1);border:1.5px solid #D7FF3F;color:#D7FF3F;border-radius:12px;padding:9px 14px;font-family:inherit;font-size:13.5px;font-weight:800}
+.tmz-h{font-size:15px;font-weight:800;color:#F2F5F1;margin:2px 2px 8px}
+.tmz{display:flex;gap:10px;margin-bottom:14px}
+.tmz-c{flex:1 1 0;text-align:right;background:#12171A;border:1px solid #26302B;border-radius:16px;padding:13px 12px;font-family:inherit;color:#F2F5F1}
+.tmz-c.alt{background:#141A18;border-color:rgba(215,255,63,.28)}
+.tmz-c b{display:block;font-size:14.5px;font-weight:800;margin-bottom:4px}
+.tmz-c span{display:block;font-size:11.5px;color:#9AA5A0;line-height:1.35}
+</style>
+<style id="ps171">#pstrip[hidden]{display:none !important}</style>
 </body>
 </html>
