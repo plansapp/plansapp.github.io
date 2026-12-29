@@ -1,0 +1,138 @@
+<!doctype html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>تطبيق تمرين من غير نت — S Plans</title>
+<meta name="description" content="تطبيق تمرين يعمل من غير إنترنت بعد أول فتح: تسجّل أوزانك وتشاهد حركة كل تمرين في الجيم حتى لو كانت الشبكة ضعيفة.">
+<meta name="theme-color" content="#090B0B">
+<link rel="canonical" href="https://plansapp.github.io/guide/offline/">
+<meta name="robots" content="index,follow,max-image-preview:large">
+<meta property="og:type" content="article">
+<meta property="og:site_name" content="S Plans">
+<meta property="og:locale" content="ar_EG">
+<meta property="og:title" content="تطبيق تمرين من غير نت — S Plans">
+<meta property="og:description" content="تطبيق تمرين يعمل من غير إنترنت بعد أول فتح: تسجّل أوزانك وتشاهد حركة كل تمرين في الجيم حتى لو كانت الشبكة ضعيفة.">
+<meta property="og:url" content="https://plansapp.github.io/guide/offline/">
+<meta property="og:image" content="https://plansapp.github.io/og.png">
+<link rel="apple-touch-icon" sizes="512x512" href="https://plansapp.github.io/icon-512.png">
+<link rel="icon" type="image/png" sizes="512x512" href="https://plansapp.github.io/icon-512.png">
+<style>
+:root{--bg:#090B0B;--card:#111514;--line:#232A25;--lime:#C6EA3A;--text:#EDF2E7;--muted:#8D9987}
+*{box-sizing:border-box}
+html{background:#090B0B}
+html,body{margin:0;padding:0}
+body{background:radial-gradient(115% 55% at 50% -12%,rgba(198,234,58,.14),transparent 62%),var(--bg);
+color:var(--text);font-family:"Noto Sans Arabic","Segoe UI",Tahoma,Arial,sans-serif;
+-webkit-font-smoothing:antialiased;line-height:1.65}
+.wrap{max-width:640px;margin:0 auto;padding:26px 20px 48px}
+.top{display:flex;align-items:center;justify-content:space-between;gap:12px;margin-bottom:26px}
+.brand{font-size:19px;font-weight:800;letter-spacing:.04em;color:var(--text);text-decoration:none}
+.brand span{color:var(--lime)}
+.back{font-size:13px;color:var(--muted);text-decoration:none}
+h1{font-size:27px;font-weight:800;line-height:1.35;margin:0 0 12px}
+.lead{font-size:16px;color:var(--text);line-height:1.9;margin:0 0 8px}
+h2{font-size:18px;font-weight:800;margin:30px 0 10px;padding-inline-start:12px;border-inline-start:3px solid var(--lime)}
+p{margin:0 0 12px;color:#C7D0C2;font-size:15px;line-height:1.95}
+ul,ol{margin:0 0 14px;padding-inline-start:20px;color:#C7D0C2;font-size:15px;line-height:1.95}
+li{margin-bottom:8px}
+li b{color:var(--text)}
+.cta{margin:28px 0 6px;background:var(--card);border:1px solid var(--line);border-radius:18px;padding:18px 16px;text-align:center}
+.cta p{margin:0 0 14px;color:var(--muted);font-size:14px}
+.btn{display:flex;align-items:center;justify-content:center;gap:10px;min-height:54px;border-radius:16px;
+background:var(--lime);color:#0A0D06;text-decoration:none;font-weight:800;font-size:17px}
+.btn:active{transform:translateY(1px)}
+.links{margin-top:12px;font-size:13.5px;color:var(--muted)}
+.links a{color:var(--lime);text-decoration:none}
+.faq{margin-top:34px}
+.faq h2{margin-top:0}
+.qa{background:var(--card);border:1px solid var(--line);border-radius:16px;padding:14px 15px}
+.qa+.qa{margin-top:10px}
+.qa h3{margin:0;font-size:14.5px;font-weight:800;color:var(--text);line-height:1.6}
+.qa p{margin:7px 0 0;color:var(--muted);font-size:13.5px;line-height:1.85}
+.nav{margin-top:34px;border-top:1px solid var(--line);padding-top:18px}
+.nav p{margin:0 0 10px;font-size:13px;color:#6E7A69}
+.nav a{display:block;color:var(--text);text-decoration:none;font-size:14.5px;font-weight:700;
+background:var(--card);border:1px solid var(--line);border-radius:14px;padding:12px 14px;margin-bottom:9px}
+.nav a span{color:var(--lime);font-weight:800;margin-inline-end:8px}
+.foot{margin-top:26px;text-align:center;color:#5D6759;font-size:12px;letter-spacing:.08em}
+</style>
+<script type="application/ld+json">{"@context":"https://schema.org","@graph":[{"@type":"Article","@id":"https://plansapp.github.io/guide/offline/#article","headline":"تطبيق تمرين من غير نت: يعمل في الجيم حتى لو الشبكة ضعيفة","description":"تطبيق تمرين يعمل من غير إنترنت بعد أول فتح: تسجّل أوزانك وتشاهد حركة كل تمرين في الجيم حتى لو كانت الشبكة ضعيفة.","inLanguage":"ar","mainEntityOfPage":{"@type":"WebPage","@id":"https://plansapp.github.io/guide/offline/"},"datePublished":"2026-12-29","dateModified":"2026-12-29","author":{"@type":"Organization","name":"S Plans","url":"https://plansapp.github.io/"},"publisher":{"@type":"Organization","name":"S Plans","url":"https://plansapp.github.io/","logo":{"@type":"ImageObject","url":"https://plansapp.github.io/icon-512.png"}}},{"@type":"BreadcrumbList","itemListElement":[{"@type":"ListItem","position":1,"name":"S Plans","item":"https://plansapp.github.io/"},{"@type":"ListItem","position":2,"name":"تطبيق تمرين من غير نت: يعمل في الجيم حتى لو الشبكة ضعيفة","item":"https://plansapp.github.io/guide/offline/"}]},{"@type":"FAQPage","@id":"https://plansapp.github.io/guide/offline/#faq","inLanguage":"ar","mainEntity":[{"@type":"Question","name":"هل أحتاج إنترنتًا لفتح البرنامج أول مرة؟","acceptedAnswer":{"@type":"Answer","text":"نعم، مرة واحدة فقط: تكتب الكود والتطبيق متصل، وبعدها يعمل البرنامج من غير إنترنت."}},{"@type":"Question","name":"هل تضيع بياناتي لو انقطع النت أثناء التمرين؟","acceptedAnswer":{"@type":"Answer","text":"لا. تُحفظ على جهازك أولًا، وتُزامن مع حسابك تلقائيًا عندما يعود الاتصال."}},{"@type":"Question","name":"هل يعمل أوفلاين على آيفون أيضًا؟","acceptedAnswer":{"@type":"Answer","text":"نعم، يعمل على أندرويد وآيفون، وكذلك من المتصفح، وبنفس الطريقة بعد أول فتح."}}]}]}</script>
+</head>
+<body>
+<div class="wrap">
+  <div class="top">
+    <a class="brand" href="/" dir="ltr"><span>S</span> Plans</a>
+    <a class="back" href="/">الصفحة الرئيسية</a>
+  </div>
+
+  <h1>تطبيق تمرين من غير نت: يعمل في الجيم حتى لو الشبكة ضعيفة</h1>
+  <p class="lead">الشبكة في الصالات غالبًا ضعيفة أو مقطوعة. التطبيق الذي يحتاج إنترنت في كل مرة يقطع تمرينك، ولهذا يعمل S Plans من غير إنترنت بعد أول فتح.</p>
+
+  <h2>لماذا ينقطع الإنترنت في الجيم؟</h2>
+  <p>كثير من الصالات في الأقبية أو في أدوار داخلية بلا تغطية جيدة، وحتى الصالات الجيدة تصبح شبكتها بطيئة في أوقات الذروة. لو كان تطبيق التمرين يحتاج اتصالًا في كل مرة تفتحه، ستقف وسط الجلسة تنتظر تحميل الصفحة، وهذا وحده كافٍ لترك التطبيق.</p>
+  <p>لهذا يعمل S Plans من غير إنترنت بعد أول فتح. تفتحه مرة واحدة والشبكة موجودة، وبعدها كل شيء في متناولك داخل الجيم.</p>
+
+  <h2>ما الذي يعمل من غير إنترنت؟</h2>
+  <ul>
+    <li><b>الخطة نفسها:</b> الأيام والتمارين والمجموعات والتكرارات.</li>
+    <li><b>صور وفيديوهات التمارين:</b> تشاهد الحركة قبل المجموعة.</li>
+    <li><b>تسجيل الأوزان والتكرارات:</b> كل ما تكتبه يُحفظ على جهازك أولًا.</li>
+    <li><b>عداد السعرات والماء والوزن:</b> يعمل بنفس الطريقة.</li>
+  </ul>
+
+  <h2>ما الذي يحتاج إنترنت؟</h2>
+  <p>أمران فقط: فتح برنامج جديد بالكود في المرة الأولى، ومزامنة بياناتك مع حسابك. المزامنة تحدث تلقائيًا عندما يعود الاتصال، فكل ما سجّلته في الجيم ينتقل إلى حسابك من غير أن تفعل شيئًا.</p>
+
+  <h2>ماذا تفعل قبل أن تنزل الجيم؟</h2>
+  <ul>
+    <li>افتح التطبيق مرة واحدة في مكان فيه شبكة جيدة.</li>
+    <li>تأكد أن البرنامج مفتوح ويظهر في تاب «الخطة».</li>
+    <li>مرّ على تمارين اليوم سريعًا حتى تُحمَّل الصور والفيديوهات.</li>
+  </ul>
+  <p>بعد هذه الخطوات الثلاث يعمل التطبيق كاملًا من غير شبكة، وتستطيع تسجيل كل مجموعة في وقتها بدل أن تحاول تذكّرها بعد الجلسة.</p>
+
+  <h2>الفرق بين تطبيق يحتاج نت وتطبيق يعمل أوفلاين</h2>
+  <ul>
+    <li><b>تطبيق يحتاج نت:</b> تفتح الصفحة فتنتظر، وتنقطع الجلسة عند كل تحميل، ولو انقطعت الشبكة تفقد ما كتبته.</li>
+    <li><b>تطبيق يعمل أوفلاين:</b> الخطة والصور والأرقام على جهازك، والتسجيل فوري، والمزامنة تحدث في الخلفية عند توفر الاتصال.</li>
+  </ul>
+  <p>الفرق لا يظهر في البيت حيث الشبكة جيدة، بل يظهر في الجيم في اللحظة التي تحتاج فيها التطبيق فعلًا.</p>
+
+  <h2>وما علاقة ذلك بالالتزام؟</h2>
+  <p>أكثر ما يقطع التمرين هو التعطيل الصغير: انتظار تحميل، أو نسيان الوزن الذي رفعته الأسبوع الماضي. عندما تعمل الخطة والأرقام والصور على جهازك مباشرة، تصبح الجلسة أسرع وأهدأ، وتصبح متابعة التقدم عادة لا عبئًا.</p>
+  <p>يُفتح البرنامج في التطبيق بكود من صاحب التطبيق على واتساب مقابل 100 جنيه، وبعد أول فتح يعمل من غير إنترنت.</p>
+
+  <div class="cta">
+    <p>برامج جاهزة من يوم إلى ستة أيام، وبرامج بيت، وتسجيل للأوزان والتكرارات. البرنامج يُفتح بكود من صاحب التطبيق على واتساب بـ 100 جنيه.</p>
+    <a class="btn" href="/">حمّل التطبيق</a>
+    <p class="links">عندك سؤال؟ <a href="/#ai-faq">الأسئلة الشائعة</a> · <a href="https://wa.me/201515979368">واتساب</a></p>
+  </div>
+
+  <section class="faq">
+    <h2>أسئلة شائعة</h2>
+      <div class="qa">
+        <h3>هل أحتاج إنترنتًا لفتح البرنامج أول مرة؟</h3>
+        <p>نعم، مرة واحدة فقط: تكتب الكود والتطبيق متصل، وبعدها يعمل البرنامج من غير إنترنت.</p>
+      </div>
+      <div class="qa">
+        <h3>هل تضيع بياناتي لو انقطع النت أثناء التمرين؟</h3>
+        <p>لا. تُحفظ على جهازك أولًا، وتُزامن مع حسابك تلقائيًا عندما يعود الاتصال.</p>
+      </div>
+      <div class="qa">
+        <h3>هل يعمل أوفلاين على آيفون أيضًا؟</h3>
+        <p>نعم، يعمل على أندرويد وآيفون، وكذلك من المتصفح، وبنفس الطريقة بعد أول فتح.</p>
+      </div>
+  </section>
+
+  <div class="nav">
+    <p>اقرأ أيضًا</p>
+      <a href="/guide/jadwal-tamrin/"><span>←</span>تطبيق جدول تمرين جاهز</a>
+      <a href="/guide/barnameg-gym/"><span>←</span>برنامج تمرين للجيم بالعربي</a>
+    <a href="/"><span>←</span>صفحة تحميل التطبيق</a>
+  </div>
+
+  <p class="foot" dir="ltr">S Plans</p>
+</div>
+</body>
+</html>
