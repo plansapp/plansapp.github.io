@@ -17267,7 +17267,7 @@ html[dir="rtl"] #d-hcard .d-hgo svg{transform:scaleX(-1)}
 <style id="v177">
 /* ===== 177: design pass on the owner's approved mockups =====
    Five tabs, one-screen «النهاردة», one card language, black + lemon + one gray,
-   a column grid in the weight log, and «مكملاتي» at the end of «الدايت». */
+   a column grid in the weight log, and «مكملاتي» at the top of «الدايت». */
 :root{
   --ink:#0A0C0D;
   --card:#12171A;
@@ -17372,7 +17372,7 @@ html[dir="rtl"] .tmini .tm-b{align-self:flex-start}
 #view-track .hist .x:active{color:var(--lime);border-color:rgba(215,255,63,.45)}
 
 /* ---- 6. «مكملاتي» ---- */
-#supp-card{margin:0 16px 16px;padding:14px 15px 15px}
+#supp-card{margin:12px 16px 16px;padding:14px 15px 15px}
 #supp-card .sp-h{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:4px}
 #supp-card .sp-h b{color:#F2F5F1}
 #supp-card .sp-badge{flex:none;font-family:'Cairo',sans-serif;font-size:11.5px;font-weight:800;
@@ -17593,12 +17593,10 @@ html[dir="rtl"] .tmini .tm-b{align-self:flex-start}
     var v = byId('view-diet');
     if (!v) return;
     var card = byId('supp-card');
-    /* only on the real diet screen: not while it is building, not on the questions */
-    var built = v.querySelector('.d-meal') || v.querySelector('.d-total');
-    if (!built) { if (card) card.hidden = true; return; }
+    /* always on screen: no plan yet, mid-questions, or with a plan — first thing in the tab */
     if (!card) card = make();
     card.hidden = false;
-    if (v.lastElementChild !== card) v.appendChild(card);
+    if (v.firstElementChild !== card) v.insertBefore(card, v.firstElementChild || null);
     paint();
   }
 
