@@ -2535,7 +2535,7 @@ body.vid-lock{overflow:hidden}
 <div class="d-scrim" id="d-scrim"></div>
 <div class="d-sheet" id="d-sheet"></div>
 <nav class="tabs">
-<button type="button" data-view="today" class="on" data-i18n="tab.today">النهاردة</button>
+<button type="button" data-view="today" class="on" data-i18n="tab.today">الرئيسية</button>
 <button type="button" data-view="plan" data-i18n="tab.plan">الخطة</button>
 <button type="button" data-view="progs" data-i18n="tab.progs">الجداول</button>
 <button type="button" data-view="diet" data-i18n="tab.diet">الدايت</button>
@@ -3598,7 +3598,7 @@ installEnhancer();
   var D = {
     en: {
       'tab.plan': 'Plan',
-      'tab.today': 'Today',
+      'tab.today': 'Home',
       'tab.progs': 'Programs',
       'tab.track': 'Tracking',
       'tab.diet': 'Diet',
@@ -3943,7 +3943,7 @@ installEnhancer();
     },
     ar: {
       'tab.plan': '\u0627\u0644\u062e\u0637\u0629',
-      'tab.today': '\u0627\u0644\u0646\u0647\u0627\u0631\u062f\u0629',
+      'tab.today': '\u0627\u0644\u0631\u0626\u064a\u0633\u064a\u0629',
       'tab.progs': '\u0627\u0644\u062c\u062f\u0627\u0648\u0644',
       'tab.track': '\u0627\u0644\u0645\u062a\u0627\u0628\u0639\u0629',
       'tab.diet': '\u0627\u0644\u062f\u0627\u064a\u062a',
@@ -17596,7 +17596,9 @@ html[dir="rtl"] .tmini .tm-b{align-self:flex-start}
     /* always on screen: no plan yet, mid-questions, or with a plan — first thing in the tab */
     if (!card) card = make();
     card.hidden = false;
-    if (v.firstElementChild !== card) v.insertBefore(card, v.firstElementChild || null);
+    var _bar = byId('dsub-food');
+    var _anchor = _bar ? _bar.nextElementSibling : v.firstElementChild;
+    if (card !== _anchor) v.insertBefore(card, _anchor || null);
     paint();
   }
 
@@ -17753,5 +17755,430 @@ html[dir="rtl"] .tmini .tm-b{align-self:flex-start}
 <div id="seo-links" style="max-width:640px;margin:18px auto 28px;padding:14px 16px;font-family:'Noto Sans Arabic','Segoe UI',Tahoma,Arial,sans-serif;font-size:13px;line-height:1.9;color:#8D9987;text-align:center;direction:rtl;border-top:1px solid #232A25">
   <p style="margin:0">نسخة الآيفون من تطبيق S Plans (إس بلانز) تفتح من سفاري من غير تحميل ومن غير App Store. <a href="/" style="color:#C6EA3A">صفحة تحميل التطبيق</a> · <a href="/app/" style="color:#C6EA3A">نسخة الأندرويد من المتصفح</a></p>
 </div>
+<style id="v178">
+/* ===== 178: «الرئيسية» + «الدايت» المدموج ===== */
+#view-today #sk-card,#view-today #today-card{display:none !important}
+#home-v2{padding:0 12px 10px;font-family:'Cairo',sans-serif}
+.hv-date{text-align:center;color:#8A9691;font-size:12.5px;font-weight:700;margin:4px 0 2px}
+.hv-title{text-align:center;font-size:27px;font-weight:800;margin:0 0 16px;color:#F2F5F1;line-height:1.2}
+.hv-stats{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.hv-stat{background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:13px 8px 12px;text-align:center;min-width:0}
+.hv-stat i{display:block;height:18px;margin-bottom:9px;color:#D7FF3F;font-style:normal}
+.hv-stat i svg{width:17px;height:17px;stroke:#D7FF3F;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round}
+.hv-stat b{display:block;font-size:23px;font-weight:800;color:#F2F5F1;line-height:1.1;
+  font-variant-numeric:tabular-nums;letter-spacing:-.5px;white-space:nowrap}
+.hv-stat b small{font-size:12px;font-weight:700;color:#8A9691;letter-spacing:0}
+.hv-stat span{display:block;margin-top:6px;font-size:11px;color:#8A9691;font-weight:700;white-space:nowrap;
+  overflow:hidden;text-overflow:ellipsis}
+.hv-h{display:flex;align-items:center;justify-content:space-between;margin:0 2px 10px}
+.hv-h b{font-size:15px;font-weight:800;color:#F2F5F1}
+.hv-h button{background:none;border:0;color:#8A9691;font-family:inherit;font-size:12.5px;font-weight:700;padding:6px 0}
+.hv-days{display:flex;gap:8px;overflow-x:auto;padding:2px 2px 14px;scroll-snap-type:x proximity;
+  -webkit-overflow-scrolling:touch;scrollbar-width:none}
+.hv-days::-webkit-scrollbar{display:none}
+.hv-day{flex:0 0 84px;background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:16px;
+  padding:11px 6px 10px;font-family:inherit;text-align:center;color:#8A9691;scroll-snap-align:start;
+  -webkit-tap-highlight-color:transparent}
+.hv-day .hv-wd{display:block;font-size:10.5px;font-weight:700;color:#6E7975;margin-bottom:7px}
+.hv-day b{display:block;font-size:13px;font-weight:800;color:#C9D2CE;line-height:1.25;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-day i{display:block;margin-top:7px;font-size:10px;font-style:normal;color:#6E7975;font-weight:700}
+.hv-day.on{border-color:#D7FF3F;background:rgba(215,255,63,.06)}
+.hv-day.on .hv-wd,.hv-day.on b{color:#D7FF3F}
+.hv-day:active{transform:scale(.98)}
+#hv-start{display:block;width:100%;min-height:58px;border:0;border-radius:18px;background:#D7FF3F;
+  color:#0A0C0D;font-family:inherit;font-size:17.5px;font-weight:800;margin:0 0 14px;
+  -webkit-tap-highlight-color:transparent}
+#hv-start:active{background:#c9f02f}
+.hv-quick{display:grid;grid-template-columns:1fr 1fr 1fr;gap:8px;margin-bottom:18px}
+.hv-q{background:#12171A;border:1px solid rgba(255,255,255,.08);border-radius:18px;padding:11px 10px 12px;
+  font-family:inherit;text-align:start;color:#F2F5F1;min-width:0;-webkit-tap-highlight-color:transparent}
+.hv-q:active{transform:scale(.985)}
+.hv-q .hv-ql{display:flex;align-items:center;justify-content:space-between;gap:6px;font-size:11px;
+  color:#8A9691;font-weight:700;margin-bottom:9px}
+.hv-q .hv-ql svg{width:14px;height:14px;stroke:#8A9691;fill:none;stroke-width:2;stroke-linecap:round;stroke-linejoin:round;flex:none}
+.hv-q b{display:block;font-size:20px;font-weight:800;line-height:1.1;font-variant-numeric:tabular-nums;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+.hv-q b small{font-size:11.5px;font-weight:700;color:#8A9691}
+.hv-q u{display:block;text-decoration:none;margin-top:5px;font-size:10.5px;color:#6E7975;font-weight:700;
+  white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+#home-v2 .tmz-h{font-size:15px;font-weight:800;color:#F2F5F1;margin:0 2px 8px}
+#home-v2 .tmz{display:flex;gap:8px;margin-bottom:8px}
+#home-v2 .tmz-c{flex:1 1 0;text-align:right;background:#12171A;border:1px solid rgba(255,255,255,.1);
+  border-radius:16px;padding:10px 11px;font-family:inherit;color:#F2F5F1}
+#home-v2 .tmz-c.alt{background:#141A18;border-color:rgba(215,255,63,.28)}
+#home-v2 .tmz-c b{display:block;font-size:13.5px;font-weight:800;margin-bottom:2px}
+#home-v2 .tmz-c span{display:block;font-size:10.5px;color:#9AA5A0;line-height:1.35}
+#home-v2 .twa{display:flex;align-items:center;justify-content:center;gap:7px;margin:2px 0 0;padding:12px;
+  border-top:1px solid rgba(255,255,255,.07);color:#8C9793;font-size:12.5px;text-decoration:none}
+
+/* the two pages inside «الدايت» */
+.dsub{display:grid;grid-template-columns:1fr 1fr;gap:6px;background:#12171A;
+  border:1px solid rgba(255,255,255,.08);border-radius:16px;padding:5px;margin:12px 16px 10px}
+#view-track .dsub{margin:12px 12px 10px}
+.dsub-b{min-height:44px;border:0;border-radius:12px;background:transparent;color:#8A9691;
+  font-family:inherit;font-size:14.5px;font-weight:800;-webkit-tap-highlight-color:transparent}
+.dsub-b.on{background:#D7FF3F;color:#0A0C0D}
+#view-track .vhead{display:none !important}
+
+/* the home screen ends at the bar: no phantom scroll under it */
+body.home-open .wrap{padding-bottom:59px !important}
+body.home-open #view-today{padding-bottom:0 !important}
+
+</style>
+<script id="v178-js">
+/* ===== 178: «الرئيسية» (home) + «الدايت» with two pages ===== */
+(function () {
+  function byId(i) { return document.getElementById(i); }
+  function q(s, r) { return (r || document).querySelector(s); }
+  function qa(s, r) { return Array.prototype.slice.call((r || document).querySelectorAll(s)); }
+  function pad(n) { return (n < 10 ? '0' : '') + n; }
+  function iso(d) { return d.getFullYear() + '-' + pad(d.getMonth() + 1) + '-' + pad(d.getDate()); }
+  function jget(k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } }
+  function esc(s) {
+    return String(s == null ? '' : s).replace(/[&<>"]/g, function (c) {
+      return { '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;' }[c];
+    });
+  }
+  function r0(n) { return Math.round(Number(n) || 0); }
+
+  var WD = ['الأحد', 'الاتنين', 'الثلاثاء', 'الأربع', 'الخميس', 'الجمعة', 'السبت'];
+  var MO = ['يناير', 'فبراير', 'مارس', 'أبريل', 'مايو', 'يونيو', 'يوليو', 'أغسطس', 'سبتمبر', 'أكتوبر', 'نوفمبر', 'ديسمبر'];
+
+  var IC = {
+    week: '<svg viewBox="0 0 24 24"><path d="M4 17l6-6 4 4 6-7"/><path d="M15 8h5v5"/></svg>',
+    weight: '<svg viewBox="0 0 24 24"><rect x="3" y="5" width="18" height="14" rx="4"/><path d="M8.5 10a4 4 0 0 1 7 0"/><path d="M12 10l2.2-2"/></svg>',
+    kcal: '<svg viewBox="0 0 24 24"><path d="M12 3c.5 2.4 2 3.8 3.2 5.4 1.3 1.7 2 3.2 2 5A6 6 0 0 1 6 13.4c0-1.4.5-2.7 1.5-4 .4.9.9 1.5 1.6 1.9-.4-3 .5-5.6 2.9-8.3z"/></svg>',
+    supp: '<svg viewBox="0 0 24 24"><rect x="8.5" y="3.5" width="7" height="17" rx="3.5"/><path d="M8.5 12h7"/></svg>',
+    water: '<svg viewBox="0 0 24 24"><path d="M12 3.5s6 6.2 6 9.8a6 6 0 0 1-12 0c0-3.6 6-9.8 6-9.8z"/></svg>',
+    last: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 18.5v-5.2h5.2"/></svg>'
+  };
+
+  /* ---------- data, all of it already on the phone ---------- */
+  function sessions() {
+    try { return (window.__SESSLOG && window.__SESSLOG.read) ? window.__SESSLOG.read() : []; } catch (e) { return []; }
+  }
+  function weights() {
+    var a = jget('yasin-weight-v1', []);
+    if (!(a instanceof Array)) return [];
+    return a.filter(function (x) { return x && x.d && isFinite(Number(x.kg)); })
+      .sort(function (x, y) { return String(x.d) < String(y.d) ? -1 : 1; });
+  }
+  function waterNow() {
+    var a = jget('yasin-water-v1', {}), cups = 0;
+    if (a && typeof a === 'object' && !(a instanceof Array)) cups = Number(a[iso(new Date())]) || 0;
+    var g = jget('yasin-water-goal-v1', 8), goal = 8;
+    if (typeof g === 'number') goal = g;
+    else if (g && typeof g === 'object' && typeof g.g === 'number') goal = g.g;
+    return { cups: cups, goal: goal || 8 };
+  }
+  function suppNow() {
+    var v = jget('yasin-supps-v1', null) || {};
+    var items = (v.items instanceof Array) ? v.items : [];
+    var days = (v.days && typeof v.days === 'object') ? v.days : {};
+    var on = days[iso(new Date())] || [];
+    var n = 0, i;
+    for (i = 0; i < items.length; i++) if (on.indexOf(items[i].id) >= 0) n++;
+    return { total: items.length, on: n, first: items.length ? String(items[0].name || '') : '' };
+  }
+  function kcalLeft() {
+    try { var t = window.__DIETTODAY ? window.__DIETTODAY() : null; return t ? r0(t.left) : null; } catch (e) { return null; }
+  }
+  function lastWorkout() {
+    var s = sessions();
+    if (!s.length || !s[0]) return null;
+    var p = String(s[0].date || '').split('-');
+    return { name: String(s[0].name || ''), when: p.length === 3 ? (Number(p[2]) + '/' + Number(p[1])) : '' };
+  }
+
+  /* the plan screen's own day cards: name, rest, how many exercises, which is next */
+  function planBox() {
+    var m = byId('mine-days'), p = byId('prog-days');
+    return (p && !p.hidden && p.children.length) ? p : m;
+  }
+  function planDays() {
+    var b = planBox();
+    if (!b) return [];
+    return qa('.day', b).map(function (d) {
+      var h3 = q('.day-head .dt h3', d);
+      var n = d.querySelectorAll('.ex').length;
+      if (!n) {
+        var l = q('.exlist[data-n]', d);
+        if (l) n = parseInt(l.getAttribute('data-n'), 10) || 0;
+      }
+      return {
+        el: d, name: h3 ? h3.textContent.trim() : '',
+        rest: d.classList.contains('rest'), n: n, next: d.classList.contains('dv-next')
+      };
+    });
+  }
+  function weekProgress() {
+    var s = sessions(), now = new Date(), from = iso(new Date(now.getTime() - 6 * 864e5)), to = iso(now);
+    var seen = {}, done = 0, i;
+    for (i = 0; i < s.length; i++) {
+      var d = s[i] && s[i].date;
+      if (d && d >= from && d <= to && !seen[d]) { seen[d] = 1; done++; }
+    }
+    var days = planDays(), total = 0;
+    for (i = 0; i < days.length; i++) if (!days[i].rest) total++;
+    return { done: done, total: total || 5 };
+  }
+
+  /* ---------- the home screen ---------- */
+  function ensureHome() {
+    var v = byId('view-today');
+    if (!v) return null;
+    var box = byId('home-v2');
+    if (!box) {
+      box = document.createElement('div');
+      box.id = 'home-v2';
+      v.appendChild(box);
+    }
+    return box;
+  }
+
+  function paintHome() {
+    var box = ensureHome();
+    if (!box) return;
+    var vt = byId('view-today');
+    if (vt) document.body.classList.toggle('home-open', !vt.hidden);
+    var now = new Date();
+    var days = planDays();
+    var start = 0, i;
+    for (i = 0; i < days.length; i++) if (days[i].next) { start = i; break; }
+
+    var wp = weekProgress(), wl = weights(), last = wl.length ? wl[wl.length - 1] : null;
+    var kl = kcalLeft(), wa = waterNow(), sp = suppNow(), lw = lastWorkout();
+
+    var wa0 = q('#today-card a.twa');
+    var waHref = wa0 ? wa0.getAttribute('href') : '';
+    var waTxt = wa0 ? wa0.textContent.replace(/\s+/g, ' ').trim() : 'عندك سؤال؟ كلمني';
+
+    var strip = '';
+    for (i = 0; i < 7; i++) {
+      var dt = new Date(now.getTime() + i * 864e5);
+      var pd = days.length ? days[(start + i) % days.length] : null;
+      var idx = pd ? days.indexOf(pd) : -1;
+      var nm = pd ? (pd.rest ? 'راحة' : pd.name) : '—';
+      var sub = pd ? (pd.rest ? 'يوم راحة' : (pd.n ? pd.n + ' تمارين' : '—')) : '—';
+      strip += '<button type="button" class="hv-day' + (i === 0 ? ' on' : '') + '" data-hd="' + idx + '">' +
+        '<span class="hv-wd">' + WD[dt.getDay()] + '</span><b>' + esc(nm) + '</b><i>' + sub + '</i></button>';
+    }
+
+    var html =
+      '<div class="hv-date">' + WD[now.getDay()] + ' ' + now.getDate() + ' ' + MO[now.getMonth()] + '</div>' +
+      '<h1 class="hv-title">الرئيسية</h1>' +
+      '<div class="hv-stats">' +
+        '<div class="hv-stat"><i>' + IC.week + '</i><b>' + wp.done + '<small>/' + wp.total + '</small></b>' +
+          '<span>تقدم الأسبوع</span></div>' +
+        '<div class="hv-stat"><i>' + IC.weight + '</i><b>' + (last ? Number(last.kg) : '—') +
+          (last ? '<small> kg</small>' : '') + '</b><span>آخر وزن</span></div>' +
+        '<div class="hv-stat"><i>' + IC.kcal + '</i><b>' + (kl === null ? '—' : kl) + '</b>' +
+          '<span>سعرات فاضلة</span></div>' +
+      '</div>' +
+      '<div class="hv-h"><b>خطة الأسبوع</b><button type="button" id="hv-plan">عرض الخطة</button></div>' +
+      '<div class="hv-days" id="hv-days">' + strip + '</div>' +
+      '<button type="button" id="hv-start">ابدأ التمرين</button>' +
+      '<div class="hv-quick">' +
+        '<button type="button" class="hv-q" data-q="supp"><span class="hv-ql"><span>المكملات</span>' + IC.supp + '</span>' +
+          '<b>' + (sp.total ? sp.on + '<small> من ' + sp.total + '</small>' : '—') + '</b>' +
+          '<u>' + (sp.total ? 'النهاردة' : 'مفيش مكملات') + '</u>' +
+          (sp.total ? '<u>' + esc(sp.first) + '</u>' : '') + '</button>' +
+        '<button type="button" class="hv-q" data-q="water"><span class="hv-ql"><span>المية</span>' + IC.water + '</span>' +
+          '<b>' + wa.cups + '<small>/' + wa.goal + '</small></b><u>+ كوباية</u></button>' +
+        '<button type="button" class="hv-q" data-q="last"><span class="hv-ql"><span>آخر تمرين</span>' + IC.last + '</span>' +
+          '<b>' + (lw ? esc(lw.name) : '—') + '</b><u>' + (lw && lw.when ? lw.when : 'لسه مفيش') + '</u></button>' +
+      '</div>' +
+      '<div class="tmz-h">مزنوق؟</div>' +
+      '<div class="tmz">' +
+        '<button type="button" class="tmz-c alt" data-tgo="hungry"><b>جعان</b><span>وباقي سعرات قليلة</span></button>' +
+        '<button type="button" class="tmz-c" data-tgo="protein"><b>محتاج بروتين</b><span>أكلات تكمل الناقص</span></button>' +
+      '</div>' +
+      '<a class="twa" href="' + esc(waHref || '#') + '" target="_blank" rel="noopener">' +
+        '<svg viewBox="0 0 24 24" width="15" height="15" fill="#25D366"><path d="M12 2a10 10 0 0 0-8.5 15.2L2 22l4.9-1.4A10 10 0 1 0 12 2zm0 18a8 8 0 0 1-4.1-1.1l-.3-.2-2.9.8.8-2.8-.2-.3A8 8 0 1 1 12 20z"/></svg>' +
+        '<span>' + esc(waTxt) + '</span></a>';
+
+    if (box.getAttribute('data-h') !== html) {
+      var sc = byId('hv-days');
+      var keep = sc ? sc.scrollLeft : 0;
+      box.innerHTML = html;
+      box.setAttribute('data-h', html);
+      var sc2 = byId('hv-days');
+      if (sc2) sc2.scrollLeft = keep;
+    }
+  }
+
+  /* ---------- opening a day, and the quick cards ---------- */
+  function openDayIdx(i, start) {
+    var pt = q('nav.tabs [data-view="plan"]');
+    if (pt) pt.click();
+    var tries = 0, headClicks = 0, startClicks = 0;
+    (function step() {
+      var ds = planDays();
+      var el = ds[i] && ds[i].el;
+      if (el) {
+        if (el.classList.contains('dv-open')) return;
+        if (el.classList.contains('dv-ready')) {
+          var st = q('.dp-start', el);
+          if (st && startClicks < 1) { startClicks++; st.click(); }
+        } else if (headClicks < 2) {
+          var hd = q('.day-head', el);
+          if (hd) { headClicks++; hd.click(); }
+        }
+      }
+      if (++tries < 25) window.setTimeout(step, 80);
+    })();
+  }
+
+  function quick(kind) {
+    if (kind === 'supp') {
+      setPane('food');
+      window.setTimeout(function () {
+        var c = byId('supp-card');
+        if (c && c.scrollIntoView) c.scrollIntoView({ block: 'center' });
+      }, 160);
+      return;
+    }
+    if (kind === 'water') {
+      setPane('track');
+      window.setTimeout(function () {
+        var t = q('#trtabs [data-trtab="water"]');
+        if (t) t.click();
+      }, 140);
+      return;
+    }
+    setPane('track');
+    window.setTimeout(function () {
+      var t = q('#trtabs [data-trtab="sess"]');
+      if (t) t.click();
+    }, 140);
+  }
+
+  /* ---------- the two pages inside «الدايت» ---------- */
+  function makeBar(where) {
+    var b = document.createElement('div');
+    b.className = 'dsub';
+    b.id = 'dsub-' + where;
+    b.innerHTML = '<button type="button" class="dsub-b on" data-pane="food">الأكل</button>' +
+      '<button type="button" class="dsub-b" data-pane="track">المتابعة</button>';
+    return b;
+  }
+  function ensureBars() {
+    var dv = byId('view-diet'), tv = byId('view-track');
+    if (dv && !byId('dsub-food')) dv.insertBefore(makeBar('food'), dv.firstChild || null);
+    if (tv && !byId('dsub-track')) tv.insertBefore(makeBar('track'), tv.firstChild || null);
+  }
+  function order() {
+    var dv = byId('view-diet');
+    if (!dv) return;
+    var bar = byId('dsub-food');
+    if (!bar) { ensureBars(); bar = byId('dsub-food'); if (!bar) return; }
+    if (dv.firstElementChild !== bar) dv.insertBefore(bar, dv.firstElementChild || null);
+  }
+  function syncBar(pane) {
+    qa('.dsub-b').forEach(function (b) {
+      b.className = 'dsub-b' + (b.getAttribute('data-pane') === pane ? ' on' : '');
+    });
+  }
+  function setPane(which) {
+    var dt = q('nav.tabs [data-view="diet"]');
+    if (which === 'track') {
+      var tb = q('nav.tabs [data-view="track"]');
+      if (tb) tb.click(); else if (dt) dt.click();
+      window.setTimeout(function () {
+        qa('nav.tabs button').forEach(function (b) { b.className = (b === dt) ? 'on' : ''; });
+        syncBar('track');
+        var w = q('#trtabs [data-trtab="rest"]');
+        if (w) w.click();
+      }, 0);
+      return;
+    }
+    if (dt) dt.click();
+    syncBar('food');
+  }
+
+  /* ---------- wiring ---------- */
+  function wire() {
+    var tb = q('nav.tabs [data-view="track"]');
+    if (tb) tb.style.display = 'none';       /* four tabs, like the mockup */
+
+    document.addEventListener('click', function (e) {
+      var t = e.target;
+      if (!t || !t.closest) return;
+
+      var day = t.closest('#home-v2 .hv-day');
+      if (day) {
+        var i = parseInt(day.getAttribute('data-hd'), 10);
+        var ds = planDays();
+        if (!isNaN(i) && ds[i]) openDayIdx(i, false);
+        return;
+      }
+      if (t.closest('#hv-start')) {
+        var wb = q('#today-card [data-tgo="w"]');
+        if (wb) { wb.click(); return; }
+        var ds2 = planDays(), nx = null, j;
+        for (j = 0; j < ds2.length; j++) if (ds2[j].next) { nx = ds2[j]; break; }
+        if (!nx) for (j = 0; j < ds2.length; j++) if (!ds2[j].rest) { nx = ds2[j]; break; }
+        if (nx) openDayIdx(j, true);
+        return;
+      }
+      if (t.closest('#hv-plan')) {
+        var pt = q('nav.tabs [data-view="plan"]');
+        if (pt) pt.click();
+        return;
+      }
+      var qq = t.closest('#home-v2 [data-q]');
+      if (qq) { quick(qq.getAttribute('data-q')); return; }
+
+      var pane = t.closest('.dsub-b');
+      if (pane) { setPane(pane.getAttribute('data-pane')); return; }
+
+      var nav = t.closest('nav.tabs [data-view]');
+      if (nav) {
+        var v = nav.getAttribute('data-view');
+        if (v === 'diet') window.setTimeout(function () { syncBar('food'); }, 0);
+        if (v === 'today') window.setTimeout(paintHome, 0);
+      }
+    }, true);
+
+    document.addEventListener('visibilitychange', function () { if (!document.hidden) paintHome(); }, false);
+    window.addEventListener('storage', function () { paintHome(); }, false);
+  }
+
+  function boot() {
+    ensureHome();
+    ensureBars();
+    order();
+    wire();
+    paintHome();
+    window.setInterval(function () {
+      ensureBars();
+      order();
+      paintHome();
+    }, 2000);
+    if (window.MutationObserver) {
+      var dv = byId('view-diet'), busy = false;
+      if (dv) new MutationObserver(function () {
+        if (busy) return;
+        busy = true;
+        window.setTimeout(function () { busy = false; order(); }, 60);
+      }).observe(dv, { childList: true });
+      var vt = byId('view-today'), busy2 = false;
+      if (vt) new MutationObserver(function () {
+        if (busy2) return;
+        busy2 = true;
+        window.setTimeout(function () { busy2 = false; ensureHome(); }, 120);
+      }).observe(vt, { childList: true });
+    }
+  }
+
+  if (document.readyState === 'loading') document.addEventListener('DOMContentLoaded', function () { window.setTimeout(boot, 500); }, false);
+  else window.setTimeout(boot, 500);
+
+  window.__HOMEPAINT = paintHome;
+  window.__DIETPANE = setPane;
+})();
+
+</script>
 </body>
 </html>
