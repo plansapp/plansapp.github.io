@@ -7407,8 +7407,8 @@ window.__PROGSV = 1;
 
 </script>
 <script>
-window.__VCODE = '179';
-window.__VNAME = '1.52.75';
+window.__VCODE = '180';
+window.__VNAME = '1.52.76';
 /* Update check: asks the site whether a newer build exists. Never blocks the app. */
 (function () {
   var URL = 'https://plansapp.github.io/version.json';
@@ -17802,6 +17802,16 @@ html[dir="rtl"] .tmini .tm-b{align-self:flex-start}
 .hv-q b small{font-size:11.5px;font-weight:700;color:#8A9691}
 .hv-q u{display:block;text-decoration:none;margin-top:5px;font-size:10.5px;color:#6E7975;font-weight:700;
   white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+/* the water card keeps exactly the same box in every state: the check sits in the
+   same one-line row as «+ كوباية», so it never makes the card taller than its
+   neighbours. The other two cards are left exactly as they were. */
+.hv-q[data-q="water"] u{min-height:16px}
+.hv-q u.hv-wu{display:flex;align-items:center;gap:5px}
+.hv-q u.hv-wu svg{width:11px;height:11px;flex:none;stroke:#8A9691;fill:none;stroke-width:2.6;
+  stroke-linecap:round;stroke-linejoin:round}
+.hv-q u.hv-wu.done{color:#D7FF3F}
+.hv-q u.hv-wu.done svg{stroke:#D7FF3F}
+#home-v2 .hv-wnote{margin:-8px 2px 16px;font-size:12px;font-weight:700;color:#D7FF3F;text-align:center}
 #home-v2 .tmz-h{font-size:15px;font-weight:800;color:#F2F5F1;margin:0 2px 8px}
 #home-v2 .tmz{display:flex;gap:8px;margin-bottom:8px}
 #home-v2 .tmz-c{flex:1 1 0;text-align:right;background:#12171A;border:1px solid rgba(255,255,255,.1);
@@ -17851,7 +17861,8 @@ body.home-open #view-today{padding-bottom:0 !important}
     kcal: '<svg viewBox="0 0 24 24"><path d="M12 3c.5 2.4 2 3.8 3.2 5.4 1.3 1.7 2 3.2 2 5A6 6 0 0 1 6 13.4c0-1.4.5-2.7 1.5-4 .4.9.9 1.5 1.6 1.9-.4-3 .5-5.6 2.9-8.3z"/></svg>',
     supp: '<svg viewBox="0 0 24 24"><rect x="8.5" y="3.5" width="7" height="17" rx="3.5"/><path d="M8.5 12h7"/></svg>',
     water: '<svg viewBox="0 0 24 24"><path d="M12 3.5s6 6.2 6 9.8a6 6 0 0 1-12 0c0-3.6 6-9.8 6-9.8z"/></svg>',
-    last: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 18.5v-5.2h5.2"/></svg>'
+    last: '<svg viewBox="0 0 24 24"><path d="M4 12a8 8 0 1 1 2.6 5.9"/><path d="M4 18.5v-5.2h5.2"/></svg>',
+    check: '<svg viewBox="0 0 24 24"><path d="M20 6L9 17l-5-5"/></svg>'
   };
 
   /* ---------- data, all of it already on the phone ---------- */
@@ -17872,6 +17883,39 @@ body.home-open #view-today{padding-bottom:0 !important}
     else if (g && typeof g === 'object' && typeof g.g === 'number') goal = g.g;
     return { cups: cups, goal: goal || 8 };
   }
+  /* which day card on the strip is picked (0..6 = the strip slot, not the plan
+     index: the strip repeats days after the last one) */
+  var SEL_KEY = 'yasin-home-sel-v1';
+  var selSlot = 0;
+  function selToday() {
+    var v = null;
+    try { v = JSON.parse(localStorage.getItem(SEL_KEY) || 'null'); } catch (e) { v = null; }
+    if (v && v.d === iso(new Date()) && typeof v.s === 'number' && v.s >= 0 && v.s <= 6) selSlot = v.s;
+    else selSlot = 0;
+  }
+  function selSave(s) {
+    selSlot = s;
+    try { localStorage.setItem(SEL_KEY, JSON.stringify({ d: iso(new Date()), s: s })); } catch (e) {}
+  }
+  /* one cup, through the water screen's own writer so the account sync and the
+     water page stay in step with the home card */
+  function addCup() {
+    var w = waterNow(), goal = w.goal || 8;
+    if (w.cups >= goal) return false;
+    var hit = q('#wt-glasses [data-wset="' + (w.cups + 1) + '"]');
+    if (hit) {
+      hit.click();
+    } else {
+      var all = jget('yasin-water-v1', {});
+      if (!all || typeof all !== 'object' || (all instanceof Array)) all = {};
+      all[iso(new Date())] = w.cups + 1;
+      try { localStorage.setItem('yasin-water-v1', JSON.stringify(all)); } catch (e) {}
+      try { if (window.__DAILYRENDER) window.__DAILYRENDER(); } catch (e) {}
+    }
+    paintHome();
+    return true;
+  }
+
   function suppNow() {
     var v = jget('yasin-supps-v1', null) || {};
     var items = (v.items instanceof Array) ? v.items : [];
@@ -17955,13 +17999,15 @@ body.home-open #view-today{padding-bottom:0 !important}
     var waTxt = wa0 ? wa0.textContent.replace(/\s+/g, ' ').trim() : 'عندك سؤال؟ كلمني';
 
     var strip = '';
+    if (selSlot < 0 || selSlot > 6) selSlot = 0;
     for (i = 0; i < 7; i++) {
       var dt = new Date(now.getTime() + i * 864e5);
       var pd = days.length ? days[(start + i) % days.length] : null;
       var idx = pd ? days.indexOf(pd) : -1;
       var nm = pd ? (pd.rest ? 'راحة' : pd.name) : '—';
       var sub = pd ? (pd.rest ? 'يوم راحة' : (pd.n ? pd.n + ' تمارين' : '—')) : '—';
-      strip += '<button type="button" class="hv-day' + (i === 0 ? ' on' : '') + '" data-hd="' + idx + '">' +
+      strip += '<button type="button" class="hv-day' + (i === selSlot ? ' on' : '') + '" data-hd="' + idx +
+        '" data-slot="' + i + '">' +
         '<span class="hv-wd">' + WD[dt.getDay()] + '</span><b>' + esc(nm) + '</b><i>' + sub + '</i></button>';
     }
 
@@ -17985,10 +18031,14 @@ body.home-open #view-today{padding-bottom:0 !important}
           '<u>' + (sp.total ? 'النهاردة' : 'مفيش مكملات') + '</u>' +
           (sp.total ? '<u>' + esc(sp.first) + '</u>' : '') + '</button>' +
         '<button type="button" class="hv-q" data-q="water"><span class="hv-ql"><span>المية</span>' + IC.water + '</span>' +
-          '<b>' + wa.cups + '<small>/' + wa.goal + '</small></b><u>+ كوباية</u></button>' +
+          '<b>' + wa.cups + '<small>/' + wa.goal + '</small></b>' +
+          (wa.cups >= wa.goal
+            ? '<u class="hv-wu done">' + IC.check + 'خلصت النهاردة</u>'
+            : '<u class="hv-wu">+ كوباية</u>') + '</button>' +
         '<button type="button" class="hv-q" data-q="last"><span class="hv-ql"><span>آخر تمرين</span>' + IC.last + '</span>' +
           '<b>' + (lw ? esc(lw.name) : '—') + '</b><u>' + (lw && lw.when ? lw.when : 'لسه مفيش') + '</u></button>' +
       '</div>' +
+      (wa.cups >= wa.goal ? '<div class="hv-wnote">تمام — ' + wa.goal + ' أكواب النهاردة، كمل كده</div>' : '') +
       '<div class="tmz-h">مزنوق؟</div>' +
       '<div class="tmz">' +
         '<button type="button" class="tmz-c alt" data-tgo="hungry"><b>جعان</b><span>وباقي سعرات قليلة</span></button>' +
@@ -18039,14 +18089,7 @@ body.home-open #view-today{padding-bottom:0 !important}
       }, 160);
       return;
     }
-    if (kind === 'water') {
-      setPane('track');
-      window.setTimeout(function () {
-        var t = q('#trtabs [data-trtab="water"]');
-        if (t) t.click();
-      }, 140);
-      return;
-    }
+    if (kind === 'water') { addCup(); return; }
     setPane('track');
     window.setTimeout(function () {
       var t = q('#trtabs [data-trtab="sess"]');
@@ -18108,18 +18151,25 @@ body.home-open #view-today{padding-bottom:0 !important}
 
       var day = t.closest('#home-v2 .hv-day');
       if (day) {
-        var i = parseInt(day.getAttribute('data-hd'), 10);
-        var ds = planDays();
-        if (!isNaN(i) && ds[i]) openDayIdx(i, false);
+        /* a tap only picks the day: it lights up lime and «ابدأ التمرين» follows it */
+        var sl = parseInt(day.getAttribute('data-slot'), 10);
+        if (!isNaN(sl)) { selSave(sl); paintHome(); }
         return;
       }
       if (t.closest('#hv-start')) {
-        var wb = q('#today-card [data-tgo="w"]');
-        if (wb) { wb.click(); return; }
-        var ds2 = planDays(), nx = null, j;
-        for (j = 0; j < ds2.length; j++) if (ds2[j].next) { nx = ds2[j]; break; }
-        if (!nx) for (j = 0; j < ds2.length; j++) if (!ds2[j].rest) { nx = ds2[j]; break; }
-        if (nx) openDayIdx(j, true);
+        var ds2 = planDays(), j, pick = -1;
+        var card = q('#hv-days .hv-day[data-slot="' + selSlot + '"]');
+        var pi = card ? parseInt(card.getAttribute('data-hd'), 10) : -1;
+        if (!isNaN(pi) && ds2[pi] && !ds2[pi].rest) pick = pi;
+        if (pick < 0) {
+          /* a rest day has no workout: take the next training day after it */
+          var from = (!isNaN(pi) && pi >= 0) ? pi : 0;
+          for (j = 1; j <= ds2.length; j++) {
+            var k = (from + j) % ds2.length;
+            if (ds2[k] && !ds2[k].rest) { pick = k; break; }
+          }
+        }
+        if (pick >= 0) openDayIdx(pick, true);
         return;
       }
       if (t.closest('#hv-plan')) {
@@ -18146,6 +18196,7 @@ body.home-open #view-today{padding-bottom:0 !important}
   }
 
   function boot() {
+    selToday();
     ensureHome();
     ensureBars();
     order();
